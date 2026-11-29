@@ -1,37 +1,33 @@
 #!/bin/bash
-# Answer the TEST questions of all three schema variants with one model and score them.
+# Answer the TEST questions of all three schema variants with Qwen2.5-Coder-1.5B-Instruct and score them.
 # Submit from the cargo_benchmark folder:
-#   sbatch --export=ALL,SIZE=7b                 finetune/slurm/predict.sbatch    # base model, SQL only (baseline)
-#   sbatch --export=ALL,SIZE=7b,COND=A          finetune/slurm/predict.sbatch    # fine-tuned, condition A
-#   sbatch --export=ALL,SIZE=7b,COND=B          finetune/slurm/predict.sbatch    # fine-tuned, condition B (hint mode)
-#   sbatch --export=ALL,SIZE=7b,REASONING=hint  finetune/slurm/predict.sbatch    # base model asked for hint + SQL
+#   sbatch finetune/slurm/predict.sbatch                                 # base model, SQL only (baseline)
+#   sbatch --export=ALL,REASONING=hint finetune/slurm/predict.sbatch     # base model asked for hint + SQL
+#   sbatch --export=ALL,COND=A finetune/slurm/predict.sbatch             # fine-tuned, condition A
+#   sbatch --export=ALL,COND=B finetune/slurm/predict.sbatch             # fine-tuned, condition B (hint mode)
 #SBATCH --job-name=cargo-predict
 #SBATCH --partition=gpu
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=4
-#SBATCH --mem=48G
-#SBATCH --time=06:00:00
+#SBATCH --mem=32G
+#SBATCH --time=04:00:00
 #SBATCH --output=finetune/logs/%x-%j.out
 set -euo pipefail
-SIZE=${SIZE:-7b}
-case "$SIZE" in
-  7b)   MODEL=${MODEL:-Qwen/Qwen2.5-Coder-7B-Instruct} ;;
-  1.5b) MODEL=${MODEL:-Qwen/Qwen2.5-Coder-1.5B-Instruct} ;;
-  *)    echo "SIZE must be 7b or 1.5b"; exit 1 ;;
-esac
+MODEL=${MODEL:-Qwen/Qwen2.5-Coder-1.5B-Instruct}
 COND=${COND:-}                                     # empty = base model
 SPLIT=${SPLIT:-test}
 if [ -n "$COND" ]; then
-  ADAPTER=(--adapter "finetune/runs/${COND}-${SIZE}/adapter"); TAG="${COND}-${SIZE}"
+  ADAPTER=(--adapter "finetune/runs/${COND}-1.5b/adapter"); TAG="${COND}-1.5b"
   REASONING=${REASONING:-$([ "$COND" = B ] && echo hint || echo none)}
 else
-  ADAPTER=(); TAG="base-${SIZE}"; REASONING=${REASONING:-none}
+  ADAPTER=(); TAG="base-1.5b"; REASONING=${REASONING:-none}
 fi
 
 cd "${SLURM_SUBMIT_DIR:-.}"
 # shellcheck disable=SC1091
 source "${VENV:-finetune/.venv}/bin/activate"
 export HF_HOME=${HF_HOME:-$PWD/finetune/hf_cache}
+export HF_HUB_OFFLINE=1
 export TOKENIZERS_PARALLELISM=false
 SUFFIX=$([ "$REASONING" = hint ] && echo "_hint" || echo "")
 

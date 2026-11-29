@@ -1,16 +1,13 @@
 #!/bin/bash
-# Submit the whole experiment grid: for each model size, train A and B, then predict + score the test split for
-# the base model (SQL only and hint mode) and both fine-tuned models. Prediction jobs wait for their training job.
-# Run from the cargo_benchmark folder:   bash finetune/slurm/submit_all.sh            (both sizes)
-#                                         SIZES=1.5b bash finetune/slurm/submit_all.sh (start small)
+# Submit the whole experiment for Qwen2.5-Coder-1.5B-Instruct: the base model on the test split (SQL only, and
+# asked for hint + SQL), training of A and B, and the test run of each trained model after its training ends.
+# 6 jobs in total, each on 1 GPU. Run from the cargo_benchmark folder:   bash finetune/slurm/submit_all.sh
 set -euo pipefail
 mkdir -p finetune/logs
-for SIZE in ${SIZES:-1.5b 7b}; do
-  sbatch --export=ALL,SIZE="$SIZE" finetune/slurm/predict.sbatch
-  sbatch --export=ALL,SIZE="$SIZE",REASONING=hint finetune/slurm/predict.sbatch
-  for COND in A B; do
-    JOB=$(sbatch --parsable --export=ALL,COND="$COND",SIZE="$SIZE" finetune/slurm/train.sbatch)
-    sbatch --dependency=afterok:"$JOB" --export=ALL,COND="$COND",SIZE="$SIZE" finetune/slurm/predict.sbatch
-    echo "$SIZE $COND: train job $JOB (+ predict job after it)"
-  done
+sbatch finetune/slurm/predict.sbatch
+sbatch --export=ALL,REASONING=hint finetune/slurm/predict.sbatch
+for COND in A B; do
+  JOB=$(sbatch --parsable --export=ALL,COND="$COND" finetune/slurm/train.sbatch)
+  sbatch --dependency=afterok:"$JOB" --export=ALL,COND="$COND" finetune/slurm/predict.sbatch
+  echo "$COND: train job $JOB (+ predict job after it)"
 done

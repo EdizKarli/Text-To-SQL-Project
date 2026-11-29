@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """LoRA fine-tuning of a Qwen2.5-Coder Instruct model on the cargo benchmark (runs on the GPU cluster).
 
-    python finetune/train_lora.py --condition A --model Qwen/Qwen2.5-Coder-7B-Instruct --out finetune/runs/A-7b
-    python finetune/train_lora.py --condition B --model Qwen/Qwen2.5-Coder-1.5B-Instruct --out finetune/runs/B-1.5b
-    python finetune/train_lora.py --condition A --model ... --out ... --max-steps 20      # quick smoke test
+    python finetune/train_lora.py --condition A --out finetune/runs/A-1.5b
+    python finetune/train_lora.py --condition B --out finetune/runs/B-1.5b
+    python finetune/train_lora.py --condition B --out finetune/runs/smoke --max-steps 5      # quick smoke test
+
+The model is Qwen2.5-Coder-1.5B-Instruct (--model to change it). The prompts contain the data dictionary when the
+data was built that way (finetune/data/settings.json); the setting is copied into run_config.json.
 
 Data: finetune/data/<condition>/{train,dev}.jsonl from finetune/build_dataset.py. Each row is a chat with one user
 message (the benchmark prompt) and one assistant message (the answer). The text is formatted with the model's own
@@ -73,7 +76,7 @@ class Collator:
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--condition", choices=["A", "B"], required=True)
-    ap.add_argument("--model", default="Qwen/Qwen2.5-Coder-7B-Instruct", help="HF hub id or local path")
+    ap.add_argument("--model", default="Qwen/Qwen2.5-Coder-1.5B-Instruct", help="HF hub id or local path")
     ap.add_argument("--data", default=os.path.join(HERE, "data"))
     ap.add_argument("--out", required=True)
     ap.add_argument("--variants", default="normal,mixed,cryptic", help="train on these schema variants")
@@ -81,7 +84,8 @@ def main():
     ap.add_argument("--lr", type=float, default=2e-4)
     ap.add_argument("--batch-size", type=int, default=1)
     ap.add_argument("--grad-accum", type=int, default=16)
-    ap.add_argument("--max-len", type=int, default=6144, help="longest example in tokens (the data is about 4.5k max)")
+    ap.add_argument("--max-len", type=int, default=10240,
+                    help="longest example in tokens (with the dictionary the data is about 7-8k max)")
     ap.add_argument("--lora-r", type=int, default=16)
     ap.add_argument("--lora-alpha", type=int, default=32)
     ap.add_argument("--lora-dropout", type=float, default=0.05)
@@ -160,7 +164,9 @@ def main():
     trainer.model.save_pretrained(adapter_dir)
     tok.save_pretrained(adapter_dir)
     trainer.state.save_to_json(os.path.join(a.out, "trainer_state.json"))
-    cfg = dict(vars(a), variants=variants, train_examples=len(data["train"]), dev_examples=len(data["dev"]),
+    settings_path = os.path.join(a.data, "settings.json")
+    settings = json.load(open(settings_path, encoding="utf-8")) if os.path.exists(settings_path) else {}
+    cfg = dict(vars(a), variants=variants, dictionary=settings.get("dictionary"), train_examples=len(data["train"]), dev_examples=len(data["dev"]),
                tokens_mean=statistics.mean(lengths), tokens_max=max(lengths), best_dev_loss=best.get("eval_loss"),
                best_checkpoint=trainer.state.best_model_checkpoint, bf16=bf16,
                versions={"torch": torch.__version__, "transformers": transformers.__version__,

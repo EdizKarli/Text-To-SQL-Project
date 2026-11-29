@@ -3,16 +3,17 @@
 and write prediction files that evaluation/evaluate.py scores, in the same format as evaluation/run_ollama.py.
 
     # base model (the "before" numbers on the same test questions)
-    python finetune/predict_hf.py --model Qwen/Qwen2.5-Coder-7B-Instruct --variant normal --split test
+    python finetune/predict_hf.py --variant normal --split test --tag base-1.5b
     # fine-tuned, condition A (SQL only) and condition B (hint, then SQL)
-    python finetune/predict_hf.py --model Qwen/Qwen2.5-Coder-7B-Instruct --adapter finetune/runs/A-7b/adapter \
-        --variant cryptic --split test --tag A-7b
-    python finetune/predict_hf.py --model Qwen/Qwen2.5-Coder-7B-Instruct --adapter finetune/runs/B-7b/adapter \
-        --variant cryptic --split test --reasoning hint --tag B-7b
+    python finetune/predict_hf.py --adapter finetune/runs/A-1.5b/adapter --variant cryptic --split test --tag A-1.5b
+    python finetune/predict_hf.py --adapter finetune/runs/B-1.5b/adapter --variant cryptic --split test \
+        --reasoning hint --tag B-1.5b
     # then score (on the cluster or locally):
-    python evaluation/evaluate.py evaluation/predictions/pred_cryptic_B-7b_hf_hint_test.json --variant cryptic --split test
+    python evaluation/evaluate.py evaluation/predictions/pred_cryptic_B-1.5b_hf_hint_test.json --variant cryptic --split test
 
-The prompt is build_prompt() from evaluation/run_ollama.py (compact schema, no answer spec), formatted with the
+The model is Qwen2.5-Coder-1.5B-Instruct by default. The schema in the prompt includes the data dictionary, like
+the training data (--no-dictionary for data built without it; a warning is printed if the adapter was trained the
+other way). The prompt is build_prompt() from evaluation/run_ollama.py (compact schema, no answer spec), formatted with the
 model's chat template, decoded greedily. The SQL is taken from the answer (inside the last <sql>...</sql> with
 --reasoning hint). pred_<tag>_raw.json stores the raw text, generated tokens (eval_count), prompt tokens and the
 wall-clock time per question. With --batch-size > 1 the time of a batch is shared equally by its questions, so use
@@ -28,12 +29,12 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "evaluation"))
-from run_ollama import build_prompt, compact_schema, extract_sql, load_split  # noqa: E402
+from run_ollama import build_prompt, compact_schema, dictionary_for, extract_sql, load_split  # noqa: E402
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--model", required=True, help="base model (HF id or path), or a merged model")
+    ap.add_argument("--model", default="Qwen/Qwen2.5-Coder-1.5B-Instruct", help="base model (HF id or path), or a merged model")
     ap.add_argument("--adapter", help="LoRA adapter folder from train_lora.py (omit for the base model)")
     ap.add_argument("--variant", choices=["normal", "mixed", "cryptic"], required=True)
     ap.add_argument("--split", choices=["train", "dev", "test", "all"], default="test")
@@ -43,6 +44,7 @@ def main():
     ap.add_argument("--tag", help="name used in the output file (default: model name, + '-lora' with an adapter)")
     ap.add_argument("--out", help="predictions file (default evaluation/predictions/pred_<variant>_<tag>_hf[_hint]_<split>.json)")
     ap.add_argument("--limit", type=int, help="only the first N questions (smoke test)")
+    ap.add_argument("--no-dictionary", action="store_true", help="schema without the data dictionary comments")
     a = ap.parse_args()
 
     import torch
@@ -50,7 +52,13 @@ def main():
 
     db = os.path.join(ROOT, "databases", f"cargo_{a.variant}.db")
     ddl = os.path.join(ROOT, "schema", "schema.sql" if a.variant == "normal" else f"schema_{a.variant}.sql")
-    schema = compact_schema(db, ddl)
+    schema = compact_schema(db, ddl, None if a.no_dictionary else dictionary_for(a.variant))
+    if a.adapter:                                       # warn if the adapter was trained with the other setting
+        cfg_path = os.path.join(os.path.dirname(os.path.abspath(a.adapter)), "run_config.json")
+        trained = json.load(open(cfg_path, encoding="utf-8")).get("dictionary") if os.path.exists(cfg_path) else None
+        if trained is not None and trained != (not a.no_dictionary):
+            print(f"WARNING: the adapter was trained {'with' if trained else 'without'} the dictionary, but this run "
+                  f"is {'without' if a.no_dictionary else 'with'} it; the prompts differ from training.")
     questions = json.load(open(os.path.join(ROOT, "questions", f"questions_{a.variant}.json"), encoding="utf-8"))
     if a.split != "all":
         keep = load_split(a.split)
@@ -79,7 +87,7 @@ def main():
 
     preds = {}
     raw_log = {"_run": dict(variant=a.variant, model=a.model, adapter=a.adapter, schema="compact", evidence=False,
-                            with_spec=False, reasoning=a.reasoning, split=a.split, backend="transformers",
+                            with_spec=False, dictionary=not a.no_dictionary, reasoning=a.reasoning, split=a.split, backend="transformers",
                             max_new_tokens=max_new, batch_size=a.batch_size, greedy=True)}
     for k in range(0, len(questions), a.batch_size):
         batch = questions[k:k + a.batch_size]
