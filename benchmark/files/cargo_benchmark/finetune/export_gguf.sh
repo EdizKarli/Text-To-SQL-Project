@@ -2,7 +2,7 @@
 # Convert a merged model (from merge_lora.py) to GGUF, quantize it to Q4_K_M and write an Ollama Modelfile,
 # so the fine-tuned model can be tested with evaluation/run_ollama.py exactly like the base model.
 #
-#   bash finetune/export_gguf.sh finetune/runs/A-7b/merged cargo-a-7b
+#   bash finetune/export_gguf.sh finetune/runs/A-1.5b/merged cargo-a-1.5b
 #
 # Needs a llama.cpp checkout with its Python requirements and a build of llama-quantize:
 #   git clone https://github.com/ggml-org/llama.cpp && pip install -r llama.cpp/requirements.txt
@@ -11,8 +11,8 @@
 # qwen2.5-coder models in the Ollama library, so base and fine-tuned models are compared at the same precision.
 #
 # Then, on the machine that runs Ollama (copy the .gguf and the Modelfile there, in one folder):
-#   ollama create cargo-a-7b -f Modelfile
-#   python evaluation/run_ollama.py --variant normal --split test --model cargo-a-7b --evaluate
+#   ollama create cargo-a-1.5b -f Modelfile
+#   python evaluation/run_ollama.py --variant normal --split test --model cargo-a-1.5b --dictionary --evaluate
 #   (condition B models: add --reasoning hint)
 set -euo pipefail
 MERGED=${1:?usage: export_gguf.sh <merged model folder> <name>}
