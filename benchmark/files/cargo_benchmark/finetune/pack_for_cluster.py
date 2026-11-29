@@ -9,6 +9,7 @@ Contents (about 25 MB unpacked without data, a few MB packed):
   finetune/   scripts, SLURM jobs, Modelfile template and the built datasets in finetune/data/
 Not included: model weights (downloaded on the cluster), predictions, runs, logs, caches.
 """
+import io
 import os
 import subprocess
 import sys
@@ -21,6 +22,21 @@ INCLUDE = ["databases", "schema", "questions", "hints", "splits", "evaluation", 
 SKIP_DIRS = {"__pycache__", "predictions", "runs", "logs", "hf_cache", ".venv"}
 SKIP_FILES = {"question_bank.py", "build_questions.py", "build_hints.py", "validate_hints.py",
               "hint_bank_easy.py", "hint_bank_moderate.py", "hint_bank_hard.py", os.path.basename(OUT)}
+
+
+# Text files get Linux line endings in the bundle: a Windows checkout has CRLF, and on the cluster sbatch refuses
+# scripts with CRLF ("DOS line breaks") and bash fails with "$'\\r': command not found".
+TEXT_EXT = (".py", ".sh", ".sbatch", ".md", ".txt", ".template", ".sql", ".json", ".jsonl")
+
+
+def add(tar, path, arcname):
+    if not path.endswith(TEXT_EXT):
+        tar.add(path, arcname=arcname)
+        return
+    data = open(path, "rb").read().replace(b"\r\n", b"\n")
+    info = tar.gettarinfo(path, arcname=arcname)
+    info.size = len(data)
+    tar.addfile(info, io.BytesIO(data))
 
 
 def keep(path):
@@ -39,7 +55,7 @@ def main():
                 for f in sorted(files):
                     p = os.path.join(d, f)
                     if keep(p):
-                        tar.add(p, arcname=os.path.join("cargo_benchmark", os.path.relpath(p, ROOT)))
+                        add(tar, p, os.path.join("cargo_benchmark", os.path.relpath(p, ROOT)))
                         n += 1
     print(f"{n} files -> {os.path.relpath(OUT, ROOT)} ({os.path.getsize(OUT) / 1e6:.1f} MB)")
 

@@ -7,6 +7,6 @@ accelerate>=0.34
 safetensors
 sentencepiece
 huggingface_hub[cli]
-# optional
-bitsandbytes>=0.43     # only for --load-in-4bit (QLoRA on a smaller GPU)
+# optional, install only if needed:
+# bitsandbytes>=0.43   # only for --load-in-4bit (QLoRA on a smaller GPU)
 # flash-attn           # only for --attn flash_attention_2
