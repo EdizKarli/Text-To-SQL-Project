@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cargo Benchmark Dashboard</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">✈</span> Cargo Text-to-SQL <span class="muted">dashboard</span></div>
+  <nav id="nav">
+    <a href="#/overview" data-page="overview">Overview</a>
+    <a href="#/runs" data-page="runs">Runs</a>
+    <a href="#/compare" data-page="compare">Compare</a>
+    <a href="#/questions" data-page="questions">Questions</a>
+    <a href="#/schema/normal" data-page="schema">Schema</a>
+    <a href="#/sql" data-page="sql">SQL</a>
+    <a href="#/upload" data-page="upload">Upload</a>
+  </nav>
+  <button id="theme" class="ghost" title="Light / dark">☾ Dark</button>
+</header>
+<main id="app"><p class="muted">Loading…</p></main>
+<script src="/static/app.js"></script>
+</body>
+</html>
