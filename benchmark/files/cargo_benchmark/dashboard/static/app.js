@@ -73,7 +73,7 @@ function resultTable(ex, limit = 50) {
   if (!ex) return `<p class="muted">not run</p>`;
   if (ex.status !== "ok") return `<p class="err"><b>${esc(ex.status)}</b>: ${esc(ex.error)}</p>`;
   const rows = ex.rows.slice(0, limit);
-  return `<div class="small muted">${ex.row_count} row${ex.row_count === 1 ? "" : "s"} · ${ex.columns.length} column${ex.columns.length === 1 ? "" : "s"} · ${num(ex.ms, 1)} ms${ex.row_count > rows.length ? ` · first ${rows.length} shown` : ""}</div>
+  return `<div class="small muted">${ex.row_count} row${ex.row_count === 1 ? "" : "s"} · ${ex.columns.length} column${ex.columns.length === 1 ? "" : "s"} ${ex.ms != null ? `· ${num(ex.ms, 1)} ms` : ""}${ex.row_count > rows.length ? ` · first ${rows.length} shown` : ""}</div>
     <div class="scroll" style="max-height:320px"><table><thead><tr>${ex.columns.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead>
     <tbody>${rows.map(r => `<tr>${r.map(v => `<td class="mono">${v === null ? '<span class="muted">NULL</span>' : esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
@@ -668,6 +668,222 @@ async function pageUpload() {
   };
 }
 
+/* ------------------------------------------------------------ ask a question */
+
+const EXAMPLES = {
+  easy: ["How many airlines fly only cargo?", "Which airports have 24-hour customs?", "How many of our aircraft are leased?",
+    "How many warehouses are bonded?"],
+  moderate: ["Which customer booked the most shipments in 2025?", "What did we spend on fuel at each airport?",
+    "How many flights did each airline operate in March 2025?", "Which aircraft types have more than 3 aircraft in the fleet?"],
+  hard: ["For every airport, what percentage of departures were delayed by over half an hour?",
+    "Which customers have unpaid invoices that are past their due date, and how much do they owe in total?",
+    "What are the 3 routes with the most cargo weight carried?", "For each airline, which crew member has the most flight hours?"],
+  vague: ["Which customers pay late?", "Where do incidents cost us the most?", "Which planes work the hardest?"],
+};
+
+function modelOptions(m, value) {
+  const opt = (x, extra = "") => `<option value="${esc(x.name)}" ${x.name === value ? "selected" : ""} ${x.installed ? "" : "disabled"}>${esc(x.name)}${x.installed ? "" : extra}</option>`;
+  return `<optgroup label="Base models">${m.base.map(x => opt(x, " (not installed)")).join("")}</optgroup>
+    <optgroup label="Fine-tuned (LoRA, after the cluster runs)">${m.finetuned.map(x => opt(x, " (not trained yet)")).join("")}</optgroup>
+    ${m.other.length ? `<optgroup label="Other installed models">${m.other.map(x => opt(x)).join("")}</optgroup>` : ""}`;
+}
+
+async function pageAsk(params) {
+  const m = await api("/api/models");
+  const st = state.ask = state.ask || { variant: "normal", model: "qwen2.5-coder:7b", pipeline: "one_pass", dictionary: true, reasoning: "none", link: "qwen2.5-coder:7b" };
+  if (params.get("q")) st.question = params.get("q");
+  for (const k of ["variant", "model", "pipeline"]) if (params.get(k)) st[k] = params.get(k);
+  const first = [...m.base, ...m.finetuned, ...m.other].find(x => x.installed);
+  if (![...m.base, ...m.finetuned, ...m.other].some(x => x.installed && x.name === st.model) && first) st.model = first.name;
+  app.innerHTML = `<h1>Ask a question</h1>
+  <p class="muted">Ask the cargo database anything in plain English. The model writes SQL with the same prompts as our experiments, the SQL runs read-only, and you rate the answer. Every answer is kept on the <a href="#/feedback">Feedback</a> page.</p>
+  ${m.ollama_up ? "" : `<div class="notice err"><b>Ollama is not running.</b> Start the Ollama app (or run <code>ollama serve</code>), then reload this page.</div>`}
+  <div class="grid g2" style="grid-template-columns: minmax(320px, 1fr) minmax(320px, 1.4fr)">
+    <div class="panel">
+      <label class="f">Question<textarea id="a-q" style="min-height:90px;font-family:inherit;font-size:14px" placeholder="e.g. Which customer booked the most shipments in 2025?">${esc(st.question || "")}</textarea></label>
+      <div class="filters" style="margin-top:10px">
+        ${select("a-var", VARIANTS, st.variant, "Schema")}
+        <label class="f">SQL model<select id="a-model">${modelOptions(m, st.model)}</select></label>
+        ${select("a-pipe", Object.entries(m.pipelines), st.pipeline, "Pipeline")}
+        <label class="f" id="a-link-w">Pass 1 model<select id="a-link">${modelOptions({ base: m.base, finetuned: [], other: m.other }, st.link)}</select></label>
+        ${select("a-reason", [["none", "SQL only"], ["hint", "reasoning first (hint format)"]], st.reasoning, "Answer style")}
+      </div>
+      <label class="row small"><input type="checkbox" id="a-dict" ${st.dictionary ? "checked" : ""}> include the data dictionary (meaning of every table and column)</label>
+      <div class="row" style="margin-top:12px"><button id="a-go" ${m.ollama_up ? "" : "disabled"}>Ask</button><span class="small muted" id="a-status">Ctrl+Enter asks. The first question can take longer while the model loads.</span></div>
+      <h3>Example questions</h3>
+      ${Object.entries(EXAMPLES).map(([k, qs]) => `<div class="small muted" style="margin-top:6px">${k}</div><div>${qs.map(q => `<a class="chip ex" href="#">${esc(q)}</a>`).join("")}</div>`).join("")}
+    </div>
+    <div id="a-out"><div class="panel empty">The answer appears here.</div></div>
+  </div>`;
+  const sync = () => {
+    const pipe = document.getElementById("a-pipe").value;
+    document.getElementById("a-link-w").style.display = pipe === "two_pass_llm" ? "" : "none";
+    document.getElementById("a-reason").closest("label").style.display = pipe === "one_pass" ? "" : "none";
+  };
+  sync();
+  document.getElementById("a-pipe").onchange = sync;
+  document.querySelectorAll(".ex").forEach(a => a.onclick = e => { e.preventDefault(); document.getElementById("a-q").value = a.textContent; document.getElementById("a-q").focus(); });
+  const go = async () => {
+    Object.assign(st, { question: document.getElementById("a-q").value, variant: document.getElementById("a-var").value,
+      model: document.getElementById("a-model").value, pipeline: document.getElementById("a-pipe").value,
+      link: document.getElementById("a-link").value, reasoning: document.getElementById("a-reason").value,
+      dictionary: document.getElementById("a-dict").checked });
+    if (!st.question.trim()) return;
+    const btn = document.getElementById("a-go"), status = document.getElementById("a-status");
+    btn.disabled = true;
+    const t0 = Date.now();
+    const timer = setInterval(() => status.textContent = `thinking… ${((Date.now() - t0) / 1000).toFixed(0)} s`, 500);
+    try {
+      const r = await api("/api/ask", { method: "POST", body: JSON.stringify({ question: st.question, variant: st.variant, model: st.model,
+        pipeline: st.pipeline, link_model: st.link, reasoning: st.reasoning, dictionary: st.dictionary }) });
+      delete cache.feedback;
+      renderAnswer(document.getElementById("a-out"), r);
+      status.textContent = `answered in ${num(r.seconds, 1)} s`;
+    } catch (e) {
+      document.getElementById("a-out").innerHTML = `<div class="panel"><p class="err">${esc(e.message)}</p></div>`;
+      status.textContent = "";
+    } finally { clearInterval(timer); btn.disabled = false; }
+  };
+  document.getElementById("a-go").onclick = go;
+  document.getElementById("a-q").addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") go(); });
+}
+
+function similarNote(sim) {
+  if (!sim || !sim.id || sim.similarity < 0.6) return "";
+  const cls = sim.is_test_like ? "err" : "muted";
+  return `<p class="small ${cls}">Close to benchmark question <a href="#/question/${enc(sim.id)}">${esc(sim.id)}</a> (${Math.round(sim.similarity * 100)}% similar, ${esc(sim.split)} split)${sim.is_test_like ? " — a test question, so this pair is never exported for training" : ""}.</p>`;
+}
+
+function renderAnswer(el, r, compact) {
+  const p1 = r.pass1;
+  const atts = r.attempts || [];
+  const res = r.result || (r.result_preview ? { status: "ok", ...r.result_preview, ms: null } : r.exec ? { status: r.exec, error: r.exec_error } : null);
+  el.innerHTML = `<div class="panel">
+    <div class="row spread"><h2 style="margin:0">${esc(r.question)}</h2>
+      <div class="row">${badge("plain", r.variant)} ${badge("plain", r.model)} ${badge("plain", (r.pipeline || "").replace(/_/g, " "))}</div></div>
+    ${similarNote(r.similar)}
+    ${r.error ? `<p class="err"><b>${esc(r.error)}</b></p>` : ""}
+    ${p1 ? `<h3>Pass 1 <span class="muted small">${num(p1.seconds, 2)} s</span></h3>
+      <div class="kv"><div>tables</div><div>${tableChips(p1.tables)}${p1.fallback_all_tables ? ' <span class="small muted">(nothing found, so all tables)</span>' : ""}</div>
+      ${p1.output_text ? `<div>suggested output</div><div class="mono">${esc(p1.output_text)}</div>` : ""}
+      ${p1.filter_text ? `<div>suggested filters</div><div class="mono">${esc(p1.filter_text)}</div>` : ""}
+      ${p1.matches && p1.matches.length ? `<div>values found</div><div class="mono small">${p1.matches.map(x => esc(`'${x[2]}' in ${x[0]}.${x[1]}`)).join("; ")}</div>` : ""}</div>
+      ${p1.raw ? `<details><summary>raw Pass 1 output</summary><pre>${esc(p1.raw)}</pre></details>` : ""}` : ""}
+    ${atts.map((a, k) => `<details ${compact ? "" : (k === atts.length - 1 ? "open" : "")}><summary>Model output${atts.length > 1 ? ` — attempt ${k + 1}` : ""} <span class="small muted">${num(a.seconds, 2)} s · ${a.eval_count ?? "–"} tokens · prompt ${a.prompt_eval_count ?? "–"} tokens</span></summary>
+      <pre>${esc(a.raw || a.model_error || "")}</pre>${a.exec_error ? `<p class="err small">SQL error: ${esc(a.exec_error)}${k + 1 < atts.length ? " → sent back for a second try" : ""}</p>` : ""}</details>`).join("")}
+    <h3>SQL</h3>${r.sql ? `<pre>${esc(r.sql)}</pre><a class="small" href="#/sql?${qs({ variant: r.variant, sql: r.sql })}">open in SQL runner</a>` : `<p class="err">No SQL in the answer.</p>`}
+    <h3>Result</h3>${resultTable(res, compact ? 10 : 50)}
+    <p class="small muted">${num(r.seconds, 2)} s in total${r.tokens ? ` · ${r.tokens} tokens written` : ""} · ${esc(r.time || "")}</p>
+  </div>
+  <div class="panel" id="rate-${esc(r.id)}"><h2>Was this answer right?</h2>${rateForm(r)}</div>`;
+  bindRate(el, r);
+}
+
+function rateForm(r) {
+  return `<div class="row"><button class="ghost rbtn ${r.rating === "up" ? "on" : ""}" data-v="up" title="right">👍 right</button>
+    <button class="ghost rbtn ${r.rating === "down" ? "on" : ""}" data-v="down" title="wrong">👎 wrong</button>
+    <span class="small muted rstat">${r.rating ? "saved" : "not rated yet"}</span></div>
+    <label class="f" style="margin-top:10px">Comment (optional)<input type="text" class="rcom" value="${esc(r.comment || "")}" placeholder="what was wrong, or why it is right"></label>
+    <details ${r.corrected_sql ? "open" : ""}><summary>Fix the SQL (optional)</summary>
+      <textarea class="rfix" spellcheck="false" placeholder="the correct SQL; it is checked on the database when you save">${esc(r.corrected_sql || "")}</textarea>
+      <div class="row"><button class="ghost rtest">Run fix</button>${r.corrected_exec ? (r.corrected_exec === "ok" ? badge("yes", "fix runs") : badge("no", "fix fails: " + (r.corrected_error || ""))) : ""}</div>
+      <div class="rfixres"></div></details>
+    <div class="row" style="margin-top:10px"><button class="rsave">Save rating</button></div>`;
+}
+
+function bindRate(el, r) {
+  let rating = r.rating;
+  const box = el.querySelector(`[id="rate-${r.id}"]`) || el;
+  const mark = () => box.querySelectorAll(".rbtn").forEach(b => { b.style.borderColor = b.dataset.v === rating ? "var(--accent)" : ""; b.style.background = b.dataset.v === rating ? "var(--accent-soft)" : ""; });
+  mark();
+  const save = async () => {
+    const st = box.querySelector(".rstat");
+    try {
+      const out = await api("/api/feedback/rate", { method: "POST", body: JSON.stringify({ id: r.id, rating, comment: box.querySelector(".rcom").value, corrected_sql: box.querySelector(".rfix").value }) });
+      Object.assign(r, out);
+      delete cache.feedback;
+      st.textContent = rating ? `saved: ${rating === "up" ? "👍 right" : "👎 wrong"}` : "saved";
+      st.className = "small rstat";
+      if (out.corrected_sql) box.querySelector(".rfixres").innerHTML = out.corrected_exec === "ok" ? `<p class="small">${badge("yes", "fix runs")}</p>` : `<p class="err small">fix fails: ${esc(out.corrected_error)}</p>`;
+    } catch (e) { st.textContent = e.message; st.className = "small err rstat"; }
+  };
+  box.querySelectorAll(".rbtn").forEach(b => b.onclick = () => { rating = rating === b.dataset.v ? null : b.dataset.v; mark(); save(); });
+  box.querySelector(".rsave").onclick = save;
+  box.querySelector(".rtest").onclick = async () => {
+    const res = await api("/api/sql", { method: "POST", body: JSON.stringify({ variant: r.variant, sql: box.querySelector(".rfix").value }) });
+    box.querySelector(".rfixres").innerHTML = resultTable(res, 10);
+  };
+}
+
+/* ------------------------------------------------------------ feedback */
+
+async function pageFeedback() {
+  const d = await cached("feedback", "/api/feedback");
+  const st = state.fb = state.fb || { sort: "time", desc: true };
+  const rows = d.rows;
+  const rated = rows.filter(r => r.rating);
+  const up = rows.filter(r => r.rating === "up").length;
+  const groupBars = (g) => bars(Object.entries(g).map(([k, v]) => ({ label: `${esc(k.replace(/_/g, " "))} <span class="muted small">(${v.up + v.down} rated)</span>`,
+    value: v.up + v.down ? (100 * v.up) / (v.up + v.down) : null, text: v.up + v.down ? `${v.up}/${v.up + v.down}` : "–", color: "var(--ok)" })));
+  const models = [...new Set(rows.map(r => r.model))].sort();
+  app.innerHTML = `<div class="row spread"><div><h1>Feedback</h1><p class="muted">Every question asked on the Ask page, with its answer and rating: question–SQL pairs with a human verdict. Stored in <code>dashboard/feedback/feedback.jsonl</code>.</p></div>
+    <div class="row"><a href="/api/feedback/export?only=up"><button class="ghost" title="👍 pairs (and fixed ones) in the fine-tuning format">Export 👍 pairs</button></a>
+    <a href="/api/feedback/export?only=fixed"><button class="ghost" title="only pairs with a fixed SQL that runs">Export fixed pairs</button></a></div></div>
+  <div class="notice small">A 👍 means “looked right to the person who asked”. There is no gold SQL for free questions, so these numbers are <b>not</b> benchmark scores (EX). Exports leave out questions that look like a test question.</div>
+  <div class="tiles">
+    <div class="tile"><div class="v">${rows.length}</div><div class="l">questions asked</div></div>
+    <div class="tile"><div class="v">${rated.length}</div><div class="l">rated</div></div>
+    <div class="tile"><div class="v">${rated.length ? pct((100 * up) / rated.length) : "–"}</div><div class="l">👍 of rated (${up} 👍 / ${rated.length - up} 👎)</div></div>
+    <div class="tile"><div class="v">${rows.length ? pct((100 * rows.filter(r => r.exec === "ok").length) / rows.length) : "–"}</div><div class="l">SQL ran without error</div></div>
+    <div class="tile"><div class="v">${rows.filter(r => r.corrected_sql && r.corrected_exec === "ok").length}</div><div class="l">with a fixed SQL</div></div>
+  </div>
+  ${rows.length ? `<div class="grid g3">
+    <div class="panel"><h2>👍 share by model</h2>${groupBars(d.by_model)}</div>
+    <div class="panel"><h2>👍 share by schema</h2>${groupBars(d.by_variant)}</div>
+    <div class="panel"><h2>👍 share by pipeline</h2>${groupBars(d.by_pipeline)}</div></div>` : ""}
+  <div class="panel"><div class="filters">
+    ${select("fb-r", [["", "all"], ["up", "👍"], ["down", "👎"], ["none", "not rated"], ["fixed", "has a fix"]], st.rating, "Rating")}
+    ${select("fb-m", [["", "all"], ...models], st.model, "Model")}
+    ${select("fb-v", [["", "all"], ...VARIANTS], st.variant, "Schema")}
+    ${select("fb-p", [["", "all"], "one_pass", "two_pass_llm", "two_pass_bm25"], st.pipeline, "Pipeline")}
+    ${search("fb-q", st.q, "Search", "question or SQL")}<span class="small muted" id="fb-count"></span></div>
+    <div id="fb-t"></div></div>
+  <div id="fb-detail"></div>`;
+  const draw = () => {
+    const q = (st.q || "").toLowerCase();
+    const shown = rows.filter(r => (!st.rating || (st.rating === "none" ? !r.rating : st.rating === "fixed" ? r.corrected_sql : r.rating === st.rating)) &&
+      (!st.model || r.model === st.model) && (!st.variant || r.variant === st.variant) && (!st.pipeline || r.pipeline === st.pipeline) &&
+      (!q || `${r.question} ${r.sql}`.toLowerCase().includes(q)));
+    document.getElementById("fb-count").textContent = `${shown.length} shown`;
+    sortable(document.getElementById("fb-t"), [
+      { key: "time", label: "time", cls: "nw small" },
+      { key: "rating", label: "rating", html: r => r.rating === "up" ? "👍" : r.rating === "down" ? "👎" : '<span class="muted">–</span>' },
+      { key: "question", label: "question", cls: "clip", html: r => `<span title="${esc(r.question)}">${esc(r.question)}</span>` },
+      { key: "variant", label: "schema" },
+      { key: "model", label: "model", cls: "nw" },
+      { key: "pipeline", label: "pipeline", html: r => esc((r.pipeline || "").replace(/_/g, " ")) },
+      { key: "exec", label: "SQL", html: r => r.exec === "ok" ? badge("yes", `ran, ${r.result_preview ? r.result_preview.row_count : "?"} rows`) : badge("no", r.exec || "none") },
+      { key: "sql", label: "SQL text", cls: "clip mono", html: r => `<span title="${esc(r.sql)}">${esc(r.sql || "–")}</span>` },
+      { key: "seconds", label: "s", num: true, html: r => num(r.seconds, 1) },
+    ], shown, st, r => showDetail(r));
+  };
+  const showDetail = (r) => {
+    const el = document.getElementById("fb-detail");
+    renderAnswer(el, r, true);
+    el.insertAdjacentHTML("beforeend", `<div class="row" style="margin:-6px 0 16px">
+      <a href="#/ask?${qs({ q: r.question, variant: r.variant })}"><button class="ghost">Ask again (choose another model)</button></a>
+      <button class="ghost" id="fb-del" style="color:var(--bad)">Delete this pair</button></div>`);
+    document.getElementById("fb-del").onclick = async () => {
+      await api("/api/feedback/delete", { method: "POST", body: JSON.stringify({ id: r.id }) });
+      delete cache.feedback; route();
+    };
+    el.scrollIntoView({ behavior: "smooth" });
+  };
+  const bind = (id, key) => document.getElementById(id).addEventListener("input", ev => { st[key] = ev.target.value; draw(); });
+  bind("fb-r", "rating"); bind("fb-m", "model"); bind("fb-v", "variant"); bind("fb-p", "pipeline"); bind("fb-q", "q");
+  draw();
+}
+
 /* ------------------------------------------------------------ router */
 
 async function route() {
@@ -681,6 +897,8 @@ async function route() {
   app.innerHTML = `<p class="muted">Loading…</p>`;
   try {
     if (page === "overview") await pageOverview();
+    else if (page === "ask") await pageAsk(params);
+    else if (page === "feedback") await pageFeedback();
     else if (page === "runs") await pageRuns();
     else if (page === "run") await pageRun(parts[1]);
     else if (page === "flow") await pageFlow(parts[1], parts[2]);
