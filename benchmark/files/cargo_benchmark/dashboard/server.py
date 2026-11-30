@@ -10,6 +10,8 @@ It reads the files that our scripts already write in evaluation/predictions/:
   pred_<tag>_raw.json       raw model output, timing, retries (optional)
   pred_<tag>_pass1.json     two-pass Pass 1 tables and columns (optional)
 Scoring uses the same functions as evaluation/evaluate.py, so the numbers are the same as on the command line.
+The Ask page sends free questions to Ollama (same prompts as our experiments) and keeps the answers and their
+👍 / 👎 ratings in dashboard/feedback/feedback.jsonl.
 Only the Python standard library is needed. The databases are opened read-only.
 """
 import argparse, collections, csv, glob, io, json, math, mimetypes, os, re, sqlite3, sys, time
@@ -20,6 +22,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "evaluation"))
 import evaluate as ev  # noqa: E402
+sys.path.insert(0, HERE)
+import ask  # noqa: E402
 
 PRED_DIR = os.path.join(ROOT, "evaluation", "predictions")
 STATIC = os.path.join(HERE, "static")
@@ -518,7 +522,13 @@ class Handler(BaseHTTPRequestHandler):
                 "/api/questions": lambda: question_table(),
                 "/api/compare": lambda: compare(q["a"], q["b"]),
                 "/api/schema": lambda: schema(q.get("variant", "normal")),
+                "/api/models": lambda: ask.ollama_models(),
+                "/api/feedback": lambda: ask.feedback_summary(),
             }
+            if u.path == "/api/feedback/export":
+                only = q.get("only", "up")
+                return self.send(ask.export_pairs(only), typ="application/x-ndjson; charset=utf-8",
+                                 filename=f"feedback_pairs_{only}.jsonl")
             if u.path == "/api/compare.csv":
                 return self.send(compare_csv(q["a"], q["b"]), typ="text/csv; charset=utf-8",
                                  filename=f"compare_{q['a']}_vs_{q['b']}.csv"[:200])
@@ -543,7 +553,15 @@ class Handler(BaseHTTPRequestHandler):
                 return self.obj(run_sql(body["variant"], body.get("sql") or ""))
             if u.path == "/api/upload":
                 return self.obj(upload(body))
+            if u.path == "/api/ask":
+                return self.obj(ask.answer(body, run_sql))
+            if u.path == "/api/feedback/rate":
+                return self.obj(ask.rate(body, run_sql))
+            if u.path == "/api/feedback/delete":
+                return self.obj(ask.delete(body.get("id")))
             return self.obj({"error": "not found"}, 404)
+        except KeyError as e:
+            return self.obj({"error": f"not found: {e}"}, 404)
         except ValueError as e:
             return self.obj({"error": str(e)}, 400)
         except Exception as e:
@@ -558,7 +576,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--host", default="127.0.0.1", help="127.0.0.1 = only this computer can open it")
+    ap.add_argument("--ollama", default="http://127.0.0.1:11434", help="Ollama address, for the Ask page")
     a = ap.parse_args()
+    ask.OLLAMA = a.ollama.rstrip("/")
     B = Bench()
     os.makedirs(PRED_DIR, exist_ok=True)
     srv = ThreadingHTTPServer((a.host, a.port), Handler)

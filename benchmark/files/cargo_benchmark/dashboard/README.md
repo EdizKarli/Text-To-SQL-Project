@@ -20,6 +20,8 @@ Then open http://127.0.0.1:8765 in a browser. Press Ctrl+C in the terminal to st
 
 | Page | What it shows |
 |---|---|
+| Ask | type a question in plain English, pick the schema, model and pipeline; see Pass 1, the model output, the SQL and the result; rate it 👍 / 👎, add a comment or a fixed SQL |
+| Feedback | every asked question with its answer and rating (question–SQL pairs), 👍 share by model, schema and pipeline, filters, export of good pairs for fine-tuning |
 | Overview | the benchmark (questions, difficulty, styles, split, concepts, databases), how a question is scored, and the best result per schema |
 | Runs | every scored run, with filters and sorting; tick two runs to compare them |
 | Run | one run: EX, strict, VER, time, tokens, outcomes, scores by difficulty and style, Pass 1 table recall and retries, and all its questions with filters |
@@ -30,6 +32,16 @@ Then open http://127.0.0.1:8765 in a browser. Press Ctrl+C in the terminal to st
 | Schema | all tables and columns with their meaning; mixed and cryptic show the normal name too |
 | SQL | run any SELECT on any of the 3 databases |
 | Upload | score a new predictions file (`{"E01-CAS": "SELECT ..."}`), optionally with its `_raw.json`; it is saved in `evaluation/predictions` and appears under Runs |
+
+## Ask and Feedback
+
+* The Ask page needs Ollama running, with the models pulled (`ollama pull qwen2.5-coder:7b`, `ollama pull qwen2.5-coder:1.5b`). Another address: `python dashboard/server.py --ollama http://host:11434`.
+* It uses the same prompts and SQL extraction as `evaluation/run_ollama.py` (one-pass) and `evaluation/two_pass.py` (two-pass, with one retry after an SQL error).
+* Fine-tuned models appear in the model menu once they are created in Ollama as `cargo-a-1.5b` / `cargo-b-1.5b` (see `finetune/README.md`, `export_gguf.sh`). Until then they are shown greyed out.
+* Every answer is saved in `dashboard/feedback/feedback.jsonl`, one JSON object per line.
+* A 👍 means "looked right to the person who asked". Free questions have no gold SQL, so these numbers are not benchmark scores.
+* Each question is compared with the 960 benchmark questions. If it is very close to a test question, it is never exported for training.
+* Export gives JSONL rows in the same format as `finetune/build_dataset.py` (condition A): the prompt, then the SQL (the fixed SQL if one was given and it runs).
 
 ## Where the data comes from
 
