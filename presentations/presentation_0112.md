@@ -33,10 +33,10 @@ We use **LoRA**. The model itself stays frozen and we train a small set of extra
 
 All of it is in the `finetune` folder:
 
-* `build_dataset.py` turns our questions and hints into training examples.
+* `build_dataset.py` turns our questions and hints into training examples. (80-20 split)
 * `train_lora.py` trains the model on a GPU.
 * `predict_hf.py` lets the trained model answer the test questions. Then our normal `evaluate.py` scores them.
-* The `slurm` folder has the job files for the school cluster. One script sends all jobs.
+* The `slurm` folder has the job files for the cluster. One script sends all jobs.
 * `pack_for_cluster.py` packs everything the cluster needs into one file.
 * After training, `export_gguf.sh` turns a trained model into an Ollama model. Then it can be used like our other models and it appears in the dashboard's Ask page.
 
