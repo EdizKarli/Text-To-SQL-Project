@@ -1,0 +1,685 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+/cta/users/text2sql_ENS_G3/text2sql/cargo_benchmark/finetune/.venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+[1/192] E11-CAS 23.25s  SELECT COUNT(*) AS active_captains FROM crew_members WHERE crew_rank = 'captain' AND is_ac
+[2/192] E11-SCH 4.70s  SELECT COUNT(*) AS captain_active FROM crew_members WHERE crew_rank = 'captain' AND is_act
+[3/192] E11-BIZ 4.77s  SELECT COUNT(*) AS active_captains FROM crew_members WHERE crew_rank = 'captain' AND is_ac
+[4/192] E11-VAG 5.17s  SELECT COUNT(*) AS captain_jobs FROM crew_assignments WHERE duty_role = 'captain' AND is_p
+[5/192] E22-CAS 4.35s  SELECT SUM(quantity_litres) AS litres FROM fuel_uplifts
+[6/192] E22-SCH 4.38s  SELECT SUM(quantity_litres) AS jet_a_total_litres FROM fuel_uplifts WHERE fuel_type = 'Jet
+[7/192] E22-BIZ 5.33s  SELECT ROUND(SUM(quantity_litres), 1) AS jet_a_total_litres FROM fuel_uplifts WHERE fuel_t
+[8/192] E22-VAG 4.53s  SELECT SUM(quantity_litres) AS jet_a_total_litres FROM fuel_uplifts WHERE fuel_type = 'Jet
+[9/192] E26-CAS 4.98s  SELECT ROUND(AVG(declared_value_usd), 2) AS avg_declared_electronics_usd FROM shipments WH
+[10/192] E26-SCH 4.82s  SELECT ROUND(AVG(declared_value_usd), 2) AS avg_declared_electronics_usd FROM shipments WH
+[11/192] E26-BIZ 5.16s  SELECT ROUND(AVG(declared_value_usd), 2) AS avg_declared_electronics_usd FROM shipments WH
+[12/192] E26-VAG 5.13s  SELECT ROUND(AVG(chargeable_weight_kg), 2) AS avg_chargeable_weight_kg FROM shipments WHER
+[13/192] E28-CAS 5.06s  SELECT COUNT(*) AS bulk_lops FROM flight_cargo WHERE uld_type = 'BULK' AND leg_status = 'f
+[14/192] E28-SCH 4.21s  SELECT COUNT(*) AS bulk_legs FROM flight_cargo WHERE uld_type = 'BULK'
+[15/192] E28-BIZ 4.58s  SELECT COUNT(*) AS bulk_legs FROM flight_cargo WHERE uld_type <> 'BULK'
+[16/192] E28-VAG 4.56s  SELECT COUNT(*) AS bulk_cargo FROM flight_cargo WHERE uld_type = 'BULK'
+[17/192] E31-CAS 4.36s  SELECT COUNT(*) AS credit_card_payments FROM payments WHERE method IN ('credit_card', 'ach
+[18/192] E31-SCH 3.83s  SELECT COUNT(*) AS credit_card_payments FROM payments WHERE method = 'credit_card'
+[19/192] E31-BIZ 3.83s  SELECT COUNT(*) AS credit_card_payments FROM payments WHERE method = 'credit_card'
+[20/192] E31-VAG 3.98s  SELECT COUNT(*) AS credit_card_payments FROM payments WHERE method = 'credit_card'
+[21/192] E32-CAS 4.98s  SELECT original_currency, ROUND(SUM(amount_usd), 2) AS total_usd FROM payments GROUP BY or
+[22/192] E32-SCH 4.62s  SELECT ROUND(SUM(original_amount), 2) AS euros_received FROM payments WHERE original_curre
+[23/192] E32-BIZ 5.44s  SELECT original_currency, COUNT(*) AS payments, ROUND(SUM(amount_usd), 2) AS amount_usd FR
+[24/192] E32-VAG 4.37s  SELECT COUNT(*) AS europayments FROM payments WHERE original_currency = 'EUR'
+[25/192] E35-CAS 4.20s  SELECT claim_number FROM insurance_claims WHERE status = 'rejected' ORDER BY claim_number
+[26/192] E35-SCH 4.16s  SELECT claim_number FROM insurance_claims WHERE status = 'rejected' ORDER BY claim_number
+[27/192] E35-BIZ 4.09s  SELECT claim_number, status FROM insurance_claims WHERE status = 'rejected' ORDER BY claim
+[28/192] E35-VAG 4.41s  SELECT COUNT(*) AS rejected_claims FROM insurance_claims WHERE status <> 'approved'
+[29/192] E37-CAS 4.48s  SELECT COUNT(*) AS held_imports FROM customs_declarations WHERE declaration_type = 'import
+[30/192] E37-SCH 4.32s  SELECT COUNT(*) AS held_imports FROM customs_declarations WHERE declaration_type = 'import
+[31/192] E37-BIZ 4.07s  SELECT COUNT(*) AS held_declarations FROM customs_declarations WHERE status = 'held'
+[32/192] E37-VAG 4.19s  SELECT COUNT(*) AS held_declarations FROM customs_declarations WHERE status = 'held'
+[33/192] E45-CAS 4.28s  SELECT name FROM airlines WHERE alliance IS NULL ORDER BY name
+[34/192] E45-SCH 4.43s  SELECT name FROM airlines WHERE is_cargo_only = 0 ORDER BY name
+[35/192] E45-BIZ 4.54s  SELECT name FROM airlines WHERE is_cargo_only = 0 ORDER BY name
+[36/192] E45-VAG 4.51s  SELECT name, is_cargo_only FROM airlines WHERE is_cargo_only = 1 ORDER BY name
+[37/192] E55-CAS 4.49s  SELECT warehouse_code FROM warehouses WHERE operates_24h = 0 ORDER BY warehouse_code
+[38/192] E55-SCH 4.17s  SELECT warehouse_code FROM warehouses WHERE operates_24h = 0 ORDER BY warehouse_code
+[39/192] E55-BIZ 4.51s  SELECT warehouse_code FROM warehouses WHERE operates_24h = 0 ORDER BY warehouse_code
+[40/192] E55-VAG 4.49s  SELECT warehouse_code, is_bonded FROM warehouses WHERE warehouse_type = 'bonded' ORDER BY 
+[41/192] E56-CAS 4.41s  SELECT warehouse_code, monthly_rent_usd FROM warehouses ORDER BY monthly_rent_usd DESC LIM
+[42/192] E56-SCH 5.33s  WITH top_3 AS (SELECT warehouse_code, monthly_rent_usd FROM warehouses ORDER BY monthly_re
+[43/192] E56-BIZ 5.45s  SELECT operator_name, ROUND(MEAN(monthly_rent_usd), 2) AS avg_monthly_rent_usd FROM wareho
+[44/192] E56-VAG 10.46s  WITH r AS ( SELECT s.shipment_id, SUM(i.amount_usd) AS revenue FROM invoices i JOIN shipme
+[45/192] E63-CAS 4.46s  SELECT ROUND(AVG(distance_km), 1) AS avg_distance_km FROM flights WHERE status = 'complete
+[46/192] E63-SCH 4.38s  SELECT ROUND(AVG(distance_km), 1) AS avg_distance_km FROM flights WHERE status = 'complete
+[47/192] E63-BIZ 4.48s  SELECT ROUND(AVG(distance_km), 1) AS avg_distance_km FROM flights WHERE status = 'complete
+[48/192] E63-VAG 4.42s  SELECT ROUND(AVG(distance_km), 1) AS avg_distance_km FROM flights
+[49/192] E64-CAS 4.76s  SELECT COUNT(*) AS flights_delayed_93_plus FROM flights WHERE delay_code >= '93'
+[50/192] E64-SCH 3.99s  SELECT COUNT(*) AS late_flights FROM flights WHERE delay_code = '93'
+[51/192] E64-BIZ 4.31s  SELECT COUNT(*) AS delayed_flights FROM flights WHERE delay_code = '93'
+[52/192] E64-VAG 4.60s  SELECT COUNT(*) AS flights_delayed_93_plus FROM flights WHERE delay_code = '93+'
+[53/192] E66-CAS 4.96s  SELECT SUM(per_diem_usd) AS loadmaster_per_diems FROM crew_assignments WHERE duty_role = '
+[54/192] E66-SCH 5.21s  SELECT ROUND(SUM(per_diem_usd), 2) AS loadmaster_per_diem_usd FROM crew_assignments WHERE 
+[55/192] E66-BIZ 4.68s  SELECT SUM(per_diem_usd) AS loadmaster_per_diem_usd FROM crew_assignments WHERE duty_role 
+[56/192] E66-VAG 6.11s  SELECT duty_role, ROUND(AVG(per_diem_usd), 2) AS avg_per_diem_usd FROM crew_assignments GR
+[57/192] E69-CAS 4.56s  SELECT mro_provider FROM maintenance_records GROUP BY mro_provider ORDER BY mro_provider
+[58/192] E69-SCH 4.33s  SELECT mro_provider, COUNT(*) AS records FROM maintenance_records GROUP BY mro_provider OR
+[59/192] E69-BIZ 4.18s  SELECT mro_provider FROM maintenance_records ORDER BY mro_provider
+[60/192] E69-VAG 5.45s  SELECT mro_provider, ROUND(AVG(labor_hours), 1) AS avg_hours_completed FROM maintenance_re
+[61/192] E71-CAS 5.94s  SELECT check_type, status FROM maintenance_records WHERE check_type IN ('line', 'A_check',
+[62/192] E71-SCH 4.37s  SELECT work_order_number, status FROM maintenance_records WHERE status <> 'completed' ORDE
+[63/192] E71-BIZ 6.22s  SELECT check_type, status FROM maintenance_records WHERE check_type IN ('line', 'A_check',
+[64/192] E71-VAG 4.96s  SELECT COUNT(*) AS open_work_orders FROM maintenance_records WHERE check_type IS NOT NULL 
+[65/192] M01-CAS 5.62s  SELECT al.name AS airline_name, COUNT(*) AS aircraft_in_service FROM aircraft a JOIN airli
+[66/192] M01-SCH 5.66s  SELECT al.name AS airline_name, COUNT(*) AS aircraft FROM airlines al JOIN aircraft a ON a
+[67/192] M01-BIZ 6.49s  SELECT al.name AS airline_name, COUNT(*) AS aircraft_in_service FROM aircraft a JOIN airli
+[68/192] M01-VAG 6.29s  SELECT al.name AS airline_name, COUNT(*) AS aircraft_from_aline FROM aircraft a JOIN airli
+[69/192] M14-CAS 6.83s  SELECT check_type, ROUND(AVG(parts_cost_usd + labor_cost_usd), 2) AS avg_cost_usd FROM mai
+[70/192] M14-SCH 6.67s  SELECT check_type, COUNT(*) AS completed_records, SUM(parts_cost_usd) AS parts_cost_usd, S
+[71/192] M14-BIZ 5.78s  SELECT check_type, ROUND(AVG(labor_cost_usd), 2) AS avg_labor_cost_usd, COUNT(*) AS comple
+[72/192] M14-VAG 5.72s  SELECT check_type, ROUND(AVG(parts_cost_usd + labor_cost_usd), 2) AS avg_cost_usd FROM mai
+[73/192] M17-CAS 5.93s  SELECT commodity_category, ROUND(AVG(chargeable_weight_kg), 1) AS avg_chargeable_kg FROM s
+[74/192] M17-SCH 5.48s  SELECT commodity_category, ROUND(AVG(chargeable_weight_kg), 1) AS avg_chargeable_kg FROM s
+[75/192] M17-BIZ 5.85s  SELECT commodity_category, ROUND(AVG(chargeable_weight_kg), 1) AS avg_chargeable_kg FROM s
+[76/192] M17-VAG 5.54s  SELECT commodity_category, ROUND(AVG(total_weight_kg), 2) AS avg_weight_kg FROM shipments 
+[77/192] M18-CAS 5.86s  SELECT s.commodity_category, ROUND(AVG(i.amount_usd), 2) AS avg_invoice_usd FROM invoices 
+[78/192] M18-SCH 6.23s  SELECT c.sales_region, ROUND(SUM(i.amount_usd), 2) AS total_usd FROM invoices i JOIN shipm
+[79/192] M18-BIZ 5.71s  SELECT s.commodity_category, ROUND(SUM(i.amount_usd), 2) AS invoiced_usd FROM invoices i J
+[80/192] M18-VAG 5.75s  SELECT s.commodity_category, ROUND(SUM(i.amount_usd), 2) AS revenue_usd FROM invoices i JO
+[81/192] M33-CAS 8.84s  SELECT a.tail_number, ROUND((JULIANDAY(f.actual_departure) - JULIANDAY(f.scheduled_departu
+[82/192] M33-SCH 7.65s  SELECT a.tail_number, COUNT(*) AS dec december departures FROM flights f JOIN aircraft a O
+[83/192] M33-BIZ 8.35s  SELECT a.tail_number, ROUND(AVG((JULIANDAY(f.actual_departure) - JULIANDAY('2025-12-20')) 
+[84/192] M33-VAG 7.94s  SELECT a.tail_number, ROUND(AVG((JULIANDAY(f.actual_departure) - JULIANDAY('2025-12-20')) 
+[85/192] M38-CAS 7.89s  SELECT t.model, COUNT(*) AS active_pilots FROM crew_members m JOIN aircraft_types t ON t.t
+[86/192] M38-SCH 7.61s  SELECT m.crew_rank, COUNT(*) AS active_747_8fs FROM crew_members m JOIN aircraft_types t O
+[87/192] M38-BIZ 6.37s  SELECT crew_rank, COUNT(*) AS active_pilots FROM crew_members WHERE crew_rank = 'captain' 
+[88/192] M38-VAG 7.94s  SELECT t.model, COUNT(*) AS aircraft FROM aircraft a JOIN aircraft_types t ON t.type_id = 
+[89/192] M39-CAS 5.08s  SELECT ap.iata_code FROM airports ap WHERE NOT EXISTS(SELECT 1 FROM warehouses w WHERE w.a
+[90/192] M39-SCH 5.04s  SELECT ap.iata_code FROM warehouses w JOIN airports ap ON ap.airport_id = w.airport_id WHE
+[91/192] M39-BIZ 6.78s  SELECT ap.iata_code, COUNT(*) AS express_warehouses FROM warehouses w JOIN airports ap ON 
+[92/192] M39-VAG 5.10s  SELECT ap.iata_code FROM airports ap WHERE NOT EXISTS(SELECT 1 FROM warehouses w WHERE w.a
+[93/192] M40-CAS 5.20s  SELECT supplier_name, SUM(quantity_litres) AS litres FROM fuel_uplifts GROUP BY supplier_n
+[94/192] M40-SCH 4.87s  SELECT supplier_name, SUM(quantity_litres) AS litres FROM fuel_uplifts GROUP BY supplier_n
+[95/192] M40-BIZ 5.62s  SELECT supplier_name, ROUND(SUM(quantity_kg), 1) AS total_kg FROM fuel_uplifts GROUP BY su
+[96/192] M40-VAG 4.38s  SELECT DISTINCT supplier_name FROM fuel_uplifts ORDER BY supplier_name
+[97/192] M41-CAS 5.55s  SELECT al.name AS airline_name, ap.iata_code AS iata_code FROM airlines al JOIN airports a
+[98/192] M41-SCH 5.03s  SELECT al.name AS name, ap.iata_code AS iata_code FROM airlines al JOIN airports ap ON ap.
+[99/192] M41-BIZ 5.68s  SELECT al.name AS airline_name, ap.iata_code AS iata_code FROM airlines al JOIN airports a
+[100/192] M41-VAG 4.76s  SELECT iata_code, is_cargo_hub FROM airports WHERE is_cargo_hub = 1 ORDER BY iata_code
+[101/192] M54-CAS 6.42s  SELECT ap.iata_code, COUNT(*) AS deliveries FROM tracking_events d JOIN shipments s ON s.s
+[102/192] M54-SCH 5.92s  SELECT ap.iata_code, COUNT(*) AS delivered FROM tracking_events te JOIN shipments s ON s.s
+[103/192] M54-BIZ 6.40s  SELECT a.iata_code, COUNT(*) AS dlvs FROM tracking_events te JOIN shipments s ON s.shipmen
+[104/192] M54-VAG 6.29s  SELECT s.destination_airport_id, COUNT(*) AS dlv_events FROM tracking_events te JOIN shipm
+[105/192] M56-CAS 5.57s  SELECT SUBSTRING(booking_date, 1, 7) AS month, COUNT(*) AS temp_controlled_shipments FROM 
+[106/192] M56-SCH 6.25s  SELECT SUBSTRING(booking_date, 1, 7) AS month, COUNT(*) AS temp_controlled_shipments, ROUN
+[107/192] M56-BIZ 7.84s  SELECT SUBSTRING(booking_date, 1, 7) AS month, COUNT(*) AS bookings, AVG(CASE WHEN MONTH(b
+[108/192] M56-VAG 8.91s  SELECT SUBSTRING(event_time, 1, 7) AS month, COUNT(*) AS shipments, ROUND(AVG(CASE WHEN t.
+[109/192] M59-CAS 5.10s  SELECT service_level, ROUND(AVG(amount_usd), 2) AS avg_invoice_usd FROM invoices GROUP BY 
+[110/192] M59-SCH 5.76s  SELECT s.service_level, ROUND(AVG(i.amount_usd), 2) AS avg_invoice_usd FROM invoices i JOI
+[111/192] M59-BIZ 5.93s  SELECT s.commodity_category, ROUND(AVG(i.amount_usd), 2) AS avg_invoice_usd FROM invoices 
+[112/192] M59-VAG 5.82s  SELECT s.service_level, ROUND(AVG(i.amount_usd), 2) AS avg_invoice_usd FROM invoices i JOI
+[113/192] M62-CAS 5.28s  SELECT root_cause, COUNT(*) AS resolved_incidents FROM incidents WHERE NOT resolved GROUP 
+[114/192] M62-SCH 4.77s  SELECT root_cause, COUNT(*) AS incidents, SUM(resolved) AS resolved FROM incidents GROUP B
+[115/192] M62-BIZ 5.39s  SELECT root_cause, COUNT(*) AS total_incidents, SUM(resolved) AS resolved_incidents FROM i
+[116/192] M62-VAG 4.62s  SELECT root_cause, COUNT(*) AS incidents FROM incidents GROUP BY root_cause ORDER BY root_
+[117/192] M72-CAS 7.43s  SELECT m.employee_number, ROUND(AVG(ca.per_diem_usd), 2) AS avg_per_diem_usd FROM crew_ass
+[118/192] M72-SCH 7.91s  SELECT al.name AS airline_name, ROUND(AVG(ca.per_diem_usd), 2) AS avg_per_diem_usd FROM cr
+[119/192] M72-BIZ 7.21s  SELECT m.employee_number, ROUND(AVG(ca.per_diem_usd), 2) AS avg_per_diem_usd FROM crew_ass
+[120/192] M72-VAG 7.82s  SELECT al.employee_number, ROUND(AVG(ca.per_diem_usd), 2) AS avg_per_diem_usd FROM crew_as
+[121/192] M74-CAS 5.60s  SELECT SUBSTRING(f.flightsched_departure, 1, 7) AS month, COUNT(*) AS cancellations FROM f
+[122/192] M74-SCH 5.58s  SELECT SUBSTRING(f.flightscheduled_departure, 1, 7) AS month, COUNT(*) AS cancellations FR
+[123/192] M74-BIZ 6.15s  WITH n AS (SELECT substr(scheduled_departure, 1, 7) AS month, COUNT(*) AS completed FROM f
+[124/192] M74-VAG 5.89s  SELECT SUBSTRING(f.flightscheduled_departure, 1, 7) AS month, COUNT(*) AS cancellations FR
+[125/192] M77-CAS 7.18s  SELECT ap.iata_code, COUNT(*) AS express_deliveries, ROUND(AVG(JULIANDAY(s.requested_deliv
+[126/192] M77-SCH 7.18s  SELECT ap.iata_code, ROUND(AVG((JULIANDAY(s.requested_delivery_date) - JULIANDAY(s.booking
+[127/192] M77-BIZ 7.44s  SELECT a.iata_code, ROUND(AVG(JULIANDAY(te.event_time) - JULIANDAY(s.booking_date)), 2) AS
+[128/192] M77-VAG 9.57s  WITH t AS ( SELECT fc.flight_id, fc.shipment_id, LAG(fc.scheduled_departure) OVER (PARTITI
+[129/192] H01-CAS 10.35s  WITH c AS ( SELECT a.airline_id, SUBSTRING(f.actual_arrival, 1, 7) AS month, COUNT(*) AS f
+[130/192] H01-SCH 8.18s  WITH r AS (SELECT a.airline_id, t.tail_number, COUNT(*) AS flights FROM flights f JOIN air
+[131/192] H01-BIZ 7.94s  SELECT a.name AS airline_name, a.tail_number, ROUND(SUM((JULIANDAY(m.end_time) - JULIANDAY
+[132/192] H01-VAG 10.07s  WITH s AS ( SELECT f.flight_id, SUM(s.total_weight_kg) AS kg FROM flight_cargo fc JOIN shi
+[133/192] H04-CAS 8.40s  WITH weekly AS ( SELECT SUBSTRING(f.scheduled_departure, 1, 7) AS week, COUNT(*) AS flight
+[134/192] H04-SCH 6.31s  WITH n AS (SELECT SUBSTRING(actual_departure, 1, 7) AS month, COUNT(*) AS flights FROM fli
+[135/192] H04-BIZ 7.68s  WITH c AS ( SELECT substr(scheduled_departure, 1, 7) AS month, COUNT(*) AS flights FROM fl
+[136/192] H04-VAG 8.66s  WITH c AS (SELECT SUBSTRING(f.scheduled_departure, 1, 7) AS month, COUNT(*) AS completed F
+[137/192] H07-CAS 10.82s  WITH l AS ( SELECT fc.flight_id, SUM(fc.total_weight_kg * 100.0 / t.max_payload_kg) AS avg
+[138/192] H07-SCH 9.00s  WITH l AS (SELECT fc.flight_id, SUM(s.total_weight_kg * f.distance_km) AS kg FROM flight_c
+[139/192] H07-BIZ 8.84s  WITH l AS ( SELECT f.origin_airport_id AS ap, SUM(s.total_weight_kg) AS total_weight_kg FR
+[140/192] H07-VAG 7.77s  SELECT ap.iata_code, COUNT(*) AS exports, ROUND(AVG(cd.duty_rate_pct), 1) AS avg_duty_rate
+[141/192] H09-CAS 9.92s  SELECT a.tail_number, COUNT(*) AS aog_visits, ROUND(AVG(m.labor_hours), 1) AS avg_hours_ao
+[142/192] H09-SCH 6.76s  SELECT ap.iata_code FROM flights f JOIN airports ap ON ap.airport_id = f.destination_airpo
+[143/192] H09-BIZ 10.18s  WITH h AS ( SELECT fc.flight_id, LAG(s.destination_airport_id) OVER (PARTITION BY fc.fligh
+[144/192] H09-VAG 11.55s  WITH l AS ( SELECT fc.flight_id, s.shipment_id FROM flight_cargo fc JOIN shipments s ON s.
+[145/192] H15-CAS 8.54s  SELECT c.loyalty_tier, ROUND(AVG((i.amount_usd - i.discount_usd) * 100 / i.amount_usd), 1)
+[146/192] H15-SCH 8.26s  SELECT c.loyalty_tier, ROUND(AVG((100.0 * i.discount_usd) / (i.amount_usd + i.discount_usd
+[147/192] H15-BIZ 8.35s  WITH s AS ( SELECT s.commodity_category, i.invoice_id, (100.0 * i.discount_usd) / ((1 + SU
+[148/192] H15-VAG 4.97s  SELECT loyalty_tier, ROUND(AVG(discount_usd), 2) AS avg_discount_usd FROM customers GROUP 
+[149/192] H21-CAS 11.89s  WITH q AS (SELECT a.iata_code, CAST(SUBSTRING(f.scheduled_departure, 1, 7) AS DATE) AS dep
+[150/192] H21-SCH 12.27s  SELECT ap.iata_code, COUNT(*) AS completed_flights, SUM(CASE WHEN SUBSTRING(f.actual_depar
+[151/192] H21-BIZ 10.62s  WITH q AS (SELECT origin_airport_id AS ap, CAST(CASE WHEN JULIANDAY(actual_departure) - JU
+[152/192] H21-VAG 8.23s  SELECT ap.iata_code, SUBSTRING(te.event_time, 1, 7) AS month, COUNT(*) AS deliveries FROM 
+[153/192] H26-CAS 8.56s  SELECT m.employee_number, COUNT(*) AS pilot_duties, ROUND(SUM(ca.block_minutes_credited / 
+[154/192] H26-SCH 8.09s  SELECT m.employee_number, ROUND(SUM(ca.block_minutes_credited) / 60.0, 1) AS pilot_flying_
+[155/192] H26-BIZ 7.48s  SELECT m.employee_number, ROUND(SUM(ca.block_minutes_credited) / 60.0, 1) AS credited_bloc
+[156/192] H26-VAG 8.04s  SELECT m.duty_role, ROUND(100.0 * SUM(ca.is_pilot_flying) / COUNT(*), 2) AS avg_pilot_flyi
+[157/192] H38-CAS 6.66s  SELECT commodity_category, SUM(declared_value_usd) AS declared_value_usd, COUNT(*) AS ship
+[158/192] H38-SCH 7.07s  SELECT commodity_category, declared_value_usd, cumulative_value, ROUND(100.0 * cumulative_
+[159/192] H38-BIZ 7.80s  WITH r AS ( SELECT s.*, ROW_NUMBER() OVER (PARTITION BY s.customer_id ORDER BY s.declared_
+[160/192] H38-VAG 5.52s  SELECT commodity_category, ROUND(AVG(declared_value_usd), 2) AS avg_declared_value_usd FRO
+[161/192] H44-CAS 8.25s  SELECT al.name AS airline_name, cm.employee_number, ROUND(SUM(ca.block_minutes_credited) /
+[162/192] H44-SCH 8.01s  SELECT al.name AS airline_name, m.employee_number, ROUND(SUM(ca.block_minutes_credited) / 
+[163/192] H44-BIZ 7.58s  SELECT r.duty_role, m.employee_number, ROUND(AVG(ca.block_minutes_credited), 1) AS avg_blo
+[164/192] H44-VAG 7.08s  SELECT al.name AS airline_name, cm.employee_number, ROUND(AVG(ca.block_minutes_credited), 
+[165/192] H56-CAS 9.60s  WITH l AS ( SELECT fc.flight_id, SUM(s.total_weight_kg) AS kg FROM flight_cargo fc JOIN sh
+[166/192] H56-SCH 8.24s  SELECT ap.iata_code AS origin_iata, bp.iata_code AS dest_iata, COUNT(*) AS completed_fligh
+[167/192] H56-BIZ 11.41s  WITH s AS ( SELECT a.airline_id, o.iata_code AS dest_iata_code, SUM(fc.load_sequence) AS n
+[168/192] H56-VAG 10.62s  WITH s AS ( SELECT fc.flight_id, SUM(s.total_weight_kg) AS weight FROM flight_cargo fc JOI
+[169/192] H63-CAS 8.93s  SELECT m.employee_number FROM crew_assignments p AS pilot JOIN crew_assignments f ON f.cre
+[170/192] H63-SCH 9.52s  WITH first_officers AS (SELECT ca.crew_member_id FROM crew_assignments ca WHERE ca.duty_ro
+[171/192] H63-BIZ 8.96s  SELECT m.crew_rank AS duty_role, COUNT(*) AS first_officers, ROUND(AVG(CASE WHEN ca.duty_r
+[172/192] H63-VAG 8.57s  SELECT c.duty_role, COUNT(*) AS captain_duties FROM crew_assignments c JOIN crew_members m
+[173/192] H65-CAS 9.57s  SELECT m.employee_number, ROUND(SUM(ca.block_minutes_credited / 60.0), 1) AS pilot_flying_
+[174/192] H65-SCH 7.40s  SELECT a.tail_number, ROUND(AVG((JULIANDAY(f.actual_arrival) - JULIANDAY(f.actual_departur
+[175/192] H65-BIZ 8.36s  SELECT m.duty_role, ROUND(AVG((JULIANDAY(f.actual_arrival) - JULIANDAY(f.actual_departure)
+[176/192] H65-VAG 13.43s  WITH l AS ( SELECT fc.flight_id, SUM(CASE WHEN fc.load_factor >= 50 THEN 1 ELSE NULL END) 
+[177/192] H66-CAS 8.12s  SELECT cd.customs_country AS country, ROUND(AVG((JULIANDAY(cd.cleared_at) - JULIANDAY(e.cl
+[178/192] H66-SCH 9.66s  SELECT d.customs_country, ROUND(AVG(JULIANDAY(second) - JULIANDAY(first)), 1) AS avg_hours
+[179/192] H66-BIZ 8.81s  SELECT cd.customs_country AS customs_country, ROUND(AVG((JULIANDAY(cd.exported.declaration
+[180/192] H66-VAG 6.27s  SELECT customs_country, COUNT(*) AS exports, SUM(CASE WHEN declaration_type = 'export' THE
+[181/192] H68-CAS 8.21s  SELECT insurer_name, ROUND(AVG(JULIANDAY(settlement_date) - JULIANDAY(filed_date)), 1) AS 
+[182/192] H68-SCH 9.76s  SELECT ic.insurer_name, COUNT(*) AS paid_claims, ROUND(AVG(JULIANDAY(i.resolved_at) - JULI
+[183/192] H68-BIZ 7.83s  SELECT insurer_name, ROUND(AVG(JULIANDAY(approved_date) - JULIANDAY(filed_date)), 1) AS av
+[184/192] H68-VAG 5.90s  SELECT insurer_name, COUNT(*) AS approved_claims, ROUND(SUM(approved_amount_usd), 2) AS ap
+[185/192] H69-CAS 6.44s  SELECT c.sales_region, c.name, s.shipment_id FROM customers c JOIN shipments s ON s.custom
+[186/192] H69-SCH 7.59s  SELECT sales_region, name, COUNT(*) AS shipments, CASE WHEN ROW_NUMBER() OVER(PARTITION BY
+[187/192] H69-BIZ 7.52s  SELECT c.sales_region, u.name AS top_customer_1, u.customer_type AS top_customer_1_type, u
+[188/192] H69-VAG 6.04s  SELECT sales_region, name FROM customers WHERE customer_type = 'shipper' AND NOT shipments
+[189/192] H75-CAS 11.64s  WITH s AS ( SELECT fc.flight_id, LAG(fc.leg_number) OVER (PARTITION BY fc.flight_id ORDER 
+[190/192] H75-SCH 9.58s  WITH r AS ( SELECT aircraft_id, JULIANDAY(actual_departure) - JULIANDAY(LAG(actual_departu
+[191/192] H75-BIZ 9.26s  SELECT t.model, ROUND(MAX(JULIANDAY(a.last_heavy_check_date) - JULIANDAY(ca.report_time) /
+[192/192] H75-VAG 7.25s  SELECT duty_role, ROUND(MAX((JULIANDAY(MAX(event_time)) - JULIANDAY(MIN(event_time))) * 24
+
+Predictions -> /cta/users/text2sql_ENS_G3/text2sql/cargo_benchmark/evaluation/predictions/pred_normal_B-1.5b_hf_hint_test.json
+Score with: python evaluation/evaluate.py evaluation/predictions/pred_normal_B-1.5b_hf_hint_test.json --variant normal --split test
+Variant: normal   database: databases/cargo_normal.db   questions: 192   model stats: pred_normal_B-1.5b_hf_hint_test_raw.json
+Run: variant=normal, model=Qwen/Qwen2.5-Coder-1.5B-Instruct, adapter=finetune/runs/B-1.5b/adapter, schema=compact, evidence=False, with_spec=False, dictionary=True, reasoning=hint, split=test, backend=transformers, max_new_tokens=1536, batch_size=1, greedy=True
+
+Overall
+                          n    EX%  strict%   VER%   lat s   p95 s    tok   tok/s
+  all                   192   28.6     27.1   70.8   6.637  10.617  254.3   38.31
+
+By difficulty
+                          n    EX%  strict%   VER%   lat s   p95 s    tok   tok/s
+  easy                   64   59.4     59.4   96.9   5.027   6.108  182.4   36.28
+  moderate               64   25.0     20.3   81.2   6.286   8.352  244.2   38.86
+  hard                   64    1.6      1.6   34.4   8.597  11.638  336.2    39.1
+
+By style
+                          n    EX%  strict%   VER%   lat s   p95 s    tok   tok/s
+  casual                 48   29.2     27.1   72.9   7.058  11.638  259.6   36.78
+  schema_aware           48   45.8     43.8   70.8   6.344   9.659  246.4   38.84
+  business_executive     48   27.1     25.0   68.8   6.609  10.182  257.0   38.88
+  vague                  48   12.5     12.5   70.8   6.534  10.624  254.1   38.88
+
+EX % by difficulty x style
+                          casual        schema_aware  business_executive               vague
+  easy                      62.5                87.5                62.5                25.0
+  moderate                  25.0                43.8                18.8                12.5
+  hard                       0.0                 6.2                 0.0                 0.0
+
+Outcomes: {'correct': 55, 'wrong_result': 81, 'execution_error': 56}
+Prompt tokens per question (mean): 5749.2
+
+Results -> evaluation/predictions/pred_normal_B-1.5b_hf_hint_test_results.json
+`torch_dtype` is deprecated! Use `dtype` instead!
+/cta/users/text2sql_ENS_G3/text2sql/cargo_benchmark/finetune/.venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+[1/192] E11-CAS 15.12s  SELECT COUNT(*) AS captain_active FROM bes_mitgl AS bes_mitgl WHERE bes_mitgl.dienstgrad =
+[2/192] E11-SCH 5.51s  SELECT COUNT(*) AS captain_active FROM bes_mitgl AS bes_mitgl WHERE bes_mitgl.dienstgrad =
+[3/192] E11-BIZ 5.80s  SELECT COUNT(*) AS active_captains FROM bes_mitgl AS bes_mitgl WHERE bes_mitgl.dienstgrad 
+[4/192] E11-VAG 4.53s  SELECT COUNT(*) AS captain_duties FROM bes_eins AS bes_eins WHERE bes_eins.funktion = 'cap
+[5/192] E22-CAS 5.26s  SELECT SUM(betankg.menge_l) AS jet_a_total_litres FROM betankg AS betankg WHERE betankg.kr
+[6/192] E22-SCH 4.87s  SELECT SUM(betankg.menge_l) AS jet_a_total_litres FROM betankg AS betankg WHERE betankg.kr
+[7/192] E22-BIZ 5.35s  SELECT ROUND(SUM(betankg.menge_l), 1) AS jet_a_total_litres FROM betankg AS betankg WHERE 
+[8/192] E22-VAG 5.23s  SELECT SUM(betankg.menge_kg) AS jet_a_total_kg FROM betankg AS betankg WHERE betankg.krst_
+[9/192] E26-CAS 5.71s  SELECT ROUND(AVG(sndg.dekl_wert_usd), 2) AS avg_declared_electronics_usd FROM sndg AS sndg
+[10/192] E26-SCH 5.80s  SELECT ROUND(AVG(sndg.dekl_wert_usd), 2) AS avg_declared_electronics_usd FROM sndg AS sndg
+[11/192] E26-BIZ 6.81s  SELECT sndg.waren_kat AS waren_kat, ROUND(AVG(sndg.dekl_wert_usd), 2) AS avg_dekl_wert_usd
+[12/192] E26-VAG 5.49s  SELECT ROUND(AVG(sndg.dekl_wert_usd), 2) AS avg_declared_electronics_usd FROM sndg AS sndg
+[13/192] E28-CAS 5.41s  SELECT COUNT(*) AS bulk_cargo_legs FROM flug_ladg AS flug_ladg WHERE flug_ladg.uld_typ = '
+[14/192] E28-SCH 4.87s  SELECT COUNT(*) AS bulk_legs FROM flug_ladg AS flug_ladg WHERE flug_ladg.uld_typ = 'BULK'
+[15/192] E28-BIZ 4.82s  SELECT COUNT(*) AS bulk_cargo_legs FROM flug_ladg AS flug_ladg WHERE flug_ladg.uld_typ = '
+[16/192] E28-VAG 5.08s  SELECT SUM(sndg.ges_vol_m3) AS bulk_volume_m3 FROM sndg AS sndg WHERE sndg.uld_typ = 'BULK
+[17/192] E31-CAS 4.93s  SELECT COUNT(*) AS credit_card_payments FROM zahlg AS zahlg WHERE zahlg.zahl_art IN ('cred
+[18/192] E31-SCH 4.39s  SELECT COUNT(*) AS credit_card_payments FROM zahlg AS zahlg WHERE zahlg.zahl_art = 'credit
+[19/192] E31-BIZ 4.41s  SELECT COUNT(*) AS credit_card_payments FROM zahlg AS zahlg WHERE zahlg.zahl_art = 'credit
+[20/192] E31-VAG 5.53s  SELECT zahlg.zahl_art AS zahl_art, COUNT(*) AS credit_cards FROM zahlg AS zahlg WHERE zahl
+[21/192] E32-CAS 6.51s  SELECT zahlg.orig_waehr AS orig_waehr, COUNT(*) AS payments, ROUND(SUM(zahlg.betr_usd), 2)
+[22/192] E32-SCH 5.11s  SELECT ROUND(SUM(zahlg.orig_betr), 2) AS euros_received FROM zahlg AS zahlg WHERE zahlg.or
+[23/192] E32-BIZ 7.76s  SELECT zahlg.zahl_art AS zahl_art, COUNT(*) AS payments, ROUND(SUM(zahlg.orig_betr), 2) AS
+[24/192] E32-VAG 4.97s  SELECT COUNT(*) AS usd_payments FROM zahlg AS zahlg WHERE zahlg.orig_waehr = 'USD'
+[25/192] E35-CAS 4.77s  SELECT vers_schad.schad_nr AS schad_nr FROM vers_schad AS vers_schad WHERE vers_schad.stat
+[26/192] E35-SCH 4.77s  SELECT vers_schad.schad_nr AS schad_nr FROM vers_schad AS vers_schad WHERE vers_schad.stat
+[27/192] E35-BIZ 4.63s  SELECT vers_schad.meld_dat AS meld_dat FROM vers_schad AS vers_schad WHERE vers_schad.stat
+[28/192] E35-VAG 7.56s  SELECT SUBSTRING(vers_schad.meld_dat, 1, 7) AS month, COUNT(*) AS rejected_claims FROM ver
+[29/192] E37-CAS 5.05s  SELECT COUNT(*) AS held_imports FROM zoll_anm AS zoll_anm WHERE zoll_anm.anm_art = 'import
+[30/192] E37-SCH 4.91s  SELECT COUNT(*) AS held_imports FROM zoll_anm AS zoll_anm WHERE zoll_anm.anm_art = 'import
+[31/192] E37-BIZ 4.29s  SELECT COUNT(*) AS held_declarations FROM zoll_anm AS zoll_anm WHERE zoll_anm.stat = 'held
+[32/192] E37-VAG 4.78s  SELECT COUNT(*) AS held_declarations FROM zoll_anm AS zoll_anm WHERE zoll_anm.stat = 'held
+[33/192] E45-CAS 10.32s  SELECT c.name1 AS name1, c.knd_typ AS knd_typ, al.bez AS airline_name FROM knd_stamm AS c 
+[34/192] E45-SCH 4.54s  SELECT flges.bez AS bez FROM flges AS flges WHERE flges.nur_fracht_kz = 0 ORDER BY bez
+[35/192] E45-BIZ 8.58s  SELECT al.bez AS airline_name FROM lfz AS a JOIN flges AS al ON al.flges_nr = a.flges_nr W
+[36/192] E45-VAG 10.30s  SELECT c.name1 AS name1, c.knd_typ AS knd_typ, COUNT(*) AS non_cargo_alines FROM knd_stamm
+[37/192] E55-CAS 5.17s  SELECT lgr.lgr_cd AS lgr_cd FROM lgr AS lgr WHERE lgr.betr_24h_kz = 0 ORDER BY lgr.lgr_cd
+[38/192] E55-SCH 4.78s  SELECT lgr.lgr_cd AS lgr_cd FROM lgr AS lgr WHERE lgr.betr_24h_kz = 0 ORDER BY lgr.lgr_cd
+[39/192] E55-BIZ 4.93s  SELECT lgr.lgr_cd AS lgr_cd FROM lgr AS lgr WHERE lgr.zohllager_kz = 0 ORDER BY lgr_cd
+[40/192] E55-VAG 7.30s  SELECT lgr.lgr_cd AS lgr_cd FROM lgr AS lgr WHERE lgr.betr_24h_kz = 0 AND NOT EXISTS(SELEC
+[41/192] E56-CAS 7.49s  SELECT lgr.lgr_cd AS lgr_cd, lgr.miete_mon_usd AS miete_mon_usd FROM lgr AS lgr WHERE lgr.
+[42/192] E56-SCH 5.30s  SELECT lgr.lgr_cd AS lgr_cd, lgr.miete_mon_usd AS miete_mon_usd FROM lgr AS lgr ORDER BY m
+[43/192] E56-BIZ 8.13s  SELECT ap.iata_cd AS iata_cd, ROUND(SUM(w.miete_mon_usd), 2) AS miete_mon_usd FROM lgr AS 
+[44/192] E56-VAG 5.36s  SELECT lgr.lgr_cd AS lgr_cd, lgr.miete_mon_usd AS miete_mon_usd FROM lgr AS lgr ORDER BY m
+[45/192] E63-CAS 4.77s  SELECT ROUND(AVG(flug.entf_km), 1) AS avg_completed_distance_km FROM flug AS flug WHERE fl
+[46/192] E63-SCH 5.05s  SELECT ROUND(AVG(flug.entf_km), 1) AS avg_completed_distance_km FROM flug AS flug WHERE fl
+[47/192] E63-BIZ 12.04s  WITH s AS (SELECT SUBSTRING(sdg_verfolg.ereig_zeit, 1, 7) AS month, COUNT(*) AS delivered 
+[48/192] E63-VAG 5.01s  SELECT ROUND(AVG(flug.entf_km), 1) AS avg_distance_km FROM flug AS flug
+[49/192] E64-CAS 4.85s  SELECT COUNT(*) AS flights_delayed_93_plus FROM flug AS flug WHERE flug.versp_cd >= '93'
+[50/192] E64-SCH 4.43s  SELECT COUNT(*) AS late_93 FROM flug AS flug WHERE flug.versp_cd = '93'
+[51/192] E64-BIZ 4.36s  SELECT COUNT(*) AS reactive_delays FROM flug AS flug WHERE flug.versp_cd = '93'
+[52/192] E64-VAG 6.24s  SELECT COUNT(*) AS long_delayed_flights FROM flug AS f WHERE f.stat = 'completed' AND f.ab
+[53/192] E66-CAS 6.29s  SELECT ROUND(SUM(bes_eins.spesen_usd), 2) AS ldms_total_per_diem_usd FROM bes_eins AS bes_
+[54/192] E66-SCH 5.53s  SELECT ROUND(SUM(bes_eins.spesen_usd), 2) AS ldms_daily_allowance_usd FROM bes_eins AS bes
+[55/192] E66-BIZ 5.13s  SELECT SUM(bes_eins.spesen_usd) AS per_diem_usd FROM bes_eins AS bes_eins WHERE bes_eins.e
+[56/192] E66-VAG 6.39s  SELECT bes_eins.funktion AS funktion, ROUND(AVG(bes_eins.spesen_usd), 2) AS avg_allowance_
+[57/192] E69-CAS 7.90s  SELECT ar.mro_dienstl AS mro_dienstl, ROUND(AVG(m.arb_std), 1) AS avg_arb_hours FROM wartg
+[58/192] E69-SCH 5.17s  SELECT DISTINCT wartg.mro_dienstl AS mro_dienstl FROM wartg AS wartg ORDER BY mro_dienstl
+[59/192] E69-BIZ 5.87s  SELECT wartg.mro_dienstl AS mro_dienstl FROM wartg AS wartg WHERE wartg.stat = 'completed'
+[60/192] E69-VAG 6.75s  SELECT wartg.mro_dienstl AS mro_dienstl, ROUND(AVG(wartg.arb_std), 1) AS avg_arb_hours FRO
+[61/192] E71-CAS 4.84s  SELECT wartg.stat AS stat FROM wartg AS wartg WHERE wartg.stat IN ('planned', 'in_progress
+[62/192] E71-SCH 4.77s  SELECT wartg.auftr_nr AS auftr_nr FROM wartg AS wartg WHERE wartg.stat <> 'completed' ORDE
+[63/192] E71-BIZ 4.80s  SELECT wartg.stat AS stat FROM wartg AS wartg WHERE wartg.stat IN ('planned', 'in_progress
+[64/192] E71-VAG 4.16s  SELECT COUNT(*) AS pending_work_orders FROM wartg AS wartg WHERE wartg.stat <> 'completed'
+[65/192] M01-CAS 6.35s  SELECT al.bez AS airline_name, COUNT(*) AS aircraft FROM lfz AS a JOIN flges AS al ON al.f
+[66/192] M01-SCH 5.91s  SELECT al.bez AS bez, COUNT(*) AS aircraft FROM lfz AS a JOIN flges AS al ON al.flges_nr =
+[67/192] M01-BIZ 6.30s  SELECT al.bez AS airline_name, COUNT(*) AS aircraft_in_service FROM lfz AS a JOIN flges AS
+[68/192] M01-VAG 6.44s  SELECT al.bez AS airline_name, COUNT(*) AS aircraft FROM lfz AS a JOIN flges AS al ON al.f
+[69/192] M14-CAS 7.15s  SELECT wartg.chk_art AS chk_art, ROUND(AVG(wartg.teile_kost_usd), 2) AS avg_parts_cost_usd
+[70/192] M14-SCH 6.58s  SELECT wartg.chk_art AS chk_art, ROUND(AVG(wartg.teile_kost_usd + wartg.lohn_kost_usd), 2)
+[71/192] M14-BIZ 6.97s  SELECT wartg.chk_art AS chk_art, ROUND(AVG(wartg.teile_kost_usd), 2) AS avg_parts_cost_usd
+[72/192] M14-VAG 7.74s  SELECT wartg.chk_art AS chk_art, ROUND(AVG(wartg.teile_kost_usd), 2) AS avg_parts_cost_usd
+[73/192] M17-CAS 7.61s  SELECT sndg.waren_kat AS waren_kat, ROUND(AVG(sndg.fracht_gew_kg), 1) AS avg_chargeable_we
+[74/192] M17-SCH 6.30s  SELECT sndg.waren_kat AS waren_kat, ROUND(AVG(sndg.fracht_gew_kg), 1) AS avg_chargeable_kg
+[75/192] M17-BIZ 8.67s  SELECT s.waren_kat AS waren_kat, ROUND(AVG(i.brutto_usd / s.ges_gew_kg), 2) AS avg_invoice
+[76/192] M17-VAG 6.43s  SELECT sndg.waren_kat AS waren_kat, ROUND(AVG(sndg.ges_gew_kg), 2) AS avg_weight_kg FROM s
+[77/192] M18-CAS 9.08s  SELECT c.vertr_reg AS vertr_reg, COUNT(*) AS invoices, ROUND(SUM(i.brutto_usd), 2) AS invo
+[78/192] M18-SCH 8.30s  SELECT c.vertr_reg AS vertr_reg, ROUND(AVG(i.brutto_usd), 2) AS avg_invoice_usd FROM rech_
+[79/192] M18-BIZ 13.47s  SELECT c.vertr_reg AS vertr_reg, COUNT(*) AS overdue_invoices, ROUND(SUM(CASE WHEN i.faell
+[80/192] M18-VAG 9.05s  SELECT c.vertr_reg AS vertr_reg, ROUND(SUM(i.brutto_usd), 2) AS invoiced_usd FROM rech_kop
+[81/192] M33-CAS 7.39s  SELECT f.lfz_nr AS kennz, ROUND((JULIANDAY(f.abfl_ist) - JULIANDAY(f.abfl_plan)) * 24, 1) 
+[82/192] M33-SCH 7.31s  SELECT a.kennz AS kennz, COUNT(*) AS scheduled_departures FROM flug AS f JOIN lfz AS a ON 
+[83/192] M33-BIZ 7.52s  SELECT a.kennz AS kennz, COUNT(*) AS completed_flights FROM flug AS f JOIN lfz AS a ON a.l
+[84/192] M33-VAG 8.09s  SELECT a.kennz AS kennz, ROUND(AVG((JULIANDAY(f.abfl_ist) - JULIANDAY(f.abfl_plan)) * 1440
+[85/192] M38-CAS 10.73s  SELECT t.mdl AS mdl, COUNT(*) AS active_pilots FROM bes_mitgl AS m JOIN lfz AS a ON a.typ_
+[86/192] M38-SCH 9.25s  SELECT m.dienstgrad AS dienstgrad, COUNT(*) AS pilot_in_command FROM bes_mitgl AS m JOIN l
+[87/192] M38-BIZ 9.38s  SELECT t.mdl AS mdl, COUNT(*) AS pilots, ROUND(AVG(m.ges_flugstd), 1) AS avg_flight_hours 
+[88/192] M38-VAG 6.86s  SELECT a.lfz_nr AS lfz_nr, t.mdl AS mdl FROM lfz AS a JOIN lfz_typ AS t ON t.typ_nr = a.ty
+[89/192] M39-CAS 4.96s  SELECT lgr.iata_cd AS iata_cd FROM lgr AS lgr WHERE lgr.lgr_typ = 'cold_chain' ORDER BY ia
+[90/192] M39-SCH 6.02s  SELECT flghf.iata_cd AS iata_cd FROM flghf AS flghf WHERE NOT EXISTS(SELECT 1 AS "1" FROM 
+[91/192] M39-BIZ 5.42s  SELECT lgr.iata_cd AS iata_cd, lgr.lgr_typ AS lgr_typ FROM lgr AS lgr WHERE lgr.lgr_typ = 
+[92/192] M39-VAG 6.76s  SELECT ap.iata_cd AS iata_cd FROM flghf AS ap LEFT JOIN lgr AS w ON w.fh_nr = ap.fh_nr WHE
+[93/192] M40-CAS 6.04s  SELECT betankg.lieferant AS lieferant, SUM(betankg.menge_l) AS litres FROM betankg AS beta
+[94/192] M40-SCH 5.47s  SELECT betankg.lieferant AS lieferant, SUM(betankg.menge_l) AS litres FROM betankg AS beta
+[95/192] M40-BIZ 6.04s  SELECT betankg.lieferant AS lieferant, SUM(betankg.menge_l) AS litres FROM betankg AS beta
+[96/192] M40-VAG 4.82s  SELECT DISTINCT betankg.lieferant AS lieferant FROM betankg AS betankg
+[97/192] M41-CAS 6.57s  SELECT al.bez AS bez, ap.iata_cd AS iata_cd FROM flges AS al JOIN flghf AS ap ON ap.fh_nr 
+[98/192] M41-SCH 5.88s  SELECT al.bez AS bez, ap.iata_cd AS iata_cd FROM flges AS al JOIN flghf AS ap ON ap.fh_nr 
+[99/192] M41-BIZ 7.99s  SELECT al.bez AS airline_name, ap.iata_cd AS iata_cd FROM lfz AS a JOIN flghf AS ap ON ap.
+[100/192] M41-VAG 5.94s  SELECT flghf.iata_cd AS iata_cd, flghf.hub_kz AS hub_kz FROM flghf AS flghf WHERE flghf.hu
+[101/192] M54-CAS 6.47s  SELECT ap.iata_cd AS iata_cd, COUNT(*) AS delivered FROM sndg AS s JOIN flghf AS ap ON ap.
+[102/192] M54-SCH 6.35s  SELECT ap.iata_cd AS iata_cd, COUNT(*) AS delivered FROM sndg AS s JOIN flghf AS ap ON ap.
+[103/192] M54-BIZ 6.29s  SELECT ap.iata_cd AS iata_cd, COUNT(*) AS delivered FROM sndg AS s JOIN flghf AS ap ON ap.
+[104/192] M54-VAG 6.83s  SELECT ap.icao_cd AS icao_cd, COUNT(*) AS deliveries FROM sndg AS s JOIN flghf AS ap ON ap
+[105/192] M56-CAS 6.34s  SELECT SUBSTRING(sndg.buch_dat, 1, 7) AS month, COUNT(*) AS temp_controlled_shipments FROM
+[106/192] M56-SCH 7.62s  SELECT SUBSTRING(sndg.buch_dat, 1, 7) AS month, COUNT(*) AS temp_controlled_shipments, ROU
+[107/192] M56-BIZ 9.13s  SELECT SUBSTRING(sndg.wunsch_lief_dat, 1, 7) AS month, COUNT(*) AS temp_control_bookings, 
+[108/192] M56-VAG 9.15s  SELECT SUBSTRING(sndg.wunsch_lief_dat, 1, 7) AS month, COUNT(*) AS dg_shipments FROM sndg 
+[109/192] M59-CAS 6.51s  SELECT rech_kopf.serv_lvl AS serv_lvl, ROUND(AVG(rech_kopf.brutto_usd), 2) AS avg_invoice_
+[110/192] M59-SCH 6.89s  SELECT s.serv_lvl AS serv_lvl, ROUND(AVG(i.brutto_usd), 2) AS avg_invoice_usd FROM rech_ko
+[111/192] M59-BIZ 6.23s  SELECT sndg.serv_lvl AS serv_lvl, ROUND(AVG(sndg.fracht_usd), 2) AS avg_chargeable_value_u
+[112/192] M59-VAG 6.83s  SELECT rech_kopf.serv_lvl AS serv_lvl, ROUND(AVG(rech_kopf.brutto_usd), 2) AS avg_invoice_
+[113/192] M62-CAS 6.63s  SELECT vorf.ursache AS ursache, COUNT(*) AS incidents, ROUND(100.0 * SUM(vorf.erledigt_kz)
+[114/192] M62-SCH 6.62s  SELECT vorf.ursache AS ursache, SUM(CASE WHEN vorf.erledigt_kz = 1 THEN 1 ELSE 0 END) AS r
+[115/192] M62-BIZ 4.67s  SELECT vorf.ursache AS ursache, COUNT(*) AS incidents FROM vorf AS vorf GROUP BY vorf.ursa
+[116/192] M62-VAG 4.91s  SELECT vorf.ursache AS ursache, COUNT(*) AS incidents FROM vorf AS vorf GROUP BY vorf.ursa
+[117/192] M72-CAS 10.82s  SELECT al.bez AS airline_name, ROUND(AVG(ca.spesen_usd), 2) AS avg_per_diem_usd FROM bes_e
+[118/192] M72-SCH 10.12s  SELECT m.dienstgrad AS dienstgrad, ROUND(AVG(ca.spesen_usd), 2) AS avg_allowance_usd FROM 
+[119/192] M72-BIZ 6.99s  SELECT bes_eins.funktion AS funktion, ROUND(AVG(bes_eins.spesen_usd), 2) AS avg_daily_allo
+[120/192] M72-VAG 9.57s  SELECT al.bez AS airline_name, ROUND(AVG(ca.spesen_usd), 2) AS avg_per_diem_usd FROM bes_e
+[121/192] M74-CAS 7.05s  SELECT SUBSTRING(flug.abfl_plan, 1, 7) AS month, COUNT(*) AS completed, SUM(CASE WHEN flug
+[122/192] M74-SCH 6.56s  SELECT SUBSTRING(flug.abfl_plan, 1, 7) AS month, COUNT(*) AS cancelled FROM flug AS flug W
+[123/192] M74-BIZ 8.45s  SELECT SUBSTRING(flug.abfl_plan, 1, 7) AS month, COUNT(*) AS completed, SUM(CASE WHEN flug
+[124/192] M74-VAG 6.52s  SELECT SUBSTRING(flug.abfl_plan, 1, 7) AS month, COUNT(*) AS cancellations FROM flug AS fl
+[125/192] M77-CAS 8.68s  SELECT ap.iata_cd AS iata_cd, ROUND(AVG(JULIANDAY(sndg.wunsch_lief_dat) - JULIANDAY(sndg.b
+[126/192] M77-SCH 8.51s  SELECT ap.iata_cd AS iata_cd, ROUND(AVG(JULIANDAY(s.buch_dat) - JULIANDAY(s.wunsch_lief_da
+[127/192] M77-BIZ 8.37s  SELECT ap.iata_cd AS iata_cd, ROUND(AVG(JULIANDAY(sndg.wunsch_lief_dat) - JULIANDAY(sndg.b
+[128/192] M77-VAG 7.99s  SELECT sndg.serv_lvl AS serv_lvl, ROUND(AVG(JULIANDAY(sndg.wunsch_lief_dat) - JULIANDAY(sn
+[129/192] H01-CAS 7.60s  SELECT t.mdl AS mdl, m.herst AS maker, COUNT(*) AS flights FROM lfz AS a JOIN lfz_typ AS t
+[130/192] H01-SCH 10.02s  SELECT c.name1 AS name1, ROUND(ST_Distance_Sphere(f.abfl_fh, s.ziel_fh) * 0.00092957, 2) A
+[131/192] H01-BIZ 8.83s  SELECT a.bez AS airline_name, m.ma_nr AS ma_nr, ROUND(AVG((JULIANDAY(w.ende) - JULIANDAY(w
+[132/192] H01-VAG 10.73s  SELECT al.bez AS airline_name, ROUND(AVG(CASE WHEN ca.pf_kz THEN 1 ELSE 0 END), 2) AS pilo
+[133/192] H04-CAS 8.82s  WITH c AS (SELECT substr(abfl_ist, 1, 7) AS month, ROW_NUMBER() OVER (PARTITION BY SUBSTRI
+[134/192] H04-SCH 8.57s  WITH m AS (SELECT SUBSTRING(abfl_ist, 1, 7) AS month, COUNT(*) AS flights FROM flug WHERE 
+[135/192] H04-BIZ 8.53s  WITH c AS (SELECT substr(abfl_ist, 1, 7) AS month, COUNT(*) AS flights FROM flug WHERE sta
+[136/192] H04-VAG 8.63s  SELECT SUBSTRING(flug.abfl_plan, 1, 7) AS month, COUNT(*) AS completed_flights, ROUND(AVG(
+[137/192] H07-CAS 7.54s  SELECT ap.iata_cd AS iata_cd, ROUND(AVG(sndg.ges_gew_kg), 1) AS avg_shipment_kg FROM sndg 
+[138/192] H07-SCH 7.97s  SELECT ap.iata_cd AS iata_cd, ROUND(AVG(sndg.ges_gew_kg * f.entf_km / 1000), 1) AS avg_shi
+[139/192] H07-BIZ 7.64s  SELECT ap.iata_cd AS iata_cd, ROUND(AVG(sndg.ges_gew_kg), 1) AS avg_shipment_kg FROM sndg 
+[140/192] H07-VAG 6.70s  SELECT zoll_anm.zoll_land AS zoll_land, COUNT(*) AS export_declarations FROM zoll_anm AS z
+[141/192] H09-CAS 15.34s  SELECT a.kennz AS kennz, ap.hub_kz AS hub_kz, ROUND(SUM(at.max_nutzl_kg), 1) AS max_payloa
+[142/192] H09-SCH 11.10s  SELECT ap.iata_cd AS iata_cd FROM flghf AS ap JOIN flug AS f ON f.ziel_fh = ap.fh_nr WHERE
+[143/192] H09-BIZ 8.95s  SELECT a.kennz AS kennz, t.max_nutzl_kg AS max_nutzl_kg FROM lfz AS a JOIN lfz_typ AS t ON
+[144/192] H09-VAG 11.14s  SELECT t.mdl AS mdl, ROUND(100.0 * SUM(CASE WHEN JULIANDAY(f.abfl_ist) - JULIANDAY(f.abfl_
+[145/192] H15-CAS 10.17s  SELECT c.treue_stufe AS treue_stufe, ROUND(AVG(100.0 * i.rabatt_usd / i.brutto_usd), 2) AS
+[146/192] H15-SCH 9.58s  SELECT c.treue_stufe AS treue_stufe, ROUND(100.0 * SUM(i.rabatt_usd / (i.brutto_usd + i.ra
+[147/192] H15-BIZ 6.91s  SELECT knd_stamm.treue_stufe AS treue_stufe, ROUND(AVG(knd_stamm.rabatt_usd), 2) AS avg_di
+[148/192] H15-VAG 6.61s  SELECT knd_stamm.treue_stufe AS treue_stufe, ROUND(AVG(knd_stamm.rabatt_usd), 2) AS avg_di
+[149/192] H21-CAS 11.48s  SELECT ap.iata_cd AS iata_cd, SUM(CASE WHEN f.abfl_ist >= '2025-10-01' AND f.abfl_ist < '2
+[150/192] H21-SCH 12.04s  SELECT ap.iata_cd AS iata_cd, COUNT(*) AS completed_flights, ROUND(AVG((JULIANDAY(f.abfl_i
+[151/192] H21-BIZ 14.42s  SELECT ap.iata_cd AS iata_cd, ROUND(AVG(CASE WHEN q = 'Q3' THEN 1.0 ELSE NULL END * 100.0 
+[152/192] H21-VAG 8.92s  SELECT ap.iata_cd AS iata_cd, ROUND(AVG(JULIANDAY(sndg.buch_dat) - JULIANDAY(LAG(sndg.buch
+[153/192] H26-CAS 9.57s  SELECT m.ma_nr AS ma_nr, COUNT(*) AS pilot_duties, ROUND(SUM(ca.block_min / 60.0), 1) AS b
+[154/192] H26-SCH 11.72s  SELECT m.ma_nr AS ma_nr, COUNT(*) AS pilot_duties, ROUND(AVG((JULIANDAY(b.meld_zeit) - JUL
+[155/192] H26-BIZ 8.78s  SELECT m.ma_nr AS ma_nr, ROUND(SUM(ca.block_min) / 60.0, 1) AS pilot_flying_block_hours FR
+[156/192] H26-VAG 10.55s  SELECT t.mdl AS mdl, ROUND(AVG(ca.block_min * 60), 1) AS avg_pf_hours FROM bes_eins AS ca 
+[157/192] H38-CAS 8.24s  SELECT sndg.waren_kat AS waren_kat, ROUND(SUM(sndg.dekl_wert_usd), 2) AS declared_value_us
+[158/192] H38-SCH 7.98s  SELECT sndg.waren_kat AS waren_kat, ROUND(AVG(sndg.dekl_wert_usd), 2) AS avg_dekl_wert_usd
+[159/192] H38-BIZ 9.76s  SELECT sndg.waren_kat AS waren_kat, sndg.dekl_wert_usd AS dekl_wert_usd, ROUND(100.0 * SUM
+[160/192] H38-VAG 6.67s  SELECT sndg.waren_kat AS waren_kat, ROUND(AVG(sndg.dekl_wert_usd), 2) AS avg_declared_valu
+[161/192] H44-CAS 9.85s  SELECT m.bez AS airline_bezeichnung, m.ma_nr AS ma_nr, ROUND(MAX(CASE WHEN ca.funktion = '
+[162/192] H44-SCH 11.54s  SELECT al.bez AS airline_name, mc.ma_nr AS captain_number, ROUND(SUM(ca.block_min) / 60.0,
+[163/192] H44-BIZ 12.20s  SELECT al.bez AS airline_name, p.vorname AS pilot_first_name, p.nachname AS pilot_last_nam
+[164/192] H44-VAG 12.82s  SELECT al.bez AS airline_name, p.vorname AS pilot_first_name, p.nachname AS pilot_last_nam
+[165/192] H56-CAS 14.25s  WITH t AS (SELECT f.flug_id AS flug_id, o.iata_cd AS origin, d.iata_cd AS dest, SUM(a.entf
+[166/192] H56-SCH 10.77s  SELECT ap.iata_cd AS origin, (SELECT GROUP_CONCAT(DISTINCT dest.iata_cd ORDER BY dest.iata
+[167/192] H56-BIZ 37.89s  WITH c AS (SELECT fc.flug_id AS flug_id, p.kunnr AS kunnr FROM flug_ladg AS fc JOIN sndg A
+[168/192] H56-VAG 11.38s  WITH c AS (SELECT f.abfl_fh AS apid, a.flges_nr AS flges_nr, COUNT(*) AS flights FROM flug
+[169/192] H63-CAS 8.22s  SELECT m.ma_nr AS ma_nr, COUNT(DISTINCT ca.pers_nr) AS pilot_duties, ca.funktion AS fo_rol
+[170/192] H63-SCH 13.86s  SELECT ca.pers_nr AS ca_ma_nr, ca.vorname AS ca_vorname, ca.nachname AS ca_nachname, SUM(C
+[171/192] H63-BIZ 9.06s  SELECT m.funktion AS funktion, COUNT(*) AS employees, ROUND(AVG(CASE WHEN ca.funktion = 'f
+[172/192] H63-VAG 8.09s  SELECT m.funktion AS funktion, COUNT(*) AS captains FROM bes_eins AS ca JOIN bes_mitgl AS 
+[173/192] H65-CAS 10.60s  SELECT t.mdl AS mdl, ROUND(SUM(ca.block_min), 1) AS pilot_flying_hours FROM bes_eins AS ca
+[174/192] H65-SCH 13.29s  SELECT a.kennz AS kennz, ROUND(SUM((JULIANDAY(b.ende) - JULIANDAY(b.abfl_ist)) * 24) / COU
+[175/192] H65-BIZ 11.58s  SELECT a.lfz_nr AS lfz_nr, ROUND(AVG((ca.passengers * 200) / t.max_nutzl_kg), 1) AS avg_lo
+[176/192] H65-VAG 5.17s  SELECT lfz.kennz AS kennz, lfz.ges_flugstd AS ges_flugstd FROM lfz AS lfz ORDER BY ges_flu
+[177/192] H66-CAS 10.79s  SELECT d.zoll_land AS zoll_land, COUNT(*) AS import_declarations, ROUND(AVG((JULIANDAY(d.f
+[178/192] H66-SCH 11.33s  SELECT c.zoll_land AS zoll_land, ROUND(AVG(CASE WHEN t IS NOT NULL THEN JULIANDAY(t) - JUL
+[179/192] H66-BIZ 8.29s  SELECT zoll_anm.zoll_land AS zoll_land, ROUND(AVG((JULIANDAY(zoll_anm.freigabe) - JULIANDA
+[180/192] H66-VAG 11.77s  SELECT zoll_anm.zoll_land AS zoll_land, SUM(CASE WHEN zoll_anm.anm_art = 'export' AND zoll
+[181/192] H68-CAS 8.12s  SELECT vers_schad.versicherer AS versicherer, COUNT(*) AS paid_claims, ROUND(AVG(JULIANDAY
+[182/192] H68-SCH 10.86s  SELECT ic.versicherer AS versicherer, COUNT(*) AS paid_claims, ROUND(AVG((JULIANDAY(claime
+[183/192] H68-BIZ 9.79s  SELECT vers_schad.versicherer AS versicherer, ROUND(AVG(JULIANDAY(vers_schad.meld_dat) - J
+[184/192] H68-VAG 7.27s  SELECT vers_schad.versicherer AS versicherer, COUNT(*) AS approved_claims, ROUND(SUM(vers_
+[185/192] H69-CAS 7.52s  SELECT c.vertr_reg AS vertr_reg, c.name1 AS name1, COUNT(*) AS shipments FROM knd_stamm AS
+[186/192] H69-SCH 8.46s  SELECT c.vertr_reg AS vertr_reg, c.name1 AS name1, COUNT(*) AS shipments, CASE WHEN d.rnk 
+[187/192] H69-BIZ 7.37s  SELECT knd_stamm.vertr_reg AS vertr_reg, COUNT(*) AS customers, MAX(sndg.anz_stk) AS top_c
+[188/192] H69-VAG 6.80s  WITH c AS (SELECT vertr_reg AS vertr_reg, name1 AS name1, COUNT(*) AS n FROM knd_stamm GRO
+[189/192] H75-CAS 13.46s  SELECT a.kennz AS kennz, COUNT(*) AS pilot_flying_duties, ROUND(MAX((JULIANDAY(bes_eins.en
+[190/192] H75-SCH 10.37s  WITH r AS (SELECT flug.lfz_nr AS lfz_nr, COUNT(*) AS gaps FROM flug AS flug WHERE flug.sta
+[191/192] H75-BIZ 10.16s  SELECT t.mdl AS mdl, ROUND(SUM(a.entf_km) / COUNT(*), 1) AS avg_miles_per_flight FROM bes_
+[192/192] H75-VAG 7.70s  SELECT bes_eins.funktion AS funktion, ROUND(SUM((JULIANDAY(bes_eins.ende) - JULIANDAY(bes_
+
+Predictions -> /cta/users/text2sql_ENS_G3/text2sql/cargo_benchmark/evaluation/predictions/pred_mixed_B-1.5b_hf_hint_test.json
+Score with: python evaluation/evaluate.py evaluation/predictions/pred_mixed_B-1.5b_hf_hint_test.json --variant mixed --split test
+Variant: mixed   database: databases/cargo_mixed.db   questions: 192   model stats: pred_mixed_B-1.5b_hf_hint_test_raw.json
+Run: variant=mixed, model=Qwen/Qwen2.5-Coder-1.5B-Instruct, adapter=finetune/runs/B-1.5b/adapter, schema=compact, evidence=False, with_spec=False, dictionary=True, reasoning=hint, split=test, backend=transformers, max_new_tokens=1536, batch_size=1, greedy=True
+
+Overall
+                          n    EX%  strict%   VER%   lat s   p95 s    tok   tok/s
+  all                   192   25.5     25.5   71.4   7.637  12.198  302.6   39.62
+
+By difficulty
+                          n    EX%  strict%   VER%   lat s   p95 s    tok   tok/s
+  easy                   64   51.6     51.6   90.6   5.884  10.297  227.3   38.64
+  moderate               64   25.0     25.0   82.8   7.311  10.121  291.2   39.84
+  hard                   64    0.0      0.0   40.6   9.749  13.857  390.5   40.06
+
+By style
+                          n    EX%  strict%   VER%   lat s   p95 s    tok   tok/s
+  casual                 48   29.2     29.2   75.0   8.007  14.247  312.0   38.96
+  schema_aware           48   43.8     43.8   68.8   7.561  12.045  301.3   39.85
+  business_executive     48   20.8     20.8   58.3   7.699  12.198  307.1   39.89
+  vague                  48    8.3      8.3   83.3   7.283  11.384  290.0   39.82
+
+EX % by difficulty x style
+                          casual        schema_aware  business_executive               vague
+  easy                      62.5                87.5                43.8                12.5
+  moderate                  25.0                43.8                18.8                12.5
+  hard                       0.0                 0.0                 0.0                 0.0
+
+Outcomes: {'correct': 49, 'wrong_result': 88, 'execution_error': 55}
+Model calls that failed or timed out (1, scored as missing, left out of latency/token metrics): H56-BIZ
+Prompt tokens per question (mean): 6055.9
+
+Results -> evaluation/predictions/pred_mixed_B-1.5b_hf_hint_test_results.json
+`torch_dtype` is deprecated! Use `dtype` instead!
+/cta/users/text2sql_ENS_G3/text2sql/cargo_benchmark/finetune/.venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+[1/192] E11-CAS 22.90s  SELECT COUNT(*) AS active_captains FROM t6sc AS t6sc WHERE t6sc.c08 = 'captain' AND t6sc.c
+[2/192] E11-SCH 5.11s  SELECT COUNT(*) AS captain_active FROM t6sc AS t6sc WHERE t6sc.c08 = 'captain' AND t6sc.c1
+[3/192] E11-BIZ 5.29s  SELECT COUNT(*) AS active_captains FROM t6sc AS t6sc WHERE t6sc.c08 = 'captain' AND t6sc.c
+[4/192] E11-VAG 5.38s  SELECT COUNT(*) AS pilot_flying FROM tpsn AS tpsn WHERE tpsn.c04 IN ('first_officer', 'cap
+[5/192] E22-CAS 5.45s  SELECT SUM(t875.c10) AS jet_a_total_litres FROM t875 AS t875 WHERE t875.c06 = 'Jet A'
+[6/192] E22-SCH 4.96s  SELECT SUM(t875.c10) AS jet_a_total_litres FROM t875 AS t875 WHERE t875.c06 = 'Jet A'
+[7/192] E22-BIZ 5.53s  SELECT ROUND(SUM(t875.c10), 1) AS jet_a_total_litres FROM t875 AS t875 WHERE t875.c06 = 'J
+[8/192] E22-VAG 5.06s  SELECT SUM(t875.c09) AS jet_a_quantity FROM t875 AS t875 WHERE t875.c06 = 'Jet A'
+[9/192] E26-CAS 5.98s  SELECT ROUND(AVG(t89v.c16), 2) AS avg_declared_electronics_usd FROM t89v AS t89v WHERE t89
+[10/192] E26-SCH 5.38s  SELECT ROUND(AVG(t89v.c16), 2) AS avg_declared_electronics_usd FROM t89v AS t89v WHERE t89
+[11/192] E26-BIZ 6.91s  SELECT t89v.c11 AS c11, ROUND(AVG(t89v.c16), 2) AS avg_declared_value_usd FROM t89v AS t89
+[12/192] E26-VAG 6.47s  SELECT t89v.c11 AS c11, ROUND(AVG(t89v.c16), 2) AS avg_declared_value_usd FROM t89v AS t89
+[13/192] E28-CAS 5.67s  SELECT COUNT(*) AS loose_cargo FROM t89v AS t89v WHERE t89v.c06 IS NOT NULL AND t89v.c15 I
+[14/192] E28-SCH 4.58s  SELECT COUNT(*) AS bulk_legs FROM tg6t AS tg6t WHERE tg6t.c05 = 'BULK'
+[15/192] E28-BIZ 7.26s  SELECT t89v.c05 AS c05, SUM(CASE WHEN t89v.c07 IS NULL THEN 1 ELSE 0 END) AS bulk, SUM(CAS
+[16/192] E28-VAG 4.37s  SELECT SUM(t89v.c14) AS total_bulk_volume_m3 FROM t89v AS t89v
+[17/192] E31-CAS 5.19s  SELECT COUNT(*) AS credit_card_payments FROM t8tg AS t8tg WHERE t8tg.c10 = 'credit_card' O
+[18/192] E31-SCH 4.40s  SELECT COUNT(*) AS credit_card_payments FROM t8tg AS t8tg WHERE t8tg.c10 = 'credit_card'
+[19/192] E31-BIZ 4.45s  SELECT COUNT(*) AS credit_card_payments FROM t8tg AS t8tg WHERE t8tg.c10 = 'credit_card'
+[20/192] E31-VAG 5.69s  SELECT t8tg.c10 AS c10, COUNT(*) AS payments FROM t8tg AS t8tg WHERE t8tg.c10 = 'credit_ca
+[21/192] E32-CAS 6.65s  SELECT t8tg.c07 AS c07, COUNT(*) AS payments, ROUND(SUM(t8tg.c06), 2) AS total_usd FROM t8
+[22/192] E32-SCH 5.01s  SELECT ROUND(SUM(t8tg.c08), 2) AS euros_received FROM t8tg AS t8tg WHERE t8tg.c07 = 'EUR'
+[23/192] E32-BIZ 8.05s  SELECT t8tg.c07 AS c07, ROUND(AVG(CASE WHEN t8tg.c01 = 'EUR' THEN t8tg.c06 ELSE t8tg.c06 *
+[24/192] E32-VAG 5.59s  SELECT COUNT(*) AS euro_payments FROM t8tg AS t8tg WHERE t8tg.c07 = 'EUR' OR t8tg.c07 IS N
+[25/192] E35-CAS 4.76s  SELECT tm8a.c02 AS c02 FROM tm8a AS tm8a WHERE tm8a.c12 = 'rejected' ORDER BY c02
+[26/192] E35-SCH 4.86s  SELECT tm8a.c02 AS c02 FROM tm8a AS tm8a WHERE tm8a.c12 = 'rejected' ORDER BY c02
+[27/192] E35-BIZ 5.27s  SELECT tm8a.c05 AS c05, tm8a.c12 AS c12 FROM tm8a AS tm8a WHERE tm8a.c12 = 'rejected' ORDE
+[28/192] E35-VAG 4.85s  SELECT COUNT(*) AS rejected_claims FROM tm8a AS tm8a WHERE tm8a.c12 IN ('rejected', 'under
+[29/192] E37-CAS 5.26s  SELECT COUNT(*) AS held_imports FROM t3v5 AS t3v5 WHERE t3v5.c05 = 'import' AND t3v5.c18 =
+[30/192] E37-SCH 5.01s  SELECT COUNT(*) AS held_imports FROM t3v5 AS t3v5 WHERE t3v5.c05 = 'import' AND t3v5.c18 =
+[31/192] E37-BIZ 4.74s  SELECT COUNT(*) AS held_customs_declarations FROM t3v5 AS t3v5 WHERE t3v5.c18 = 'held'
+[32/192] E37-VAG 5.41s  SELECT COUNT(*) AS held_imports FROM t3v5 AS t3v5 WHERE t3v5.c05 = 'import' AND t3v5.c18 =
+[33/192] E45-CAS 5.03s  SELECT tuxv.c04 AS c04 FROM tuxv AS tuxv WHERE tuxv.c11 = 0 ORDER BY c04
+[34/192] E45-SCH 4.91s  SELECT twxv.c04 AS c04 FROM twxv AS twxv WHERE twxv.c11 = 0 ORDER BY c04
+[35/192] E45-BIZ 6.73s  SELECT tuxv.c04 AS c04, ROUND(SUM(tuxv.c15), 0) AS annual_cargo_kg FROM twxv AS tuxv WHERE
+[36/192] E45-VAG 5.51s  SELECT tuxv.c04 AS c04, tuxv.c11 AS c11 FROM tuxv AS tuxv WHERE tuxv.c11 = 1 ORDER BY c04
+[37/192] E55-CAS 4.90s  SELECT trhn.c02 AS c02 FROM trhn AS trhn WHERE trhn.c14 = 0 ORDER BY c02
+[38/192] E55-SCH 4.58s  SELECT trhn.c02 AS c02 FROM trhn AS trhn WHERE trhn.c14 = 0 ORDER BY c02
+[39/192] E55-BIZ 4.86s  SELECT trhn.c02 AS c02 FROM trhn AS trhn WHERE trhn.c14 = 0 ORDER BY c02
+[40/192] E55-VAG 5.02s  SELECT trhn.c02 AS c02, trhn.c14 AS c14 FROM trhn AS trhn WHERE trhn.c14 = 0 ORDER BY c02
+[41/192] E56-CAS 7.07s  SELECT trhn.c02 AS c02, SUM(trhn.c16) AS rent_usd FROM trhn AS trhn WHERE SUBSTRING(trhn.c
+[42/192] E56-SCH 5.06s  SELECT trhn.c02 AS c02, trhn.c16 AS c16 FROM trhn AS trhn ORDER BY c16 DESC LIMIT 3
+[43/192] E56-BIZ 20.25s  WITH paid AS ( SELECT t8tg.c03 AS c03, MIN(t8tg.c05) AS min_date, MAX(t8tg.c05) AS max_dat
+[44/192] E56-VAG 7.68s  SELECT ap.c02 AS c02, ROUND(AVG(fu.c13 / ap.c01), 4) AS avg_fuel_cost_usd FROM t875 AS fu 
+[45/192] E63-CAS 5.02s  SELECT ROUND(AVG(tx7n.c13), 1) AS avg_completed_distance_km FROM tx7n AS tx7n WHERE tx7n.c
+[46/192] E63-SCH 5.08s  SELECT ROUND(AVG(tx7n.c13), 1) AS avg_distance_km FROM tx7n AS tx7n WHERE tx7n.c19 = 'comp
+[47/192] E63-BIZ 5.17s  SELECT ROUND(AVG(tx7n.c13), 1) AS avg_distance_km FROM tx7n AS tx7n WHERE tx7n.c19 = 'comp
+[48/192] E63-VAG 5.07s  SELECT ROUND(AVG(tx7n.c13), 1) AS avg_distance_km FROM tx7n AS tx7n
+[49/192] E64-CAS 5.09s  SELECT COUNT(*) AS flights_delayed_93_plus FROM tx7n AS tx7n WHERE tx7n.c17 >= '93'
+[50/192] E64-SCH 4.45s  SELECT COUNT(*) AS late_93 FROM tx7n AS tx7n WHERE tx7n.c17 = '93'
+[51/192] E64-BIZ 4.50s  SELECT COUNT(*) AS slow_connections FROM tx7n AS tx7n WHERE tx7n.c17 = '93'
+[52/192] E64-VAG 10.55s  SELECT al.c04 AS airline_name, ROUND(AVG((JULIANDAY(f.c09) - JULIANDAY(f.c07)) * 1440), 1)
+[53/192] E66-CAS 5.86s  SELECT SUM(tpsn.c10) AS loadmaster_per_diems FROM tpsn AS tpsn WHERE tpsn.c04 = 'loadmaste
+[54/192] E66-SCH 4.94s  SELECT SUM(tpsn.c09) AS loadmaster_block_minutes FROM tpsn AS tpsn WHERE tpsn.c08 = 'loadm
+[55/192] E66-BIZ 5.92s  SELECT SUM(tpsn.c10) AS loadmaster_per_diem_usd FROM tpsn AS tpsn WHERE tpsn.c04 = 'loadma
+[56/192] E66-VAG 7.39s  SELECT tpsn.c04 AS c04, ROUND(AVG(tpsn.c08), 1) AS avg_block_minutes FROM tpsn AS tpsn WHE
+[57/192] E69-CAS 8.40s  SELECT ar.c07 AS c07, ROUND(AVG((JULIANDAY(m.c08) - JULIANDAY(m.c07)) * 24), 1) AS avg_hou
+[58/192] E69-SCH 4.47s  SELECT tcse.c07 AS c07 FROM tcse AS tcse GROUP BY tcse.c07 ORDER BY c07
+[59/192] E69-BIZ 4.44s  SELECT tcse.c07 AS c07 FROM tcse AS tcse GROUP BY tcse.c07 ORDER BY c07
+[60/192] E69-VAG 6.46s  SELECT tcse.c07 AS c07, ROUND(AVG(tcse.c10), 1) AS avg_hours_worked FROM tcse AS tcse GROU
+[61/192] E71-CAS 5.77s  SELECT tcse.c05 AS c05, tcse.c16 AS c16 FROM tcse AS tcse WHERE tcse.c16 IN ('planned', 'i
+[62/192] E71-SCH 4.76s  SELECT tcse.c02 AS c02 FROM tcse AS tcse WHERE tcse.c16 <> 'completed' ORDER BY c02
+[63/192] E71-BIZ 5.24s  SELECT tcse.c16 AS c16 FROM tcse AS tcse WHERE tcse.c16 IN ('planned', 'in_progress') ORDE
+[64/192] E71-VAG 4.43s  SELECT COUNT(*) AS planned_maintenance FROM tcse AS tcse WHERE tcse.c16 = 'planned'
+[65/192] M01-CAS 7.17s  SELECT al.c04 AS airline_name, COUNT(*) AS aircraft FROM tu5q AS a JOIN twxv AS al ON al.c
+[66/192] M01-SCH 6.90s  SELECT al.c04 AS c04, COUNT(*) AS aircraft FROM twxv AS al JOIN tu5q AS a ON a.c05 = al.c0
+[67/192] M01-BIZ 8.22s  SELECT al.c04 AS airline_name, COUNT(*) AS aircraft FROM tu5q AS a JOIN twxv AS al ON al.c
+[68/192] M01-VAG 6.76s  SELECT al.c04 AS airline_name, COUNT(*) AS aircraft FROM tu5q AS a JOIN twxv AS al ON al.c
+[69/192] M14-CAS 9.66s  SELECT t.c02 AS c02, ROUND(AVG(m.c11 + m.c12), 2) AS avg_parts_labor_cost_usd FROM tcse AS
+[70/192] M14-SCH 7.21s  SELECT tcse.c05 AS c05, ROUND(AVG(tcse.c11), 2) AS avg_parts_cost_usd, ROUND(AVG(tcse.c12)
+[71/192] M14-BIZ 11.07s  SELECT m.c05 AS c05, ROUND(AVG(m.c11), 2) AS avg_parts_cost_usd, ROUND(AVG(m.c12), 2) AS a
+[72/192] M14-VAG 6.74s  SELECT tcse.c05 AS c05, ROUND(AVG(tcse.c12), 2) AS avg_labor_cost_usd FROM tcse AS tcse WH
+[73/192] M17-CAS 6.93s  SELECT t89v.c11 AS c11, ROUND(AVG(t89v.c15), 1) AS avg_chargeable_weight_kg FROM t89v AS t
+[74/192] M17-SCH 7.70s  SELECT ROUND(AVG(t89v.c15), 1) AS avg_chargeable_kg, ROUND(STDDEV_SAMP(t89v.c15, 2), 1) AS
+[75/192] M17-BIZ 7.83s  SELECT s.c11 AS c11, ROUND(AVG(i.c07), 2) AS avg_freight_usd FROM t89v AS s JOIN tajj AS i
+[76/192] M17-VAG 6.32s  SELECT t89v.c11 AS c11, ROUND(AVG(t89v.c13), 2) AS avg_weight_kg FROM t89v AS t89v GROUP B
+[77/192] M18-CAS 12.52s  WITH paid_invoices AS ( SELECT tajj.c03 AS c03, JULIANDAY(CASE WHEN tajj.c15 = 'paid' THEN
+[78/192] M18-SCH 8.37s  SELECT c.c03 AS c03, ROUND(SUM(i.c13), 2) AS invoiced_usd FROM tajj AS i JOIN t89v AS s ON
+[79/192] M18-BIZ 9.32s  SELECT c.c13 AS c13, ROUND(SUM(i.c07), 2) AS invoiced_revenue_usd FROM tajj AS i JOIN t89v
+[80/192] M18-VAG 8.39s  SELECT c.c13 AS c13, ROUND(SUM(i.c13), 2) AS revenue_usd FROM tajj AS i JOIN t89v AS s ON 
+[81/192] M33-CAS 10.79s  SELECT t.c02 AS c02, ROUND(AVG((JULIANDAY(f.c09) - JULIANDAY(f.c07)) * 1440), 1) AS avg_de
+[82/192] M33-SCH 9.76s  SELECT al.c04 AS airline_name, COUNT(*) AS completed_departures FROM tx7n AS f JOIN tu5q A
+[83/192] M33-BIZ 7.80s  SELECT a.c02 AS c02, COUNT(*) AS total_flights, SUM(CASE WHEN f.c19 = 'completed' THEN 1 E
+[84/192] M33-VAG 7.16s  SELECT a.c02 AS c02, COUNT(*) AS completed_departures FROM tx7n AS f JOIN tu5q AS a ON a.c
+[85/192] M38-CAS 8.86s  SELECT t.c02 AS c02, COUNT(*) AS active_pilots FROM t6sc AS m JOIN tumf AS a ON a.c01 = m.
+[86/192] M38-SCH 7.36s  SELECT t.c02 AS c02, COUNT(*) AS active_pilots FROM t6sc AS m JOIN tumf AS a ON a.c01 = m.
+[87/192] M38-BIZ 8.76s  SELECT t.c02 AS c02, COUNT(*) AS active_pilots FROM t6sc AS m JOIN tumf AS a ON a.c01 = m.
+[88/192] M38-VAG 9.72s  SELECT al.c04 AS airline_name, COUNT(*) AS fuel_uplifts FROM t875 AS fu JOIN tx7n AS f ON 
+[89/192] M39-CAS 5.66s  SELECT a.c02 AS c02 FROM trhn AS w JOIN ts53 AS a ON a.c01 = w.c03 WHERE w.c05 = 'cold_cha
+[90/192] M39-SCH 5.88s  SELECT ap.c02 AS c02 FROM ts53 AS ap WHERE NOT EXISTS(SELECT 1 AS "1" FROM trhn AS w WHERE
+[91/192] M39-BIZ 7.05s  SELECT ap.c02 AS c02, COUNT(*) AS cold_chain_warehouses FROM trhn AS ap WHERE ap.c05 = 'co
+[92/192] M39-VAG 6.48s  SELECT ap.c02 AS c02 FROM trhn AS w JOIN ts53 AS ap ON ap.c01 = w.c03 WHERE NOT EXISTS(SEL
+[93/192] M40-CAS 6.01s  SELECT t875.c05 AS c05, SUM(t875.c10) AS litres FROM t875 AS t875 GROUP BY t875.c05 ORDER 
+[94/192] M40-SCH 7.25s  SELECT t3z7.c02 AS c02, ROUND(julianday(t3z7.c07) - julianday(t3z7.c02), 2) AS days_to_han
+[95/192] M40-BIZ 5.97s  SELECT t875.c05 AS c05, SUM(t875.c10) AS litres FROM t875 AS t875 GROUP BY t875.c05 ORDER 
+[96/192] M40-VAG 5.02s  SELECT DISTINCT t875.c05 AS c05 FROM t875 AS t875
+[97/192] M41-CAS 6.24s  SELECT al.c04 AS c04, ap.c02 AS c02 FROM twxv AS al JOIN ts53 AS ap ON ap.c01 = al.c09 GRO
+[98/192] M41-SCH 6.24s  SELECT twxv.c04 AS c04, ts53.c04 AS c04 FROM twxv AS twxv JOIN ts53 AS ts53 ON ts53.c01 = 
+[99/192] M41-BIZ 9.25s  SELECT al.c04 AS airline_name, ap.c02 AS iata_code FROM tu5q AS a JOIN ts53 AS ap ON ap.c0
+[100/192] M41-VAG 5.64s  SELECT ts53.c02 AS c02, ts53.c14 AS c14 FROM ts53 AS ts53 WHERE ts53.c14 = 1 ORDER BY c02
+[101/192] M54-CAS 8.44s  SELECT ap.c02 AS c02, COUNT(*) AS delivered FROM t3z7 AS te JOIN t89v AS s ON s.c01 = te.c
+[102/192] M54-SCH 6.89s  SELECT ap.c02 AS c02, COUNT(*) AS deliveries FROM t89v AS s JOIN ts53 AS ap ON ap.c01 = s.
+[103/192] M54-BIZ 6.82s  SELECT ap.c02 AS c02, COUNT(*) AS delivered FROM t89v AS s JOIN ts53 AS ap ON ap.c01 = s.c
+[104/192] M54-VAG 7.49s  SELECT t89v.c07 AS c07, COUNT(*) AS shipments FROM t89v AS t89v WHERE t89v.c22 <> 'cancell
+[105/192] M56-CAS 6.80s  SELECT SUBSTRING(t89v.c08, 1, 7) AS month, COUNT(*) AS temp_controlled_shipments FROM t89v
+[106/192] M56-SCH 6.27s  SELECT SUBSTRING(t89v.c08, 1, 7) AS month, COUNT(*) AS temp_controlled_shipments FROM t89v
+[107/192] M56-BIZ 13.06s  WITH m AS (SELECT SUBSTRING(t89v.c08, 1, 7) AS month, SUM(1) AS n, AVG(CASE WHEN SUBSTRING
+[108/192] M56-VAG 9.07s  SELECT SUBSTRING(t89v.c08, 1, 7) AS month, COUNT(*) AS temp_controlled_deliveries FROM t89
+[109/192] M59-CAS 6.08s  SELECT tajj.c10 AS c10, ROUND(AVG(tajj.c13), 2) AS avg_invoice_usd FROM tajj AS tajj GROUP
+[110/192] M59-SCH 7.93s  WITH s AS (SELECT t89v.c10 AS c10, AVG(tajj.c13) AS avg_invoice_usd FROM tajj AS tajj JOIN
+[111/192] M59-BIZ 7.05s  SELECT s.c11 AS c11, ROUND(AVG(i.c13), 2) AS avg_invoice_usd FROM tajj AS i JOIN t89v AS s
+[112/192] M59-VAG 8.68s  WITH m AS (SELECT SUBSTRING(c04, 1, 7) AS month, ROUND(AVG(c13), 2) AS ma FROM tajj GROUP 
+[113/192] M62-CAS 7.37s  SELECT t95g.c07 AS c07, SUM(CASE WHEN t95g.c14 THEN 1 ELSE 0 END) AS resolved_incidents, C
+[114/192] M62-SCH 6.05s  SELECT t95g.c07 AS c07, COUNT(*) AS incidents, SUM(CASE WHEN t95g.c14 THEN 1 ELSE 0 END) A
+[115/192] M62-BIZ 6.67s  SELECT t95g.c07 AS c07, COUNT(*) AS total_incidents, SUM(CASE WHEN t95g.c14 = 1 THEN 1 ELS
+[116/192] M62-VAG 5.14s  SELECT t95g.c07 AS c07, COUNT(*) AS incidents FROM t95g AS t95g GROUP BY t95g.c07 ORDER BY
+[117/192] M72-CAS 11.30s  SELECT m.c08 AS c08, ROUND(AVG(p.c06), 2) AS avg_per_diem_usd FROM t8tg AS p JOIN t6sc AS 
+[118/192] M72-SCH 11.20s  SELECT m.c08 AS c08, COUNT(*) AS completed_duties, ROUND(AVG(ca.c09), 2) AS avg_block_hour
+[119/192] M72-BIZ 11.37s  SELECT al.c04 AS airline_name, ROUND(AVG(ca.c09), 1) AS avg_block_hours FROM tpsn AS ca JO
+[120/192] M72-VAG 9.08s  SELECT c.c03 AS airline_name, ROUND(AVG(i.c10), 2) AS avg_handling_usd FROM tajj AS i JOIN
+[121/192] M74-CAS 6.19s  SELECT SUBSTRING(tx7n.c09, 1, 7) AS month, COUNT(*) AS cancellations FROM tx7n AS tx7n WHE
+[122/192] M74-SCH 6.40s  SELECT SUBSTRING(tx7n.c07, 1, 7) AS month, COUNT(*) AS cancelled_flights FROM tx7n AS tx7n
+[123/192] M74-BIZ 8.29s  SELECT SUBSTRING(tx7n.c09, 1, 7) AS month, COUNT(*) AS completed, SUM(CASE WHEN tx7n.c19 <
+[124/192] M74-VAG 6.41s  SELECT SUBSTRING(tx7n.c09, 1, 7) AS month, COUNT(*) AS cancellations FROM tx7n AS tx7n WHE
+[125/192] M77-CAS 10.34s  SELECT a.c02 AS c02, COUNT(*) AS express_shipments, ROUND(AVG(JULIANDAY(aud.c07) - s.c09),
+[126/192] M77-SCH 8.51s  SELECT ap.c02 AS c02, ROUND(AVG(JULIANDAY(s.c09) - JULIANDAY(s.c08)), 2) AS avg_days_to_or
+[127/192] M77-BIZ 12.78s  WITH s AS (SELECT t89v.c01 AS c01, MIN(t3z7.c07) AS first_dlv FROM t3z7 AS t3z7 JOIN t89v 
+[128/192] M77-VAG 9.10s  SELECT ap.c02 AS c02, ROUND(AVG((JULIANDAY(s.c08) - JULIANDAY(f.c09)) * 24), 2) AS avg_hou
+[129/192] H01-CAS 9.38s  SELECT al.c04 AS airline_name, p.c03 AS captain_name, COUNT(*) AS flights FROM tx7n AS f J
+[130/192] H01-SCH 7.94s  SELECT a.c02 AS c02, f.c04 AS c04, ROUND(SUM(f.c08), 1) AS block_hours FROM tx7n AS f JOIN
+[131/192] H01-BIZ 7.95s  SELECT a.c02 AS airline, MAX(m.c10) AS largest_maint_hours FROM tcse AS m JOIN tu5q AS a O
+[132/192] H01-VAG 8.83s  SELECT a.c02 AS airline, ROUND(AVG((CASE WHEN f.c19 = 'completed' THEN f.c10 ELSE 0 END) *
+[133/192] H04-CAS 10.24s  WITH m AS (SELECT SUBSTRING(f.c09, 1, 7) AS month, COUNT(*) AS flights FROM tx7n AS f WHER
+[134/192] H04-SCH 7.86s  WITH m AS (SELECT SUBSTRING(f.c09, 1, 7) AS month, COUNT(*) AS flights FROM tx7n AS f WHER
+[135/192] H04-BIZ 9.29s  WITH m AS (SELECT SUBSTRING(f.c09, 1, 7) AS month, COUNT(*) AS flights FROM tx7n AS f WHER
+[136/192] H04-VAG 14.97s  WITH c AS (SELECT f.c09 AS c09, f.c04 AS c04, CASE WHEN julianday(f.c09) - julianday((SELE
+[137/192] H07-CAS 7.39s  SELECT ap.c02 AS c02, ROUND(AVG(s.c15), 1) AS avg_charged_weight_kg FROM t89v AS s JOIN ts
+[138/192] H07-SCH 11.33s  WITH l AS (SELECT fc.c02 AS c02, SUM(s.c15) AS kg FROM tg6t AS fc JOIN t89v AS s ON s.c01 
+[139/192] H07-BIZ 8.90s  WITH l AS (SELECT t89v.c06 AS c06, SUM(t89v.c13) AS weight_kg FROM t89v AS t89v WHERE t89v
+[140/192] H07-VAG 7.09s  SELECT t3v5.c06 AS c06, COUNT(*) AS export_declarations FROM t3v5 AS t3v5 WHERE t3v5.c05 =
+[141/192] H09-CAS 9.46s  SELECT al.c04 AS airline_name, ROUND(MAX(f.c13), 0) AS farthest_distance_km FROM tx7n AS f
+[142/192] H09-SCH 8.60s  SELECT ap.c02 AS c02 FROM tx7n AS f JOIN ts53 AS ap ON ap.c01 = f.c06 WHERE f.c19 = 'compl
+[143/192] H09-BIZ 9.50s  SELECT al.c04 AS airline_name, COUNT(DISTINCT f.c06) AS completed_flights FROM tx7n AS f J
+[144/192] H09-VAG 14.37s  WITH upluff_per_flight AS ( SELECT f.c01 AS c01, MAX(u.c09) - MIN(u.c09) AS avg_uplift_kg 
+[145/192] H15-CAS 10.81s  SELECT c.c17 AS c17, ROUND(100.0 * SUM(CASE WHEN i.c12 IS NOT NULL THEN i.c12 END) / SUM(s
+[146/192] H15-SCH 12.18s  WITH t AS (SELECT i.c10 AS c10, i.c13 AS amount_usd FROM tajj AS i WHERE i.c15 <> 'paid' U
+[147/192] H15-BIZ 9.76s  SELECT c.c17 AS c17, ROUND(AVG((i.c12 / (1 + s.c09)) * 100), 1) AS avg_discount_pct FROM t
+[148/192] H15-VAG 8.10s  SELECT th77.c17 AS c17, ROUND(AVG(JULIANDAY('2025-12-20T00:00:00') - JULIANDAY(th77.c18)),
+[149/192] H21-CAS 11.21s  SELECT ap.c02 AS c02, SUM(CASE WHEN strftime('%Y-%m', f.c09) = '2025-10' THEN 1 ELSE 0 END
+[150/192] H21-SCH 13.24s  WITH q AS (SELECT SUBSTRING(f.c09, 1, 3) AS quarter, a.c05 AS c05 FROM tx7n AS f JOIN tu5q
+[151/192] H21-BIZ 10.89s  WITH q AS (SELECT t875.c04 AS c04, SUM(t875.c15) AS q4, ROW_NUMBER() OVER (PARTITION BY t8
+[152/192] H21-VAG 8.72s  SELECT ap.c02 AS c02, COUNT(*) AS temp_controlled_shipments FROM t89v AS s JOIN ts53 AS ap
+[153/192] H26-CAS 8.48s  SELECT m.c02 AS c02, ROUND(SUM(ca.c08), 1) AS block_hours FROM tpsn AS ca JOIN t6sc AS m O
+[154/192] H26-SCH 13.30s  WITH s AS (SELECT ca.c03 AS c03, SUM(ca.c08) AS block_minutes FROM tpsn AS ca JOIN tx7n AS
+[155/192] H26-BIZ 6.79s  SELECT tpsn.c03 AS c03, ROUND(SUM(tpsn.c08), 1) AS credited_block_hours FROM tpsn AS tpsn 
+[156/192] H26-VAG 11.15s  SELECT al.c04 AS airline_name, ROUND(AVG((JULIANDAY(f.c09) - JULIANDAY(ts4p)) * 1440), 1) 
+[157/192] H38-CAS 8.41s  SELECT t89v.c11 AS c11, SUM(t89v.c16) AS declared_value_usd, ROUND(100.0 * SUM(t89v.c16) /
+[158/192] H38-SCH 11.28s  WITH v AS ( SELECT t89v.c11 AS c11, ROUND(AVG(t89v.c16), 2) AS avg_declared, COUNT(*) AS n
+[159/192] H38-BIZ 10.32s  WITH r AS (SELECT t89v.c11 AS c11, t89v.c16 AS c16, SUM(t89v.c16) OVER (ORDER BY t89v.c16 
+[160/192] H38-VAG 6.23s  SELECT t89v.c11 AS c11, ROUND(AVG(t89v.c16), 2) AS avg_declared_value_usd FROM t89v AS t89
+[161/192] H44-CAS 8.56s  SELECT m.c02 AS c02, al.c04 AS airline_name, ROUND(SUM(ca.c08), 1) AS block_hours FROM tps
+[162/192] H44-SCH 8.55s  SELECT m.c02 AS c02, m.c02 AS c02_, SUM(ca.c08) AS block_hours FROM tpsn AS ca JOIN t6sc A
+[163/192] H44-BIZ 9.24s  SELECT m.c02 AS c02, r.c04 AS top_role, ROUND(MAX(CASE WHEN ca.c04 = r.c01 THEN ca.c08 END
+[164/192] H44-VAG 8.39s  SELECT m.c02 AS c02, a.c04 AS airline FROM tpsn AS ca JOIN t6sc AS m ON m.c01 = ca.c03 WHE
+[165/192] H56-CAS 11.38s  WITH r AS (SELECT a.c01 AS c01, ap.c02 AS c02 FROM tx7n AS f JOIN ts53 AS ap ON ap.c01 = f
+[166/192] H56-SCH 11.06s  WITH d AS (SELECT tx7n.c05 AS ap1, tx7n.c06 AS ap2, SUM((ST_Distance(ST_GeomFromText('POIN
+[167/192] H56-BIZ 17.73s  WITH c AS (SELECT f.c04 AS c04, a.c01 AS c01, ap.c02 AS c02 FROM tx7n AS f JOIN tu5q AS a 
+[168/192] H56-VAG 10.56s  SELECT al.c02 AS airline_name, ROUND(AVG((JULIANDAY(f.c09) - JULIANDAY(f.c07)) * 1440), 1)
+[169/192] H63-CAS 9.36s  SELECT m.c02 AS pilot_number FROM tpsn AS p JOIN tpsn AS fo ON fo.c03 = p.c03 AND fo.c04 =
+[170/192] H63-SCH 11.01s  SELECT m.c02 AS c02, COUNT(*) AS first_officers FROM tpsn AS c JOIN tpsn AS fo ON fo.c02 =
+[171/192] H63-BIZ 10.42s  SELECT m.c02 AS c02, r.c04 AS c04, COUNT(*) AS first_officers FROM tpsn AS ca JOIN t6sc AS
+[172/192] H63-VAG 12.94s  WITH c AS (SELECT f.c01 AS c01 FROM tx7n AS f WHERE f.c09 IS NOT NULL AND f.c05 = 'schedul
+[173/192] H65-CAS 8.93s  SELECT a.c02 AS c02, ROUND(AVG((JULIANDAY(f.c09) - JULIANDAY(f.c10)) * 24), 1) AS avg_hour
+[174/192] H65-SCH 10.05s  SELECT t.c02 AS c02, ROUND(AVG((JULIANDAY(f.c09) - JULIANDAY(f.c10)) * 24), 2) AS avg_bloc
+[175/192] H65-BIZ 9.51s  SELECT a.c02 AS c02, ROUND(AVG((JULIANDAY(f.c09) - JULIANDAY('2025-12-20')) * 1440), 1) AS
+[176/192] H65-VAG 8.83s  SELECT a.c02 AS c02, ROUND(AVG((JULIANDAY(f.c09) - JULIANDAY(f.c08)) * 24), 1) AS avg_bloc
+[177/192] H66-CAS 8.33s  SELECT t3v5.c06 AS c06, ROUND(AVG((JULIANDAY(t3v5.c17) - JULIANDAY(t3v5.c16)) * 24), 2) AS
+[178/192] H66-SCH 11.51s  SELECT d.c06 AS c06, COUNT(*) AS two_clearances, ROUND(AVG((JULIANDAY(e.c17) - JULIANDAY(d
+[179/192] H66-BIZ 8.38s  SELECT t3v5.c06 AS c06, ROUND(AVG((JULIANDAY(t3v5.c17) - JULIANDAY(t3v5.c16)) * 24), 2) AS
+[180/192] H66-VAG 6.68s  SELECT t3v5.c06 AS c06, COUNT(*) AS exports FROM t3v5 AS t3v5 WHERE t3v5.c05 = 'export' GR
+[181/192] H68-CAS 10.86s  SELECT ic.c06 AS c06, ROUND(AVG(JULIANDAY(ic.c15) - JULIANDAY(i.c09)), 1) AS avg_days_to_s
+[182/192] H68-SCH 11.75s  SELECT ic.c07 AS c07, COUNT(*) AS paid_claims, ROUND(AVG((JULIANDAY(i.c15) - JULIANDAY(ic.
+[183/192] H68-BIZ 11.47s  SELECT ic.c06 AS c06, ROUND(AVG(JULIANDAY(ac.c15) - JULIANDAY(g.c03)), 1) AS avg_days_to_a
+[184/192] H68-VAG 6.68s  SELECT tm8a.c06 AS c06, ROUND(AVG(tm8a.c09), 2) AS avg_claimed_usd FROM tm8a AS tm8a WHERE
+[185/192] H69-CAS 8.77s  SELECT c.c13 AS c13, u.c03 AS c03, COUNT(*) AS temp_controlled_shipments FROM t89v AS s JO
+[186/192] H69-SCH 10.54s  WITH r AS (SELECT t89v.c03 AS c03, t89v.c22 AS c22, ROW_NUMBER() OVER (PARTITION BY t89v.c
+[187/192] H69-BIZ 10.54s  WITH r AS (SELECT t89v.c03 AS c03, t89v.c13 AS c13 FROM t89v AS t89v JOIN th77 AS th77 ON 
+[188/192] H69-VAG 8.58s  WITH r AS (SELECT th77.c13 AS c13, th77.c03 AS c03, COUNT(*) AS n FROM th77 AS th77 GROUP 
+[189/192] H75-CAS 12.04s  WITH r AS (SELECT tx7n.c04 AS c04, tx7n.c09 AS c09, LAG(tx7n.c09) OVER (PARTITION BY tx7n.
+[190/192] H75-SCH 9.51s  SELECT a.c02 AS c02, ROUND((JULIANDAY(MAX(f.c09)) - JULIANDAY(MIN(f.c09))) * 24, 1) AS lon
+[191/192] H75-BIZ 10.14s  SELECT a.c02 AS c02, ROUND(MAX((JULIANDAY(m.c15) - JULIANDAY(ar.end)) * 24), 1) AS longest
+[192/192] H75-VAG 13.65s  WITH l AS (SELECT tx7n.c04 AS c04, tx7n.c09 AS dep, LAG(tx7n.c09) OVER (PARTITION BY tx7n.
+
+Predictions -> /cta/users/text2sql_ENS_G3/text2sql/cargo_benchmark/evaluation/predictions/pred_cryptic_B-1.5b_hf_hint_test.json
+Score with: python evaluation/evaluate.py evaluation/predictions/pred_cryptic_B-1.5b_hf_hint_test.json --variant cryptic --split test
+Variant: cryptic   database: databases/cargo_cryptic.db   questions: 192   model stats: pred_cryptic_B-1.5b_hf_hint_test_raw.json
+Run: variant=cryptic, model=Qwen/Qwen2.5-Coder-1.5B-Instruct, adapter=finetune/runs/B-1.5b/adapter, schema=compact, evidence=False, with_spec=False, dictionary=True, reasoning=hint, split=test, backend=transformers, max_new_tokens=1536, batch_size=1, greedy=True
+
+Overall
+                          n    EX%  strict%   VER%   lat s   p95 s    tok   tok/s
+  all                   192   24.5     24.0   77.1   7.994  12.944  316.7   39.62
+
+By difficulty
+                          n    EX%  strict%   VER%   lat s   p95 s    tok   tok/s
+  easy                   64   46.9     46.9   90.6   6.033   8.401  229.0   37.97
+  moderate               64   26.6     25.0   82.8    7.95   11.37  318.7   40.08
+  hard                   64    0.0      0.0   57.8   9.999  13.655  402.4   40.24
+
+By style
+                          n    EX%  strict%   VER%   lat s   p95 s    tok   tok/s
+  casual                 48   27.1     27.1   77.1   8.187   12.04  313.7   38.32
+  schema_aware           48   39.6     39.6   72.9    7.65  12.176  306.0   40.01
+  business_executive     48   25.0     25.0   72.9   8.474  13.064  340.1   40.13
+  vague                  48    6.2      4.2   85.4   7.664  13.655  306.9   40.05
+
+EX % by difficulty x style
+                          casual        schema_aware  business_executive               vague
+  easy                      50.0                81.2                50.0                 6.2
+  moderate                  31.2                37.5                25.0                12.5
+  hard                       0.0                 0.0                 0.0                 0.0
+
+Outcomes: {'correct': 47, 'wrong_result': 101, 'execution_error': 44}
+Prompt tokens per question (mean): 5978
+
+Results -> evaluation/predictions/pred_cryptic_B-1.5b_hf_hint_test_results.json

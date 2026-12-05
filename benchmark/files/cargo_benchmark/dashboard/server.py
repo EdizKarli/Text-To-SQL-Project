@@ -138,8 +138,9 @@ def describe(res, rid):
     linker = r.get("linker")
     if pipe == "two_pass":
         kind = "two-pass " + ("BM25" if (linker or "").startswith("bm25") else "LLM")
-    elif "hf" in rid.split("_"):
-        kind = "fine-tune / HF"
+    elif r.get("backend") == "transformers" or "hf" in rid.split("_"):
+        m = re.search(r"runs/([^/]+)/", r.get("adapter") or "")
+        kind = f"fine-tuned {m.group(1)}" if m else ("fine-tuned" if r.get("adapter") else "base, no training")
     else:
         kind = "one-pass"
     tags = []

@@ -6,8 +6,10 @@
 #   sbatch --export=ALL,COND=A finetune/slurm/predict.sbatch             # fine-tuned, condition A
 #   sbatch --export=ALL,COND=B finetune/slurm/predict.sbatch             # fine-tuned, condition B (hint mode)
 #SBATCH --job-name=cargo-predict
-#SBATCH --partition=gpu
-#SBATCH --gres=gpu:1
+#SBATCH --account=cuda
+#SBATCH --partition=cuda
+#SBATCH --qos=cuda
+#SBATCH --gres=gpu:rtx_pro_6000:1
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=32G
 #SBATCH --time=04:00:00
