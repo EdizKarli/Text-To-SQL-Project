@@ -1,0 +1,70 @@
+# Two-pass fine-tuning
+
+Pass 1 finds the tables and columns a question needs. Pass 2 writes the SQL from the question and only those tables.
+
+| | Pass 1 (find the tables) | Pass 2 (write the SQL) | Adapters trained |
+|---|---|---|---|
+| **Plan 1** | BM25 (no model, no training) | trained model `P2` | 1 |
+| **Plan 2** | trained model `P1` | trained model `P2` | 2 |
+
+Both use Qwen2.5-Coder-1.5B-Instruct with LoRA, 1 epoch (the first fine-tuning run showed that epoch 1 was best),
+the data dictionary in every prompt, and SQL-only answers in pass 2 (SQL only beat reasoning by about 10 points).
+
+## How the training data is made
+
+* **Plan 1, P2:** the BM25 linker runs on every train and dev question, exactly as at test time. If it missed a
+  table the correct query needs, that table is added, so every example can be answered (BM25 missed one in 20%
+  of the questions). Answer: the correct SQL.
+* **Plan 2, P1:** full schema + question. Answer: `#tables ...` and `#columns ...` from `questions/gold_links.json`.
+* **Plan 2, P2:** the correct tables plus 0 to 2 extra tables (mostly tables linked by a foreign key), because the
+  real P1 keeps a few tables too many on new questions. Answer: the correct SQL. P1's own output is not used here:
+  P1 is trained on these same questions and would be almost always right on them.
+
+Every set has 2,052 training rows (684 questions × 3 schemas) and 252 dev rows. Test questions are never used.
+
+## Files
+
+| File | What it does |
+|---|---|
+| `common.py` | prompts, gold tables, BM25, model loading (shared by everything below) |
+| `plan1/build_data.py`, `plan2/build_data.py` | build the training data into `data/plan1/`, `data/plan2/` |
+| `predict.py` | runs both passes on the test questions and scores them (`--plan plan1` or `plan2`) |
+| `slurm/train.sbatch`, `slurm/predict.sbatch` | cluster jobs (account, partition and qos `cuda`, one RTX PRO 6000) |
+| `slurm/smoke.sbatch` | a 15 to 20 minute test of everything before the real jobs |
+| `plan1/submit.sh`, `plan2/submit.sh` | send all jobs of one plan |
+| `pack.py` | builds the data and packs `two_pass_bundle.tar.gz` for the cluster |
+
+`finetune/train_lora.py` is used for training; it now also accepts `--condition P1` / `P2` with `--data`.
+
+## On the cluster
+
+The Python environment and the model are already there from the first run. From your laptop (PowerShell, in the
+`cargo_benchmark` folder), build the bundle and upload it:
+
+```bash
+python finetune/two_pass/pack.py
+scp finetune/two_pass/two_pass_bundle.tar.gz text2sql_ENS_G3@tosun.sabanciuniv.edu:~/
+```
+
+On the cluster (login node):
+
+```bash
+tar xzf ~/two_pass_bundle.tar.gz -C ~/text2sql
+cd ~/text2sql/cargo_benchmark
+sbatch finetune/two_pass/slurm/smoke.sbatch          # 1. smoke test; its log ends with "DONE" if all is well
+bash finetune/two_pass/plan1/submit.sh               # 2. plan 1: 3 jobs
+bash finetune/two_pass/plan2/submit.sh               # 3. later, plan 2: 4 jobs
+```
+
+Logs are in `finetune/logs/` (`tp-train-<job>.out`, `tp-predict-<job>.out`, `tp-smoke-<job>.out`).
+
+## Results
+
+`evaluation/predictions/pred_<schema>_2pass-<plan>-<base|trained>_hf_test*.json`. Bring them to your laptop with
+
+```bash
+scp "text2sql_ENS_G3@tosun.sabanciuniv.edu:~/text2sql/cargo_benchmark/evaluation/predictions/*_2pass-plan*" evaluation/predictions/
+```
+
+and compare them with one-pass A (39.6 / 34.9 / 34.9) in `compare_runs.py` or the dashboard. The `_pass1.json`
+files show how often pass 1 found all needed tables.
