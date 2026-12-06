@@ -4,6 +4,7 @@
     python finetune/train_lora.py --condition A --out finetune/runs/A-1.5b
     python finetune/train_lora.py --condition B --out finetune/runs/B-1.5b
     python finetune/train_lora.py --condition B --out finetune/runs/smoke --max-steps 5      # quick smoke test
+    python finetune/train_lora.py --data finetune/two_pass/data/plan1 --condition P2 --epochs 1 --out finetune/runs/plan1-P2-1.5b
 
 The model is Qwen2.5-Coder-1.5B-Instruct (--model to change it). The prompts contain the data dictionary when the
 data was built that way (finetune/data/settings.json); the setting is copied into run_config.json.
@@ -75,7 +76,8 @@ class Collator:
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--condition", choices=["A", "B"], required=True)
+    ap.add_argument("--condition", required=True,
+                    help="data subfolder of --data: A or B (finetune/data), P1 or P2 (finetune/two_pass/data/<plan>)")
     ap.add_argument("--model", default="Qwen/Qwen2.5-Coder-1.5B-Instruct", help="HF hub id or local path")
     ap.add_argument("--data", default=os.path.join(HERE, "data"))
     ap.add_argument("--out", required=True)
@@ -106,6 +108,8 @@ def main():
     set_seed(a.seed)
     random.seed(a.seed)
     variants = [v for v in a.variants.split(",") if v]
+    if not os.path.isfile(os.path.join(a.data, a.condition, "train.jsonl")):
+        sys.exit(f"no training data: {os.path.join(a.data, a.condition, 'train.jsonl')} (build it first)")
     tok = AutoTokenizer.from_pretrained(a.model)
     if tok.pad_token_id is None:
         tok.pad_token = tok.eos_token
