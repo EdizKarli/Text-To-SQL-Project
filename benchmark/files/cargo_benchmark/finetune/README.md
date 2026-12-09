@@ -11,10 +11,12 @@ cluster, and to test the result on the same questions as the base model.
 | **A: SQL only** | the Gold SQL | the normal benchmark prompt |
 | **B: hint + SQL** | the hint (`<schema>`, `<think>`, `<trace>`), then `<sql>Gold SQL</sql>` | the benchmark prompt, asking for the hint format first |
 
-* Data: 960 questions × 3 schema variants. The split is in `splits/split_80_20.json` and is made by **base
+* Data: 1920 questions × 3 schema variants. The split is in `splits/split_80_20.json` and is made by **base
   question**: the 4 phrasings and 3 variants of one base question are always on the same side.
   * test: 48 base questions (20%) = 192 questions per variant
   * train: 171 base questions, dev: 21 base questions (dev is used to pick the best epoch)
+  * holdout: 240 base questions (81-160 of each level) = 960 questions per variant, a separate test set that is
+    never in a training file; use it only to test models that are already trained (`--split holdout`)
 * One model per condition is trained on all three variants together (2052 training rows). Use `--variants normal`
   to train on one variant only.
 * **Data dictionary:** the schema in every prompt includes the plain-English meaning of each table and column
@@ -95,6 +97,9 @@ python evaluation/compare_runs.py "evaluation/predictions/*_test_results.json" -
 ```
 
 All runs are scored on the same 192 test questions per variant, so base, A and B can be compared directly.
+For the separate holdout set (960 questions per variant, 5 times as many), add `SPLIT=holdout` and a longer time
+limit, e.g. `sbatch --time=12:00:00 --export=ALL,COND=B,SPLIT=holdout finetune/slurm/predict.sbatch` (hint mode
+takes about 8 s per question on the RTX PRO 6000, SQL only about 1 to 4 s).
 
 **6. (Optional) Test with Ollama on your computer**
 

@@ -35,7 +35,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--plan", choices=["plan1", "plan2"], required=True)
     ap.add_argument("--variant", choices=["normal", "mixed", "cryptic"], required=True)
-    ap.add_argument("--split", choices=["train", "dev", "test"], default="test")
+    ap.add_argument("--split", choices=["train", "dev", "test", "holdout"], default="test",
+                    help="test = 192 questions per schema; holdout = the separate 960-question test set")
     ap.add_argument("--model", default=DEFAULT_MODEL)
     ap.add_argument("--link-adapter", help="plan 2: trained pass-1 adapter (omit = untrained base model)")
     ap.add_argument("--sql-adapter", help="trained pass-2 adapter (omit = untrained base model)")

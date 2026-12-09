@@ -64,14 +64,16 @@ def load_hints(variant):
 
 def build(conditions, variants, split_path, dictionary=True):
     split = json.load(open(split_path, encoding="utf-8"))
-    part_of = {qid: p for p in PARTS for qid in split["questions"][p]}
+    part_of = {qid: p for p in PARTS for qid in split["questions"][p]}     # holdout questions are not in it
     rows = {(c, p): [] for c in conditions for p in PARTS}
     for v in variants:
         schema = schema_for(v, dictionary)
         questions = json.load(open(os.path.join(ROOT, "questions", f"questions_{v}.json"), encoding="utf-8"))
         hints = load_hints(v) if "B" in conditions else {}
         for q in questions:
-            part = part_of[q["id"]]
+            part = part_of.get(q["id"])
+            if part is None:                     # holdout: a separate test set, never written into training files
+                continue
             meta = {"id": q["id"], "base_id": q["base_id"], "variant": v, "difficulty": q["difficulty"],
                     "style": q["style"]}
             for c in conditions:

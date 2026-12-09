@@ -37,7 +37,7 @@ The same rows are published under three naming styles so that the effect of sche
 ```bash
 pip install sqlglot                               # only needed by build_variants.py (tested with sqlglot 30.20)
 python scripts/build_db.py --regenerate           # schema + seed -> databases/cargo_normal.db
-python questions/build_questions.py               # question_bank.py -> questions/questions_normal.json (960 questions)
+python questions/build_questions.py               # question_bank.py -> questions/questions_normal.json (1920 questions)
 python scripts/build_variants.py                  # -> mixed + cryptic schema, databases, questions (verified)
 python scripts/make_docs.py                       # -> docs/ERD.md, docs/schema_variants.md
 
@@ -49,7 +49,7 @@ python validation/test_variants.py                # variants: same shape, same r
 python evaluation/run_ollama.py --variant cryptic --model qwen2.5-coder:1.5b --evaluate   # ask a local model + score
 python evaluation/compare_runs.py "evaluation/predictions/*_results.json" --csv comparison.csv
 
-python splits/make_split.py && python splits/check_split.py   # 80/20 train/test split for fine-tuning (by base question)
+python splits/make_split.py && python splits/check_split.py   # train/dev/test/holdout split (by base question)
 python finetune/pack_for_cluster.py                # fine-tuning datasets + bundle for the GPU cluster (finetune/README.md)
 ```
 Requires Python 3.9+ (sqlglot needs 3.9; the other scripts also run on 3.8) and SQLite 3.25+ (window functions). The committed databases and JSON files are already built; the commands above only need to be re-run after a change.
@@ -63,8 +63,8 @@ schema/naming_map.json           generated: normal -> mixed -> cryptic for every
 data/generate_data.py            deterministic generator (seed 42; extension stream seed 43) -> data/seed.sql
 data/seed.sql                    generated INSERT statements for the normal schema (do not edit by hand)
 databases/cargo_<variant>.db     built databases
-questions/question_bank.py       single source: 240 base questions, Gold SQL, answer specs and 4 phrasings each
-questions/build_questions.py     question_bank.py -> questions_normal.json (960 questions)
+questions/question_bank.py       single source: 480 base questions, Gold SQL, answer specs and 4 phrasings each
+questions/build_questions.py     question_bank.py -> questions_normal.json (1920 questions)
 questions/questions_<variant>.json
 scripts/build_db.py, build_variants.py, naming.py, sql_translate.py, make_docs.py
 validation/                      validation_checks.sql, run_validation.py, test_gold.py, test_checks_catch_errors.py,
@@ -76,7 +76,7 @@ evaluation/two_pass.py           two-pass pipeline: schema linking (llm or bm25)
 questions/gold_links.json        tables and columns used by each Gold query (scripts/make_gold_links.py)
 evaluation/example_predictions.json   normal-schema example with a few deliberate mistakes
 hints/                           reasoning hints for every question and variant (see hints/README.md)
-splits/split_80_20.json          train / dev / test split by base question (make_split.py, check_split.py)
+splits/split_80_20.json          train / dev / test / holdout split by base question (make_split.py, check_split.py)
 finetune/                        LoRA fine-tuning on a GPU cluster: datasets, training, SLURM jobs, export to Ollama
 docs/ERD.md, data_dictionary.md, schema_variants.md
 docs/data_dictionary_cryptic.md  meaning of every cryptic table and column (scripts/make_dictionary.py)
@@ -84,7 +84,7 @@ schema/descriptions.json         plain-English meaning of all 20 tables and 300 
 ```
 
 ## Questions
-**960 questions = 240 base questions × 4 phrasing styles**: 80 easy, 80 moderate and 80 hard base questions, so each difficulty has 320 questions (80 per style). Every base question has one Gold SQL query and one answer specification; its four phrasings ask for exactly the same thing, so the effect of *how* a question is asked can be measured directly. Base questions 01-40 of each level are the original 480-question set; 41-80 were added for fine-tuning (run `python questions/build_questions.py --bases-per-difficulty 40` to rebuild only the original 480).
+**960 questions = 240 base questions × 4 phrasing styles**: 80 easy, 80 moderate and 80 hard base questions, so each difficulty has 320 questions (80 per style). Every base question has one Gold SQL query and one answer specification; its four phrasings ask for exactly the same thing, so the effect of *how* a question is asked can be measured directly. Base questions 01-40 of each level are the original 480-question set; 41-80 were added for fine-tuning (run `python questions/build_questions.py --bases-per-difficulty 40` to rebuild only the original 480). Base questions 81-160 of each level (240 more, 960 questions) form a separate **holdout** test set (see below); `--bases-per-difficulty 80` rebuilds the 960 questions without them.
 
 | Style | ID suffix | What it sounds like (E14, longest flight distance) |
 |---|---|---|
@@ -95,7 +95,7 @@ schema/descriptions.json         plain-English meaning of all 20 tables and 300 
 
 IDs look like `E14-VAG` (base question `E14`, vague phrasing); each entry also has `base_id`, `difficulty`, `style`, `concepts`, `answer_spec` (the intended reading, important for vague questions) and `question_template`. Easy questions use one table with a filter or aggregate; moderate ones add joins, `GROUP BY/HAVING`, anti-joins and date arithmetic; hard ones need CTEs, window functions (`ROW_NUMBER`, `DENSE_RANK`, `NTILE`, `LAG`, running `SUM`), relational division, self-joins, delay propagation, Pareto shares and join-multiplication traps. The new bases add moving averages, medians, gaps-and-islands, recursive month series, ageing buckets, `NOT EXISTS`, `DISTINCT` and second-highest-per-group questions. Every `LIMIT` cut-off is tie-free (checked by `validation/test_gold.py`). The 45 v1/v2 questions were retired.
 
-**Fine-tuning split.** `splits/split_80_20.json` puts 48 base questions (16 per level, 192 questions per variant) in **test** and 192 in training (171 **train** + 21 **dev**). It splits by base question, so the four phrasings and three variants of a question are always on the same side. `run_ollama.py` and `evaluate.py` take `--split test` to run or score only the test questions. See `finetune/README.md` for the cluster workflow.
+**Fine-tuning split.** `splits/split_80_20.json` puts 48 base questions (16 per level, 192 questions per variant) in **test** and 192 in training (171 **train** + 21 **dev**). It splits by base question, so the four phrasings and three variants of a question are always on the same side. The 240 newer base questions (81-160 of each level, 960 questions per variant) are a separate **holdout** test set: never used for training or for picking the epoch, and not part of `test`, so results on `test` stay comparable; holdout is only for testing models that are already trained. `run_ollama.py`, `two_pass.py`, `evaluate.py` and the fine-tuning scripts take `--split test` or `--split holdout`. See `finetune/README.md` for the cluster workflow.
 
 ## Running a local model (Ollama)
 `evaluation/run_ollama.py` sends every question to a model served by [Ollama](https://ollama.com) (same setup as the BIRD scripts in `codes/bird`) and writes a predictions file that `evaluate.py` scores. Run it once per variant; the questions are the same, only the schema in the prompt and the target database change.
@@ -110,7 +110,7 @@ python evaluation/run_ollama.py --variant normal --print-prompt   # inspect the 
 ```
 `--dictionary` adds a data dictionary: a plain-English meaning for every table and column (from `schema/descriptions.json`), written as comments in the schema. It makes the prompt about 2.3 times longer (cryptic: about 2.4k to 5.5k estimated tokens), so it raises `--num-ctx` to 16384. Unlike `--evidence`, it does not give the normal names, only what each name means; readable version: `docs/data_dictionary_cryptic.md`.
 
-Add `--difficulty easy|moderate|hard`, `--style casual|schema_aware|business_executive|vague`, `--ids E01-CAS,H07-VAG`, `--split test` or `--bases-per-difficulty 40` (the original 480 questions; any N from 1 to 80 gives 12 × N questions) to run a slice. `--reasoning hint` asks for the hint format before the SQL (for models fine-tuned on hints). A run is saved after every question and resumes automatically if interrupted (`--restart` to start over).
+Add `--difficulty easy|moderate|hard`, `--style casual|schema_aware|business_executive|vague`, `--ids E01-CAS,H07-VAG`, `--split test`, `--split holdout` or `--bases-per-difficulty 40` (the original 480 questions; any N from 1 to 160 gives 12 × N questions) to run a slice. `--reasoning hint` asks for the hint format before the SQL (for models fine-tuned on hints). A run is saved after every question and resumes automatically if interrupted (`--restart` to start over).
 
 Prompt = schema of the variant + (optional) evidence + question. The answer specification is **not** shown by default (it is the same for all four styles and would erase their differences); `--with-spec` adds it. `--schema compact` (default) lists columns, types, keys and allowed coded values in about 3.0k (normal), 3.2k (cryptic) and 3.3k (mixed) prompt tokens as measured by Ollama for Qwen2.5-Coder, so it fits the 8k context used for small models (the short German abbreviations split into more tokens than English words); `--schema full` sends the whole DDL, which is too close to 8k for normal, so use `--num-ctx 16384`. Outputs in `evaluation/predictions/`: `pred_<tag>.json` (SQL), `pred_<tag>_raw.json` (raw text + Ollama counters per question) and `pred_<tag>_results.json` (scores).
 

@@ -32,7 +32,7 @@ def main():
         v = Variant(name)
         for q in questions(name):
             part = part_of[q["id"]]
-            if part == "test":
+            if part not in ("train", "dev"):          # test and holdout are never used for training
                 continue
             rows["P1"][part].append(chat_row(q, name, part, "P1", pass1_prompt(v, q), pass1_target(v, q)))
             link = v.noisy_gold_link(q)

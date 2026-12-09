@@ -358,7 +358,7 @@ def main():
     ap.add_argument("--keep-ratio", type=float, default=0.3,
                     help="bm25: keep a table if its score is at least this share of the best table's score")
     ap.add_argument("--bases-per-difficulty", type=int, choices=range(1, 161), metavar="1-160")
-    ap.add_argument("--split", choices=["train", "dev", "test"])
+    ap.add_argument("--split", choices=["train", "dev", "test", "holdout"])
     ap.add_argument("--ids", help="comma-separated question ids")
     ap.add_argument("--stage", choices=["both", "1", "2"], default="both")
     ap.add_argument("--link-only", action="store_true", help="run and score pass 1 only")

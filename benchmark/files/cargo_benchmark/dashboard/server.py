@@ -407,8 +407,8 @@ def upload(body):
         raw = json.loads(raw)
     raw = raw if isinstance(raw, dict) else {}
     split = body.get("split") or None
-    if split not in (None, "train", "dev", "test"):
-        raise ValueError("split must be train, dev or test")
+    if split not in (None, "train", "dev", "test", "holdout"):
+        raise ValueError("split must be train, dev, test or holdout")
     rid = f"pred_{variant}_{name}" if not name.startswith("pred_") else name
     base = os.path.join(PRED_DIR, rid)
     if os.path.exists(base + "_results.json") or os.path.exists(base + ".json"):

@@ -22,7 +22,7 @@ Prompt context: the variant's schema (+ optional evidence) and the question. The
 by default, because it is shared by all four phrasing styles and would hide their differences (show it with
 --with-spec). Scoring therefore uses order- and column-order-insensitive result matching (see evaluate.py).
 
---split train|dev|test runs only that part of splits/split_80_20.json (the fine-tuning split; test = 192 questions
+--split train|dev|test|holdout runs only that part of splits/split_80_20.json (the fine-tuning split; test = 192 questions
 per variant). --reasoning hint asks the model to write the reasoning in the hint format (<schema>, <think>, <trace>)
 and then the SQL inside a final <sql></sql>; this is the prompt that condition B models are trained on
 (finetune/build_dataset.py uses build_prompt from this file, so training and test prompts are identical). The
@@ -152,7 +152,7 @@ def extract_sql(raw, reasoning="none"):
 
 
 def load_split(part):
-    """Question ids of one part (train/dev/test) of splits/split_80_20.json."""
+    """Question ids of one part (train/dev/test/holdout) of splits/split_80_20.json."""
     s = json.load(open(os.path.join(ROOT, "splits", "split_80_20.json"), encoding="utf-8"))
     return set(s["questions"][part])
 
@@ -170,7 +170,8 @@ def main():
     ap.add_argument("--difficulty", choices=["easy", "moderate", "hard"], help="run one difficulty only")
     ap.add_argument("--style", choices=["casual", "schema_aware", "business_executive", "vague"], help="run one style only")
     ap.add_argument("--ids", help="comma-separated question IDs (e.g. E01-CAS,H07-VAG)")
-    ap.add_argument("--split", choices=["train", "dev", "test"], help="run one part of splits/split_80_20.json")
+    ap.add_argument("--split", choices=["train", "dev", "test", "holdout"],
+                    help="run one part of splits/split_80_20.json (holdout = the separate test set, bases 81-160)")
     ap.add_argument("--bases-per-difficulty", type=int, choices=range(1, 161), metavar="1-160",
                     help="run only the first N base questions of each difficulty, all 4 styles (12 x N questions); "
                          "80 = 960-question set; 40 = earlier 480-question set")

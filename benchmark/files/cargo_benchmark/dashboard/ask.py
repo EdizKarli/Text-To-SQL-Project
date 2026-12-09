@@ -214,7 +214,7 @@ def similar_question(text, variant):
         if r > best[0]:
             best = (r, qid, part)
     return {"id": best[1], "similarity": round(best[0], 3), "split": best[2],
-            "is_test_like": best[0] >= 0.8 and best[2] == "test", "is_benchmark_like": best[0] >= 0.8}
+            "is_test_like": best[0] >= 0.8 and best[2] in ("test", "holdout"), "is_benchmark_like": best[0] >= 0.8}
 
 
 # ---------------------------------------------------------------- feedback store
