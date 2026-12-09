@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: benchmark/files/cargo_benchmark
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install test runner
+        run: pip install --no-cache-dir pytest
+
+      - name: Python syntax check
+        run: python -m compileall -q .
+
+      - name: Unit tests (evaluate.py scoring and read-only execution)
+        run: pytest -v tests/
+
+      - name: Split leakage check
+        run: python splits/check_split.py
+
+      - name: Hints validation (2,880 hints)
+        run: python hints/validate_hints.py
+
+      - name: Database validation and reproducibility
+        run: python validation/run_validation.py --report /tmp/validation_report.txt
+
+      - name: Gold SQL validation
+        run: python validation/test_gold.py
+
+      - name: Schema variants validation
+        run: python validation/test_variants.py
+
+      - name: Mutation tests
+        run: python validation/test_checks_catch_errors.py
