@@ -28,7 +28,7 @@ def main():
         v = Variant(name)
         for q in questions(name):
             part = part_of[q["id"]]
-            if part == "test":
+            if part not in ("train", "dev"):          # test and holdout are never used for training
                 continue
             link = v.finish_link(v.bm25.link(q["question"]))
             gold_tables, _ = v.gold(q["base_id"])

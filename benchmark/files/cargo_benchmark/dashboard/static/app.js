@@ -7,6 +7,7 @@ const DIFFS = ["easy", "moderate", "hard"];
 const STYLES = ["casual", "schema_aware", "business_executive", "vague"];
 const STYLE_LABEL = { casual: "casual", schema_aware: "schema aware", business_executive: "business", vague: "vague" };
 const VARIANTS = ["normal", "mixed", "cryptic"];
+const TESTISH = (split) => (split === "test" || split === "holdout" ? "test" : "plain");
 const CHANGE_LABEL = { fixed: "fixed in B", broken: "broken in B", both_right: "both right", both_wrong: "both wrong" };
 
 const app = document.getElementById("app");
@@ -112,7 +113,7 @@ function sortable(el, cols, rows, st, onRow) {
 
 const FLOW_DIAGRAM = `
 <div class="diagram">
-  <div class="box"><b>1. Question</b>One of 960 questions (240 bases × 4 styles), in one schema: normal, mixed or cryptic.</div>
+  <div class="box"><b>1. Question</b>One of 1920 questions (480 bases × 4 styles), in one schema: normal, mixed or cryptic.</div>
   <div class="arrow">→</div>
   <div class="box"><b>2. Model</b><b class="small muted" style="display:inline">one-pass:</b> full schema (+ dictionary) → SQL.<br>
     <b class="small muted" style="display:inline">two-pass:</b> Pass 1 picks tables (LLM or BM25), Pass 2 writes SQL, one retry on error.</div>
@@ -151,9 +152,9 @@ async function pageOverview() {
     <div class="panel"><h2>Questions by difficulty and style</h2>
       <table><thead><tr><th></th>${STYLES.map(s => `<th class="num">${STYLE_LABEL[s]}</th>`).join("")}<th class="num">total</th></tr></thead>
       <tbody>${DIFFS.map(d => `<tr><td>${badge(d)}</td>${STYLES.map(s => `<td class="num"><a href="#/questions?${qs({ difficulty: d, style: s })}">${o.grid[d][s]}</a></td>`).join("")}<td class="num">${o.by_difficulty[d]}</td></tr>`).join("")}</tbody></table>
-      <h3>80/20 split (by base question)</h3>
+      <h3>Split (by base question)</h3>
       <table><thead><tr><th>part</th><th class="num">bases</th><th class="num">questions per schema</th><th>used for</th></tr></thead><tbody>
-      ${[["train", "learning"], ["dev", "choosing when to stop"], ["test", "final score only"]].map(([p, u]) =>
+      ${[["train", "learning"], ["dev", "choosing when to stop"], ["test", "final score only"], ["holdout", "separate test set, never trained on"]].map(([p, u]) =>
         `<tr><td><a href="#/questions?split=${p}">${p}</a></td><td class="num">${o.split[p]?.bases ?? "–"}</td><td class="num">${o.split[p]?.questions_per_variant ?? "–"}</td><td class="muted">${u}</td></tr>`).join("")}</tbody></table>
     </div>
     <div class="panel"><h2>Databases</h2>
@@ -181,7 +182,7 @@ async function pageRuns() {
       ${select("f-var", [["", "all"], ...VARIANTS], st.variant, "Schema")}
       ${select("f-kind", [["", "all"], ...kinds], st.kind, "Pipeline")}
       ${select("f-model", [["", "all"], ...models], st.model, "Model")}
-      ${select("f-n", [["", "any"], ["120", "≥ 120"], ["192", "≥ 192"], ["480", "≥ 480"]], st.minN, "Questions")}
+      ${select("f-n", [["", "any"], ["120", "≥ 120"], ["192", "≥ 192"], ["480", "≥ 480"], ["960", "≥ 960"]], st.minN, "Questions")}
       ${search("f-q", st.q, "Search", "name, tag, linker…")}
     </div>
     <div id="tbl"></div>
@@ -276,7 +277,7 @@ async function pageRun(id) {
       ${select("q-d", [["", "all"], ...DIFFS], st.difficulty, "Difficulty")}
       ${select("q-s", [["", "all"], ...STYLES.map(x => [x, STYLE_LABEL[x]])], st.style, "Style")}
       ${select("q-o", [["", "all"], ["notcorrect", "not correct"], ...OUTCOMES.map(x => [x, OUT_LABEL[x]])], st.outcome, "Outcome")}
-      ${select("q-sp", [["", "all"], "train", "dev", "test"], st.split, "Split")}
+      ${select("q-sp", [["", "all"], "train", "dev", "test", "holdout"], st.split, "Split")}
       ${select("q-c", [["", "all"], ...concepts], st.concept, "Concept")}
       ${p1.length ? select("q-p1", [["", "all"], ["yes", "all tables found"], ["no", "a table missing"]], st.p1, "Pass 1") : ""}
       ${select("q-r", [["", "all"], ["yes", "retried"], ["no", "not retried"]], st.retry, "Retry")}
@@ -334,7 +335,7 @@ async function pageFlow(rid, qid) {
 
   steps.push(step(n++, "", "Question", `
     <p style="font-size:16px;margin:0 0 8px">${esc(q.question)}</p>
-    <div class="row">${badge(q.difficulty)} ${badge("plain", STYLE_LABEL[q.style])} ${q.split ? badge(q.split === "test" ? "test" : "plain", q.split) : ""} ${q.concepts.map(c => `<span class="chip">${esc(c)}</span>`).join("")}</div>
+    <div class="row">${badge(q.difficulty)} ${badge("plain", STYLE_LABEL[q.style])} ${q.split ? badge(TESTISH(q.split), q.split) : ""} ${q.concepts.map(c => `<span class="chip">${esc(c)}</span>`).join("")}</div>
     <p class="small muted" style="margin:8px 0 0">Expected answer: ${esc(q.answer_spec)} · <a href="#/question/${enc(q.id)}">this question in all schemas and runs</a></p>`));
 
   const raw = f.raw || {};
@@ -502,7 +503,7 @@ async function pageQuestions(params) {
   <div class="panel"><div class="filters">
     ${select("f-d", [["", "all"], ...DIFFS], st.difficulty, "Difficulty")}
     ${select("f-s", [["", "all"], ...STYLES.map(x => [x, STYLE_LABEL[x]])], st.style, "Style")}
-    ${select("f-sp", [["", "all"], "train", "dev", "test"], st.split, "Split")}
+    ${select("f-sp", [["", "all"], "train", "dev", "test", "holdout"], st.split, "Split")}
     ${select("f-c", [["", "all"], ...concepts], st.concept, "Concept")}
     ${select("f-v", [["all", "all schemas"], ...VARIANTS], st.variant, "Solved on")}
     ${select("f-sol", [["", "any"], ["never", "never solved"], ["some", "sometimes solved"], ["always", "always solved"], ["unrun", "never run"]], st.solved, "Solved")}
@@ -527,7 +528,7 @@ async function pageQuestions(params) {
       { key: "id", label: "id", cls: "nw", html: r => `<a href="#/question/${enc(r.id)}">${esc(r.id)}</a>` },
       { key: "difficulty", label: "difficulty", val: r => DIFFS.indexOf(r.difficulty), html: r => badge(r.difficulty) },
       { key: "style", label: "style", html: r => STYLE_LABEL[r.style] },
-      { key: "split", label: "split", html: r => r.split ? badge(r.split === "test" ? "test" : "plain", r.split) : "–" },
+      { key: "split", label: "split", html: r => r.split ? badge(TESTISH(r.split), r.split) : "–" },
       { key: "question", label: "question", cls: "clip", html: r => `<span title="${esc(r.question)}">${esc(r.question)}</span>` },
       { key: "concepts", label: "concepts", nosort: true, html: r => r.concepts.slice(0, 3).map(c => `<span class="chip">${esc(c)}</span>`).join("") },
       ...(st.variant === "all" ? VARIANTS : [st.variant]).map(v => ({ key: "s_" + v, label: `solved ${v}`, num: true,
@@ -547,7 +548,7 @@ async function pageQuestion(id, params) {
   const runs = d.runs.filter(r => r.variant === v);
   const ok = runs.filter(r => r.outcome === "correct").length;
   app.innerHTML = `<p class="small"><a href="#/questions">← all questions</a></p>
-  <div class="row spread"><h1>${esc(d.id)}</h1><div class="row">${badge(d.difficulty)} ${badge("plain", STYLE_LABEL[d.style])} ${d.split ? badge(d.split === "test" ? "test" : "plain", d.split + " split") : ""}</div></div>
+  <div class="row spread"><h1>${esc(d.id)}</h1><div class="row">${badge(d.difficulty)} ${badge("plain", STYLE_LABEL[d.style])} ${d.split ? badge(TESTISH(d.split), d.split + " split") : ""}</div></div>
   <div class="tabs">${d.siblings.map(s => `<a href="#/question/${enc(s)}?variant=${v}" class="${s === d.id ? "active" : ""}">${esc(s)}</a>`).join("")}<span class="muted small" style="align-self:center">&nbsp;same base question, 4 styles</span></div>
   <div class="tabs">${VARIANTS.map(x => `<a href="#/question/${enc(id)}?variant=${x}" class="${x === v ? "active" : ""}">${x}</a>`).join("")}</div>
   <div class="grid g2">
@@ -632,7 +633,7 @@ async function pageUpload() {
     <div class="grid" style="gap:12px">
       <label class="f">Name of the run (letters, digits, . _ - +)<input type="text" id="u-name" placeholder="e.g. my-test-run"></label>
       <div class="row">${select("u-var", [["", "choose…"], ...VARIANTS], "", "Schema the SQL was written for")}
-        ${select("u-split", [["", "all questions in the file"], ["test", "test split only"], ["dev", "dev split only"], ["train", "train split only"]], "", "Score")}</div>
+        ${select("u-split", [["", "all questions in the file"], ["test", "test split only"], ["holdout", "holdout only"], ["dev", "dev split only"], ["train", "train split only"]], "", "Score")}</div>
       <label class="f">Model (optional, for the label)<input type="text" id="u-model" placeholder="e.g. qwen2.5-coder:7b"></label>
       <label class="f">Predictions file (required): <code>{"E01-CAS": "SELECT ...", ...}</code><input type="file" id="u-pred" accept=".json,application/json"></label>
       <label class="f">Raw file (optional): the matching <code>_raw.json</code>, for timing, tokens and the evaluation flow<input type="file" id="u-raw" accept=".json,application/json"></label>
@@ -751,7 +752,7 @@ async function pageAsk(params) {
 function similarNote(sim) {
   if (!sim || !sim.id || sim.similarity < 0.6) return "";
   const cls = sim.is_test_like ? "err" : "muted";
-  return `<p class="small ${cls}">Close to benchmark question <a href="#/question/${enc(sim.id)}">${esc(sim.id)}</a> (${Math.round(sim.similarity * 100)}% similar, ${esc(sim.split)} split)${sim.is_test_like ? " — a test question, so this pair is never exported for training" : ""}.</p>`;
+  return `<p class="small ${cls}">Close to benchmark question <a href="#/question/${enc(sim.id)}">${esc(sim.id)}</a> (${Math.round(sim.similarity * 100)}% similar, ${esc(sim.split)} split)${sim.is_test_like ? " — a test or holdout question, so this pair is never exported for training" : ""}.</p>`;
 }
 
 function renderAnswer(el, r, compact) {

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gold SQL validation for the 240 base questions (each shared by 4 phrasings).
+"""Gold SQL validation for the 480 base questions (each shared by 4 phrasings).
 
 (1) executability and shape: every Gold query runs, returns rows, is not all-NULL; the 4 phrasings of a base
     question share exactly one Gold query; LIMIT queries have no tie at the cut-off (else the answer is arbitrary);
@@ -156,6 +156,58 @@ def layer2(con):
                 b = max(b, k)
         best[tail] = b
     check("H75 matches Python", run(con, "H75") == sorted(((t, b) for t, b in best.items() if b >= 3), key=lambda r: (-r[1], r[0])))
+    # M81 warehouses per airport incl. zero (LEFT JOIN)
+    wh_cnt = collections.Counter(aid for (aid,) in q("SELECT airport_id FROM warehouses"))
+    exp_m81 = sorted(((code, wh_cnt[aid]) for aid, code in q("SELECT airport_id, iata_code FROM airports")), key=lambda r: (-r[1], r[0]))
+    check("M81 matches Python", run(con, "M81") == exp_m81)
+    # M85 airports with no DG warehouse space (anti-join)
+    dg_ap = {aid for (aid,) in q("SELECT airport_id FROM warehouses WHERE has_dg_area = 1")}
+    exp_m85 = sorted((code,) for aid, code in q("SELECT airport_id, iata_code FROM airports") if aid not in dg_ap)
+    check("M85 matches Python", run(con, "M85") == exp_m85)
+    # H103 fuel supplier cumulative share ends at 100.0 %
+    got_h103 = run(con, "H103")
+    check("H103 cumulative share reaches 100%", got_h103[-1][-1] == 100.0)
+    # H110 anti-fanout maintenance vs fuel spend per airline
+    ac_airline = dict(q("SELECT aircraft_id, airline_id FROM aircraft"))
+    maint_al = collections.defaultdict(float)
+    for aid, p, l in q("SELECT aircraft_id, parts_cost_usd, labor_cost_usd FROM maintenance_records WHERE status = 'completed'"):
+        maint_al[ac_airline[aid]] += p + l
+    fuel_al = collections.defaultdict(float)
+    fl_ac = dict(q("SELECT flight_id, aircraft_id FROM flights"))
+    for fid, cost in q("SELECT flight_id, total_cost_usd FROM fuel_uplifts"):
+        fuel_al[ac_airline[fl_ac[fid]]] += cost
+    al_names = sorted(q("SELECT airline_id, name FROM airlines"), key=lambda r: r[1])
+    got_h110 = run(con, "H110")
+    check("H110 matches Python (tolerance 0.02)",
+          [r[0] for r in got_h110] == [nm for _, nm in al_names]
+          and all(abs(g[1] - round(maint_al[aid], 2)) < 0.02 and abs(g[2] - round(fuel_al[aid], 2)) < 0.02
+                  for g, (aid, _) in zip(got_h110, al_names)))
+    # H116 open invoice balance per loyalty tier (anti-fanout payments)
+    cust_tier = dict(q("SELECT customer_id, loyalty_tier FROM customers"))
+    tier_bal = collections.defaultdict(float)
+    for iid, amt, cid in q("""SELECT i.invoice_id, i.amount_usd, s.customer_id
+                              FROM invoices i JOIN shipments s ON s.shipment_id = i.shipment_id
+                              WHERE i.status IN ('unpaid', 'partially_paid')"""):
+        tier_bal[cust_tier[cid]] += amt - paid[iid]
+    exp_h116 = sorted(((t, round(v, 2)) for t, v in tier_bal.items()), key=lambda r: (-r[1], r[0]))
+    got_h116 = run(con, "H116")
+    check("H116 matches Python (tolerance 0.05)",
+          [g[0] for g in got_h116] == [e[0] for e in exp_h116]
+          and all(abs(g[2] - e[1]) < 0.05 for g, e in zip(got_h116, exp_h116)))
+    # H119 median actual weight per customer type
+    cust_type = dict(q("SELECT customer_id, customer_type FROM customers"))
+    wt = collections.defaultdict(list)
+    for cid, kg in q("SELECT customer_id, total_weight_kg FROM shipments WHERE status = 'delivered'"):
+        wt[cust_type[cid]].append(kg)
+    exp_h119 = [(k, median(v)) for k, v in sorted(wt.items())]
+    got_h119 = run(con, "H119")
+    check("H119 matches Python (tolerance 0.051)",
+          [g[0] for g in got_h119] == [e[0] for e in exp_h119]
+          and all(abs(g[1] - e[1]) <= 0.051 for g, e in zip(got_h119, exp_h119)))
+    # H141 recursive 12-month reconciled collections running total equals all reconciled payments
+    tot_rec = q("SELECT ROUND(SUM(amount_usd), 2) FROM payments WHERE is_reconciled = 1")[0][0]
+    got_h141 = run(con, "H141")
+    check("H141 has 12 months ending at total reconciled payments", len(got_h141) == 12 and abs(got_h141[-1][-1] - tot_rec) < 0.05)
 
 
 # ------------------------------------------------------------------ 3. tiny edge-case datasets

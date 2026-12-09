@@ -37,7 +37,8 @@ def main():
     ap.add_argument("--model", default="Qwen/Qwen2.5-Coder-1.5B-Instruct", help="base model (HF id or path), or a merged model")
     ap.add_argument("--adapter", help="LoRA adapter folder from train_lora.py (omit for the base model)")
     ap.add_argument("--variant", choices=["normal", "mixed", "cryptic"], required=True)
-    ap.add_argument("--split", choices=["train", "dev", "test", "all"], default="test")
+    ap.add_argument("--split", choices=["train", "dev", "test", "holdout", "all"], default="test",
+                    help="test = 192 questions per schema; holdout = the separate 960-question test set")
     ap.add_argument("--reasoning", choices=["none", "hint"], default="none")
     ap.add_argument("--max-new-tokens", type=int, default=None, help="default 512, or 1536 with --reasoning hint")
     ap.add_argument("--batch-size", type=int, default=1)

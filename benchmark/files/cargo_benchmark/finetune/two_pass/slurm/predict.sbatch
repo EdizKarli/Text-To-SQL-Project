@@ -5,6 +5,7 @@
 #   sbatch --export=ALL,PLAN=plan1,TAG=trained,SQL_ADAPTER=finetune/runs/plan1-P2-1.5b/adapter \
 #          finetune/two_pass/slurm/predict.sbatch
 #   (plan 2 trained: also LINK_ADAPTER=finetune/runs/plan2-P1-1.5b/adapter)
+# The separate holdout test set (960 questions per schema): add SPLIT=holdout and e.g. --time=10:00:00.
 #SBATCH --job-name=tp-predict
 #SBATCH --account=cuda
 #SBATCH --partition=cuda

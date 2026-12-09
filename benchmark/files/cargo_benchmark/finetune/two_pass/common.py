@@ -20,7 +20,7 @@ from run_ollama import compact_schema, extract_sql  # noqa: E402,F401
 from two_pass import BM25Linker, Schema, gold_recall, parse_columns, sql_prompt  # noqa: E402,F401
 
 VARIANTS = ("normal", "mixed", "cryptic")
-PARTS = ("train", "dev", "test")
+PARTS = ("train", "dev", "test", "holdout")
 DEFAULT_MODEL = "Qwen/Qwen2.5-Coder-1.5B-Instruct"
 DATA = os.path.join(HERE, "data")
 
@@ -42,7 +42,7 @@ def questions(variant):
 
 
 def split_of():
-    """question id -> train / dev / test (splits/split_80_20.json)."""
+    """question id -> train / dev / test / holdout (splits/split_80_20.json)."""
     s = load_json("splits", "split_80_20.json")
     return {qid: part for part in PARTS for qid in s["questions"][part]}
 

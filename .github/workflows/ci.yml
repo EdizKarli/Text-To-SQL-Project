@@ -43,7 +43,7 @@ jobs:
       - name: Split leakage check
         run: python splits/check_split.py
 
-      - name: Hints validation (2,880 hints)
+      - name: Hints validation (5,760 hints)
         run: python hints/validate_hints.py
 
       - name: Database validation and reproducibility

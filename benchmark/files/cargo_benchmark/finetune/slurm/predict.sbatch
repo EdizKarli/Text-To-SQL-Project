@@ -5,6 +5,8 @@
 #   sbatch --export=ALL,REASONING=hint finetune/slurm/predict.sbatch     # base model asked for hint + SQL
 #   sbatch --export=ALL,COND=A finetune/slurm/predict.sbatch             # fine-tuned, condition A
 #   sbatch --export=ALL,COND=B finetune/slurm/predict.sbatch             # fine-tuned, condition B (hint mode)
+# The separate holdout test set (960 questions per variant instead of 192) needs SPLIT=holdout and more time, e.g.
+#   sbatch --time=12:00:00 --export=ALL,COND=A,SPLIT=holdout finetune/slurm/predict.sbatch
 #SBATCH --job-name=cargo-predict
 #SBATCH --account=cuda
 #SBATCH --partition=cuda

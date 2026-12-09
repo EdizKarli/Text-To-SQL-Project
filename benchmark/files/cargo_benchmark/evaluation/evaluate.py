@@ -6,7 +6,7 @@ Usage: python evaluation/evaluate.py predictions.json [--variant normal|mixed|cr
   predictions.json : {"E01-CAS": "SELECT ...", ...} (written by evaluation/run_ollama.py, or by any other system)
   --stats          : per-question model counters; defaults to <predictions>_raw.json next to the predictions
   --only-predicted : score only the questions present in the predictions file (for runs on a slice)
-  --split          : score only one part of splits/split_80_20.json (train/dev/test)
+  --split          : score only one part of splits/split_80_20.json (train/dev/test/holdout)
 
 Metrics
   EX   execution accuracy        share of questions whose result matches the Gold result (relaxed matching, below)
@@ -156,7 +156,7 @@ def main():
     ap.add_argument("--db"); ap.add_argument("--questions"); ap.add_argument("--stats")
     ap.add_argument("--timeout", type=float, default=30); ap.add_argument("--out")
     ap.add_argument("--only-predicted", action="store_true")
-    ap.add_argument("--split", choices=["train", "dev", "test"],
+    ap.add_argument("--split", choices=["train", "dev", "test", "holdout"],
                     help="score only that part of splits/split_80_20.json (e.g. compare a base model and a fine-tuned one on test)")
     a = ap.parse_args()
     a.db = a.db or os.path.join(ROOT, "databases", f"cargo_{a.variant}.db")

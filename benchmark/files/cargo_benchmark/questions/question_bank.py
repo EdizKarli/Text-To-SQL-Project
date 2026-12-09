@@ -1129,6 +1129,166 @@ EASY += [
  "SELECT COUNT(*) AS invoices_with_dg_surcharge FROM invoices WHERE dg_surcharge_usd > 0"),
 ("E80", ["COUNT", "WHERE"], "One value: payments with is_reconciled = 0.",
  "SELECT COUNT(*) AS unreconciled_payments FROM payments WHERE is_reconciled = 0"),
+("E81", ["GROUP BY", "COUNT", "ORDER BY"], "Columns: region, number of airports; ordered by region.",
+ "SELECT region, COUNT(*) AS airports FROM airports GROUP BY region ORDER BY region"),
+("E82", ["filtering", ">=", "ORDER BY"], "Columns: iata_code, longest_runway_m of airports with longest_runway_m >= 4000; ordered by longest_runway_m DESC, iata_code.",
+ "SELECT iata_code, longest_runway_m FROM airports WHERE longest_runway_m >= 4000 ORDER BY longest_runway_m DESC, iata_code"),
+("E83", ["filtering", "ORDER BY", "LIMIT"], "Columns: iata_code, annual_cargo_capacity_t of the 3 cargo hub airports (is_cargo_hub = 1) with the largest annual_cargo_capacity_t; ordered by capacity DESC.",
+ "SELECT iata_code, annual_cargo_capacity_t FROM airports WHERE is_cargo_hub = 1 ORDER BY annual_cargo_capacity_t DESC LIMIT 3"),
+("E84", ["filtering", "ORDER BY"], "Columns: iata_code, name, city of airports in country 'United States'; ordered by iata_code.",
+ "SELECT iata_code, name, city FROM airports WHERE country = 'United States' ORDER BY iata_code"),
+("E85", ["COUNT", "IS NULL"], "One value: airlines whose alliance is NULL.",
+ "SELECT COUNT(*) AS independent_airlines FROM airlines WHERE alliance IS NULL"),
+("E86", ["SELECT", "ORDER BY"], "Columns: name, country, headquarters_city of all airlines; ordered by name.",
+ "SELECT name, country, headquarters_city FROM airlines ORDER BY name"),
+("E87", ["COUNT", "WHERE"], "One value: airlines with alliance 'SkyFreight Alliance'.",
+ "SELECT COUNT(*) AS skyfreight_airlines FROM airlines WHERE alliance = 'SkyFreight Alliance'"),
+("E88", ["filtering", "ORDER BY"], "Columns: iata_code, icao_code, name of airlines with is_cargo_only = 1; ordered by name.",
+ "SELECT iata_code, icao_code, name FROM airlines WHERE is_cargo_only = 1 ORDER BY name"),
+("E89", ["ORDER BY"], "Columns: model, main_deck_positions of all aircraft types; ordered by main_deck_positions DESC, model.",
+ "SELECT model, main_deck_positions FROM aircraft_types ORDER BY main_deck_positions DESC, model"),
+("E90", ["filtering", ">", "ORDER BY"], "Columns: model, wingspan_m of aircraft types with wingspan_m > 60; ordered by wingspan_m DESC, model.",
+ "SELECT model, wingspan_m FROM aircraft_types WHERE wingspan_m > 60 ORDER BY wingspan_m DESC, model"),
+("E91", ["filtering", "ORDER BY"], "Columns: model, fuel_burn_kg_per_hour of twin-engine aircraft types (engine_count = 2); ordered by fuel_burn_kg_per_hour.",
+ "SELECT model, fuel_burn_kg_per_hour FROM aircraft_types WHERE engine_count = 2 ORDER BY fuel_burn_kg_per_hour"),
+("E92", ["AVG", "ROUND"], "One value: AVG(cruise_speed_kmh) across all aircraft types, rounded to 1 decimal.",
+ "SELECT ROUND(AVG(cruise_speed_kmh), 1) AS avg_cruise_speed_kmh FROM aircraft_types"),
+("E93", ["GROUP BY", "COUNT"], "Columns: status, number of aircraft; ordered by status.",
+ "SELECT status, COUNT(*) AS aircraft FROM aircraft GROUP BY status ORDER BY status"),
+("E94", ["filtering", "ORDER BY"], "Columns: tail_number, year_manufactured of owned aircraft (ownership = 'owned'); ordered by year_manufactured, tail_number.",
+ "SELECT tail_number, year_manufactured FROM aircraft WHERE ownership = 'owned' ORDER BY year_manufactured, tail_number"),
+("E95", ["COUNT", "WHERE"], "One value: aircraft with status 'active'.",
+ "SELECT COUNT(*) AS active_aircraft FROM aircraft WHERE status = 'active'"),
+("E96", ["COUNT", "IS NULL"], "One value: aircraft whose last_heavy_check_date is NULL.",
+ "SELECT COUNT(*) AS never_heavy_checked FROM aircraft WHERE last_heavy_check_date IS NULL"),
+("E97", ["GROUP BY", "COUNT"], "Columns: customer_type, number of customers; ordered by customer_type.",
+ "SELECT customer_type, COUNT(*) AS customers FROM customers GROUP BY customer_type ORDER BY customer_type"),
+("E98", ["GROUP BY", "AVG", "ROUND"], "Columns: sales_region, AVG(credit_limit_usd) rounded to 2 decimals; ordered by sales_region.",
+ "SELECT sales_region, ROUND(AVG(credit_limit_usd), 2) AS avg_credit_limit_usd FROM customers GROUP BY sales_region ORDER BY sales_region"),
+("E99", ["filtering", "IS NULL", "ORDER BY"], "Columns: name, country of customers whose website is NULL; ordered by name, country.",
+ "SELECT name, country FROM customers WHERE website IS NULL ORDER BY name, country"),
+("E100", ["COUNT", "WHERE"], "One value: customers with payment_terms_days = 60.",
+ "SELECT COUNT(*) AS net60_customers FROM customers WHERE payment_terms_days = 60"),
+("E101", ["MAX"], "One value: the largest credit_limit_usd of any customer.",
+ "SELECT MAX(credit_limit_usd) AS max_credit_limit_usd FROM customers"),
+("E102", ["ORDER BY", "LIMIT"], "Columns: warehouse_code, capacity_tonnes of the 5 warehouses with the highest capacity_tonnes; ordered by capacity_tonnes DESC.",
+ "SELECT warehouse_code, capacity_tonnes FROM warehouses ORDER BY capacity_tonnes DESC LIMIT 5"),
+("E103", ["COUNT", "WHERE"], "One value: warehouses with has_dg_area = 1.",
+ "SELECT COUNT(*) AS dg_warehouses FROM warehouses WHERE has_dg_area = 1"),
+("E104", ["AVG", "IS NOT NULL", "ROUND"], "One value: AVG(min_temperature_c) of warehouses that have a cold room (min_temperature_c IS NOT NULL), rounded to 1 decimal.",
+ "SELECT ROUND(AVG(min_temperature_c), 1) AS avg_cold_room_min_c FROM warehouses WHERE min_temperature_c IS NOT NULL"),
+("E105", ["GROUP BY", "SUM"], "Columns: security_level, SUM(dock_door_count); ordered by security_level.",
+ "SELECT security_level, SUM(dock_door_count) AS total_dock_doors FROM warehouses GROUP BY security_level ORDER BY security_level"),
+("E106", ["COUNT", "<"], "One value: warehouses with opened_year before 2000.",
+ "SELECT COUNT(*) AS historic_warehouses FROM warehouses WHERE opened_year < 2000"),
+("E107", ["GROUP BY", "WHERE", "COUNT"], "Columns: crew_rank, number of active crew members (is_active = 1); ordered by crew_rank.",
+ "SELECT crew_rank, COUNT(*) AS active_crew FROM crew_members WHERE is_active = 1 GROUP BY crew_rank ORDER BY crew_rank"),
+("E108", ["filtering", "ORDER BY", "LIMIT"], "Columns: employee_number, first_name, last_name, total_flight_hours of the 5 captains (crew_rank = 'captain') with the highest total_flight_hours; ordered by total_flight_hours DESC.",
+ "SELECT employee_number, first_name, last_name, total_flight_hours FROM crew_members WHERE crew_rank = 'captain' ORDER BY total_flight_hours DESC LIMIT 5"),
+("E109", ["COUNT", "WHERE"], "One value: crew members with is_active = 0.",
+ "SELECT COUNT(*) AS inactive_crew FROM crew_members WHERE is_active = 0"),
+("E110", ["MIN", "MAX"], "Two values: MIN(seniority_number) and MAX(seniority_number) over all crew members.",
+ "SELECT MIN(seniority_number) AS lowest_seniority, MAX(seniority_number) AS highest_seniority FROM crew_members"),
+("E111", ["GROUP BY", "COUNT"], "Columns: status, number of flights; ordered by status.",
+ "SELECT status, COUNT(*) AS flights FROM flights GROUP BY status ORDER BY status"),
+("E112", ["GROUP BY", "WHERE", "COUNT"], "Columns: cancellation_reason, number of cancelled flights; ordered by count DESC, cancellation_reason.",
+ "SELECT cancellation_reason, COUNT(*) AS cancelled_flights FROM flights WHERE status = 'cancelled' GROUP BY cancellation_reason ORDER BY cancelled_flights DESC, cancellation_reason"),
+("E113", ["AVG", "WHERE", "ROUND"], "One value: AVG(takeoff_weight_kg) of completed flights, rounded to 0 decimals.",
+ "SELECT ROUND(AVG(takeoff_weight_kg), 0) AS avg_takeoff_weight_kg FROM flights WHERE status = 'completed'"),
+("E114", ["COUNT", "IS NOT NULL"], "One value: flights with a non-NULL delay_code.",
+ "SELECT COUNT(*) AS delayed_flights FROM flights WHERE delay_code IS NOT NULL"),
+("E115", ["COUNT", "date filtering"], "One value: flights whose scheduled_departure is in Q1 2025 (from 2025-01-01 to before 2025-04-01, any status).",
+ "SELECT COUNT(*) AS q1_scheduled_flights FROM flights WHERE scheduled_departure >= '2025-01-01' AND scheduled_departure < '2025-04-01'"),
+("E116", ["COUNT", "WHERE"], "One value: crew assignments with is_pilot_flying = 1.",
+ "SELECT COUNT(*) AS pilot_flying_duties FROM crew_assignments WHERE is_pilot_flying = 1"),
+("E117", ["GROUP BY", "COUNT"], "Columns: duty_role, number of crew assignments; ordered by duty_role.",
+ "SELECT duty_role, COUNT(*) AS assignments FROM crew_assignments GROUP BY duty_role ORDER BY duty_role"),
+("E118", ["AVG", "IS NOT NULL", "ROUND"], "One value: AVG(rest_minutes_before) where rest_minutes_before is not NULL, rounded to 1 decimal.",
+ "SELECT ROUND(AVG(rest_minutes_before), 1) AS avg_rest_minutes FROM crew_assignments WHERE rest_minutes_before IS NOT NULL"),
+("E119", ["MAX"], "One value: the highest per_diem_usd across all crew assignments.",
+ "SELECT MAX(per_diem_usd) AS max_per_diem_usd FROM crew_assignments"),
+("E120", ["GROUP BY", "COUNT"], "Columns: check_type, number of maintenance records; ordered by check_type.",
+ "SELECT check_type, COUNT(*) AS work_orders FROM maintenance_records GROUP BY check_type ORDER BY check_type"),
+("E121", ["SUM", "WHERE", "ROUND"], "One value: SUM(labor_cost_usd) of completed maintenance records, rounded to 2 decimals.",
+ "SELECT ROUND(SUM(labor_cost_usd), 2) AS total_labor_cost_usd FROM maintenance_records WHERE status = 'completed'"),
+("E122", ["COUNT", ">"], "One value: maintenance records with deferred_items_count > 0.",
+ "SELECT COUNT(*) AS deferred_work_orders FROM maintenance_records WHERE deferred_items_count > 0"),
+("E123", ["AVG", "AND", "ROUND"], "One value: AVG(labor_hours) of completed 'B_check' maintenance records, rounded to 1 decimal.",
+ "SELECT ROUND(AVG(labor_hours), 1) AS avg_b_check_hours FROM maintenance_records WHERE check_type = 'B_check' AND status = 'completed'"),
+("E124", ["GROUP BY", "COUNT"], "Columns: delivery_method, number of fuel uplifts; ordered by delivery_method.",
+ "SELECT delivery_method, COUNT(*) AS uplifts FROM fuel_uplifts GROUP BY delivery_method ORDER BY delivery_method"),
+("E125", ["GROUP BY", "SUM", "ROUND"], "Columns: supplier_name, SUM(total_cost_usd) rounded to 2 decimals; ordered by total spend DESC, supplier_name.",
+ "SELECT supplier_name, ROUND(SUM(total_cost_usd), 2) AS total_spend_usd FROM fuel_uplifts GROUP BY supplier_name ORDER BY total_spend_usd DESC, supplier_name"),
+("E126", ["AVG", "WHERE", "ROUND"], "One value: AVG(price_usd_per_litre) of 'Jet A-1' fuel uplifts, rounded to 4 decimals.",
+ "SELECT ROUND(AVG(price_usd_per_litre), 4) AS avg_jet_a1_price FROM fuel_uplifts WHERE fuel_type = 'Jet A-1'"),
+("E127", ["SUM"], "One value: SUM(co2_emissions_kg) across all fuel uplifts.",
+ "SELECT SUM(co2_emissions_kg) AS total_co2_kg FROM fuel_uplifts"),
+("E128", ["GROUP BY", "COUNT", "ORDER BY"], "Columns: commodity_category, number of shipments (any status); ordered by count DESC, commodity_category.",
+ "SELECT commodity_category, COUNT(*) AS shipments FROM shipments GROUP BY commodity_category ORDER BY shipments DESC, commodity_category"),
+("E129", ["GROUP BY", "COUNT"], "Columns: status, number of shipments; ordered by status.",
+ "SELECT status, COUNT(*) AS shipments FROM shipments GROUP BY status ORDER BY status"),
+("E130", ["SUM", "WHERE", "ROUND"], "One value: SUM(chargeable_weight_kg) of delivered shipments, rounded to 1 decimal.",
+ "SELECT ROUND(SUM(chargeable_weight_kg), 1) AS total_chargeable_kg FROM shipments WHERE status = 'delivered'"),
+("E131", ["COUNT", "IS NULL"], "One value: shipments whose customer_reference is NULL.",
+ "SELECT COUNT(*) AS missing_customer_ref FROM shipments WHERE customer_reference IS NULL"),
+("E132", ["ORDER BY", "LIMIT"], "Columns: awb_number, declared_value_usd of the 5 highest-value shipments; ordered by declared_value_usd DESC.",
+ "SELECT awb_number, declared_value_usd FROM shipments ORDER BY declared_value_usd DESC LIMIT 5"),
+("E133", ["GROUP BY", "COUNT"], "Columns: uld_type, number of flight_cargo legs; ordered by uld_type.",
+ "SELECT uld_type, COUNT(*) AS legs FROM flight_cargo GROUP BY uld_type ORDER BY uld_type"),
+("E134", ["COUNT", "IS NOT NULL"], "One value: flight_cargo legs with a non-NULL seal_number.",
+ "SELECT COUNT(*) AS sealed_legs FROM flight_cargo WHERE seal_number IS NOT NULL"),
+("E135", ["GROUP BY", "COUNT"], "Columns: leg_status, number of flight_cargo legs; ordered by leg_status.",
+ "SELECT leg_status, COUNT(*) AS legs FROM flight_cargo GROUP BY leg_status ORDER BY leg_status"),
+("E136", ["COUNT", "AND"], "One value: flight_cargo legs with deck 'main' and leg_status 'flown'.",
+ "SELECT COUNT(*) AS main_deck_flown FROM flight_cargo WHERE deck = 'main' AND leg_status = 'flown'"),
+("E137", ["GROUP BY", "COUNT"], "Columns: sent_via, number of invoices; ordered by sent_via.",
+ "SELECT sent_via, COUNT(*) AS invoices FROM invoices GROUP BY sent_via ORDER BY sent_via"),
+("E138", ["GROUP BY", "COUNT", "SUM"], "Columns: status, number of invoices, SUM(amount_usd) rounded to 2 decimals; ordered by status.",
+ "SELECT status, COUNT(*) AS invoices, ROUND(SUM(amount_usd), 2) AS total_usd FROM invoices GROUP BY status ORDER BY status"),
+("E139", ["SUM", "ROUND"], "One value: SUM(freight_charge_usd) over all invoices, rounded to 2 decimals.",
+ "SELECT ROUND(SUM(freight_charge_usd), 2) AS total_freight_usd FROM invoices"),
+("E140", ["COUNT", "WHERE"], "One value: invoices with status 'unpaid'.",
+ "SELECT COUNT(*) AS unpaid_invoices FROM invoices WHERE status = 'unpaid'"),
+("E141", ["GROUP BY", "COUNT", "SUM"], "Columns: original_currency, number of payments, SUM(amount_usd) rounded to 2 decimals; ordered by count DESC, original_currency.",
+ "SELECT original_currency, COUNT(*) AS payments, ROUND(SUM(amount_usd), 2) AS total_usd FROM payments GROUP BY original_currency ORDER BY payments DESC, original_currency"),
+("E142", ["SUM", "ROUND"], "One value: SUM(bank_charges_usd) over all payments, rounded to 2 decimals.",
+ "SELECT ROUND(SUM(bank_charges_usd), 2) AS total_bank_charges_usd FROM payments"),
+("E143", ["COUNT", "<>"], "One value: payments where original_currency is not 'USD'.",
+ "SELECT COUNT(*) AS non_usd_payments FROM payments WHERE original_currency <> 'USD'"),
+("E144", ["MAX"], "One value: the largest amount_usd of any payment.",
+ "SELECT MAX(amount_usd) AS largest_payment_usd FROM payments"),
+("E145", ["GROUP BY", "COUNT", "ORDER BY"], "Columns: incident_type, number of incidents; ordered by count DESC, incident_type.",
+ "SELECT incident_type, COUNT(*) AS incidents FROM incidents GROUP BY incident_type ORDER BY incidents DESC, incident_type"),
+("E146", ["GROUP BY", "COUNT"], "Columns: reported_by, number of incidents; ordered by reported_by.",
+ "SELECT reported_by, COUNT(*) AS incidents FROM incidents GROUP BY reported_by ORDER BY reported_by"),
+("E147", ["AVG", "WHERE", "ROUND"], "One value: AVG(delay_minutes) over incidents with incident_type 'delay', rounded to 1 decimal.",
+ "SELECT ROUND(AVG(delay_minutes), 1) AS avg_incident_delay_min FROM incidents WHERE incident_type = 'delay'"),
+("E148", ["COUNT", "AND"], "One value: incidents with severity 'high' and resolved = 0.",
+ "SELECT COUNT(*) AS high_severity_open FROM incidents WHERE severity = 'high' AND resolved = 0"),
+("E149", ["GROUP BY", "COUNT"], "Columns: status, number of insurance claims; ordered by status.",
+ "SELECT status, COUNT(*) AS claims FROM insurance_claims GROUP BY status ORDER BY status"),
+("E150", ["SUM", "WHERE", "ROUND"], "One value: SUM(approved_amount_usd) for insurance claims with status 'paid', rounded to 2 decimals.",
+ "SELECT ROUND(SUM(approved_amount_usd), 2) AS total_paid_usd FROM insurance_claims WHERE status = 'paid'"),
+("E151", ["GROUP BY", "COUNT"], "Columns: coverage_type, number of insurance claims; ordered by coverage_type.",
+ "SELECT coverage_type, COUNT(*) AS claims FROM insurance_claims GROUP BY coverage_type ORDER BY coverage_type"),
+("E152", ["GROUP BY", "WHERE", "COUNT"], "Columns: rejection_reason, number of rejected insurance claims; ordered by count DESC, rejection_reason.",
+ "SELECT rejection_reason, COUNT(*) AS rejected_claims FROM insurance_claims WHERE status = 'rejected' GROUP BY rejection_reason ORDER BY rejected_claims DESC, rejection_reason"),
+("E153", ["GROUP BY", "COUNT"], "Columns: declaration_type, number of customs declarations; ordered by declaration_type.",
+ "SELECT declaration_type, COUNT(*) AS declarations FROM customs_declarations GROUP BY declaration_type ORDER BY declaration_type"),
+("E154", ["SUM", "WHERE", "ROUND"], "Two values: SUM(duty_amount_usd) and SUM(vat_amount_usd) on import declarations, both rounded to 2 decimals.",
+ "SELECT ROUND(SUM(duty_amount_usd), 2) AS total_duty_usd, ROUND(SUM(vat_amount_usd), 2) AS total_vat_usd FROM customs_declarations WHERE declaration_type = 'import'"),
+("E155", ["COUNT", "WHERE"], "One value: customs declarations with inspection_result 'discrepancy'.",
+ "SELECT COUNT(*) AS discrepancy_inspections FROM customs_declarations WHERE inspection_result = 'discrepancy'"),
+("E156", ["GROUP BY", "COUNT", "ORDER BY"], "Columns: broker_name, number of customs declarations; ordered by count DESC, broker_name.",
+ "SELECT broker_name, COUNT(*) AS declarations FROM customs_declarations GROUP BY broker_name ORDER BY declarations DESC, broker_name"),
+("E157", ["GROUP BY", "COUNT", "ORDER BY"], "Columns: event_code, number of tracking events; ordered by count DESC, event_code.",
+ "SELECT event_code, COUNT(*) AS events FROM tracking_events GROUP BY event_code ORDER BY events DESC, event_code"),
+("E158", ["GROUP BY", "COUNT"], "Columns: recorded_by, number of tracking events; ordered by recorded_by.",
+ "SELECT recorded_by, COUNT(*) AS events FROM tracking_events GROUP BY recorded_by ORDER BY recorded_by"),
+("E159", ["COUNT", "<"], "One value: tracking events with temperature_c below 0.",
+ "SELECT COUNT(*) AS subzero_readings FROM tracking_events WHERE temperature_c < 0"),
+("E160", ["AVG", "WHERE", "ROUND"], "One value: AVG(weight_kg) on tracking events with event_code 'RCS', rounded to 1 decimal.",
+ "SELECT ROUND(AVG(weight_kg), 1) AS avg_rcs_scale_weight_kg FROM tracking_events WHERE event_code = 'RCS'"),
 ]
 
 MODERATE += [
@@ -1286,6 +1446,372 @@ WHERE s.is_dangerous_goods = 1 GROUP BY c.customer_id, c.name HAVING COUNT(*) >=
  """SELECT t.model, ROUND(AVG(fu.fuel_burned_kg), 0) AS avg_fuel_burned_kg
 FROM fuel_uplifts fu JOIN flights f ON f.flight_id = fu.flight_id JOIN aircraft a ON a.aircraft_id = f.aircraft_id
 JOIN aircraft_types t ON t.type_id = a.type_id GROUP BY t.type_id, t.model ORDER BY avg_fuel_burned_kg DESC"""),
+("M81", ["LEFT JOIN", "GROUP BY"], "Columns: iata_code, number of warehouses at that airport (including 0); ordered by count DESC, iata_code.",
+ """SELECT ap.iata_code, COUNT(w.warehouse_id) AS warehouses
+FROM airports ap LEFT JOIN warehouses w ON w.airport_id = ap.airport_id
+GROUP BY ap.airport_id, ap.iata_code ORDER BY warehouses DESC, ap.iata_code"""),
+("M82", ["JOIN", "GROUP BY", "SUM"], "Columns: airport country, SUM(monthly_rent_usd) across its warehouses rounded to 2 decimals; ordered by total DESC, country.",
+ """SELECT ap.country, ROUND(SUM(w.monthly_rent_usd), 2) AS total_monthly_rent_usd
+FROM warehouses w JOIN airports ap ON ap.airport_id = w.airport_id
+GROUP BY ap.country ORDER BY total_monthly_rent_usd DESC, ap.country"""),
+("M83", ["JOIN", "WHERE", "HAVING"], "Columns: iata_code, number of 24-hour customs-bonded warehouses (is_bonded = 1 AND operates_24h = 1); only airports with at least 2; ordered by count DESC, iata_code.",
+ """SELECT ap.iata_code, COUNT(*) AS bonded_24h_warehouses
+FROM warehouses w JOIN airports ap ON ap.airport_id = w.airport_id
+WHERE w.is_bonded = 1 AND w.operates_24h = 1
+GROUP BY ap.airport_id, ap.iata_code HAVING COUNT(*) >= 2 ORDER BY bonded_24h_warehouses DESC, ap.iata_code"""),
+("M84", ["GROUP BY", "AVG", "ROUND"], "Columns: operator_name, AVG(floor_area_m2) of warehouses operated rounded to 0 decimals; ordered by average DESC, operator_name.",
+ """SELECT operator_name, ROUND(AVG(floor_area_m2), 0) AS avg_floor_area_m2
+FROM warehouses GROUP BY operator_name ORDER BY avg_floor_area_m2 DESC, operator_name"""),
+("M85", ["NOT EXISTS", "anti-join"], "Column: iata_code of airports with no warehouse having a dangerous-goods area (has_dg_area = 1); ordered by iata_code.",
+ """SELECT ap.iata_code FROM airports ap
+WHERE NOT EXISTS (SELECT 1 FROM warehouses w WHERE w.airport_id = ap.airport_id AND w.has_dg_area = 1)
+ORDER BY ap.iata_code"""),
+("M86", ["JOIN", "WHERE", "IN"], "Columns: warehouse operator_name, number of NFD or DLV tracking events at bonded warehouses (is_bonded = 1); ordered by count DESC, operator_name.",
+ """SELECT w.operator_name, COUNT(*) AS handover_scans
+FROM tracking_events te JOIN warehouses w ON w.warehouse_id = te.warehouse_id
+WHERE w.is_bonded = 1 AND te.event_code IN ('NFD', 'DLV')
+GROUP BY w.operator_name ORDER BY handover_scans DESC, w.operator_name"""),
+("M87", ["JOIN x2", "country match", "GROUP BY"], "Columns: country, number of completed domestic flights (origin and destination airports in the same country); ordered by count DESC, country.",
+ """SELECT o.country, COUNT(*) AS domestic_completed_flights
+FROM flights f
+JOIN airports o ON o.airport_id = f.origin_airport_id
+JOIN airports d ON d.airport_id = f.destination_airport_id
+WHERE f.status = 'completed' AND o.country = d.country
+GROUP BY o.country ORDER BY domestic_completed_flights DESC, o.country"""),
+("M88", ["JOIN x2", "SUM", "unit conversion"], "Columns: origin airport region, number of inter-regional non-cancelled shipments (origin region <> destination region), total actual weight in tonnes rounded to 1 decimal; ordered by shipments DESC, region.",
+ """SELECT o.region AS origin_region, COUNT(*) AS shipments, ROUND(SUM(s.total_weight_kg) / 1000.0, 1) AS total_tonnes
+FROM shipments s
+JOIN airports o ON o.airport_id = s.origin_airport_id
+JOIN airports d ON d.airport_id = s.destination_airport_id
+WHERE s.status <> 'cancelled' AND o.region <> d.region
+GROUP BY o.region ORDER BY shipments DESC, origin_region"""),
+("M89", ["JOIN", "GROUP BY", "SUM"], "Columns: aircraft model, SUM(total_flight_hours) across all aircraft of that model; ordered by total hours DESC.",
+ """SELECT t.model, SUM(a.total_flight_hours) AS fleet_flight_hours
+FROM aircraft a JOIN aircraft_types t ON t.type_id = a.type_id
+GROUP BY t.type_id, t.model ORDER BY fleet_flight_hours DESC, t.model"""),
+("M90", ["JOIN", "GROUP BY"], "Columns: home airport iata_code, number of aircraft based there (any status); ordered by count DESC, iata_code.",
+ """SELECT ap.iata_code, COUNT(*) AS based_aircraft
+FROM aircraft a JOIN airports ap ON ap.airport_id = a.home_airport_id
+GROUP BY ap.airport_id, ap.iata_code ORDER BY based_aircraft DESC, ap.iata_code"""),
+("M91", ["WHERE", "GROUP BY", "AVG"], "Columns: lessor_name, number of leased aircraft, AVG(total_cycles) rounded to 0 decimals; ordered by count DESC, lessor_name.",
+ """SELECT lessor_name, COUNT(*) AS leased_aircraft, ROUND(AVG(total_cycles), 0) AS avg_cycles
+FROM aircraft WHERE ownership = 'leased' GROUP BY lessor_name ORDER BY leased_aircraft DESC, lessor_name"""),
+("M92", ["multi-hop join", "conditional aggregation", "percentages"], "Columns: airline name, completed flights, charter share in percent (charter / completed * 100) rounded to 1 decimal; ordered by airline name.",
+ """SELECT al.name AS airline_name, COUNT(*) AS completed_flights,
+       ROUND(100.0 * SUM(CASE WHEN f.flight_type = 'charter' THEN 1 ELSE 0 END) / COUNT(*), 1) AS charter_pct
+FROM flights f JOIN aircraft a ON a.aircraft_id = f.aircraft_id JOIN airlines al ON al.airline_id = a.airline_id
+WHERE f.status = 'completed' GROUP BY al.airline_id, al.name ORDER BY airline_name"""),
+("M93", ["multi-hop join", "AVG", "ROUND"], "Columns: aircraft model, completed flights, AVG(distance_km) rounded to 0 decimals; ordered by flights DESC, model.",
+ """SELECT t.model, COUNT(*) AS completed_flights, ROUND(AVG(f.distance_km), 0) AS avg_distance_km
+FROM flights f JOIN aircraft a ON a.aircraft_id = f.aircraft_id JOIN aircraft_types t ON t.type_id = a.type_id
+WHERE f.status = 'completed' GROUP BY t.type_id, t.model ORDER BY completed_flights DESC, t.model"""),
+("M94", ["JOIN", "GROUP BY", "LIMIT"], "Columns: destination iata_code, number of completed arrivals; top 5 destinations by arrivals.",
+ """SELECT ap.iata_code, COUNT(*) AS completed_arrivals
+FROM flights f JOIN airports ap ON ap.airport_id = f.destination_airport_id
+WHERE f.status = 'completed' GROUP BY ap.airport_id, ap.iata_code ORDER BY completed_arrivals DESC LIMIT 5"""),
+("M95", ["JOIN", "SUM", "LIMIT"], "Columns: tail_number, total distance_km flown on completed flights; top 5 aircraft.",
+ """SELECT a.tail_number, SUM(f.distance_km) AS total_distance_km
+FROM flights f JOIN aircraft a ON a.aircraft_id = f.aircraft_id
+WHERE f.status = 'completed' GROUP BY a.aircraft_id, a.tail_number ORDER BY total_distance_km DESC LIMIT 5"""),
+("M96", ["multi-hop join", "date arithmetic", "AVG"], "Columns: airline name, average departure delay in minutes (actual - scheduled departure, completed flights) rounded to 1 decimal; ordered by delay DESC, airline name.",
+ """SELECT al.name AS airline_name,
+       ROUND(AVG((julianday(f.actual_departure) - julianday(f.scheduled_departure)) * 1440), 1) AS avg_departure_delay_min
+FROM flights f JOIN aircraft a ON a.aircraft_id = f.aircraft_id JOIN airlines al ON al.airline_id = a.airline_id
+WHERE f.status = 'completed' GROUP BY al.airline_id, al.name ORDER BY avg_departure_delay_min DESC, airline_name"""),
+("M97", ["multi-hop join", "GROUP BY", "WHERE"], "Columns: aircraft model, number of cancelled flights; ordered by count DESC, model.",
+ """SELECT t.model, COUNT(*) AS cancelled_flights
+FROM flights f JOIN aircraft a ON a.aircraft_id = f.aircraft_id JOIN aircraft_types t ON t.type_id = a.type_id
+WHERE f.status = 'cancelled' GROUP BY t.type_id, t.model ORDER BY cancelled_flights DESC, t.model"""),
+("M98", ["JOIN", "date arithmetic", "percentages"], "Columns: origin airport region, completed flights, share departing more than 15 minutes late in percent rounded to 1 decimal; ordered by late share DESC, region.",
+ """SELECT ap.region, COUNT(*) AS completed_flights,
+       ROUND(100.0 * SUM(CASE WHEN (julianday(f.actual_departure) - julianday(f.scheduled_departure)) * 1440 > 15 THEN 1 ELSE 0 END) / COUNT(*), 1) AS late_dep_pct
+FROM flights f JOIN airports ap ON ap.airport_id = f.origin_airport_id
+WHERE f.status = 'completed' GROUP BY ap.region ORDER BY late_dep_pct DESC, ap.region"""),
+("M99", ["LEFT JOIN", "multi-hop join", "GROUP BY"], "Columns: airline name, number of flights with status 'scheduled' (0 if none); ordered by count DESC, airline name.",
+ """SELECT al.name AS airline_name, COUNT(f.flight_id) AS scheduled_flights
+FROM airlines al
+LEFT JOIN aircraft a ON a.airline_id = al.airline_id
+LEFT JOIN flights f ON f.aircraft_id = a.aircraft_id AND f.status = 'scheduled'
+GROUP BY al.airline_id, al.name ORDER BY scheduled_flights DESC, airline_name"""),
+("M100", ["JOIN x2", "HAVING", "date arithmetic"], "Columns: origin IATA, destination IATA, completed flights, average arrival delay in minutes rounded to 1 decimal; only routes with at least 30 completed flights; ordered by delay DESC, origin, destination.",
+ """SELECT o.iata_code AS origin, d.iata_code AS destination, COUNT(*) AS completed_flights,
+       ROUND(AVG((julianday(f.actual_arrival) - julianday(f.scheduled_arrival)) * 1440), 1) AS avg_arrival_delay_min
+FROM flights f
+JOIN airports o ON o.airport_id = f.origin_airport_id
+JOIN airports d ON d.airport_id = f.destination_airport_id
+WHERE f.status = 'completed'
+GROUP BY o.iata_code, d.iata_code HAVING COUNT(*) >= 30 ORDER BY avg_arrival_delay_min DESC, origin, destination"""),
+("M101", ["NOT EXISTS", "anti-join"], "Column: aircraft model of aircraft types that have no aircraft with status 'retired'; ordered by model.",
+ """SELECT t.model FROM aircraft_types t
+WHERE NOT EXISTS (SELECT 1 FROM aircraft a WHERE a.type_id = t.type_id AND a.status = 'retired')
+ORDER BY t.model"""),
+("M102", ["JOIN", "date filtering", "GROUP BY"], "Columns: tail_number, completed flights in Q4 2025 (actual_departure from 2025-10-01 to before 2026-01-01); ordered by count DESC, tail_number.",
+ """SELECT a.tail_number, COUNT(*) AS q4_flights
+FROM flights f JOIN aircraft a ON a.aircraft_id = f.aircraft_id
+WHERE f.status = 'completed' AND f.actual_departure >= '2025-10-01' AND f.actual_departure < '2026-01-01'
+GROUP BY a.aircraft_id, a.tail_number ORDER BY q4_flights DESC, a.tail_number"""),
+("M103", ["JOIN", "SUM", "LIMIT"], "Columns: airport iata_code, total CO2 emissions in tonnes (SUM(co2_emissions_kg) / 1000.0) from fuel uplifts there rounded to 1 decimal; top 5 airports.",
+ """SELECT ap.iata_code, ROUND(SUM(fu.co2_emissions_kg) / 1000.0, 1) AS co2_tonnes
+FROM fuel_uplifts fu JOIN airports ap ON ap.airport_id = fu.airport_id
+GROUP BY ap.airport_id, ap.iata_code ORDER BY co2_tonnes DESC LIMIT 5"""),
+("M104", ["multi-hop join", "SUM", "ROUND"], "Columns: airline name, total fuel spend (SUM(total_cost_usd)) across uplifts of its flights rounded to 2 decimals; ordered by spend DESC, airline name.",
+ """SELECT al.name AS airline_name, ROUND(SUM(fu.total_cost_usd), 2) AS fuel_spend_usd
+FROM fuel_uplifts fu JOIN flights f ON f.flight_id = fu.flight_id JOIN aircraft a ON a.aircraft_id = f.aircraft_id
+JOIN airlines al ON al.airline_id = a.airline_id
+GROUP BY al.airline_id, al.name ORDER BY fuel_spend_usd DESC, airline_name"""),
+("M105", ["multi-hop join", "AVG", "ROUND"], "Columns: aircraft model, AVG(saf_blend_pct) across its fuel uplifts rounded to 2 decimals; ordered by average DESC, model.",
+ """SELECT t.model, ROUND(AVG(fu.saf_blend_pct), 2) AS avg_saf_pct
+FROM fuel_uplifts fu JOIN flights f ON f.flight_id = fu.flight_id JOIN aircraft a ON a.aircraft_id = f.aircraft_id
+JOIN aircraft_types t ON t.type_id = a.type_id
+GROUP BY t.type_id, t.model ORDER BY avg_saf_pct DESC, t.model"""),
+("M106", ["JOIN", "conditional aggregation", "percentages"], "Columns: airport region, fuel uplifts, hydrant delivery share in percent (hydrant / all * 100) rounded to 1 decimal; ordered by share DESC, region.",
+ """SELECT ap.region, COUNT(*) AS uplifts,
+       ROUND(100.0 * SUM(CASE WHEN fu.delivery_method = 'hydrant' THEN 1 ELSE 0 END) / COUNT(*), 1) AS hydrant_pct
+FROM fuel_uplifts fu JOIN airports ap ON ap.airport_id = fu.airport_id
+GROUP BY ap.region ORDER BY hydrant_pct DESC, ap.region"""),
+("M107", ["date grouping", "substr", "SUM"], "Columns: month 'YYYY-MM' of uplift_time, total litres, SUM(total_cost_usd) rounded to 2 decimals; ordered by month.",
+ """SELECT substr(uplift_time, 1, 7) AS month, SUM(quantity_litres) AS total_litres, ROUND(SUM(total_cost_usd), 2) AS total_cost_usd
+FROM fuel_uplifts GROUP BY substr(uplift_time, 1, 7) ORDER BY month"""),
+("M108", ["JOIN", "WHERE", "AVG"], "Columns: airport country, AVG(price_usd_per_litre) for 'Jet A-1' uplifts rounded to 4 decimals; ordered by average DESC, country.",
+ """SELECT ap.country, ROUND(AVG(fu.price_usd_per_litre), 4) AS avg_jet_a1_price
+FROM fuel_uplifts fu JOIN airports ap ON ap.airport_id = fu.airport_id
+WHERE fu.fuel_type = 'Jet A-1' GROUP BY ap.country ORDER BY avg_jet_a1_price DESC, ap.country"""),
+("M109", ["multi-hop join", "arithmetic expression", "AVG"], "Columns: aircraft model, average fuel burned per 1,000 km (1000.0 * fuel_burned_kg / distance_km) rounded to 1 decimal; ordered by rate DESC, model.",
+ """SELECT t.model, ROUND(AVG(1000.0 * fu.fuel_burned_kg / f.distance_km), 1) AS kg_per_1000km
+FROM fuel_uplifts fu JOIN flights f ON f.flight_id = fu.flight_id JOIN aircraft a ON a.aircraft_id = f.aircraft_id
+JOIN aircraft_types t ON t.type_id = a.type_id
+GROUP BY t.type_id, t.model ORDER BY kg_per_1000km DESC, t.model"""),
+("M110", ["JOIN", "WHERE", "HAVING"], "Columns: airport iata_code, number of SAF uplifts (saf_blend_pct > 0); only airports with at least 50; ordered by count DESC, iata_code.",
+ """SELECT ap.iata_code, COUNT(*) AS saf_uplifts
+FROM fuel_uplifts fu JOIN airports ap ON ap.airport_id = fu.airport_id
+WHERE fu.saf_blend_pct > 0
+GROUP BY ap.airport_id, ap.iata_code HAVING COUNT(*) >= 50 ORDER BY saf_uplifts DESC, ap.iata_code"""),
+("M111", ["LEFT JOIN", "GROUP BY"], "Columns: airline name, number of inactive crew members (is_active = 0; 0 if none); ordered by count DESC, airline name.",
+ """SELECT al.name AS airline_name, COUNT(m.crew_member_id) AS inactive_crew
+FROM airlines al LEFT JOIN crew_members m ON m.airline_id = al.airline_id AND m.is_active = 0
+GROUP BY al.airline_id, al.name ORDER BY inactive_crew DESC, airline_name"""),
+("M112", ["JOIN", "WHERE", "AVG"], "Columns: aircraft model, number of active pilots type-rated on it, AVG(total_flight_hours) rounded to 0 decimals; ordered by average DESC, model.",
+ """SELECT t.model, COUNT(*) AS active_pilots, ROUND(AVG(m.total_flight_hours), 0) AS avg_flight_hours
+FROM crew_members m JOIN aircraft_types t ON t.type_id = m.type_rating_id
+WHERE m.is_active = 1 GROUP BY t.type_id, t.model ORDER BY avg_flight_hours DESC, t.model"""),
+("M113", ["WHERE", "GROUP BY", "SUM"], "Columns: duty_role, completed assignments, total credited block hours (SUM(block_minutes_credited) / 60.0) rounded to 1 decimal; ordered by hours DESC, duty_role.",
+ """SELECT duty_role, COUNT(*) AS completed_assignments, ROUND(SUM(block_minutes_credited) / 60.0, 1) AS block_hours
+FROM crew_assignments WHERE assignment_status = 'completed'
+GROUP BY duty_role ORDER BY block_hours DESC, duty_role"""),
+("M114", ["multi-hop join", "SUM", "LIMIT"], "Columns: crew base airport iata_code, SUM(per_diem_usd) for completed assignments rounded to 2 decimals; top 5 base airports.",
+ """SELECT ap.iata_code, ROUND(SUM(ca.per_diem_usd), 2) AS total_per_diem_usd
+FROM crew_assignments ca JOIN crew_members m ON m.crew_member_id = ca.crew_member_id
+JOIN airports ap ON ap.airport_id = m.base_airport_id
+WHERE ca.assignment_status = 'completed'
+GROUP BY ap.airport_id, ap.iata_code ORDER BY total_per_diem_usd DESC LIMIT 5"""),
+("M115", ["multi-hop join", "WHERE", "LIMIT"], "Columns: destination airport iata_code, number of crew assignments requiring a hotel (hotel_required = 1) arriving there; top 5 airports.",
+ """SELECT ap.iata_code, COUNT(*) AS hotel_assignments
+FROM crew_assignments ca JOIN flights f ON f.flight_id = ca.flight_id
+JOIN airports ap ON ap.airport_id = f.destination_airport_id
+WHERE ca.hotel_required = 1 GROUP BY ap.airport_id, ap.iata_code ORDER BY hotel_assignments DESC LIMIT 5"""),
+("M116", ["multi-hop join", "IS NOT NULL", "AVG"], "Columns: airline name, average pre-duty rest in hours (rest_minutes_before / 60.0) where recorded, rounded to 2 decimals; ordered by hours DESC, airline name.",
+ """SELECT al.name AS airline_name, ROUND(AVG(ca.rest_minutes_before / 60.0), 2) AS avg_rest_hours
+FROM crew_assignments ca JOIN crew_members m ON m.crew_member_id = ca.crew_member_id
+JOIN airlines al ON al.airline_id = m.airline_id
+WHERE ca.rest_minutes_before IS NOT NULL GROUP BY al.airline_id, al.name ORDER BY avg_rest_hours DESC, airline_name"""),
+("M117", ["NOT EXISTS", "anti-join"], "Columns: employee_number, first_name, last_name of crew members who have never had a crew assignment requiring a hotel (hotel_required = 1); ordered by employee_number.",
+ """SELECT m.employee_number, m.first_name, m.last_name
+FROM crew_members m
+WHERE NOT EXISTS (SELECT 1 FROM crew_assignments ca WHERE ca.crew_member_id = m.crew_member_id AND ca.hotel_required = 1)
+ORDER BY m.employee_number"""),
+("M118", ["JOIN", "date arithmetic", "AVG"], "Columns: maintenance airport region, number of completed maintenance events, average duration in hours ((end_time - start_time) * 24) rounded to 1 decimal; ordered by hours DESC, region.",
+ """SELECT ap.region, COUNT(*) AS completed_records,
+       ROUND(AVG((julianday(m.end_time) - julianday(m.start_time)) * 24), 1) AS avg_duration_hours
+FROM maintenance_records m JOIN airports ap ON ap.airport_id = m.airport_id
+WHERE m.status = 'completed' GROUP BY ap.region ORDER BY avg_duration_hours DESC, ap.region"""),
+("M119", ["multi-hop join", "SUM", "conditional aggregation"], "Columns: airline name, completed maintenance total cost (parts + labor) rounded to 2 decimals, AOG events among completed maintenance; ordered by cost DESC, airline name.",
+ """SELECT al.name AS airline_name,
+       ROUND(SUM(m.parts_cost_usd + m.labor_cost_usd), 2) AS total_cost_usd,
+       SUM(CASE WHEN m.is_aog = 1 THEN 1 ELSE 0 END) AS aog_events
+FROM maintenance_records m JOIN aircraft a ON a.aircraft_id = m.aircraft_id JOIN airlines al ON al.airline_id = a.airline_id
+WHERE m.status = 'completed' GROUP BY al.airline_id, al.name ORDER BY total_cost_usd DESC, airline_name"""),
+("M120", ["multi-hop join", "SUM", "ROUND"], "Columns: aircraft model, SUM(labor_hours) of completed maintenance rounded to 1 decimal; ordered by hours DESC, model.",
+ """SELECT t.model, ROUND(SUM(m.labor_hours), 1) AS total_labor_hours
+FROM maintenance_records m JOIN aircraft a ON a.aircraft_id = m.aircraft_id JOIN aircraft_types t ON t.type_id = a.type_id
+WHERE m.status = 'completed' GROUP BY t.type_id, t.model ORDER BY total_labor_hours DESC, t.model"""),
+("M121", ["multi-hop join", "SUM"], "Columns: airline name, total deferred_items_count across all maintenance records on its fleet; ordered by count DESC, airline name.",
+ """SELECT al.name AS airline_name, SUM(m.deferred_items_count) AS total_deferred_items
+FROM maintenance_records m JOIN aircraft a ON a.aircraft_id = m.aircraft_id JOIN airlines al ON al.airline_id = a.airline_id
+GROUP BY al.airline_id, al.name ORDER BY total_deferred_items DESC, airline_name"""),
+("M122", ["JOIN", "WHERE", "GROUP BY"], "Columns: airport iata_code, number of AOG maintenance events (is_aog = 1) there; airports with none omitted; ordered by count DESC, iata_code.",
+ """SELECT ap.iata_code, COUNT(*) AS aog_events
+FROM maintenance_records m JOIN airports ap ON ap.airport_id = m.airport_id
+WHERE m.is_aog = 1 GROUP BY ap.airport_id, ap.iata_code ORDER BY aog_events DESC, ap.iata_code"""),
+("M123", ["LEFT JOIN", "COUNT DISTINCT", "GROUP BY"], "Columns: customer_type, number of customers in that segment, number of non-cancelled shipments from them; ordered by shipments DESC, customer_type.",
+ """SELECT c.customer_type, COUNT(DISTINCT c.customer_id) AS customers, COUNT(s.shipment_id) AS non_cancelled_shipments
+FROM customers c LEFT JOIN shipments s ON s.customer_id = c.customer_id AND s.status <> 'cancelled'
+GROUP BY c.customer_type ORDER BY non_cancelled_shipments DESC, c.customer_type"""),
+("M124", ["JOIN", "conditional aggregation", "percentages"], "Columns: loyalty_tier, total shipments, express share in percent (express / all * 100) rounded to 1 decimal; ordered by share DESC, loyalty_tier.",
+ """SELECT c.loyalty_tier, COUNT(*) AS shipments,
+       ROUND(100.0 * SUM(CASE WHEN s.service_level = 'express' THEN 1 ELSE 0 END) / COUNT(*), 1) AS express_pct
+FROM shipments s JOIN customers c ON c.customer_id = s.customer_id
+GROUP BY c.loyalty_tier ORDER BY express_pct DESC, c.loyalty_tier"""),
+("M125", ["JOIN", "WHERE", "AVG"], "Columns: customer_type, AVG(declared_value_usd) over non-cancelled shipments rounded to 2 decimals; ordered by average DESC, customer_type.",
+ """SELECT c.customer_type, ROUND(AVG(s.declared_value_usd), 2) AS avg_declared_value_usd
+FROM shipments s JOIN customers c ON c.customer_id = s.customer_id
+WHERE s.status <> 'cancelled' GROUP BY c.customer_type ORDER BY avg_declared_value_usd DESC, c.customer_type"""),
+("M126", ["JOIN x2", "SUM", "LIMIT"], "Columns: origin IATA, destination IATA, delivered chargeable weight in tonnes (SUM(chargeable_weight_kg) / 1000.0) rounded to 1 decimal; top 5 lanes.",
+ """SELECT o.iata_code AS origin, d.iata_code AS destination, ROUND(SUM(s.chargeable_weight_kg) / 1000.0, 1) AS chargeable_tonnes
+FROM shipments s
+JOIN airports o ON o.airport_id = s.origin_airport_id
+JOIN airports d ON d.airport_id = s.destination_airport_id
+WHERE s.status = 'delivered' GROUP BY o.iata_code, d.iata_code ORDER BY chargeable_tonnes DESC LIMIT 5"""),
+("M127", ["JOIN", "IN", "GROUP BY"], "Columns: loyalty_tier, number of active shipments currently booked or in transit (status IN ('booked', 'in_transit')); ordered by count DESC, loyalty_tier.",
+ """SELECT c.loyalty_tier, COUNT(*) AS active_shipments
+FROM shipments s JOIN customers c ON c.customer_id = s.customer_id
+WHERE s.status IN ('booked', 'in_transit') GROUP BY c.loyalty_tier ORDER BY active_shipments DESC, c.loyalty_tier"""),
+("M128", ["multi-hop join", "conditional aggregation", "percentages"], "Columns: airline name, flown cargo legs, share on main deck in percent (main / flown * 100) rounded to 1 decimal; ordered by airline name.",
+ """SELECT al.name AS airline_name, COUNT(*) AS flown_legs,
+       ROUND(100.0 * SUM(CASE WHEN fc.deck = 'main' THEN 1 ELSE 0 END) / COUNT(*), 1) AS main_deck_pct
+FROM flight_cargo fc JOIN flights f ON f.flight_id = fc.flight_id JOIN aircraft a ON a.aircraft_id = f.aircraft_id
+JOIN airlines al ON al.airline_id = a.airline_id
+WHERE fc.leg_status = 'flown' GROUP BY al.airline_id, al.name ORDER BY airline_name"""),
+("M129", ["JOIN", "WHERE", "IS NOT NULL"], "Columns: commodity_category, number of flown cargo legs carrying a security seal (seal_number IS NOT NULL); ordered by count DESC, commodity_category.",
+ """SELECT s.commodity_category, COUNT(*) AS sealed_flown_legs
+FROM flight_cargo fc JOIN shipments s ON s.shipment_id = fc.shipment_id
+WHERE fc.leg_status = 'flown' AND fc.seal_number IS NOT NULL
+GROUP BY s.commodity_category ORDER BY sealed_flown_legs DESC, s.commodity_category"""),
+("M130", ["multi-hop join", "WHERE", "GROUP BY"], "Columns: origin airport iata_code, number of planned cargo legs (leg_status = 'planned') departing from there; ordered by count DESC, iata_code.",
+ """SELECT ap.iata_code, COUNT(*) AS planned_legs
+FROM flight_cargo fc JOIN flights f ON f.flight_id = fc.flight_id
+JOIN airports ap ON ap.airport_id = f.origin_airport_id
+WHERE fc.leg_status = 'planned' GROUP BY ap.airport_id, ap.iata_code ORDER BY planned_legs DESC, ap.iata_code"""),
+("M131", ["JOIN", "SUM", "LIMIT"], "Columns: origin airport iata_code, SUM(total_volume_m3) of non-cancelled 'pharmaceuticals' shipments rounded to 1 decimal; top 5 origins.",
+ """SELECT ap.iata_code, ROUND(SUM(s.total_volume_m3), 1) AS pharma_volume_m3
+FROM shipments s JOIN airports ap ON ap.airport_id = s.origin_airport_id
+WHERE s.commodity_category = 'pharmaceuticals' AND s.status <> 'cancelled'
+GROUP BY ap.airport_id, ap.iata_code ORDER BY pharma_volume_m3 DESC LIMIT 5"""),
+("M132", ["JOIN", "WHERE", "GROUP BY"], "Columns: customer is_known_shipper flag, number of dangerous-goods shipments (is_dangerous_goods = 1); ordered by is_known_shipper.",
+ """SELECT c.is_known_shipper, COUNT(*) AS dg_shipments
+FROM shipments s JOIN customers c ON c.customer_id = s.customer_id
+WHERE s.is_dangerous_goods = 1 GROUP BY c.is_known_shipper ORDER BY c.is_known_shipper"""),
+("M133", ["NOT EXISTS", "anti-join", "GROUP BY"], "Columns: loyalty_tier, number of customers who have never shipped 'pharmaceuticals'; ordered by loyalty_tier.",
+ """SELECT c.loyalty_tier, COUNT(*) AS customers_without_pharma
+FROM customers c
+WHERE NOT EXISTS (SELECT 1 FROM shipments s WHERE s.customer_id = c.customer_id AND s.commodity_category = 'pharmaceuticals')
+GROUP BY c.loyalty_tier ORDER BY c.loyalty_tier"""),
+("M134", ["JOIN", "SUM", "LIMIT"], "Columns: customer name, country, delivered chargeable weight in tonnes (SUM(chargeable_weight_kg) / 1000.0) rounded to 1 decimal; top 5 customers.",
+ """SELECT c.name, c.country, ROUND(SUM(s.chargeable_weight_kg) / 1000.0, 1) AS delivered_chargeable_tonnes
+FROM shipments s JOIN customers c ON c.customer_id = s.customer_id
+WHERE s.status = 'delivered' GROUP BY c.customer_id, c.name, c.country ORDER BY delivered_chargeable_tonnes DESC LIMIT 5"""),
+("M135", ["multi-hop join", "WHERE", "GROUP BY"], "Columns: aircraft model, number of cargo legs using an 'RKN' ULD container; ordered by count DESC, model.",
+ """SELECT t.model, COUNT(*) AS rkn_legs
+FROM flight_cargo fc JOIN flights f ON f.flight_id = fc.flight_id JOIN aircraft a ON a.aircraft_id = f.aircraft_id
+JOIN aircraft_types t ON t.type_id = a.type_id
+WHERE fc.uld_type = 'RKN' GROUP BY t.type_id, t.model ORDER BY rkn_legs DESC, t.model"""),
+("M136", ["GROUP BY", "arithmetic expression", "AVG"], "Columns: commodity_category, average excess of chargeable over actual weight (AVG(chargeable_weight_kg - total_weight_kg)) on delivered shipments rounded to 1 decimal; ordered by excess DESC.",
+ """SELECT commodity_category, ROUND(AVG(chargeable_weight_kg - total_weight_kg), 1) AS avg_volumetric_uplift_kg
+FROM shipments WHERE status = 'delivered'
+GROUP BY commodity_category ORDER BY avg_volumetric_uplift_kg DESC, commodity_category"""),
+("M137", ["multi-hop join", "SUM", "ROUND"], "Columns: customer loyalty_tier, SUM(discount_usd) granted across their invoices rounded to 2 decimals; ordered by total DESC, loyalty_tier.",
+ """SELECT c.loyalty_tier, ROUND(SUM(i.discount_usd), 2) AS total_discount_usd
+FROM invoices i JOIN shipments s ON s.shipment_id = i.shipment_id JOIN customers c ON c.customer_id = s.customer_id
+GROUP BY c.loyalty_tier ORDER BY total_discount_usd DESC, c.loyalty_tier"""),
+("M138", ["JOIN", "WHERE", "AVG"], "Columns: dg_class, number of invoices, AVG(dg_surcharge_usd) for dangerous-goods shipments (is_dangerous_goods = 1) rounded to 2 decimals; ordered by dg_class.",
+ """SELECT s.dg_class, COUNT(*) AS invoices, ROUND(AVG(i.dg_surcharge_usd), 2) AS avg_dg_surcharge_usd
+FROM invoices i JOIN shipments s ON s.shipment_id = i.shipment_id
+WHERE s.is_dangerous_goods = 1 GROUP BY s.dg_class ORDER BY s.dg_class"""),
+("M139", ["multi-hop join", "percentages", "date comparison"], "Columns: customer_type, total invoices, overdue invoice share in percent (status <> 'paid' AND due_date < '2025-12-20') rounded to 1 decimal; ordered by share DESC, customer_type.",
+ """SELECT c.customer_type, COUNT(*) AS invoices,
+       ROUND(100.0 * SUM(CASE WHEN i.status <> 'paid' AND i.due_date < '2025-12-20' THEN 1 ELSE 0 END) / COUNT(*), 1) AS overdue_pct
+FROM invoices i JOIN shipments s ON s.shipment_id = i.shipment_id JOIN customers c ON c.customer_id = s.customer_id
+GROUP BY c.customer_type ORDER BY overdue_pct DESC, c.customer_type"""),
+("M140", ["JOIN", "AVG", "ROUND"], "Columns: invoice sent_via channel, number of payments, AVG(bank_charges_usd) rounded to 2 decimals; ordered by avg DESC, sent_via.",
+ """SELECT i.sent_via, COUNT(*) AS payments, ROUND(AVG(p.bank_charges_usd), 2) AS avg_bank_charge_usd
+FROM payments p JOIN invoices i ON i.invoice_id = p.invoice_id
+GROUP BY i.sent_via ORDER BY avg_bank_charge_usd DESC, i.sent_via"""),
+("M141", ["JOIN", "COUNT", "SUM"], "Columns: customer sales_region, number of payments, SUM(bank_charges_usd) rounded to 2 decimals; ordered by bank charges DESC, sales_region.",
+ """SELECT c.sales_region, COUNT(*) AS payments, ROUND(SUM(p.bank_charges_usd), 2) AS total_bank_charges_usd
+FROM payments p JOIN customers c ON c.customer_id = p.customer_id
+GROUP BY c.sales_region ORDER BY total_bank_charges_usd DESC, c.sales_region"""),
+("M142", ["NOT EXISTS", "anti-join", "JOIN"], "Columns: commodity_category, number of invoices with no payment record at all; ordered by count DESC, commodity_category.",
+ """SELECT s.commodity_category, COUNT(*) AS invoices_with_no_payment
+FROM invoices i JOIN shipments s ON s.shipment_id = i.shipment_id
+WHERE NOT EXISTS (SELECT 1 FROM payments p WHERE p.invoice_id = i.invoice_id)
+GROUP BY s.commodity_category ORDER BY invoices_with_no_payment DESC, s.commodity_category"""),
+("M143", ["JOIN", "SUM", "LIMIT"], "Columns: customer name, country, SUM(amount_usd) of reconciled payments (is_reconciled = 1) rounded to 2 decimals; top 5 customers.",
+ """SELECT c.name, c.country, ROUND(SUM(p.amount_usd), 2) AS reconciled_usd
+FROM payments p JOIN customers c ON c.customer_id = p.customer_id
+WHERE p.is_reconciled = 1 GROUP BY c.customer_id, c.name, c.country ORDER BY reconciled_usd DESC LIMIT 5"""),
+("M144", ["WHERE", "GROUP BY", "SUM"], "Columns: original_currency, number of reconciled non-USD payments, SUM(original_amount) rounded to 2 decimals; ordered by count DESC, original_currency.",
+ """SELECT original_currency, COUNT(*) AS payments, ROUND(SUM(original_amount), 2) AS total_original_amount
+FROM payments WHERE is_reconciled = 1 AND original_currency <> 'USD'
+GROUP BY original_currency ORDER BY payments DESC, original_currency"""),
+("M145", ["JOIN", "date grouping", "SUM"], "Columns: month 'YYYY-MM' of issued_date, SUM(amount_usd) for 'express' shipment invoices rounded to 2 decimals; ordered by month.",
+ """SELECT substr(i.issued_date, 1, 7) AS month, ROUND(SUM(i.amount_usd), 2) AS express_invoiced_usd
+FROM invoices i JOIN shipments s ON s.shipment_id = i.shipment_id
+WHERE s.service_level = 'express' GROUP BY substr(i.issued_date, 1, 7) ORDER BY month"""),
+("M146", ["multi-hop join", "SUM", "expression"], "Columns: origin airport region, SUM(security_fee_usd + handling_fee_usd) across its invoices rounded to 2 decimals; ordered by total DESC, region.",
+ """SELECT ap.region, ROUND(SUM(i.security_fee_usd + i.handling_fee_usd), 2) AS fee_total_usd
+FROM invoices i JOIN shipments s ON s.shipment_id = i.shipment_id JOIN airports ap ON ap.airport_id = s.origin_airport_id
+GROUP BY ap.region ORDER BY fee_total_usd DESC, ap.region"""),
+("M147", ["JOIN", "GROUP BY"], "Columns: warehouse_type, number of warehouse-linked incidents; ordered by count DESC, warehouse_type.",
+ """SELECT w.warehouse_type, COUNT(*) AS incidents
+FROM incidents i JOIN warehouses w ON w.warehouse_id = i.warehouse_id
+GROUP BY w.warehouse_type ORDER BY incidents DESC, w.warehouse_type"""),
+("M148", ["JOIN", "conditional aggregation", "percentages"], "Columns: airport region, total incidents reported there, resolution rate in percent (resolved = 1 / all * 100) rounded to 1 decimal; ordered by resolution rate DESC, region.",
+ """SELECT ap.region, COUNT(*) AS incidents,
+       ROUND(100.0 * SUM(CASE WHEN i.resolved = 1 THEN 1 ELSE 0 END) / COUNT(*), 1) AS resolved_pct
+FROM incidents i JOIN airports ap ON ap.airport_id = i.airport_id
+GROUP BY ap.region ORDER BY resolved_pct DESC, ap.region"""),
+("M149", ["multi-hop join", "GROUP BY", "LIMIT"], "Columns: customer name, country, number of incidents on their shipment legs; top 5 customers.",
+ """SELECT c.name, c.country, COUNT(*) AS incidents
+FROM incidents i JOIN flight_cargo fc ON fc.flight_cargo_id = i.flight_cargo_id
+JOIN shipments s ON s.shipment_id = fc.shipment_id JOIN customers c ON c.customer_id = s.customer_id
+GROUP BY c.customer_id, c.name, c.country ORDER BY incidents DESC LIMIT 5"""),
+("M150", ["JOIN", "AVG", "ROUND"], "Columns: incident_type, number of insurance claims, AVG(claimed_amount_usd) rounded to 2 decimals; ordered by count DESC, incident_type.",
+ """SELECT inc.incident_type, COUNT(*) AS claims, ROUND(AVG(ic.claimed_amount_usd), 2) AS avg_claimed_usd
+FROM insurance_claims ic JOIN incidents inc ON inc.incident_id = ic.incident_id
+GROUP BY inc.incident_type ORDER BY claims DESC, inc.incident_type"""),
+("M151", ["JOIN", "WHERE", "GROUP BY"], "Columns: customer_type, number of rejected insurance claims (status = 'rejected'); ordered by count DESC, customer_type.",
+ """SELECT c.customer_type, COUNT(*) AS rejected_claims
+FROM insurance_claims ic JOIN customers c ON c.customer_id = ic.customer_id
+WHERE ic.status = 'rejected' GROUP BY c.customer_type ORDER BY rejected_claims DESC, c.customer_type"""),
+("M152", ["WHERE", "GROUP BY", "SUM"], "Columns: insurer_name, number of approved or paid claims, SUM(deductible_usd) of them rounded to 2 decimals; ordered by count DESC, insurer_name.",
+ """SELECT insurer_name, COUNT(*) AS accepted_claims, ROUND(SUM(deductible_usd), 2) AS total_deductible_usd
+FROM insurance_claims WHERE status IN ('approved', 'paid')
+GROUP BY insurer_name ORDER BY accepted_claims DESC, insurer_name"""),
+("M153", ["JOIN", "WHERE", "GROUP BY"], "Columns: warehouse operator_name, number of customs declarations with status 'held' lodged at its warehouses; ordered by count DESC, operator_name.",
+ """SELECT w.operator_name, COUNT(*) AS held_declarations
+FROM customs_declarations cd JOIN warehouses w ON w.warehouse_id = cd.warehouse_id
+WHERE cd.status = 'held' GROUP BY w.operator_name ORDER BY held_declarations DESC, w.operator_name"""),
+("M154", ["multi-hop join", "SUM", "LIMIT"], "Columns: customer name, country, SUM(customs_value_usd) on import declarations rounded to 2 decimals; top 5 importing customers.",
+ """SELECT c.name, c.country, ROUND(SUM(cd.customs_value_usd), 2) AS import_value_usd
+FROM customs_declarations cd JOIN shipments s ON s.shipment_id = cd.shipment_id JOIN customers c ON c.customer_id = s.customer_id
+WHERE cd.declaration_type = 'import'
+GROUP BY c.customer_id, c.name, c.country ORDER BY import_value_usd DESC LIMIT 5"""),
+("M155", ["WHERE", "conditional aggregation", "percentages"], "Columns: declaration_type, inspected declarations (inspection_required = 1), pass rate in percent (inspection_result = 'passed' / inspected * 100) rounded to 1 decimal; ordered by declaration_type.",
+ """SELECT declaration_type, COUNT(*) AS inspected_declarations,
+       ROUND(100.0 * SUM(CASE WHEN inspection_result = 'passed' THEN 1 ELSE 0 END) / COUNT(*), 1) AS pass_rate_pct
+FROM customs_declarations WHERE inspection_required = 1
+GROUP BY declaration_type ORDER BY declaration_type"""),
+("M156", ["JOIN", "WHERE", "GROUP BY"], "Columns: commodity_category, number of customs declarations with inspection_result 'discrepancy'; ordered by count DESC, commodity_category.",
+ """SELECT s.commodity_category, COUNT(*) AS discrepancies
+FROM customs_declarations cd JOIN shipments s ON s.shipment_id = cd.shipment_id
+WHERE cd.inspection_result = 'discrepancy'
+GROUP BY s.commodity_category ORDER BY discrepancies DESC, s.commodity_category"""),
+("M157", ["JOIN", "WHERE", "GROUP BY"], "Columns: warehouse security_level, number of 'DLV' (delivery) tracking events at warehouses of that security level; ordered by security_level.",
+ """SELECT w.security_level, COUNT(*) AS dlv_scans
+FROM tracking_events te JOIN warehouses w ON w.warehouse_id = te.warehouse_id
+WHERE te.event_code = 'DLV' GROUP BY w.security_level ORDER BY w.security_level"""),
+("M158", ["JOIN", "IS NOT NULL", "AVG"], "Columns: commodity_category, number of temperature readings, AVG(temperature_c) rounded to 1 decimal; ordered by commodity_category.",
+ """SELECT s.commodity_category, COUNT(*) AS readings, ROUND(AVG(te.temperature_c), 1) AS avg_temperature_c
+FROM tracking_events te JOIN shipments s ON s.shipment_id = te.shipment_id
+WHERE te.temperature_c IS NOT NULL GROUP BY s.commodity_category ORDER BY s.commodity_category"""),
+("M159", ["JOIN", "WHERE", "LIMIT"], "Columns: airport iata_code, number of 'RCS' (goods acceptance) tracking scans there; top 5 airports.",
+ """SELECT ap.iata_code, COUNT(*) AS rcs_scans
+FROM tracking_events te JOIN airports ap ON ap.airport_id = te.airport_id
+WHERE te.event_code = 'RCS' GROUP BY ap.airport_id, ap.iata_code ORDER BY rcs_scans DESC LIMIT 5"""),
+("M160", ["multi-hop join", "WHERE", "GROUP BY"], "Columns: airline name, number of 'DEP' (departure) tracking scans on its flights; ordered by count DESC, airline name.",
+ """SELECT al.name AS airline_name, COUNT(*) AS dep_scans
+FROM tracking_events te JOIN flights f ON f.flight_id = te.flight_id
+JOIN aircraft a ON a.aircraft_id = f.aircraft_id JOIN airlines al ON al.airline_id = a.airline_id
+WHERE te.event_code = 'DEP' GROUP BY al.airline_id, al.name ORDER BY dep_scans DESC, airline_name"""),
 ]
 
 HARD += [
@@ -1619,6 +2145,743 @@ JOIN flights f2 ON f2.flight_id = l2.flight_id JOIN aircraft a2 ON a2.aircraft_i
 JOIN airlines al ON al.airline_id = a1.airline_id
 WHERE l1.leg_number = 1 AND a1.airline_id <> a2.airline_id
 GROUP BY al.airline_id, al.name ORDER BY interline_shipments DESC, first_leg_airline"""),
+("H81", ["CTE", "ROW_NUMBER", "date arithmetic"], "Columns: airline name, tail_number, completed block hours rounded to 1 decimal: per airline the aircraft with the most completed actual block hours (ties: smaller tail_number); ordered by airline name.",
+ """WITH h AS (
+  SELECT f.aircraft_id, SUM((julianday(f.actual_arrival) - julianday(f.actual_departure)) * 24) AS hrs
+  FROM flights f WHERE f.status = 'completed' GROUP BY f.aircraft_id
+), r AS (
+  SELECT al.name AS airline_name, a.tail_number, ROUND(h.hrs, 1) AS block_hours,
+         ROW_NUMBER() OVER (PARTITION BY al.airline_id ORDER BY h.hrs DESC, a.tail_number) AS rn
+  FROM h JOIN aircraft a ON a.aircraft_id = h.aircraft_id JOIN airlines al ON al.airline_id = a.airline_id
+)
+SELECT airline_name, tail_number, block_hours FROM r WHERE rn = 1 ORDER BY airline_name"""),
+("H82", ["CTE", "ROW_NUMBER", "JOIN x2"], "Columns: origin iata_code, destination iata_code, completed flights: per origin airport its single most-flown destination (ties: destination code); ordered by origin iata_code.",
+ """WITH c AS (
+  SELECT f.origin_airport_id, f.destination_airport_id, COUNT(*) AS flights
+  FROM flights f WHERE f.status = 'completed' GROUP BY f.origin_airport_id, f.destination_airport_id
+), r AS (
+  SELECT o.iata_code AS origin, d.iata_code AS destination, c.flights,
+         ROW_NUMBER() OVER (PARTITION BY c.origin_airport_id ORDER BY c.flights DESC, d.iata_code) AS rn
+  FROM c JOIN airports o ON o.airport_id = c.origin_airport_id JOIN airports d ON d.airport_id = c.destination_airport_id
+)
+SELECT origin, destination, flights FROM r WHERE rn = 1 ORDER BY origin"""),
+("H83", ["CTE", "running total", "LAG"], "Columns: month 'YYYY-MM' of actual_departure, completed flights, cumulative year-to-date flights, month-over-month percent change rounded to 1 decimal (NULL for first month); ordered by month.",
+ """WITH m AS (
+  SELECT substr(actual_departure, 1, 7) AS month, COUNT(*) AS flights
+  FROM flights WHERE status = 'completed' GROUP BY substr(actual_departure, 1, 7)
+)
+SELECT month, flights, SUM(flights) OVER (ORDER BY month) AS ytd_flights,
+       ROUND(100.0 * (flights - LAG(flights) OVER (ORDER BY month)) / LAG(flights) OVER (ORDER BY month), 1) AS mom_pct
+FROM m ORDER BY month"""),
+("H84", ["CTE", "ROW_NUMBER", "top N per group"], "Columns: airline name, tail_number, total distance_km: each airline's top 2 aircraft by total completed flight distance (ties: smaller tail_number); ordered by airline name, distance DESC, tail_number.",
+ """WITH d AS (
+  SELECT a.airline_id, a.tail_number, SUM(f.distance_km) AS total_km
+  FROM flights f JOIN aircraft a ON a.aircraft_id = f.aircraft_id
+  WHERE f.status = 'completed' GROUP BY a.aircraft_id, a.airline_id, a.tail_number
+), r AS (
+  SELECT al.name AS airline_name, d.tail_number, d.total_km,
+         ROW_NUMBER() OVER (PARTITION BY d.airline_id ORDER BY d.total_km DESC, d.tail_number) AS rn
+  FROM d JOIN airlines al ON al.airline_id = d.airline_id
+)
+SELECT airline_name, tail_number, total_km FROM r WHERE rn <= 2 ORDER BY airline_name, total_km DESC, tail_number"""),
+("H85", ["CTE", "anti-fanout aggregation", "AVG"], "Columns: aircraft model, flown cargo-carrying completed flights, average payload load factor in percent (SUM(shipment total_weight_kg) / max_payload_kg * 100 per flight) rounded to 1 decimal; ordered DESC.",
+ """WITH w AS (
+  SELECT fc.flight_id, SUM(s.total_weight_kg) AS load_kg
+  FROM flight_cargo fc JOIN shipments s ON s.shipment_id = fc.shipment_id
+  WHERE fc.leg_status = 'flown' GROUP BY fc.flight_id
+)
+SELECT t.model, COUNT(*) AS flights, ROUND(AVG(100.0 * w.load_kg / t.max_payload_kg), 1) AS avg_payload_pct
+FROM w JOIN flights f ON f.flight_id = w.flight_id JOIN aircraft a ON a.aircraft_id = f.aircraft_id
+JOIN aircraft_types t ON t.type_id = a.type_id
+WHERE f.status = 'completed' GROUP BY t.type_id, t.model ORDER BY avg_payload_pct DESC, t.model"""),
+("H86", ["CTE", "anti-fanout aggregation", "HAVING-style threshold"], "Columns: aircraft model, number of completed flights whose loaded cargo weight (SUM(total_weight_kg) on flown legs) exceeded 70% of max_payload_kg; models with none omitted; ordered by count DESC, model.",
+ """WITH w AS (
+  SELECT fc.flight_id, SUM(s.total_weight_kg) AS load_kg
+  FROM flight_cargo fc JOIN shipments s ON s.shipment_id = fc.shipment_id
+  WHERE fc.leg_status = 'flown' GROUP BY fc.flight_id
+)
+SELECT t.model, COUNT(*) AS high_load_flights
+FROM w JOIN flights f ON f.flight_id = w.flight_id JOIN aircraft a ON a.aircraft_id = f.aircraft_id
+JOIN aircraft_types t ON t.type_id = a.type_id
+WHERE f.status = 'completed' AND w.load_kg > 0.70 * t.max_payload_kg
+GROUP BY t.type_id, t.model ORDER BY high_load_flights DESC, t.model"""),
+("H87", ["relational division", "COUNT DISTINCT", "subquery"], "Column: airline name of airlines whose completed flights have landed in every airport region; ordered by airline name.",
+ """SELECT al.name AS airline_name
+FROM flights f JOIN aircraft a ON a.aircraft_id = f.aircraft_id JOIN airlines al ON al.airline_id = a.airline_id
+JOIN airports d ON d.airport_id = f.destination_airport_id
+WHERE f.status = 'completed'
+GROUP BY al.airline_id, al.name
+HAVING COUNT(DISTINCT d.region) = (SELECT COUNT(DISTINCT region) FROM airports)
+ORDER BY airline_name"""),
+("H88", ["CTE", "LAG", "date arithmetic"], "Columns: airport iata_code, turnaround count, average turnaround hours (actual departure minus previous completed arrival of the same aircraft when the previous arrival was at that same airport) rounded to 1 decimal; airports with at least 20 turnarounds; ordered DESC.",
+ """WITH s AS (
+  SELECT f.origin_airport_id, f.actual_departure,
+         LAG(f.actual_arrival) OVER (PARTITION BY f.aircraft_id ORDER BY f.actual_departure) AS prev_arr,
+         LAG(f.destination_airport_id) OVER (PARTITION BY f.aircraft_id ORDER BY f.actual_departure) AS prev_dest
+  FROM flights f WHERE f.status = 'completed'
+)
+SELECT ap.iata_code, COUNT(*) AS turns,
+       ROUND(AVG((julianday(s.actual_departure) - julianday(s.prev_arr)) * 24), 1) AS avg_turn_hours
+FROM s JOIN airports ap ON ap.airport_id = s.origin_airport_id
+WHERE s.prev_arr IS NOT NULL AND s.prev_dest = s.origin_airport_id
+GROUP BY ap.airport_id, ap.iata_code HAVING COUNT(*) >= 20 ORDER BY avg_turn_hours DESC, ap.iata_code"""),
+("H89", ["CTE", "conditional aggregation", "date comparison"], "Columns: origin iata_code, Q1 2025 avg departure delay in min, Q4 2025 avg departure delay in min (completed flights by actual_departure, rounded 1); only airports where Q4 delay > Q1 delay; ordered by iata_code.",
+ """WITH q AS (
+  SELECT ap.iata_code,
+         AVG(CASE WHEN f.actual_departure >= '2025-01-01' AND f.actual_departure < '2025-04-01'
+                  THEN (julianday(f.actual_departure) - julianday(f.scheduled_departure)) * 1440 END) AS q1_delay,
+         AVG(CASE WHEN f.actual_departure >= '2025-10-01' AND f.actual_departure < '2026-01-01'
+                  THEN (julianday(f.actual_departure) - julianday(f.scheduled_departure)) * 1440 END) AS q4_delay
+  FROM flights f JOIN airports ap ON ap.airport_id = f.origin_airport_id
+  WHERE f.status = 'completed' GROUP BY ap.airport_id, ap.iata_code
+)
+SELECT iata_code, ROUND(q1_delay, 1) AS q1_delay_min, ROUND(q4_delay, 1) AS q4_delay_min
+FROM q WHERE q4_delay > q1_delay ORDER BY iata_code"""),
+("H90", ["CTE", "CASE bucketing", "percentages"], "Columns: build-year cohort ('Before 2010', '2010-2017', '2018+'), distinct aircraft, completed + cancelled flights, cancellation rate in percent rounded to 1 decimal; ordered by rate DESC, cohort.",
+ """WITH fl AS (
+  SELECT a.aircraft_id,
+         CASE WHEN a.year_manufactured < 2010 THEN 'Before 2010'
+              WHEN a.year_manufactured <= 2017 THEN '2010-2017' ELSE '2018+' END AS cohort,
+         f.status
+  FROM aircraft a JOIN flights f ON f.aircraft_id = a.aircraft_id
+  WHERE f.status IN ('completed', 'cancelled')
+)
+SELECT cohort, COUNT(DISTINCT aircraft_id) AS aircraft, COUNT(*) AS decided_flights,
+       ROUND(100.0 * SUM(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END) / COUNT(*), 1) AS cancel_pct
+FROM fl GROUP BY cohort ORDER BY cancel_pct DESC, cohort"""),
+("H91", ["CTE", "LEAD", "GROUP BY"], "Columns: airline name, number of completed flights whose immediate next completed flight by the same aircraft is the exact reverse airport pair (direct return sector); ordered by count DESC, name.",
+ """WITH s AS (
+  SELECT a.airline_id, f.origin_airport_id, f.destination_airport_id,
+         LEAD(f.origin_airport_id) OVER (PARTITION BY f.aircraft_id ORDER BY f.actual_departure) AS next_orig,
+         LEAD(f.destination_airport_id) OVER (PARTITION BY f.aircraft_id ORDER BY f.actual_departure) AS next_dest
+  FROM flights f JOIN aircraft a ON a.aircraft_id = f.aircraft_id WHERE f.status = 'completed'
+)
+SELECT al.name AS airline_name, COUNT(*) AS direct_returns
+FROM s JOIN airlines al ON al.airline_id = s.airline_id
+WHERE s.next_orig = s.destination_airport_id AND s.next_dest = s.origin_airport_id
+GROUP BY al.airline_id, al.name ORDER BY direct_returns DESC, airline_name"""),
+("H92", ["CTE", "window SUM", "partition share"], "Columns: model, flight_type, completed flights, share of that model's completed flights in percent rounded to 1 decimal; ordered by model, flight_type.",
+ """WITH c AS (
+  SELECT t.model, f.flight_type, COUNT(*) AS flights
+  FROM flights f JOIN aircraft a ON a.aircraft_id = f.aircraft_id JOIN aircraft_types t ON t.type_id = a.type_id
+  WHERE f.status = 'completed' GROUP BY t.model, f.flight_type
+)
+SELECT model, flight_type, flights, ROUND(100.0 * flights / SUM(flights) OVER (PARTITION BY model), 1) AS share_pct
+FROM c ORDER BY model, flight_type"""),
+("H93", ["recursive CTE", "LEFT JOIN", "date arithmetic"], "Columns: every month '2025-01' to '2025-12', count of completed flights departing more than 60 minutes after schedule (0 if none); ordered by month.",
+ """WITH RECURSIVE months(m) AS (
+  SELECT '2025-01-01' UNION ALL SELECT date(m, '+1 month') FROM months WHERE m < '2025-12-01'
+)
+SELECT substr(months.m, 1, 7) AS month, COUNT(f.flight_id) AS over_60m_late
+FROM months LEFT JOIN flights f ON substr(f.actual_departure, 1, 7) = substr(months.m, 1, 7)
+  AND f.status = 'completed' AND (julianday(f.actual_departure) - julianday(f.scheduled_departure)) * 1440 > 60
+GROUP BY months.m ORDER BY month"""),
+("H94", ["CTE", "scalar subquery comparison"], "Columns: origin iata_code, completed departures; only airports strictly above the mean completed departures per airport; ordered by count DESC, iata_code.",
+ """WITH c AS (
+  SELECT ap.iata_code, COUNT(*) AS completed_departures
+  FROM flights f JOIN airports ap ON ap.airport_id = f.origin_airport_id
+  WHERE f.status = 'completed' GROUP BY ap.airport_id, ap.iata_code
+)
+SELECT iata_code, completed_departures FROM c
+WHERE completed_departures > (SELECT AVG(completed_departures) FROM c)
+ORDER BY completed_departures DESC, iata_code"""),
+("H95", ["CTE", "NTILE", "date arithmetic"], "Columns: distance quartile (NTILE(4) by distance_km ASC, ties flight_id), completed flights, AVG(distance_km) rounded 0, AVG arrival delay in minutes rounded 1; ordered by quartile.",
+ """WITH q AS (
+  SELECT f.distance_km, (julianday(f.actual_arrival) - julianday(f.scheduled_arrival)) * 1440 AS arr_delay,
+         NTILE(4) OVER (ORDER BY f.distance_km, f.flight_id) AS quartile
+  FROM flights f WHERE f.status = 'completed'
+)
+SELECT quartile, COUNT(*) AS flights, ROUND(AVG(distance_km), 0) AS avg_distance_km,
+       ROUND(AVG(arr_delay), 1) AS avg_arrival_delay_min
+FROM q GROUP BY quartile ORDER BY quartile"""),
+("H96", ["CTE", "running total", "unit conversion"], "Columns: month 'YYYY-MM' of uplift_time, CO2 emissions in tonnes, cumulative CO2 tonnes (both rounded to 1 decimal); ordered by month.",
+ """WITH m AS (
+  SELECT substr(uplift_time, 1, 7) AS month, SUM(co2_emissions_kg) / 1000.0 AS tonnes
+  FROM fuel_uplifts GROUP BY substr(uplift_time, 1, 7)
+)
+SELECT month, ROUND(tonnes, 1) AS co2_tonnes, ROUND(SUM(tonnes) OVER (ORDER BY month), 1) AS cumulative_tonnes
+FROM m ORDER BY month"""),
+("H97", ["CTE", "ROW_NUMBER", "GROUP BY"], "Columns: airport region, iata_code, fuel spend USD rounded to 2: per region the single airport with the highest total fuel_uplifts spend (ties: iata_code); ordered by region.",
+ """WITH s AS (
+  SELECT ap.region, ap.iata_code, SUM(fu.total_cost_usd) AS spend
+  FROM fuel_uplifts fu JOIN airports ap ON ap.airport_id = fu.airport_id
+  GROUP BY ap.region, ap.airport_id, ap.iata_code
+), r AS (
+  SELECT s.*, ROW_NUMBER() OVER (PARTITION BY region ORDER BY spend DESC, iata_code) AS rn FROM s
+)
+SELECT region, iata_code, ROUND(spend, 2) AS fuel_spend_usd FROM r WHERE rn = 1 ORDER BY region"""),
+("H98", ["multi-hop join", "arithmetic expression", "date arithmetic"], "Columns: model, completed flights with fuel uplift, average percentage difference between fuel_burned_kg and theoretical burn (fuel_burn_kg_per_hour * actual block hours) rounded to 1 decimal; ordered by model.",
+ """SELECT t.model, COUNT(*) AS flights,
+       ROUND(AVG(100.0 * (fu.fuel_burned_kg - t.fuel_burn_kg_per_hour * ((julianday(f.actual_arrival) - julianday(f.actual_departure)) * 24))
+                 / (t.fuel_burn_kg_per_hour * ((julianday(f.actual_arrival) - julianday(f.actual_departure)) * 24))), 1) AS burn_diff_pct
+FROM fuel_uplifts fu JOIN flights f ON f.flight_id = fu.flight_id JOIN aircraft a ON a.aircraft_id = f.aircraft_id
+JOIN aircraft_types t ON t.type_id = a.type_id
+WHERE f.status = 'completed' GROUP BY t.type_id, t.model ORDER BY t.model"""),
+("H99", ["CTE", "LAG", "AVG"], "Columns: month 'YYYY-MM' of uplift_time, AVG(price_usd_per_litre) for Jet A-1 rounded to 4, month-over-month price change rounded to 4 (NULL for first month); ordered by month.",
+ """WITH m AS (
+  SELECT substr(uplift_time, 1, 7) AS month, AVG(price_usd_per_litre) AS avg_price
+  FROM fuel_uplifts WHERE fuel_type = 'Jet A-1' GROUP BY substr(uplift_time, 1, 7)
+)
+SELECT month, ROUND(avg_price, 4) AS avg_price_usd_per_l,
+       ROUND(avg_price - LAG(avg_price) OVER (ORDER BY month), 4) AS mom_change
+FROM m ORDER BY month"""),
+("H100", ["multi-hop join", "conditional aggregation"], "Columns: airline name, uplifts, share with SAF > 0 in percent rounded 1, average saf_blend_pct over uplifts with SAF > 0 rounded 2; ordered by airline name.",
+ """SELECT al.name AS airline_name, COUNT(*) AS uplifts,
+       ROUND(100.0 * SUM(CASE WHEN fu.saf_blend_pct > 0 THEN 1 ELSE 0 END) / COUNT(*), 1) AS saf_share_pct,
+       ROUND(AVG(CASE WHEN fu.saf_blend_pct > 0 THEN fu.saf_blend_pct END), 2) AS avg_saf_blend_when_used
+FROM fuel_uplifts fu JOIN flights f ON f.flight_id = fu.flight_id JOIN aircraft a ON a.aircraft_id = f.aircraft_id
+JOIN airlines al ON al.airline_id = a.airline_id
+GROUP BY al.airline_id, al.name ORDER BY airline_name"""),
+("H101", ["CTE", "scalar subquery comparison"], "Columns: airport iata_code, AVG(price_usd_per_litre) rounded to 4: only airports whose average fuel price exceeds the overall average across all uplifts; ordered by avg DESC, iata_code.",
+ """WITH p AS (
+  SELECT ap.iata_code, AVG(fu.price_usd_per_litre) AS avg_price
+  FROM fuel_uplifts fu JOIN airports ap ON ap.airport_id = fu.airport_id
+  GROUP BY ap.airport_id, ap.iata_code
+)
+SELECT iata_code, ROUND(avg_price, 4) AS avg_price_usd_per_l FROM p
+WHERE avg_price > (SELECT AVG(price_usd_per_litre) FROM fuel_uplifts)
+ORDER BY avg_price_usd_per_l DESC, iata_code"""),
+("H102", ["CTE", "ROW_NUMBER", "JOIN"], "Columns: airport region, supplier_name, fuel spend USD rounded to 2: per region the supplier with the highest fuel spend (ties: supplier_name); ordered by region.",
+ """WITH s AS (
+  SELECT ap.region, fu.supplier_name, SUM(fu.total_cost_usd) AS spend
+  FROM fuel_uplifts fu JOIN airports ap ON ap.airport_id = fu.airport_id
+  GROUP BY ap.region, fu.supplier_name
+), r AS (
+  SELECT s.*, ROW_NUMBER() OVER (PARTITION BY region ORDER BY spend DESC, supplier_name) AS rn FROM s
+)
+SELECT region, supplier_name, ROUND(spend, 2) AS fuel_spend_usd FROM r WHERE rn = 1 ORDER BY region"""),
+("H103", ["CTE", "window SUM", "cumulative share"], "Columns: supplier_name, spend USD (rounded 2), share in percent (rounded 1), running cumulative share in percent ordered by spend DESC (rounded 1); ordered by spend DESC, supplier_name.",
+ """WITH s AS (
+  SELECT supplier_name, SUM(total_cost_usd) AS spend FROM fuel_uplifts GROUP BY supplier_name
+)
+SELECT supplier_name, ROUND(spend, 2) AS spend_usd,
+       ROUND(100.0 * spend / SUM(spend) OVER (), 1) AS share_pct,
+       ROUND(100.0 * SUM(spend) OVER (ORDER BY spend DESC, supplier_name) / SUM(spend) OVER (), 1) AS cumulative_share_pct
+FROM s ORDER BY spend_usd DESC, supplier_name"""),
+("H104", ["CTE", "ROW_NUMBER", "JOIN"], "Columns: airline name, employee_number, first_name, last_name, total_flight_hours: per airline the active crew member with the highest career total_flight_hours (ties: employee_number); ordered by airline name.",
+ """WITH r AS (
+  SELECT al.name AS airline_name, m.employee_number, m.first_name, m.last_name, m.total_flight_hours,
+         ROW_NUMBER() OVER (PARTITION BY al.airline_id ORDER BY m.total_flight_hours DESC, m.employee_number) AS rn
+  FROM crew_members m JOIN airlines al ON al.airline_id = m.airline_id WHERE m.is_active = 1
+)
+SELECT airline_name, employee_number, first_name, last_name, total_flight_hours FROM r WHERE rn = 1 ORDER BY airline_name"""),
+("H105", ["multi-hop join", "conditional aggregation", "percentages"], "Columns: crew member's airline name, completed duties with recorded rest, share with rest_minutes_before < 1440 (< 24h) in percent rounded to 1 decimal; ordered DESC.",
+ """SELECT al.name AS airline_name, COUNT(*) AS duties,
+       ROUND(100.0 * SUM(CASE WHEN ca.rest_minutes_before < 1440 THEN 1 ELSE 0 END) / COUNT(*), 1) AS under_24h_rest_pct
+FROM crew_assignments ca JOIN crew_members m ON m.crew_member_id = ca.crew_member_id
+JOIN airlines al ON al.airline_id = m.airline_id
+WHERE ca.assignment_status = 'completed' AND ca.rest_minutes_before IS NOT NULL
+GROUP BY al.airline_id, al.name ORDER BY under_24h_rest_pct DESC, airline_name"""),
+("H106", ["CTE", "median", "window functions"], "Columns: duty_role, median block_minutes_credited across completed assignments (SQLite exact median via ROW_NUMBER / COUNT OVER), rounded to 1 decimal; ordered by duty_role.",
+ """WITH o AS (
+  SELECT duty_role, block_minutes_credited,
+         ROW_NUMBER() OVER (PARTITION BY duty_role ORDER BY block_minutes_credited, assignment_id) AS rn,
+         COUNT(*) OVER (PARTITION BY duty_role) AS n
+  FROM crew_assignments WHERE assignment_status = 'completed'
+)
+SELECT duty_role, ROUND(AVG(block_minutes_credited), 1) AS median_block_minutes
+FROM o WHERE rn IN ((n + 1) / 2, (n + 2) / 2) GROUP BY duty_role ORDER BY duty_role"""),
+("H107", ["CTE", "ROW_NUMBER", "multi-hop join"], "Columns: aircraft model, mro_provider, completed work orders: per model the MRO provider with the most completed maintenance records (ties: mro_provider); ordered by model.",
+ """WITH c AS (
+  SELECT t.model, m.mro_provider, COUNT(*) AS jobs
+  FROM maintenance_records m JOIN aircraft a ON a.aircraft_id = m.aircraft_id JOIN aircraft_types t ON t.type_id = a.type_id
+  WHERE m.status = 'completed' GROUP BY t.type_id, t.model, m.mro_provider
+), r AS (
+  SELECT c.*, ROW_NUMBER() OVER (PARTITION BY model ORDER BY jobs DESC, mro_provider) AS rn FROM c
+)
+SELECT model, mro_provider, jobs FROM r WHERE rn = 1 ORDER BY model"""),
+("H108", ["JOIN", "rate per 1000 hours", "LIMIT"], "Columns: tail_number, completed maintenance cost (parts + labor) per 1,000 career flight hours = SUM(parts + labor) / (total_flight_hours / 1000.0) rounded to 2; top 5 aircraft.",
+ """SELECT a.tail_number,
+       ROUND(SUM(m.parts_cost_usd + m.labor_cost_usd) / (a.total_flight_hours / 1000.0), 2) AS cost_per_1000_fh_usd
+FROM maintenance_records m JOIN aircraft a ON a.aircraft_id = m.aircraft_id
+WHERE m.status = 'completed' GROUP BY a.aircraft_id, a.tail_number, a.total_flight_hours
+ORDER BY cost_per_1000_fh_usd DESC LIMIT 5"""),
+("H109", ["CTE", "window SUM", "share of total"], "Columns: check_type, completed jobs, total cost USD (parts + labor, rounded 2), share of all completed maintenance spend in percent (rounded 1); ordered by cost DESC, check_type.",
+ """WITH c AS (
+  SELECT check_type, COUNT(*) AS jobs, SUM(parts_cost_usd + labor_cost_usd) AS cost
+  FROM maintenance_records WHERE status = 'completed' GROUP BY check_type
+)
+SELECT check_type, jobs, ROUND(cost, 2) AS total_cost_usd,
+       ROUND(100.0 * cost / SUM(cost) OVER (), 1) AS cost_share_pct
+FROM c ORDER BY total_cost_usd DESC, check_type"""),
+("H110", ["CTE x2", "anti-fanout aggregation"], "Columns: airline name, completed maintenance cost USD (rounded 2), total fuel cost USD (rounded 2); pre-aggregated separately per airline; ordered by airline name.",
+ """WITH mc AS (
+  SELECT a.airline_id, SUM(m.parts_cost_usd + m.labor_cost_usd) AS maint_usd
+  FROM maintenance_records m JOIN aircraft a ON a.aircraft_id = m.aircraft_id
+  WHERE m.status = 'completed' GROUP BY a.airline_id
+), fc AS (
+  SELECT a.airline_id, SUM(fu.total_cost_usd) AS fuel_usd
+  FROM fuel_uplifts fu JOIN flights f ON f.flight_id = fu.flight_id JOIN aircraft a ON a.aircraft_id = f.aircraft_id
+  GROUP BY a.airline_id
+)
+SELECT al.name AS airline_name, ROUND(mc.maint_usd, 2) AS maint_cost_usd, ROUND(fc.fuel_usd, 2) AS fuel_cost_usd
+FROM airlines al JOIN mc ON mc.airline_id = al.airline_id JOIN fc ON fc.airline_id = al.airline_id
+ORDER BY airline_name"""),
+("H111", ["recursive CTE", "LEFT JOIN", "GROUP BY"], "Columns: every month '2025-01' to '2025-12', number of AOG maintenance records (is_aog = 1) starting that month (0 if none); ordered by month.",
+ """WITH RECURSIVE months(m) AS (
+  SELECT '2025-01-01' UNION ALL SELECT date(m, '+1 month') FROM months WHERE m < '2025-12-01'
+)
+SELECT substr(months.m, 1, 7) AS month, COUNT(mrec.maintenance_id) AS aog_events
+FROM months LEFT JOIN maintenance_records mrec ON substr(mrec.start_time, 1, 7) = substr(months.m, 1, 7) AND mrec.is_aog = 1
+GROUP BY months.m ORDER BY month"""),
+("H112", ["JOIN", "conditional aggregation", "percentages"], "Columns: airline name, active pilots (captain or first_officer), number whose license_expiry_date < '2026-06-01', expiring share in percent rounded to 1 decimal; ordered by share DESC, airline name.",
+ """SELECT al.name AS airline_name, COUNT(*) AS active_pilots,
+       SUM(CASE WHEN m.license_expiry_date < '2026-06-01' THEN 1 ELSE 0 END) AS expiring_soon,
+       ROUND(100.0 * SUM(CASE WHEN m.license_expiry_date < '2026-06-01' THEN 1 ELSE 0 END) / COUNT(*), 1) AS expiring_pct
+FROM crew_members m JOIN airlines al ON al.airline_id = m.airline_id
+WHERE m.is_active = 1 AND m.crew_rank IN ('captain', 'first_officer')
+GROUP BY al.airline_id, al.name ORDER BY expiring_pct DESC, airline_name"""),
+("H113", ["relational division", "COUNT DISTINCT", "multi-hop join"], "Column: employee_number of crew members who flew as 'captain' on completed flights landing at every cargo hub airport (is_cargo_hub = 1); ordered by employee_number.",
+ """SELECT m.employee_number
+FROM crew_assignments ca JOIN crew_members m ON m.crew_member_id = ca.crew_member_id
+JOIN flights f ON f.flight_id = ca.flight_id JOIN airports ap ON ap.airport_id = f.destination_airport_id
+WHERE ca.duty_role = 'captain' AND ca.assignment_status = 'completed' AND ap.is_cargo_hub = 1
+GROUP BY m.crew_member_id, m.employee_number
+HAVING COUNT(DISTINCT ap.airport_id) = (SELECT COUNT(*) FROM airports WHERE is_cargo_hub = 1)
+ORDER BY m.employee_number"""),
+("H114", ["CTE", "LAG", "date filtering"], "Columns: month 'YYYY-MM' of start_time in 2025, completed maintenance cost USD (parts + labor, rounded 2), change vs previous month rounded 2 (NULL for first month); ordered by month.",
+ """WITH m AS (
+  SELECT substr(start_time, 1, 7) AS month, SUM(parts_cost_usd + labor_cost_usd) AS cost
+  FROM maintenance_records WHERE status = 'completed' AND start_time >= '2025-01-01' AND start_time < '2026-01-01'
+  GROUP BY substr(start_time, 1, 7)
+)
+SELECT month, ROUND(cost, 2) AS total_cost_usd,
+       ROUND(cost - LAG(cost) OVER (ORDER BY month), 2) AS mom_change_usd
+FROM m ORDER BY month"""),
+("H115", ["CTE", "ROW_NUMBER", "multi-hop join"], "Columns: airline name, employee_number, first_name, last_name, completed block hours rounded to 1 decimal: per crew member's airline the crew member with the most credited block hours on completed assignments (ties: employee_number); ordered by airline name.",
+ """WITH b AS (
+  SELECT m.airline_id, m.employee_number, m.first_name, m.last_name, SUM(ca.block_minutes_credited) / 60.0 AS hrs
+  FROM crew_assignments ca JOIN crew_members m ON m.crew_member_id = ca.crew_member_id
+  WHERE ca.assignment_status = 'completed'
+  GROUP BY m.crew_member_id, m.airline_id, m.employee_number, m.first_name, m.last_name
+), r AS (
+  SELECT al.name AS airline_name, b.employee_number, b.first_name, b.last_name, ROUND(b.hrs, 1) AS block_hours,
+         ROW_NUMBER() OVER (PARTITION BY b.airline_id ORDER BY b.hrs DESC, b.employee_number) AS rn
+  FROM b JOIN airlines al ON al.airline_id = b.airline_id
+)
+SELECT airline_name, employee_number, first_name, last_name, block_hours FROM r WHERE rn = 1 ORDER BY airline_name"""),
+("H116", ["CTE", "anti-fanout aggregation", "COALESCE"], "Columns: loyalty_tier, open invoices (unpaid or partially_paid), remaining open balance USD = SUM(invoice amount - COALESCE(payments, 0)) rounded 2; payments pre-aggregated per invoice; ordered by balance DESC, tier.",
+ """WITH p AS (
+  SELECT invoice_id, SUM(amount_usd) AS paid FROM payments GROUP BY invoice_id
+)
+SELECT c.loyalty_tier, COUNT(*) AS open_invoices,
+       ROUND(SUM(i.amount_usd - COALESCE(p.paid, 0)), 2) AS open_balance_usd
+FROM invoices i LEFT JOIN p ON p.invoice_id = i.invoice_id
+JOIN shipments s ON s.shipment_id = i.shipment_id JOIN customers c ON c.customer_id = s.customer_id
+WHERE i.status IN ('unpaid', 'partially_paid')
+GROUP BY c.loyalty_tier ORDER BY open_balance_usd DESC, c.loyalty_tier"""),
+("H117", ["CTE x2", "anti-fanout aggregation", "percentages"], "Columns: sales_region, total invoiced USD (rounded 2), total reconciled payments USD (rounded 2), collection ratio in percent (rounded 1); pre-aggregated per customer; ordered by ratio DESC, sales_region.",
+ """WITH inv AS (
+  SELECT s.customer_id, SUM(i.amount_usd) AS billed
+  FROM invoices i JOIN shipments s ON s.shipment_id = i.shipment_id GROUP BY s.customer_id
+), pay AS (
+  SELECT customer_id, SUM(amount_usd) AS paid
+  FROM payments WHERE is_reconciled = 1 GROUP BY customer_id
+)
+SELECT c.sales_region, ROUND(SUM(inv.billed), 2) AS total_invoiced_usd,
+       ROUND(SUM(COALESCE(pay.paid, 0)), 2) AS total_reconciled_usd,
+       ROUND(100.0 * SUM(COALESCE(pay.paid, 0)) / SUM(inv.billed), 1) AS collection_pct
+FROM inv LEFT JOIN pay ON pay.customer_id = inv.customer_id JOIN customers c ON c.customer_id = inv.customer_id
+GROUP BY c.sales_region ORDER BY collection_pct DESC, c.sales_region"""),
+("H118", ["CTE", "ROW_NUMBER", "cumulative share"], "Columns: customer name, country, invoiced USD rounded 2, cumulative share of total invoiced revenue in percent rounded 1: the top 10 customers by invoiced USD (ties: customer_id); ordered by rank.",
+ """WITH r AS (
+  SELECT c.customer_id, c.name, c.country, SUM(i.amount_usd) AS rev
+  FROM invoices i JOIN shipments s ON s.shipment_id = i.shipment_id JOIN customers c ON c.customer_id = s.customer_id
+  GROUP BY c.customer_id, c.name, c.country
+), k AS (
+  SELECT r.*, ROW_NUMBER() OVER (ORDER BY rev DESC, customer_id) AS rn,
+         ROUND(100.0 * SUM(rev) OVER (ORDER BY rev DESC, customer_id) / SUM(rev) OVER (), 1) AS cum_share_pct
+  FROM r
+)
+SELECT name, country, ROUND(rev, 2) AS invoiced_usd, cum_share_pct FROM k WHERE rn <= 10 ORDER BY rn"""),
+("H119", ["CTE", "median", "window functions"], "Columns: customer_type, median actual shipment weight (total_weight_kg) on delivered shipments, rounded to 1 decimal; ordered by customer_type.",
+ """WITH o AS (
+  SELECT c.customer_type, s.total_weight_kg,
+         ROW_NUMBER() OVER (PARTITION BY c.customer_type ORDER BY s.total_weight_kg, s.shipment_id) AS rn,
+         COUNT(*) OVER (PARTITION BY c.customer_type) AS n
+  FROM shipments s JOIN customers c ON c.customer_id = s.customer_id WHERE s.status = 'delivered'
+)
+SELECT customer_type, ROUND(AVG(total_weight_kg), 1) AS median_weight_kg
+FROM o WHERE rn IN ((n + 1) / 2, (n + 2) / 2) GROUP BY customer_type ORDER BY customer_type"""),
+("H120", ["CTE x2", "CROSS JOIN", "percentages"], "Columns: commodity_category, percent of delivered shipments that are volumetrically rated (chargeable > total weight) rounded 1, percentage-point difference vs the overall delivered volumetric rate rounded 1; ordered by share DESC, category.",
+ """WITH v AS (
+  SELECT commodity_category, COUNT(*) AS delivered,
+         100.0 * SUM(CASE WHEN chargeable_weight_kg > total_weight_kg THEN 1 ELSE 0 END) / COUNT(*) AS vol_pct
+  FROM shipments WHERE status = 'delivered' GROUP BY commodity_category
+), ov AS (
+  SELECT 100.0 * SUM(CASE WHEN chargeable_weight_kg > total_weight_kg THEN 1 ELSE 0 END) / COUNT(*) AS all_pct
+  FROM shipments WHERE status = 'delivered'
+)
+SELECT v.commodity_category, ROUND(v.vol_pct, 1) AS volumetric_pct,
+       ROUND(v.vol_pct - ov.all_pct, 1) AS diff_from_overall_pp
+FROM v CROSS JOIN ov ORDER BY volumetric_pct DESC, v.commodity_category"""),
+("H121", ["self-join on legs", "multi-hop join", "GROUP BY"], "Columns: leg 1 aircraft model, leg 2 aircraft model, number of two-leg flown shipments where leg 1 and leg 2 used different aircraft types (gauge change); ordered by count DESC, leg 1 model, leg 2 model.",
+ """SELECT t1.model AS leg1_model, t2.model AS leg2_model, COUNT(*) AS gauge_change_shipments
+FROM flight_cargo l1 JOIN flight_cargo l2 ON l2.shipment_id = l1.shipment_id AND l2.leg_number = 2
+JOIN flights f1 ON f1.flight_id = l1.flight_id JOIN aircraft a1 ON a1.aircraft_id = f1.aircraft_id JOIN aircraft_types t1 ON t1.type_id = a1.type_id
+JOIN flights f2 ON f2.flight_id = l2.flight_id JOIN aircraft a2 ON a2.aircraft_id = f2.aircraft_id JOIN aircraft_types t2 ON t2.type_id = a2.type_id
+WHERE l1.leg_number = 1 AND l1.leg_status = 'flown' AND l2.leg_status = 'flown' AND t1.type_id <> t2.type_id
+GROUP BY t1.model, t2.model ORDER BY gauge_change_shipments DESC, leg1_model, leg2_model"""),
+("H122", ["self-join on legs", "date arithmetic", "AVG"], "Columns: connecting airport iata_code, two-leg flown shipments connecting there (leg 1 destination = leg 2 origin), average layover hours (leg 2 actual departure - leg 1 actual arrival) rounded 1; ordered by count DESC, iata_code.",
+ """SELECT ap.iata_code, COUNT(*) AS connecting_shipments,
+       ROUND(AVG((julianday(f2.actual_departure) - julianday(f1.actual_arrival)) * 24), 1) AS avg_layover_hours
+FROM flight_cargo l1 JOIN flight_cargo l2 ON l2.shipment_id = l1.shipment_id AND l2.leg_number = 2
+JOIN flights f1 ON f1.flight_id = l1.flight_id JOIN flights f2 ON f2.flight_id = l2.flight_id
+JOIN airports ap ON ap.airport_id = f1.destination_airport_id
+WHERE l1.leg_number = 1 AND l1.leg_status = 'flown' AND l2.leg_status = 'flown' AND f1.destination_airport_id = f2.origin_airport_id
+GROUP BY ap.airport_id, ap.iata_code ORDER BY connecting_shipments DESC, ap.iata_code"""),
+("H123", ["relational division", "COUNT DISTINCT", "subquery"], "Columns: customer name, country of customers with non-cancelled shipments across all commodity categories; ordered by name, country.",
+ """SELECT c.name, c.country
+FROM shipments s JOIN customers c ON c.customer_id = s.customer_id
+WHERE s.status <> 'cancelled'
+GROUP BY c.customer_id, c.name, c.country
+HAVING COUNT(DISTINCT s.commodity_category) = (SELECT COUNT(DISTINCT commodity_category) FROM shipments)
+ORDER BY c.name, c.country"""),
+("H124", ["relational division", "COUNT DISTINCT", "JOIN"], "Columns: customer name, country of customers whose non-cancelled shipments originated from every airport region; ordered by name, country.",
+ """SELECT c.name, c.country
+FROM shipments s JOIN customers c ON c.customer_id = s.customer_id
+JOIN airports ap ON ap.airport_id = s.origin_airport_id
+WHERE s.status <> 'cancelled'
+GROUP BY c.customer_id, c.name, c.country
+HAVING COUNT(DISTINCT ap.region) = (SELECT COUNT(DISTINCT region) FROM airports)
+ORDER BY c.name, c.country"""),
+("H125", ["CTE", "LEFT JOIN", "percentages"], "Columns: airline name, completed flights, completed flights with zero flight_cargo rows (empty), empty-flight share in percent rounded 1; ordered by share DESC, airline name.",
+ """WITH fc_cnt AS (
+  SELECT flight_id, COUNT(*) AS legs FROM flight_cargo GROUP BY flight_id
+)
+SELECT al.name AS airline_name, COUNT(*) AS completed_flights,
+       SUM(CASE WHEN fc_cnt.flight_id IS NULL THEN 1 ELSE 0 END) AS empty_flights,
+       ROUND(100.0 * SUM(CASE WHEN fc_cnt.flight_id IS NULL THEN 1 ELSE 0 END) / COUNT(*), 1) AS empty_pct
+FROM flights f LEFT JOIN fc_cnt ON fc_cnt.flight_id = f.flight_id
+JOIN aircraft a ON a.aircraft_id = f.aircraft_id JOIN airlines al ON al.airline_id = a.airline_id
+WHERE f.status = 'completed' GROUP BY al.airline_id, al.name ORDER BY empty_pct DESC, airline_name"""),
+("H126", ["CTE", "HAVING", "multi-hop join"], "Columns: loyalty_tier, number of invoices settled across 2 or more separate payment rows; ordered by count DESC, loyalty_tier.",
+ """WITH mp AS (
+  SELECT invoice_id, COUNT(*) AS pay_cnt FROM payments GROUP BY invoice_id HAVING COUNT(*) >= 2
+)
+SELECT c.loyalty_tier, COUNT(*) AS split_paid_invoices
+FROM mp JOIN invoices i ON i.invoice_id = mp.invoice_id
+JOIN shipments s ON s.shipment_id = i.shipment_id JOIN customers c ON c.customer_id = s.customer_id
+GROUP BY c.loyalty_tier ORDER BY split_paid_invoices DESC, c.loyalty_tier"""),
+("H127", ["CTE", "anti-fanout MAX", "date arithmetic"], "Columns: loyalty_tier, paid invoices, average days between due_date and final payment_date (MAX per invoice; positive = late) rounded to 1 decimal; ordered by loyalty_tier.",
+ """WITH lp AS (
+  SELECT invoice_id, MAX(payment_date) AS final_pay_date FROM payments GROUP BY invoice_id
+)
+SELECT c.loyalty_tier, COUNT(*) AS paid_invoices,
+       ROUND(AVG(julianday(lp.final_pay_date) - julianday(i.due_date)), 1) AS avg_days_vs_due
+FROM invoices i JOIN lp ON lp.invoice_id = i.invoice_id
+JOIN shipments s ON s.shipment_id = i.shipment_id JOIN customers c ON c.customer_id = s.customer_id
+WHERE i.status = 'paid' GROUP BY c.loyalty_tier ORDER BY c.loyalty_tier"""),
+("H128", ["CTE", "window AVG", "comparison"], "Columns: customer name, sales_region, customer avg shipment weight kg, sales-region mean of customer averages (both rounded 1): customers strictly above their region average; ordered by sales_region, name.",
+ """WITH ca AS (
+  SELECT c.customer_id, c.name, c.sales_region, AVG(s.total_weight_kg) AS cust_avg
+  FROM shipments s JOIN customers c ON c.customer_id = s.customer_id
+  WHERE s.status <> 'cancelled' GROUP BY c.customer_id, c.name, c.sales_region
+), ra AS (
+  SELECT ca.*, AVG(cust_avg) OVER (PARTITION BY sales_region) AS region_avg FROM ca
+)
+SELECT name, sales_region, ROUND(cust_avg, 1) AS customer_avg_kg, ROUND(region_avg, 1) AS region_avg_kg
+FROM ra WHERE cust_avg > region_avg ORDER BY sales_region, name"""),
+("H129", ["CTE", "moving average", "ROWS BETWEEN"], "Columns: month 'YYYY-MM' of booking_date in 2025, booked weight in tonnes (non-cancelled), 3-month rolling average tonnes (current + 2 preceding rows), both rounded to 1; ordered by month.",
+ """WITH m AS (
+  SELECT substr(booking_date, 1, 7) AS month, SUM(total_weight_kg) / 1000.0 AS tonnes
+  FROM shipments WHERE status <> 'cancelled' AND booking_date >= '2025-01-01' AND booking_date < '2026-01-01'
+  GROUP BY substr(booking_date, 1, 7)
+)
+SELECT month, ROUND(tonnes, 1) AS booked_tonnes,
+       ROUND(AVG(tonnes) OVER (ORDER BY month ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 1) AS rolling_3m_tonnes
+FROM m ORDER BY month"""),
+("H130", ["CTE", "ROW_NUMBER", "top N per group"], "Columns: service_level, origin IATA, destination IATA, delivered shipments: each service level's top 3 directed lanes (ties: origin, destination); ordered by service_level, count DESC, origin, destination.",
+ """WITH l AS (
+  SELECT s.service_level, o.iata_code AS origin, d.iata_code AS destination, COUNT(*) AS shipments
+  FROM shipments s JOIN airports o ON o.airport_id = s.origin_airport_id JOIN airports d ON d.airport_id = s.destination_airport_id
+  WHERE s.status = 'delivered' GROUP BY s.service_level, o.iata_code, d.iata_code
+), r AS (
+  SELECT l.*, ROW_NUMBER() OVER (PARTITION BY service_level ORDER BY shipments DESC, origin, destination) AS rn FROM l
+)
+SELECT service_level, origin, destination, shipments FROM r WHERE rn <= 3
+ORDER BY service_level, shipments DESC, origin, destination"""),
+("H131", ["CTE", "anti-fanout aggregation", "LEFT JOIN"], "Columns: customer_type, partially paid invoices, remaining unpaid balance USD = SUM(invoice amount - COALESCE(payments, 0)) rounded 2; ordered by balance DESC, customer_type.",
+ """WITH pay AS (
+  SELECT invoice_id, SUM(amount_usd) AS paid_usd FROM payments GROUP BY invoice_id
+)
+SELECT c.customer_type, COUNT(*) AS partial_invoices,
+       ROUND(SUM(i.amount_usd - COALESCE(pay.paid_usd, 0)), 2) AS remaining_usd
+FROM invoices i LEFT JOIN pay ON pay.invoice_id = i.invoice_id
+JOIN shipments s ON s.shipment_id = i.shipment_id JOIN customers c ON c.customer_id = s.customer_id
+WHERE i.status = 'partially_paid' GROUP BY c.customer_type ORDER BY remaining_usd DESC, c.customer_type"""),
+("H132", ["CTE", "conditional aggregation", "cohort growth"], "Columns: customer name, country, H1 2025 invoiced USD, H2 2025 invoiced USD (rounded 2), H2 growth vs H1 in percent (rounded 1): customers with H1 > 0 and at least +25% growth; ordered by growth DESC, name, country.",
+ """WITH h AS (
+  SELECT c.customer_id, c.name, c.country,
+         SUM(CASE WHEN i.issued_date >= '2025-01-01' AND i.issued_date < '2025-07-01' THEN i.amount_usd ELSE 0 END) AS h1_usd,
+         SUM(CASE WHEN i.issued_date >= '2025-07-01' AND i.issued_date < '2026-01-01' THEN i.amount_usd ELSE 0 END) AS h2_usd
+  FROM invoices i JOIN shipments s ON s.shipment_id = i.shipment_id JOIN customers c ON c.customer_id = s.customer_id
+  GROUP BY c.customer_id, c.name, c.country
+)
+SELECT name, country, ROUND(h1_usd, 2) AS h1_usd, ROUND(h2_usd, 2) AS h2_usd,
+       ROUND(100.0 * (h2_usd - h1_usd) / h1_usd, 1) AS growth_pct
+FROM h WHERE h1_usd > 0 AND h2_usd >= 1.25 * h1_usd ORDER BY growth_pct DESC, name, country"""),
+("H133", ["CTE", "RANK", "percentages"], "Columns: non-USD original_currency, payments, total USD (rounded 2), bank charges USD (rounded 2), fee share in percent (rounded 2), RANK() by fee share DESC; ordered by rank, currency.",
+ """WITH f AS (
+  SELECT original_currency, COUNT(*) AS payments, SUM(amount_usd) AS total_usd, SUM(bank_charges_usd) AS charges_usd
+  FROM payments WHERE original_currency <> 'USD' GROUP BY original_currency
+)
+SELECT original_currency, payments, ROUND(total_usd, 2) AS total_usd, ROUND(charges_usd, 2) AS charges_usd,
+       ROUND(100.0 * charges_usd / total_usd, 2) AS fee_pct, RANK() OVER (ORDER BY charges_usd / total_usd DESC) AS fee_rank
+FROM f ORDER BY fee_rank, original_currency"""),
+("H134", ["JOIN", "date comparison", "percentages"], "Columns: service_level, shipments with a DLV scan, late deliveries (DLV date > requested_delivery_date), on-time rate in percent rounded 1; ordered by service_level.",
+ """SELECT s.service_level, COUNT(*) AS dlv_shipments,
+       SUM(CASE WHEN substr(te.event_time, 1, 10) > s.requested_delivery_date THEN 1 ELSE 0 END) AS late_deliveries,
+       ROUND(100.0 * SUM(CASE WHEN substr(te.event_time, 1, 10) <= s.requested_delivery_date THEN 1 ELSE 0 END) / COUNT(*), 1) AS on_time_pct
+FROM shipments s JOIN tracking_events te ON te.shipment_id = s.shipment_id AND te.event_code = 'DLV'
+GROUP BY s.service_level ORDER BY s.service_level"""),
+("H135", ["CTE x2", "anti-fanout aggregation"], "Columns: commodity_category, total invoiced USD (rounded 2), total paid insurance claims USD (rounded 2); pre-aggregated separately before joining; ordered by invoiced DESC.",
+ """WITH rev AS (
+  SELECT s.commodity_category, SUM(i.amount_usd) AS invoiced_usd
+  FROM invoices i JOIN shipments s ON s.shipment_id = i.shipment_id GROUP BY s.commodity_category
+), clm AS (
+  SELECT s.commodity_category, SUM(ic.approved_amount_usd) AS paid_claims_usd
+  FROM insurance_claims ic JOIN incidents inc ON inc.incident_id = ic.incident_id
+  JOIN flight_cargo fc ON fc.flight_cargo_id = inc.flight_cargo_id JOIN shipments s ON s.shipment_id = fc.shipment_id
+  WHERE ic.status = 'paid' GROUP BY s.commodity_category
+)
+SELECT rev.commodity_category, ROUND(rev.invoiced_usd, 2) AS invoiced_usd,
+       ROUND(COALESCE(clm.paid_claims_usd, 0), 2) AS paid_claims_usd
+FROM rev LEFT JOIN clm ON clm.commodity_category = rev.commodity_category ORDER BY rev.invoiced_usd DESC"""),
+("H136", ["CTE", "ROW_NUMBER", "JOIN"], "Columns: customer_type, customer name, reconciled payments USD rounded to 2: per customer type the account with the most reconciled cash received (ties: customer_id); ordered by customer_type.",
+ """WITH p AS (
+  SELECT c.customer_id, c.customer_type, c.name, SUM(pm.amount_usd) AS paid
+  FROM payments pm JOIN customers c ON c.customer_id = pm.customer_id
+  WHERE pm.is_reconciled = 1 GROUP BY c.customer_id, c.customer_type, c.name
+), r AS (
+  SELECT p.*, ROW_NUMBER() OVER (PARTITION BY customer_type ORDER BY paid DESC, customer_id) AS rn FROM p
+)
+SELECT customer_type, name, ROUND(paid, 2) AS reconciled_usd FROM r WHERE rn = 1 ORDER BY customer_type"""),
+("H137", ["CTE", "NTILE partitioned", "AVG"], "Columns: commodity_category, value quartile (NTILE(4) within commodity by declared_value_usd ASC, ties shipment_id), non-cancelled shipments, AVG(declared_value_usd) rounded 2; ordered by commodity, quartile.",
+ """WITH q AS (
+  SELECT commodity_category, declared_value_usd,
+         NTILE(4) OVER (PARTITION BY commodity_category ORDER BY declared_value_usd, shipment_id) AS quartile
+  FROM shipments WHERE status <> 'cancelled'
+)
+SELECT commodity_category, quartile, COUNT(*) AS shipments, ROUND(AVG(declared_value_usd), 2) AS avg_declared_usd
+FROM q GROUP BY commodity_category, quartile ORDER BY commodity_category, quartile"""),
+("H138", ["CTE", "HAVING COUNT DISTINCT", "multi-hop join"], "Columns: airline name, completed flights carrying both 'electronics' and 'pharmaceuticals' shipments on the same flight; ordered by count DESC, airline name.",
+ """WITH mf AS (
+  SELECT fc.flight_id
+  FROM flight_cargo fc JOIN shipments s ON s.shipment_id = fc.shipment_id
+  WHERE s.commodity_category IN ('electronics', 'pharmaceuticals')
+  GROUP BY fc.flight_id HAVING COUNT(DISTINCT s.commodity_category) = 2
+)
+SELECT al.name AS airline_name, COUNT(*) AS mixed_flights
+FROM mf JOIN flights f ON f.flight_id = mf.flight_id
+JOIN aircraft a ON a.aircraft_id = f.aircraft_id JOIN airlines al ON al.airline_id = a.airline_id
+WHERE f.status = 'completed' GROUP BY al.airline_id, al.name ORDER BY mixed_flights DESC, airline_name"""),
+("H139", ["multi-hop join", "arithmetic expression", "AVG"], "Columns: loyalty_tier, average surcharge+fee share of pre-discount invoice bill = AVG(100 * (fuel + security + handling + dg) / (amount + discount)) rounded to 2 decimals; ordered by loyalty_tier.",
+ """SELECT c.loyalty_tier,
+       ROUND(AVG(100.0 * (i.fuel_surcharge_usd + i.security_fee_usd + i.handling_fee_usd + i.dg_surcharge_usd)
+                 / (i.amount_usd + i.discount_usd)), 2) AS avg_surcharge_share_pct
+FROM invoices i JOIN shipments s ON s.shipment_id = i.shipment_id JOIN customers c ON c.customer_id = s.customer_id
+GROUP BY c.loyalty_tier ORDER BY c.loyalty_tier"""),
+("H140", ["CTE", "LAG", "date arithmetic"], "Columns: customer_type, follow-up instalment payments (where a previous payment exists on the same invoice), average days since the previous payment rounded to 1 decimal; ordered by days DESC, customer_type.",
+ """WITH p AS (
+  SELECT pm.invoice_id, pm.customer_id, pm.payment_date,
+         LAG(pm.payment_date) OVER (PARTITION BY pm.invoice_id ORDER BY pm.payment_date, pm.payment_id) AS prev_date
+  FROM payments pm
+)
+SELECT c.customer_type, COUNT(*) AS follow_up_payments,
+       ROUND(AVG(julianday(p.payment_date) - julianday(p.prev_date)), 1) AS avg_days_between_payments
+FROM p JOIN customers c ON c.customer_id = p.customer_id
+WHERE p.prev_date IS NOT NULL GROUP BY c.customer_type ORDER BY avg_days_between_payments DESC, c.customer_type"""),
+("H141", ["recursive CTE", "running total", "COALESCE"], "Columns: every month '2025-01' to '2025-12', reconciled payments USD collected that month (0 if none), cumulative USD collected, both rounded to 2 decimals; ordered by month.",
+ """WITH RECURSIVE months(m) AS (
+  SELECT '2025-01-01' UNION ALL SELECT date(m, '+1 month') FROM months WHERE m < '2025-12-01'
+), col AS (
+  SELECT substr(months.m, 1, 7) AS month, COALESCE(SUM(pm.amount_usd), 0) AS collected_usd
+  FROM months LEFT JOIN payments pm ON substr(pm.payment_date, 1, 7) = substr(months.m, 1, 7) AND pm.is_reconciled = 1
+  GROUP BY months.m
+)
+SELECT month, ROUND(collected_usd, 2) AS collected_usd,
+       ROUND(SUM(collected_usd) OVER (ORDER BY month), 2) AS cumulative_usd
+FROM col ORDER BY month"""),
+("H142", ["CTE", "anti-fanout MAX", "percentages"], "Columns: origin airport region, paid invoices, paid on or before due_date (MAX payment_date <= due_date), on-time paid share in percent rounded 1; ordered by share DESC, region.",
+ """WITH lp AS (
+  SELECT invoice_id, MAX(payment_date) AS final_pay FROM payments GROUP BY invoice_id
+)
+SELECT ap.region, COUNT(*) AS paid_shipments,
+       SUM(CASE WHEN lp.final_pay <= i.due_date THEN 1 ELSE 0 END) AS paid_on_time,
+       ROUND(100.0 * SUM(CASE WHEN lp.final_pay <= i.due_date THEN 1 ELSE 0 END) / COUNT(*), 1) AS on_time_paid_pct
+FROM invoices i JOIN lp ON lp.invoice_id = i.invoice_id
+JOIN shipments s ON s.shipment_id = i.shipment_id JOIN airports ap ON ap.airport_id = s.origin_airport_id
+WHERE i.status = 'paid' GROUP BY ap.region ORDER BY on_time_paid_pct DESC, ap.region"""),
+("H143", ["CTE x2", "anti-fanout rate"], "Columns: commodity_category, flown cargo legs, incidents on flown legs, incident rate per 100 flown legs rounded to 2 decimals; pre-aggregated separately; ordered by rate DESC, category.",
+ """WITH legs AS (
+  SELECT s.commodity_category, COUNT(*) AS flown_legs
+  FROM flight_cargo fc JOIN shipments s ON s.shipment_id = fc.shipment_id
+  WHERE fc.leg_status = 'flown' GROUP BY s.commodity_category
+), incs AS (
+  SELECT s.commodity_category, COUNT(*) AS incidents
+  FROM incidents inc JOIN flight_cargo fc ON fc.flight_cargo_id = inc.flight_cargo_id
+  JOIN shipments s ON s.shipment_id = fc.shipment_id
+  WHERE fc.leg_status = 'flown' GROUP BY s.commodity_category
+)
+SELECT legs.commodity_category, legs.flown_legs, COALESCE(incs.incidents, 0) AS incidents,
+       ROUND(100.0 * COALESCE(incs.incidents, 0) / legs.flown_legs, 2) AS incidents_per_100_legs
+FROM legs LEFT JOIN incs ON incs.commodity_category = legs.commodity_category
+ORDER BY incidents_per_100_legs DESC, legs.commodity_category"""),
+("H144", ["self-join", "customs", "percentages"], "Columns: import customs_country, shipments having both a cleared export declaration and an import declaration, held import count, held rate in percent rounded 1; ordered by held rate DESC, country.",
+ """SELECT imp.customs_country, COUNT(*) AS shipments_with_cleared_export,
+       SUM(CASE WHEN imp.status = 'held' THEN 1 ELSE 0 END) AS held_imports,
+       ROUND(100.0 * SUM(CASE WHEN imp.status = 'held' THEN 1 ELSE 0 END) / COUNT(*), 1) AS held_pct
+FROM customs_declarations exp_cd
+JOIN customs_declarations imp ON imp.shipment_id = exp_cd.shipment_id AND imp.declaration_type = 'import'
+WHERE exp_cd.declaration_type = 'export' AND exp_cd.status = 'cleared'
+GROUP BY imp.customs_country ORDER BY held_pct DESC, imp.customs_country"""),
+("H145", ["CTE", "conditional MIN", "date arithmetic"], "Columns: loyalty_tier, shipments with both RCS and DLV scans, average hours from first RCS to first DLV rounded to 1 decimal; ordered by loyalty_tier.",
+ """WITH t AS (
+  SELECT shipment_id,
+         MIN(CASE WHEN event_code = 'RCS' THEN event_time END) AS rcs_time,
+         MIN(CASE WHEN event_code = 'DLV' THEN event_time END) AS dlv_time
+  FROM tracking_events GROUP BY shipment_id
+)
+SELECT c.loyalty_tier, COUNT(*) AS shipments,
+       ROUND(AVG((julianday(t.dlv_time) - julianday(t.rcs_time)) * 24), 1) AS avg_transit_hours
+FROM t JOIN shipments s ON s.shipment_id = t.shipment_id JOIN customers c ON c.customer_id = s.customer_id
+WHERE t.rcs_time IS NOT NULL AND t.dlv_time IS NOT NULL GROUP BY c.loyalty_tier ORDER BY c.loyalty_tier"""),
+("H146", ["JOIN", "COUNT DISTINCT", "range check"], "Columns: commodity_category, number of distinct temperature-controlled shipments that recorded at least one tracking temperature_c outside [min_temperature_c, max_temperature_c]; ordered by count DESC, category.",
+ """SELECT s.commodity_category, COUNT(DISTINCT s.shipment_id) AS excursion_shipments
+FROM tracking_events te JOIN shipments s ON s.shipment_id = te.shipment_id
+WHERE s.is_temperature_controlled = 1 AND te.temperature_c IS NOT NULL
+  AND (te.temperature_c < s.min_temperature_c OR te.temperature_c > s.max_temperature_c)
+GROUP BY s.commodity_category ORDER BY excursion_shipments DESC, s.commodity_category"""),
+("H147", ["CTE", "RANK", "percentages"], "Columns: insurer_name, accepted (approved or paid) claims with claimed > 0, average payout ratio (approved / claimed * 100) rounded 1, RANK() by ratio DESC; ordered by rank, insurer_name.",
+ """WITH r AS (
+  SELECT insurer_name, COUNT(*) AS accepted_claims,
+         AVG(100.0 * approved_amount_usd / claimed_amount_usd) AS payout_ratio_pct
+  FROM insurance_claims WHERE status IN ('approved', 'paid') AND claimed_amount_usd > 0
+  GROUP BY insurer_name
+)
+SELECT insurer_name, accepted_claims, ROUND(payout_ratio_pct, 1) AS payout_ratio_pct,
+       RANK() OVER (ORDER BY payout_ratio_pct DESC) AS insurer_rank
+FROM r ORDER BY insurer_rank, insurer_name"""),
+("H148", ["self-join", "date arithmetic", "AVG"], "Columns: warehouse_type, RCF-to-NFD scan pairs at the same warehouse, average hours from RCF to NFD rounded to 2 decimals; ordered by hours DESC, warehouse_type.",
+ """SELECT w.warehouse_type, COUNT(*) AS handovers,
+       ROUND(AVG((julianday(n.event_time) - julianday(r.event_time)) * 24), 2) AS avg_rcf_to_nfd_hours
+FROM tracking_events r
+JOIN tracking_events n ON n.shipment_id = r.shipment_id AND n.warehouse_id = r.warehouse_id AND n.event_code = 'NFD'
+JOIN warehouses w ON w.warehouse_id = r.warehouse_id
+WHERE r.event_code = 'RCF' GROUP BY w.warehouse_type ORDER BY avg_rcf_to_nfd_hours DESC, w.warehouse_type"""),
+("H149", ["CTE x2", "date arithmetic", "HAVING"], "Columns: airport iata_code, shipment ARR-to-RCF pairs at that airport, average hours from first ARR to first RCF rounded to 2 decimals; airports with at least 50 pairs; ordered by hours DESC, iata_code.",
+ """WITH arr AS (
+  SELECT shipment_id, airport_id, MIN(event_time) AS arr_time
+  FROM tracking_events WHERE event_code = 'ARR' GROUP BY shipment_id, airport_id
+), rcf AS (
+  SELECT shipment_id, airport_id, MIN(event_time) AS rcf_time
+  FROM tracking_events WHERE event_code = 'RCF' GROUP BY shipment_id, airport_id
+)
+SELECT ap.iata_code, COUNT(*) AS transfers,
+       ROUND(AVG((julianday(rcf.rcf_time) - julianday(arr.arr_time)) * 24), 2) AS avg_transfer_hours
+FROM arr JOIN rcf ON rcf.shipment_id = arr.shipment_id AND rcf.airport_id = arr.airport_id
+JOIN airports ap ON ap.airport_id = arr.airport_id
+GROUP BY ap.airport_id, ap.iata_code HAVING COUNT(*) >= 50
+ORDER BY avg_transfer_hours DESC, ap.iata_code"""),
+("H150", ["CTE", "LEFT JOIN", "percentages"], "Columns: service_level, non-cancelled shipments, multi-leg shipments (max leg_number >= 2), connecting share in percent rounded 1; ordered by share DESC, service_level.",
+ """WITH ml AS (
+  SELECT s.shipment_id, s.service_level, COALESCE(MAX(fc.leg_number), 0) AS max_leg
+  FROM shipments s LEFT JOIN flight_cargo fc ON fc.shipment_id = s.shipment_id
+  WHERE s.status <> 'cancelled' GROUP BY s.shipment_id, s.service_level
+)
+SELECT service_level, COUNT(*) AS shipments,
+       SUM(CASE WHEN max_leg >= 2 THEN 1 ELSE 0 END) AS connecting_shipments,
+       ROUND(100.0 * SUM(CASE WHEN max_leg >= 2 THEN 1 ELSE 0 END) / COUNT(*), 1) AS connecting_pct
+FROM ml GROUP BY service_level ORDER BY connecting_pct DESC, service_level"""),
+("H151", ["multi-hop join", "SUM", "percentages"], "Columns: commodity_category, sum of incident estimated claims USD, sum of paid insurance payouts USD (both rounded 2), recovery ratio (paid / estimate * 100) rounded 1 for paid claims with estimate > 0; ordered by recovery DESC, category.",
+ """SELECT s.commodity_category, ROUND(SUM(inc.claim_amount_usd), 2) AS incident_estimate_usd,
+       ROUND(SUM(ic.approved_amount_usd), 2) AS paid_claim_usd,
+       ROUND(100.0 * SUM(ic.approved_amount_usd) / SUM(inc.claim_amount_usd), 1) AS recovery_pct
+FROM insurance_claims ic JOIN incidents inc ON inc.incident_id = ic.incident_id
+JOIN flight_cargo fc ON fc.flight_cargo_id = inc.flight_cargo_id JOIN shipments s ON s.shipment_id = fc.shipment_id
+WHERE ic.status = 'paid' AND inc.claim_amount_usd > 0
+GROUP BY s.commodity_category ORDER BY recovery_pct DESC, s.commodity_category"""),
+("H152", ["conditional aggregation", "percentages", "GROUP BY"], "Columns: broker_name, total declarations, inspected count, discrepancy count, discrepancy rate in percent (discrepancies / all * 100) rounded 2; ordered by rate DESC, broker_name.",
+ """SELECT broker_name, COUNT(*) AS declarations,
+       SUM(CASE WHEN inspection_required = 1 THEN 1 ELSE 0 END) AS inspected,
+       SUM(CASE WHEN inspection_result = 'discrepancy' THEN 1 ELSE 0 END) AS discrepancies,
+       ROUND(100.0 * SUM(CASE WHEN inspection_result = 'discrepancy' THEN 1 ELSE 0 END) / COUNT(*), 2) AS discrepancy_pct
+FROM customs_declarations GROUP BY broker_name ORDER BY discrepancy_pct DESC, broker_name"""),
+("H153", ["CTE x2", "anti-fanout aggregation", "rate"], "Columns: warehouse_type, RCS acceptance scans, warehouse-linked incidents, incident rate per 100 RCS scans rounded 2; pre-aggregated per warehouse; ordered by rate DESC, warehouse_type.",
+ """WITH scans AS (
+  SELECT warehouse_id, COUNT(*) AS rcs_cnt FROM tracking_events WHERE event_code = 'RCS' GROUP BY warehouse_id
+), incs AS (
+  SELECT warehouse_id, COUNT(*) AS inc_cnt FROM incidents WHERE warehouse_id IS NOT NULL GROUP BY warehouse_id
+)
+SELECT w.warehouse_type, SUM(COALESCE(scans.rcs_cnt, 0)) AS rcs_scans,
+       SUM(COALESCE(incs.inc_cnt, 0)) AS warehouse_incidents,
+       ROUND(100.0 * SUM(COALESCE(incs.inc_cnt, 0)) / SUM(scans.rcs_cnt), 2) AS incidents_per_100_rcs
+FROM warehouses w LEFT JOIN scans ON scans.warehouse_id = w.warehouse_id LEFT JOIN incs ON incs.warehouse_id = w.warehouse_id
+GROUP BY w.warehouse_type ORDER BY incidents_per_100_rcs DESC, w.warehouse_type"""),
+("H154", ["recursive CTE", "LEFT JOIN", "date arithmetic"], "Columns: every month '2025-01' to '2025-12', cleared import declarations submitted that month, average clearance hours (cleared_at - submitted_at) rounded 2; ordered by month.",
+ """WITH RECURSIVE months(m) AS (
+  SELECT '2025-01-01' UNION ALL SELECT date(m, '+1 month') FROM months WHERE m < '2025-12-01'
+)
+SELECT substr(months.m, 1, 7) AS month, COUNT(cd.declaration_id) AS cleared_imports,
+       ROUND(AVG((julianday(cd.cleared_at) - julianday(cd.submitted_at)) * 24), 2) AS avg_clearance_hours
+FROM months LEFT JOIN customs_declarations cd ON substr(cd.submitted_at, 1, 7) = substr(months.m, 1, 7)
+  AND cd.declaration_type = 'import' AND cd.status = 'cleared'
+GROUP BY months.m ORDER BY month"""),
+("H155", ["CTE", "NTILE", "date arithmetic"], "Columns: settlement-speed quartile (NTILE(4) by settlement_date - filed_date ASC for paid claims, ties claim_id), claims, AVG(claimed_amount_usd) rounded 2, AVG days to settle rounded 1; ordered by quartile.",
+ """WITH q AS (
+  SELECT claimed_amount_usd, julianday(settlement_date) - julianday(filed_date) AS settle_days,
+         NTILE(4) OVER (ORDER BY julianday(settlement_date) - julianday(filed_date), claim_id) AS quartile
+  FROM insurance_claims WHERE status = 'paid'
+)
+SELECT quartile, COUNT(*) AS claims, ROUND(AVG(claimed_amount_usd), 2) AS avg_claimed_usd,
+       ROUND(AVG(settle_days), 1) AS avg_days_to_settle
+FROM q GROUP BY quartile ORDER BY quartile"""),
+("H156", ["CTE", "EXISTS", "CASE grouping"], "Columns: incident_group ('with_incident' if at least one flight_cargo incident exists on the flight else 'no_incident'), completed flights, AVG departure delay in minutes rounded 1; ordered by group.",
+ """WITH g AS (
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM flight_cargo fc JOIN incidents i ON i.flight_cargo_id = fc.flight_cargo_id
+                           WHERE fc.flight_id = f.flight_id)
+              THEN 'with_incident' ELSE 'no_incident' END AS incident_group,
+         (julianday(f.actual_departure) - julianday(f.scheduled_departure)) * 1440 AS dep_delay
+  FROM flights f WHERE f.status = 'completed'
+)
+SELECT incident_group, COUNT(*) AS completed_flights, ROUND(AVG(dep_delay), 1) AS avg_departure_delay_min
+FROM g GROUP BY incident_group ORDER BY incident_group"""),
+("H157", ["JOIN x2", "ABS", "AVG"], "Columns: warehouse operator_name, RCS scans, mean absolute difference between scale weight_kg and booked total_weight_kg (ABS) rounded 2; ordered by diff DESC, operator_name.",
+ """SELECT w.operator_name, COUNT(*) AS rcs_scans,
+       ROUND(AVG(ABS(te.weight_kg - s.total_weight_kg)), 2) AS mean_abs_weight_diff_kg
+FROM tracking_events te JOIN warehouses w ON w.warehouse_id = te.warehouse_id
+JOIN shipments s ON s.shipment_id = te.shipment_id
+WHERE te.event_code = 'RCS' GROUP BY w.operator_name ORDER BY mean_abs_weight_diff_kg DESC, w.operator_name"""),
+("H158", ["CTE", "ROW_NUMBER", "GROUP BY"], "Columns: customs_country, broker_name, cleared import customs_value_usd rounded 2: per country the broker with the highest cleared import customs value (ties: broker_name); ordered by customs_country.",
+ """WITH b AS (
+  SELECT customs_country, broker_name, SUM(customs_value_usd) AS import_val
+  FROM customs_declarations WHERE declaration_type = 'import' AND status = 'cleared'
+  GROUP BY customs_country, broker_name
+), r AS (
+  SELECT b.*, ROW_NUMBER() OVER (PARTITION BY customs_country ORDER BY import_val DESC, broker_name) AS rn FROM b
+)
+SELECT customs_country, broker_name, ROUND(import_val, 2) AS cleared_import_usd
+FROM r WHERE rn = 1 ORDER BY customs_country"""),
+("H159", ["WHERE", "conditional aggregation", "AVG"], "Columns: root_cause, resolved incidents, resolved with corrective_action 'compensated', compensated share in percent (rounded 1), average claim_amount_usd of compensated incidents (rounded 2); ordered by compensated count DESC, root_cause.",
+ """SELECT root_cause, COUNT(*) AS resolved_incidents,
+       SUM(CASE WHEN corrective_action = 'compensated' THEN 1 ELSE 0 END) AS compensated_incidents,
+       ROUND(100.0 * SUM(CASE WHEN corrective_action = 'compensated' THEN 1 ELSE 0 END) / COUNT(*), 1) AS compensated_pct,
+       ROUND(AVG(CASE WHEN corrective_action = 'compensated' THEN claim_amount_usd END), 2) AS avg_compensated_claim_usd
+FROM incidents WHERE resolved = 1 GROUP BY root_cause ORDER BY compensated_incidents DESC, root_cause"""),
+("H160", ["CTE x2", "anti-fanout rate", "LIMIT"], "Columns: customer name, country, non-cancelled shipments, incidents, incidents per 100 shipments rounded 2: customers with at least 50 non-cancelled shipments; top 5 highest rates.",
+ """WITH sc AS (
+  SELECT customer_id, COUNT(*) AS shipments FROM shipments WHERE status <> 'cancelled'
+  GROUP BY customer_id HAVING COUNT(*) >= 50
+), ic AS (
+  SELECT s.customer_id, COUNT(*) AS incidents
+  FROM incidents inc JOIN flight_cargo fc ON fc.flight_cargo_id = inc.flight_cargo_id
+  JOIN shipments s ON s.shipment_id = fc.shipment_id GROUP BY s.customer_id
+)
+SELECT c.name, c.country, sc.shipments, COALESCE(ic.incidents, 0) AS incidents,
+       ROUND(100.0 * COALESCE(ic.incidents, 0) / sc.shipments, 2) AS incidents_per_100_shipments
+FROM sc JOIN customers c ON c.customer_id = sc.customer_id LEFT JOIN ic ON ic.customer_id = sc.customer_id
+ORDER BY incidents_per_100_shipments DESC LIMIT 5"""),
 ]
 
 TALK_EASY.update({
@@ -1782,6 +3045,326 @@ TALK_EASY.update({
         "Count rows in [[payments]] with [[payments.is_reconciled]] = 0.",
         "How many receipts are still unreconciled in finance?",
         "Unreconciled?"),
+"E81": ("How many airports do we serve in each region?",
+        "Group [[airports]] by [[airports.region]] and count rows; order by region.",
+        "What is the station count breakdown across geographic regions?",
+        "Airports by region?"),
+"E82": ("Which airports have a runway at least 4,000 metres long?",
+        "Return [[airports.iata_code]] and [[airports.longest_runway_m]] from [[airports]] where [[airports.longest_runway_m]] >= 4000; order by runway length descending, then code.",
+        "Which stations offer a longest runway of 4,000 metres or more for heavy freighters?",
+        "Long runways?"),
+"E83": ("Which three cargo hubs have the highest annual cargo capacity?",
+        "Select [[airports.iata_code]] and [[airports.annual_cargo_capacity_t]] from [[airports]] where [[airports.is_cargo_hub]] = 1, ordered by capacity descending, limit 3.",
+        "Identify our top three cargo hub airports by annual freight handling capacity.",
+        "Biggest hubs?"),
+"E84": ("Which airports in our network are in the United States?",
+        "Return [[airports.iata_code]], [[airports.name]], and [[airports.city]] from [[airports]] where [[airports.country]] = 'United States', sorted by code.",
+        "List all United States stations in the network with their full names and cities.",
+        "US airports?"),
+"E85": ("How many partner airlines don't belong to any alliance?",
+        "Count rows in [[airlines]] where [[airlines.alliance]] IS NULL.",
+        "How many carriers in our directory operate independently without an alliance?",
+        "Non-alliance airlines?"),
+"E86": ("Can you list all our airlines with where they're based?",
+        "Return [[airlines.name]], [[airlines.country]], and [[airlines.headquarters_city]] from [[airlines]], ordered by name.",
+        "Provide a directory of all airlines including their home country and headquarters city.",
+        "Airline list?"),
+"E87": ("How many airlines are in SkyFreight Alliance?",
+        "Count rows in [[airlines]] where [[airlines.alliance]] = 'SkyFreight Alliance'.",
+        "How many carrier partners belong to the SkyFreight Alliance?",
+        "SkyFreight count?"),
+"E88": ("Which airlines operate freighters only, with their IATA and ICAO codes?",
+        "Return [[airlines.iata_code]], [[airlines.icao_code]], and [[airlines.name]] from [[airlines]] where [[airlines.is_cargo_only]] = 1, ordered by name.",
+        "List all dedicated all-cargo carriers alongside their IATA and ICAO codes.",
+        "Cargo-only airlines?"),
+"E89": ("How many main-deck cargo positions does each aircraft model have?",
+        "List [[aircraft_types.model]] and [[aircraft_types.main_deck_positions]] from [[aircraft_types]], ordered by positions descending, then model.",
+        "Compare main-deck pallet position counts across all aircraft types in the fleet catalog.",
+        "Main-deck slots?"),
+"E90": ("Which aircraft types have a wingspan over 60 metres?",
+        "Select [[aircraft_types.model]] and [[aircraft_types.wingspan_m]] from [[aircraft_types]] where [[aircraft_types.wingspan_m]] > 60, widest first, then model.",
+        "Which freighter models exceed a 60-metre wingspan for stand-compatibility planning?",
+        "Wide wingspan planes?"),
+"E91": ("How much fuel per hour do the two-engine aircraft types burn?",
+        "Return [[aircraft_types.model]] and [[aircraft_types.fuel_burn_kg_per_hour]] from [[aircraft_types]] where [[aircraft_types.engine_count]] = 2, sorted by burn rate ascending.",
+        "List twin-engine freighter types ordered from lowest to highest hourly fuel burn.",
+        "Twin-engine burn?"),
+"E92": ("What's the average cruising speed of our aircraft models?",
+        "Compute AVG([[aircraft_types.cruise_speed_kmh]]) across [[aircraft_types]], rounded to 1 decimal.",
+        "What is the mean cruise speed in km/h across our fleet types?",
+        "Average plane speed?"),
+"E93": ("How many aircraft do we have in each operational status?",
+        "Group [[aircraft]] by [[aircraft.status]] and count rows, ordered by status.",
+        "Give a fleet headcount broken down by aircraft status.",
+        "Planes by status?"),
+"E94": ("Which aircraft do we own outright, and when were they built?",
+        "Return [[aircraft.tail_number]] and [[aircraft.year_manufactured]] from [[aircraft]] where [[aircraft.ownership]] = 'owned', ordered by year then tail number.",
+        "List all company-owned airframes with their manufacture year, oldest first.",
+        "Owned planes?"),
+"E95": ("How many planes are currently active?",
+        "Count rows in [[aircraft]] where [[aircraft.status]] = 'active'.",
+        "What is the current count of active airframes in the fleet?",
+        "Active planes?"),
+"E96": ("How many planes haven't had a recorded heavy maintenance check yet?",
+        "Count rows in [[aircraft]] where [[aircraft.last_heavy_check_date]] IS NULL.",
+        "How many airframes have no heavy check date on record?",
+        "No heavy check?"),
+"E97": ("How many customers do we have of each business type?",
+        "Group [[customers]] by [[customers.customer_type]] and count rows, ordered by type.",
+        "Provide a breakdown of active customer accounts by business segment.",
+        "Customer types?"),
+"E98": ("What's the average credit limit in each sales region?",
+        "Group [[customers]] by [[customers.sales_region]] and return AVG([[customers.credit_limit_usd]]) rounded to 2 decimals, ordered by region.",
+        "What is the mean customer credit limit across each commercial sales region?",
+        "Credit limit by region?"),
+"E99": ("Which customers don't have a website listed?",
+        "Return [[customers.name]] and [[customers.country]] from [[customers]] where [[customers.website]] IS NULL, ordered by name then country.",
+        "Identify customer accounts missing a corporate website URL in CRM.",
+        "Missing websites?"),
+"E100": ("How many customers are on 60-day payment terms?",
+        "Count rows in [[customers]] where [[customers.payment_terms_days]] = 60.",
+        "How many accounts have been granted Net-60 credit terms?",
+        "60-day customers?"),
+"E101": ("What's the highest credit limit any customer has?",
+        "Return MAX([[customers.credit_limit_usd]]) from [[customers]].",
+        "What is the single largest credit limit extended across our customer base?",
+        "Top credit limit?"),
+"E102": ("Which five warehouses can hold the most cargo in tonnes?",
+        "Select [[warehouses.warehouse_code]] and [[warehouses.capacity_tonnes]] from [[warehouses]], ordered by capacity descending, limit 5.",
+        "List the top five warehouses by total cargo storage tonnage capacity.",
+        "Biggest warehouses?"),
+"E103": ("How many warehouses have a dangerous-goods area?",
+        "Count rows in [[warehouses]] where [[warehouses.has_dg_area]] = 1.",
+        "How many warehouse facilities are equipped with a dangerous-goods handling area?",
+        "DG warehouses?"),
+"E104": ("On average, how cold do our chilled warehouses go?",
+        "Compute AVG([[warehouses.min_temperature_c]]) across [[warehouses]] where [[warehouses.min_temperature_c]] IS NOT NULL, rounded to 1 decimal.",
+        "What is the mean minimum operating temperature across warehouses with cold rooms?",
+        "Cold room temp?"),
+"E105": ("How many dock doors do we have at standard versus high-security warehouses?",
+        "Group [[warehouses]] by [[warehouses.security_level]] and return SUM([[warehouses.dock_door_count]]), ordered by security level.",
+        "Total the number of loading dock doors by warehouse security classification.",
+        "Dock doors by security?"),
+"E106": ("How many of our warehouses opened before the year 2000?",
+        "Count rows in [[warehouses]] where [[warehouses.opened_year]] < 2000.",
+        "How many warehouse facilities in the network were established prior to 2000?",
+        "Old warehouses?"),
+"E107": ("How many active crew members do we have in each rank?",
+        "Group [[crew_members]] by [[crew_members.crew_rank]] where [[crew_members.is_active]] = 1 and count rows, ordered by rank.",
+        "Summarize active flight and loadmaster headcount by crew rank.",
+        "Active crew by rank?"),
+"E108": ("Who are our five most experienced captains by flight hours?",
+        "Select [[crew_members.employee_number]], [[crew_members.first_name]], [[crew_members.last_name]], and [[crew_members.total_flight_hours]] from [[crew_members]] where [[crew_members.crew_rank]] = 'captain', ordered by hours descending, limit 5.",
+        "Identify the top five captains ranked by cumulative career flight hours.",
+        "Top captains?"),
+"E109": ("How many crew members are currently inactive?",
+        "Count rows in [[crew_members]] where [[crew_members.is_active]] = 0.",
+        "How many personnel records in the crew roster are marked inactive?",
+        "Inactive crew?"),
+"E110": ("What are the lowest and highest seniority numbers among our crew?",
+        "Return MIN([[crew_members.seniority_number]]) and MAX([[crew_members.seniority_number]]) from [[crew_members]].",
+        "Report the minimum and maximum crew seniority numbers on file.",
+        "Seniority range?"),
+"E111": ("How many flights do we have in each status?",
+        "Group [[flights]] by [[flights.status]] and count rows, ordered by status.",
+        "Provide a flight count summary broken down by operational status.",
+        "Flights by status?"),
+"E112": ("Why were our cancelled flights called off, and how many for each reason?",
+        "Group [[flights]] by [[flights.cancellation_reason]] where [[flights.status]] = 'cancelled' and count rows; order by count descending, then reason.",
+        "Break down cancelled flights by cancellation cause from most to least frequent.",
+        "Cancellation reasons?"),
+"E113": ("What was the average takeoff weight on completed flights?",
+        "Compute AVG([[flights.takeoff_weight_kg]]) from [[flights]] where [[flights.status]] = 'completed', rounded to 0 decimals.",
+        "What is the mean actual takeoff weight in kilograms across operated flights?",
+        "Average takeoff weight?"),
+"E114": ("How many flights got a delay code?",
+        "Count rows in [[flights]] where [[flights.delay_code]] IS NOT NULL.",
+        "How many flights logged an IATA delay reason code?",
+        "Delayed flights?"),
+"E115": ("How many flights were scheduled in the first quarter of 2025?",
+        "Count rows in [[flights]] where [[flights.scheduled_departure]] >= '2025-01-01' and < '2025-04-01'.",
+        "What was the total scheduled flight count for Q1 2025 across all statuses?",
+        "Q1 2025 flights?"),
+"E116": ("How many crew assignments had the crew member as pilot flying?",
+        "Count rows in [[crew_assignments]] where [[crew_assignments.is_pilot_flying]] = 1.",
+        "How many flight-duty assignments recorded the pilot-flying designation?",
+        "Pilot flying duties?"),
+"E117": ("How many crew assignments fall under each duty role?",
+        "Group [[crew_assignments]] by [[crew_assignments.duty_role]] and count rows, ordered by role.",
+        "Summarize total crew duty assignments by assigned flight role.",
+        "Assignments by role?"),
+"E118": ("What's the average rest time crew get before a duty when it's recorded?",
+        "Compute AVG([[crew_assignments.rest_minutes_before]]) in [[crew_assignments]] where [[crew_assignments.rest_minutes_before]] IS NOT NULL, rounded to 1 decimal.",
+        "What is the average pre-duty rest duration in minutes across logged crew sectors?",
+        "Average crew rest?"),
+"E119": ("What was the highest single per-diem allowance paid on a crew duty?",
+        "Return MAX([[crew_assignments.per_diem_usd]]) from [[crew_assignments]].",
+        "What is the maximum per-diem payout recorded on any crew assignment?",
+        "Max per diem?"),
+"E120": ("How many maintenance work orders do we have of each check type?",
+        "Group [[maintenance_records]] by [[maintenance_records.check_type]] and count rows, ordered by check type.",
+        "Provide a count of maintenance work orders grouped by check classification.",
+        "Maintenance by type?"),
+"E121": ("How much did we spend in total on labor for finished maintenance jobs?",
+        "Return SUM([[maintenance_records.labor_cost_usd]]) from [[maintenance_records]] where [[maintenance_records.status]] = 'completed', rounded to 2 decimals.",
+        "What is the total completed maintenance labor expenditure in USD?",
+        "Maintenance labor spend?"),
+"E122": ("How many maintenance jobs left at least one deferred item behind?",
+        "Count rows in [[maintenance_records]] where [[maintenance_records.deferred_items_count]] > 0.",
+        "How many maintenance work orders had one or more deferred defects?",
+        "Jobs with deferrals?"),
+"E123": ("How many labor hours does a finished B-check take on average?",
+        "Compute AVG([[maintenance_records.labor_hours]]) in [[maintenance_records]] where [[maintenance_records.check_type]] = 'B_check' and [[maintenance_records.status]] = 'completed', rounded to 1 decimal.",
+        "What is the mean labor-hour requirement for completed B-check events?",
+        "B-check hours?"),
+"E124": ("How many fuel uplifts were done by hydrant versus truck?",
+        "Group [[fuel_uplifts]] by [[fuel_uplifts.delivery_method]] and count rows, ordered by method.",
+        "Compare refueling event counts by delivery method.",
+        "Fuel by method?"),
+"E125": ("How much have we spent with each fuel supplier?",
+        "Group [[fuel_uplifts]] by [[fuel_uplifts.supplier_name]] and return SUM([[fuel_uplifts.total_cost_usd]]) rounded to 2 decimals; highest spend first, then supplier.",
+        "Rank aviation fuel suppliers by total invoiced uplift spend.",
+        "Spend per fuel supplier?"),
+"E126": ("What's the average price per litre for Jet A-1 fuel?",
+        "Compute AVG([[fuel_uplifts.price_usd_per_litre]]) in [[fuel_uplifts]] where [[fuel_uplifts.fuel_type]] = 'Jet A-1', rounded to 4 decimals.",
+        "What is the mean unit price in USD per litre for Jet A-1 uplifts?",
+        "Jet A-1 price?"),
+"E127": ("How many kilograms of CO2 did all our fuel uplifts produce in total?",
+        "Return SUM([[fuel_uplifts.co2_emissions_kg]]) from [[fuel_uplifts]].",
+        "Report total carbon dioxide emissions in kilograms across all fuel uplifts.",
+        "Total CO2?"),
+"E128": ("How many shipments do we have in each commodity category?",
+        "Group [[shipments]] by [[shipments.commodity_category]] and count rows; most first, then category.",
+        "Break down total shipment bookings by commodity vertical.",
+        "Shipments by commodity?"),
+"E129": ("How many shipments are in each booking status?",
+        "Group [[shipments]] by [[shipments.status]] and count rows, ordered by status.",
+        "Report shipment counts across each lifecycle status.",
+        "Shipments by status?"),
+"E130": ("What's the total chargeable weight of all delivered shipments?",
+        "Compute SUM([[shipments.chargeable_weight_kg]]) in [[shipments]] where [[shipments.status]] = 'delivered', rounded to 1 decimal.",
+        "What is the aggregate chargeable tonnage in kilograms across delivered air waybills?",
+        "Delivered chargeable weight?"),
+"E131": ("How many shipments are missing a customer reference number?",
+        "Count rows in [[shipments]] where [[shipments.customer_reference]] IS NULL.",
+        "How many booked shipments lack an external customer reference?",
+        "Missing customer ref?"),
+"E132": ("Which five shipments have the highest declared value?",
+        "Select [[shipments.awb_number]] and [[shipments.declared_value_usd]] from [[shipments]], ordered by value descending, limit 5.",
+        "Identify the top five shipments by declared cargo value in USD.",
+        "Most valuable shipments?"),
+"E133": ("How many cargo legs used each type of ULD?",
+        "Group [[flight_cargo]] by [[flight_cargo.uld_type]] and count rows, ordered by ULD type.",
+        "Summarize flight-cargo sector allocations by ULD container type.",
+        "Legs by ULD?"),
+"E134": ("How many cargo legs were secured with a seal number?",
+        "Count rows in [[flight_cargo]] where [[flight_cargo.seal_number]] IS NOT NULL.",
+        "How many flight-cargo legs had a security seal recorded?",
+        "Sealed cargo legs?"),
+"E135": ("How many cargo legs are planned versus already flown?",
+        "Group [[flight_cargo]] by [[flight_cargo.leg_status]] and count rows, ordered by leg status.",
+        "Compare cargo sector counts between planned and flown statuses.",
+        "Cargo leg status?"),
+"E136": ("How many cargo legs have already been flown on the main deck?",
+        "Count rows in [[flight_cargo]] where [[flight_cargo.deck]] = 'main' and [[flight_cargo.leg_status]] = 'flown'.",
+        "How many flown cargo sectors were loaded on the main deck?",
+        "Main-deck flown?"),
+"E137": ("How many invoices were sent through each delivery channel?",
+        "Group [[invoices]] by [[invoices.sent_via]] and count rows, ordered by channel.",
+        "Report invoice distribution counts across billing delivery channels.",
+        "Invoices by channel?"),
+"E138": ("For each invoice status, how many invoices are there and how much money is that?",
+        "Group [[invoices]] by [[invoices.status]]; return COUNT(*) and SUM([[invoices.amount_usd]]) rounded to 2 decimals, ordered by status.",
+        "Summarize invoice volume and total billed USD by settlement status.",
+        "Invoices by status?"),
+"E139": ("What's the total base freight charge across all invoices?",
+        "Return SUM([[invoices.freight_charge_usd]]) from [[invoices]], rounded to 2 decimals.",
+        "What is the cumulative core freight revenue excluding fees and surcharges?",
+        "Total freight charges?"),
+"E140": ("How many invoices are completely unpaid right now?",
+        "Count rows in [[invoices]] where [[invoices.status]] = 'unpaid'.",
+        "How many issued invoices currently carry an unpaid balance with zero payments?",
+        "Unpaid invoices?"),
+"E141": ("For each original currency, how many payments did we receive and what's the total USD?",
+        "Group [[payments]] by [[payments.original_currency]]; return COUNT(*) and SUM([[payments.amount_usd]]) rounded to 2 decimals, ordered by count descending, then currency.",
+        "Break down receipt count and USD value by original settlement currency.",
+        "Payments by currency?"),
+"E142": ("How much have we lost to bank charges across all payments?",
+        "Return SUM([[payments.bank_charges_usd]]) from [[payments]], rounded to 2 decimals.",
+        "What are the cumulative bank processing fees deducted across all receipts?",
+        "Total bank fees?"),
+"E143": ("How many payments were originally made in a currency other than US dollars?",
+        "Count rows in [[payments]] where [[payments.original_currency]] <> 'USD'.",
+        "How many customer receipts were remitted in a non-USD currency?",
+        "Foreign currency payments?"),
+"E144": ("What was the biggest single payment we've received?",
+        "Return MAX([[payments.amount_usd]]) from [[payments]].",
+        "What is the largest individual payment amount settled in USD?",
+        "Largest payment?"),
+"E145": ("How many incidents of each type have been reported?",
+        "Group [[incidents]] by [[incidents.incident_type]] and count rows; most first, then type.",
+        "Rank operational incident categories by total reported occurrence count.",
+        "Incidents by type?"),
+"E146": ("Who has been reporting incidents, and how many came from each source?",
+        "Group [[incidents]] by [[incidents.reported_by]] and count rows, ordered by reporter.",
+        "Summarize incident counts by reporting party.",
+        "Who reports incidents?"),
+"E147": ("For delay incidents, how many minutes was the delay on average?",
+        "Compute AVG([[incidents.delay_minutes]]) in [[incidents]] where [[incidents.incident_type]] = 'delay', rounded to 1 decimal.",
+        "What is the average cargo delay duration in minutes across delay-type incidents?",
+        "Average delay incident?"),
+"E148": ("How many high-severity incidents are still open?",
+        "Count rows in [[incidents]] where [[incidents.severity]] = 'high' and [[incidents.resolved]] = 0.",
+        "How many unresolved operational incidents are classified as high severity?",
+        "Open high-severity?"),
+"E149": ("How many insurance claims sit in each status?",
+        "Group [[insurance_claims]] by [[insurance_claims.status]] and count rows, ordered by status.",
+        "Provide a count of insurance claims grouped by adjudication status.",
+        "Claims by status?"),
+"E150": ("How much money has been paid out on settled insurance claims?",
+        "Return SUM([[insurance_claims.approved_amount_usd]]) from [[insurance_claims]] where [[insurance_claims.status]] = 'paid', rounded to 2 decimals.",
+        "What is the total dollar payout on insurance claims with paid status?",
+        "Total paid claims?"),
+"E151": ("How many insurance claims fall under each coverage type?",
+        "Group [[insurance_claims]] by [[insurance_claims.coverage_type]] and count rows, ordered by coverage type.",
+        "Compare claim counts across insurance policy coverage types.",
+        "Claims by coverage?"),
+"E152": ("Why were insurance claims turned down, and how often for each reason?",
+        "Group [[insurance_claims]] by [[insurance_claims.rejection_reason]] where [[insurance_claims.status]] = 'rejected' and count rows; most first, then reason.",
+        "Rank the denial causes for rejected cargo insurance claims.",
+        "Claim rejection reasons?"),
+"E153": ("How many export versus import customs declarations do we have?",
+        "Group [[customs_declarations]] by [[customs_declarations.declaration_type]] and count rows, ordered by type.",
+        "Report customs filing volumes split between export and import declarations.",
+        "Export vs import filings?"),
+"E154": ("What are the total customs duties and VAT charged across all import declarations?",
+        "Return SUM([[customs_declarations.duty_amount_usd]]) and SUM([[customs_declarations.vat_amount_usd]]) from [[customs_declarations]] where [[customs_declarations.declaration_type]] = 'import', rounded to 2 decimals.",
+        "Summarize total import duties and value-added taxes assessed across border filings.",
+        "Total import duty and VAT?"),
+"E155": ("How many customs inspections ended with a discrepancy?",
+        "Count rows in [[customs_declarations]] where [[customs_declarations.inspection_result]] = 'discrepancy'.",
+        "How many customs examinations resulted in a discrepancy finding?",
+        "Customs discrepancies?"),
+"E156": ("How many customs declarations did each broker handle?",
+        "Group [[customs_declarations]] by [[customs_declarations.broker_name]] and count rows; most first, then broker.",
+        "Rank customs brokerage partners by total declaration volume handled.",
+        "Filings per broker?"),
+"E157": ("How many tracking scans of each event code have been logged?",
+        "Group [[tracking_events]] by [[tracking_events.event_code]] and count rows; most first, then event code.",
+        "Rank IATA cargo milestone event codes by scan frequency.",
+        "Tracking scans by code?"),
+"E158": ("How many tracking events came from each recording source?",
+        "Group [[tracking_events]] by [[tracking_events.recorded_by]] and count rows, ordered by recorder.",
+        "Break down tracking milestone counts by capture channel.",
+        "Tracking by source?"),
+"E159": ("How many temperature probe scans recorded below zero degrees Celsius?",
+        "Count rows in [[tracking_events]] where [[tracking_events.temperature_c]] < 0.",
+        "How many cold-chain telemetry scans captured sub-zero temperatures?",
+        "Below-zero scans?"),
+"E160": ("What's the average scale weight measured at goods acceptance (RCS)?",
+        "Compute AVG([[tracking_events.weight_kg]]) in [[tracking_events]] where [[tracking_events.event_code]] = 'RCS', rounded to 1 decimal.",
+        "What is the mean accepted cargo scale weight in kilograms at RCS milestone scans?",
+        "Average RCS weight?"),
 })
 
 TALK_MODERATE.update({
@@ -1945,6 +3528,326 @@ TALK_MODERATE.update({
         "Join [[fuel_uplifts]] to [[flights]], [[aircraft]] and [[aircraft_types]]; AVG([[fuel_uplifts.fuel_burned_kg]]) per [[aircraft_types.model]] rounded to 0; highest first.",
         "What is the average trip fuel burn per sector for each fleet type?",
         "Fuel burn by model?"),
+"M81": ("How many warehouses are at each airport, including airports with none?",
+        "LEFT JOIN [[airports]] to [[warehouses]] on [[airports.airport_id]] = [[warehouses.airport_id]]; return [[airports.iata_code]] and COUNT([[warehouses.warehouse_id]]); most first, then code.",
+        "Report warehouse count per station across the full airport network, keeping stations with zero.",
+        "Warehouses per airport?"),
+"M82": ("What's the total monthly warehouse rent in each airport's country?",
+        "Join [[warehouses]] to [[airports]]; return [[airports.country]] and SUM([[warehouses.monthly_rent_usd]]) rounded to 2 decimals; highest total first, then country.",
+        "Summarize total monthly warehouse lease expenditure by country.",
+        "Warehouse rent by country?"),
+"M83": ("Which airports have at least two 24-hour customs-bonded warehouses?",
+        "Join [[warehouses]] to [[airports]] where [[warehouses.is_bonded]] = 1 and [[warehouses.operates_24h]] = 1; group by airport with HAVING COUNT(*) >= 2; return [[airports.iata_code]] and count, most first, then code.",
+        "Identify stations operating two or more around-the-clock bonded warehouse facilities.",
+        "Airports with 24h bonded hubs?"),
+"M84": ("How big are each operator's warehouses on average in square metres?",
+        "Group [[warehouses]] by [[warehouses.operator_name]]; return operator and AVG([[warehouses.floor_area_m2]]) rounded to 0 decimals; largest first, then operator.",
+        "Compare average warehouse floor area by ground-handling operator.",
+        "Warehouse size by operator?"),
+"M85": ("Which airports don't have a warehouse with a dangerous-goods area?",
+        "Return [[airports.iata_code]] from [[airports]] where NOT EXISTS a row in [[warehouses]] with [[warehouses.airport_id]] = [[airports.airport_id]] and [[warehouses.has_dg_area]] = 1; sorted by code.",
+        "List network stations lacking any warehouse facility equipped with a dangerous-goods handling zone.",
+        "Airports without DG space?"),
+"M86": ("How many pickup notifications and final delivery scans happened at bonded warehouses, per operator?",
+        "Join [[tracking_events]] to [[warehouses]] where [[warehouses.is_bonded]] = 1 and [[tracking_events.event_code]] IN ('NFD', 'DLV'); count per [[warehouses.operator_name]]; most first, then operator.",
+        "Quantify bonded handover scan volume (NFD and DLV milestones) by warehouse operator.",
+        "Bonded handovers by handler?"),
+"M87": ("How many completed flights stayed within a single country, broken down by country?",
+        "Join [[flights]] to [[airports]] twice (origin and destination) where [[flights.status]] = 'completed' and both airports share the same [[airports.country]]; count per country, most first.",
+        "Report completed domestic flight counts per country where origin and destination are in the same country.",
+        "Domestic flights by country?"),
+"M88": ("For shipments crossing between different world regions, how many leave each origin region and how heavy are they?",
+        "Join [[shipments]] to [[airports]] twice (origin and destination); keep [[shipments.status]] <> 'cancelled' and different [[airports.region]] values; per origin region return count and SUM([[shipments.total_weight_kg]]) / 1000.0 rounded to 1; most first.",
+        "Break down inter-regional non-cancelled shipment volume and actual tonnage by originating region.",
+        "Cross-region cargo?"),
+"M89": ("How many total flight hours have all aircraft of each model logged?",
+        "Join [[aircraft]] to [[aircraft_types]]; per [[aircraft_types.model]] return SUM([[aircraft.total_flight_hours]]); highest first, then model.",
+        "Aggregate cumulative fleet flight hours across each aircraft type.",
+        "Fleet hours by model?"),
+"M90": ("How many aircraft are based at each home airport?",
+        "Join [[aircraft]] to [[airports]] on [[aircraft.home_airport_id]] = [[airports.airport_id]]; return [[airports.iata_code]] and count; most first, then code.",
+        "Show the distribution of fleet airframes by home base station.",
+        "Planes per home base?"),
+"M91": ("For each leasing company, how many leased aircraft do we fly from them and what's their average flight cycles?",
+        "Filter [[aircraft]] to [[aircraft.ownership]] = 'leased'; group by [[aircraft.lessor_name]]; return count and AVG([[aircraft.total_cycles]]) rounded to 0; most aircraft first, then lessor.",
+        "Summarize leased fleet count and average airframe cycles by aircraft lessor.",
+        "Leased fleet by lessor?"),
+"M92": ("For each airline, how many completed flights did it operate and what percentage were charters?",
+        "Join [[flights]] to [[aircraft]] and [[airlines]]; for [[flights.status]] = 'completed', return [[airlines.name]], COUNT(*), and percent with [[flights.flight_type]] = 'charter' rounded to 1; ordered by airline name.",
+        "Compare completed flight volume and charter mix percentage across partner carriers.",
+        "Charter share by airline?"),
+"M93": ("How many completed flights did each aircraft model fly, and what was their average distance?",
+        "Join [[flights]] to [[aircraft]] and [[aircraft_types]] where [[flights.status]] = 'completed'; per [[aircraft_types.model]] return COUNT(*) and AVG([[flights.distance_km]]) rounded to 0; most flights first.",
+        "Report completed sector count and mean stage length in km by aircraft type.",
+        "Flight distance by model?"),
+"M94": ("Which five destination airports received the most completed flights?",
+        "Join [[flights]] to [[airports]] on [[flights.destination_airport_id]] where [[flights.status]] = 'completed'; return [[airports.iata_code]] and COUNT(*), top 5 descending.",
+        "Identify the top five destination stations by completed flight arrivals.",
+        "Top arrival airports?"),
+"M95": ("Which five aircraft flew the greatest total distance on completed flights?",
+        "Join [[flights]] to [[aircraft]] where [[flights.status]] = 'completed'; return [[aircraft.tail_number]] and SUM([[flights.distance_km]]), top 5 descending.",
+        "Rank the top five airframes by cumulative completed flight distance in kilometres.",
+        "Planes with most km?"),
+"M96": ("What's each airline's average departure delay in minutes on completed flights?",
+        "Join [[flights]] to [[aircraft]] and [[airlines]] where [[flights.status]] = 'completed'; return [[airlines.name]] and AVG((julianday([[flights.actual_departure]]) - julianday([[flights.scheduled_departure]])) * 1440) rounded to 1; worst first.",
+        "Compare mean departure delay in minutes across airlines for operated flights.",
+        "Departure delays by airline?"),
+"M97": ("How many flights were cancelled for each aircraft model?",
+        "Join [[flights]] to [[aircraft]] and [[aircraft_types]] where [[flights.status]] = 'cancelled'; count per [[aircraft_types.model]]; most first, then model.",
+        "Break down flight cancellations across fleet aircraft types.",
+        "Cancellations by model?"),
+"M98": ("In each origin region, what percentage of completed flights took off more than 15 minutes late?",
+        "Join [[flights]] to [[airports]] on [[flights.origin_airport_id]] where [[flights.status]] = 'completed'; per [[airports.region]] count flights and share with departure delay > 15 minutes rounded to 1; highest share first.",
+        "Measure late-departure incidence (>15 minutes) across completed flights by origin region.",
+        "Late departures by region?"),
+"M99": ("How many upcoming scheduled flights does each airline currently have, including airlines with zero?",
+        "LEFT JOIN [[airlines]] to [[aircraft]] and [[flights]] with [[flights.status]] = 'scheduled'; return [[airlines.name]] and COUNT([[flights.flight_id]]); most first, then name.",
+        "List every carrier's count of currently scheduled future departures, including zero.",
+        "Scheduled flights per airline?"),
+"M100": ("On routes with at least 30 completed flights, what's the average arrival delay?",
+        "Join [[flights]] to [[airports]] twice (origin and destination) for [[flights.status]] = 'completed'; group by route HAVING COUNT(*) >= 30; return codes, count, and AVG arrival delay in minutes rounded to 1; worst delay first.",
+        "Evaluate mean arrival delay on high-frequency airport pairs with 30 or more completed sectors.",
+        "Slowest busy routes?"),
+"M101": ("Which aircraft models have no retired aircraft in the fleet?",
+        "Select [[aircraft_types.model]] from [[aircraft_types]] where NOT EXISTS a row in [[aircraft]] with matching type and [[aircraft.status]] = 'retired'; ordered by model.",
+        "Identify freighter types with zero retired airframes currently recorded in the fleet.",
+        "Models with no retirements?"),
+"M102": ("How many completed flights did each aircraft fly in Q4 2025?",
+        "Join [[flights]] to [[aircraft]] where [[flights.status]] = 'completed' and [[flights.actual_departure]] >= '2025-10-01' and < '2026-01-01'; count per [[aircraft.tail_number]]; most first, then tail number.",
+        "Summarize Q4 2025 operated sector counts by aircraft tail number.",
+        "Q4 flights per plane?"),
+"M103": ("Which five airports generated the most CO2 emissions in tonnes from fuel uplifts?",
+        "Join [[fuel_uplifts]] to [[airports]]; return [[airports.iata_code]] and SUM([[fuel_uplifts.co2_emissions_kg]]) / 1000.0 rounded to 1; top 5 descending.",
+        "Identify the top five refueling stations by total CO2 emissions in metric tonnes.",
+        "Top CO2 airports?"),
+"M104": ("How much did each airline spend on fuel in total?",
+        "Join [[fuel_uplifts]] to [[flights]], [[aircraft]] and [[airlines]]; return [[airlines.name]] and SUM([[fuel_uplifts.total_cost_usd]]) rounded to 2; highest first.",
+        "Break down total aviation fuel expenditure across carriers.",
+        "Fuel spend by airline?"),
+"M105": ("What's the average sustainable aviation fuel blend percentage for each aircraft model?",
+        "Join [[fuel_uplifts]] to [[flights]], [[aircraft]] and [[aircraft_types]]; return [[aircraft_types.model]] and AVG([[fuel_uplifts.saf_blend_pct]]) rounded to 2; highest first, then model.",
+        "Compare average SAF blend percentages achieved across aircraft types.",
+        "SAF blend by model?"),
+"M106": ("In each region, what share of fuel uplifts were delivered via hydrant rather than truck?",
+        "Join [[fuel_uplifts]] to [[airports]]; per [[airports.region]] count uplifts and percent with [[fuel_uplifts.delivery_method]] = 'hydrant' rounded to 1; highest share first.",
+        "Analyze hydrant versus truck refueling penetration by geographic region.",
+        "Hydrant fuel share by region?"),
+"M107": ("Month by month, how many litres of fuel did we buy and how much did it cost?",
+        "Group [[fuel_uplifts]] by substr([[fuel_uplifts.uplift_time]], 1, 7); return month, SUM([[fuel_uplifts.quantity_litres]]), and SUM([[fuel_uplifts.total_cost_usd]]) rounded to 2; ordered by month.",
+        "Provide a monthly time series of uplifted fuel volume in litres and total spend in USD.",
+        "Monthly fuel spend?"),
+"M108": ("What's the average Jet A-1 fuel price per litre in each country?",
+        "Join [[fuel_uplifts]] to [[airports]] where [[fuel_uplifts.fuel_type]] = 'Jet A-1'; return [[airports.country]] and AVG([[fuel_uplifts.price_usd_per_litre]]) rounded to 4; highest first, then country.",
+        "Compare average Jet A-1 unit fuel cost per litre across operating countries.",
+        "Jet A-1 price by country?"),
+"M109": ("For each aircraft model, how many kilograms of fuel does it burn per 1,000 km flown on average?",
+        "Join [[fuel_uplifts]] to [[flights]], [[aircraft]] and [[aircraft_types]]; return [[aircraft_types.model]] and AVG(1000.0 * [[fuel_uplifts.fuel_burned_kg]] / [[flights.distance_km]]) rounded to 1; highest first.",
+        "Measure average fuel burn intensity in kg per 1,000 kilometres across fleet types.",
+        "Fuel efficiency by model?"),
+"M110": ("Which airports had at least 50 fuel uplifts containing sustainable aviation fuel?",
+        "Join [[fuel_uplifts]] to [[airports]] where [[fuel_uplifts.saf_blend_pct]] > 0; group by airport HAVING COUNT(*) >= 50; return [[airports.iata_code]] and count, most first.",
+        "Identify refueling stations with 50 or more uplifts incorporating a SAF blend.",
+        "Busy SAF airports?"),
+"M111": ("How many inactive crew members does each airline have, including airlines with zero?",
+        "LEFT JOIN [[airlines]] to [[crew_members]] with [[crew_members.is_active]] = 0; return [[airlines.name]] and COUNT([[crew_members.crew_member_id]]); most first, then airline name.",
+        "Count inactive crew roster records per airline, retaining carriers with zero.",
+        "Inactive crew per airline?"),
+"M112": ("For each aircraft model, how many active pilots hold a type rating for it and what's their average flight hours?",
+        "Join [[crew_members]] to [[aircraft_types]] on [[crew_members.type_rating_id]] where [[crew_members.is_active]] = 1; return [[aircraft_types.model]], COUNT(*), and AVG([[crew_members.total_flight_hours]]) rounded to 0; highest hours first.",
+        "Summarize active pilot headcount and mean career flight hours by aircraft type rating.",
+        "Rated pilots by model?"),
+"M113": ("For each duty role, how many completed crew assignments were there and how many block hours were credited?",
+        "Filter [[crew_assignments]] to [[crew_assignments.assignment_status]] = 'completed'; per [[crew_assignments.duty_role]] return COUNT(*) and SUM([[crew_assignments.block_minutes_credited]]) / 60.0 rounded to 1; highest hours first.",
+        "Summarize completed duty count and total credited block hours across crew duty roles.",
+        "Block hours by role?"),
+"M114": ("Which five crew base airports racked up the highest total per-diem allowance on completed duties?",
+        "Join [[crew_assignments]] to [[crew_members]] and [[airports]] on [[crew_members.base_airport_id]] where [[crew_assignments.assignment_status]] = 'completed'; return [[airports.iata_code]] and SUM([[crew_assignments.per_diem_usd]]) rounded to 2; top 5 descending.",
+        "Identify the top five crew home bases by cumulative per-diem expenditure on completed assignments.",
+        "Top per-diem bases?"),
+"M115": ("Which five destination airports required the most crew hotel stays?",
+        "Join [[crew_assignments]] to [[flights]] and [[airports]] on [[flights.destination_airport_id]] where [[crew_assignments.hotel_required]] = 1; return [[airports.iata_code]] and COUNT(*); top 5 descending.",
+        "Identify the top five arrival stations generating crew layover hotel requirements.",
+        "Top hotel airports?"),
+"M116": ("What's the average pre-duty rest time in hours for each airline's crew?",
+        "Join [[crew_assignments]] to [[crew_members]] and [[airlines]] where [[crew_assignments.rest_minutes_before]] IS NOT NULL; return [[airlines.name]] and AVG([[crew_assignments.rest_minutes_before]] / 60.0) rounded to 2; longest first.",
+        "Compare average pre-duty crew rest duration in hours across airlines.",
+        "Crew rest by airline?"),
+"M117": ("Which crew members have never had a duty requiring a hotel?",
+        "Select [[crew_members.employee_number]], [[crew_members.first_name]], and [[crew_members.last_name]] from [[crew_members]] where NOT EXISTS a row in [[crew_assignments]] for that crew member with [[crew_assignments.hotel_required]] = 1; ordered by employee number.",
+        "List crew personnel who have never been assigned a duty requiring a layover hotel.",
+        "Crew without hotel stays?"),
+"M118": ("Across regions, how many completed maintenance jobs took place and how many hours did they last on average?",
+        "Join [[maintenance_records]] to [[airports]] where [[maintenance_records.status]] = 'completed'; per [[airports.region]] return COUNT(*) and AVG((julianday([[maintenance_records.end_time]]) - julianday([[maintenance_records.start_time]])) * 24) rounded to 1; longest first.",
+        "Compare completed maintenance event count and mean elapsed downtime in hours by station region.",
+        "Maintenance duration by region?"),
+"M119": ("For each airline, what did completed maintenance cost in total and how many AOG events happened?",
+        "Join [[maintenance_records]] to [[aircraft]] and [[airlines]] where [[maintenance_records.status]] = 'completed'; per [[airlines.name]] return SUM([[maintenance_records.parts_cost_usd]] + [[maintenance_records.labor_cost_usd]]) rounded to 2 and count with [[maintenance_records.is_aog]] = 1; highest cost first.",
+        "Summarize total completed maintenance expenditure and AOG incident count by carrier.",
+        "Maintenance cost and AOG by airline?"),
+"M120": ("How many completed maintenance labor hours went into each aircraft model?",
+        "Join [[maintenance_records]] to [[aircraft]] and [[aircraft_types]] where [[maintenance_records.status]] = 'completed'; return [[aircraft_types.model]] and SUM([[maintenance_records.labor_hours]]) rounded to 1; most hours first.",
+        "Aggregate total maintenance labor hours expended on completed work orders by aircraft type.",
+        "Maintenance hours by model?"),
+"M121": ("How many deferred maintenance items did each airline rack up across all work orders?",
+        "Join [[maintenance_records]] to [[aircraft]] and [[airlines]]; return [[airlines.name]] and SUM([[maintenance_records.deferred_items_count]]); most first, then airline name.",
+        "Report cumulative deferred maintenance item counts across each carrier's fleet.",
+        "Deferred defects by airline?"),
+"M122": ("How many AOG maintenance events happened at each airport?",
+        "Join [[maintenance_records]] to [[airports]] where [[maintenance_records.is_aog]] = 1; return [[airports.iata_code]] and COUNT(*); most first, then code.",
+        "Rank airport stations by number of unplanned aircraft-on-ground maintenance events.",
+        "AOG events by airport?"),
+"M123": ("For each customer type, how many customers do we have and how many non-cancelled shipments did they book?",
+        "LEFT JOIN [[customers]] to [[shipments]] on [[shipments.customer_id]] = [[customers.customer_id]] and [[shipments.status]] <> 'cancelled'; per [[customers.customer_type]] return COUNT(DISTINCT [[customers.customer_id]]) and COUNT([[shipments.shipment_id]]); most shipments first.",
+        "Compare customer account counts and active (non-cancelled) booking volume across business segments.",
+        "Customers and bookings by type?"),
+"M124": ("For each loyalty tier, what share of shipments were booked as express service?",
+        "Join [[shipments]] to [[customers]]; per [[customers.loyalty_tier]] return COUNT(*) and percent with [[shipments.service_level]] = 'express' rounded to 1; highest share first.",
+        "Measure express service adoption rate across customer loyalty tiers.",
+        "Express share by tier?"),
+"M125": ("What's the average declared cargo value per customer type, leaving out cancelled bookings?",
+        "Join [[shipments]] to [[customers]] where [[shipments.status]] <> 'cancelled'; return [[customers.customer_type]] and AVG([[shipments.declared_value_usd]]) rounded to 2; highest first.",
+        "Compare mean declared value of non-cancelled shipments across customer segments.",
+        "Declared value by customer type?"),
+"M126": ("Which five origin-destination airport pairs moved the highest delivered chargeable tonnage?",
+        "Join [[shipments]] to [[airports]] twice (origin and destination) where [[shipments.status]] = 'delivered'; return codes and SUM([[shipments.chargeable_weight_kg]]) / 1000.0 rounded to 1; top 5 descending.",
+        "Identify the top five trade lanes by delivered chargeable cargo tonnage.",
+        "Top tonnage lanes?"),
+"M127": ("How many active shipments (booked or in transit) belong to customers in each loyalty tier?",
+        "Join [[shipments]] to [[customers]] where [[shipments.status]] IN ('booked', 'in_transit'); count per [[customers.loyalty_tier]]; most first, then tier.",
+        "Summarize in-flight and booked open shipment counts across customer loyalty tiers.",
+        "Open shipments by tier?"),
+"M128": ("For each airline, how many cargo legs did it fly and what percentage rode on the main deck?",
+        "Join [[flight_cargo]] to [[flights]], [[aircraft]] and [[airlines]] where [[flight_cargo.leg_status]] = 'flown'; per [[airlines.name]] return COUNT(*) and percent with [[flight_cargo.deck]] = 'main' rounded to 1; ordered by airline name.",
+        "Analyze flown cargo sector counts and main-deck allocation percentage by carrier.",
+        "Main-deck share by airline?"),
+"M129": ("Which commodity categories had the most flown cargo legs with a security seal?",
+        "Join [[flight_cargo]] to [[shipments]] where [[flight_cargo.leg_status]] = 'flown' and [[flight_cargo.seal_number]] IS NOT NULL; count per [[shipments.commodity_category]]; most first.",
+        "Rank commodity categories by number of sealed flown cargo sectors.",
+        "Sealed cargo by commodity?"),
+"M130": ("How many planned cargo legs are scheduled out of each origin airport?",
+        "Join [[flight_cargo]] to [[flights]] and [[airports]] on [[flights.origin_airport_id]] where [[flight_cargo.leg_status]] = 'planned'; count per [[airports.iata_code]]; most first, then code.",
+        "List origin stations by number of upcoming planned cargo legs.",
+        "Planned cargo by airport?"),
+"M131": ("Which five origin airports send out the largest volume of non-cancelled pharmaceuticals cargo?",
+        "Join [[shipments]] to [[airports]] on [[shipments.origin_airport_id]] where [[shipments.commodity_category]] = 'pharmaceuticals' and [[shipments.status]] <> 'cancelled'; return [[airports.iata_code]] and SUM([[shipments.total_volume_m3]]) rounded to 1; top 5.",
+        "Identify the top five origin stations by non-cancelled pharmaceutical cargo volume in cubic metres.",
+        "Top pharma origin airports?"),
+"M132": ("How many dangerous-goods shipments came from known shippers versus non-known shippers?",
+        "Join [[shipments]] to [[customers]] where [[shipments.is_dangerous_goods]] = 1; count per [[customers.is_known_shipper]]; ordered by flag.",
+        "Compare dangerous-goods booking volume between known-shipper and non-known-shipper accounts.",
+        "DG cargo by shipper screening?"),
+"M133": ("In each loyalty tier, how many customers have never shipped pharmaceuticals?",
+        "Filter [[customers]] where NOT EXISTS a row in [[shipments]] for that customer with [[shipments.commodity_category]] = 'pharmaceuticals'; group by [[customers.loyalty_tier]]; ordered by tier.",
+        "Count customer accounts with zero pharmaceutical bookings, broken down by loyalty tier.",
+        "Non-pharma customers by tier?"),
+"M134": ("Which five customers account for the highest delivered chargeable tonnage?",
+        "Join [[shipments]] to [[customers]] where [[shipments.status]] = 'delivered'; return [[customers.name]], [[customers.country]], and SUM([[shipments.chargeable_weight_kg]]) / 1000.0 rounded to 1; top 5 descending.",
+        "Identify the top five customer accounts by delivered chargeable freight tonnage.",
+        "Top customers by tonnage?"),
+"M135": ("How many RKN cold-container cargo legs flew on each aircraft model?",
+        "Join [[flight_cargo]] to [[flights]], [[aircraft]] and [[aircraft_types]] where [[flight_cargo.uld_type]] = 'RKN'; count per [[aircraft_types.model]]; most first, then model.",
+        "Break down RKN temperature-controlled ULD deployments across fleet aircraft models.",
+        "RKN containers by plane type?"),
+"M136": ("On delivered shipments, how much higher is chargeable weight than actual weight on average for each commodity?",
+        "Filter [[shipments]] to [[shipments.status]] = 'delivered'; per [[shipments.commodity_category]] compute AVG([[shipments.chargeable_weight_kg]] - [[shipments.total_weight_kg]]) rounded to 1; largest gap first.",
+        "Measure mean volumetric weight uplift (chargeable minus actual weight) by commodity vertical on delivered cargo.",
+        "Chargeable vs actual gap?"),
+"M137": ("How much total invoice discount did customers in each loyalty tier receive?",
+        "Join [[invoices]] to [[shipments]] and [[customers]]; return [[customers.loyalty_tier]] and SUM([[invoices.discount_usd]]) rounded to 2; highest first.",
+        "Summarize cumulative billing discounts extended across customer loyalty tiers.",
+        "Discounts by tier?"),
+"M138": ("For dangerous-goods shipments, how many invoices and what average DG surcharge apply to each DG class?",
+        "Join [[invoices]] to [[shipments]] where [[shipments.is_dangerous_goods]] = 1; per [[shipments.dg_class]] return COUNT(*) and AVG([[invoices.dg_surcharge_usd]]) rounded to 2; ordered by class.",
+        "Report invoice count and average dangerous-goods surcharge by IATA hazard class.",
+        "DG surcharges by class?"),
+"M139": ("What percentage of invoices are overdue for each customer type?",
+        "Join [[invoices]] to [[shipments]] and [[customers]]; per [[customers.customer_type]] return COUNT(*) and share where [[invoices.status]] <> 'paid' and [[invoices.due_date]] < '2025-12-20' rounded to 1; highest share first.",
+        "Calculate overdue invoice delinquency rates as a percentage of total bills by customer segment.",
+        "Overdue rate by customer type?"),
+"M140": ("For each invoice delivery channel, how many payments came in and what was the average bank charge?",
+        "Join [[payments]] to [[invoices]]; per [[invoices.sent_via]] return COUNT(*) and AVG([[payments.bank_charges_usd]]) rounded to 2; highest average first.",
+        "Compare payment volume and mean bank transaction fees across invoice transmission channels.",
+        "Bank fees by invoice channel?"),
+"M141": ("How many payments and how much in bank charges came from each sales region?",
+        "Join [[payments]] to [[customers]]; per [[customers.sales_region]] return COUNT(*) and SUM([[payments.bank_charges_usd]]) rounded to 2; highest charges first.",
+        "Summarize payment receipts and total bank deductions by commercial sales region.",
+        "Bank fees by sales region?"),
+"M142": ("In each commodity category, how many invoices have no payment recorded at all?",
+        "Join [[invoices]] to [[shipments]] where NOT EXISTS a row in [[payments]] for that invoice; count per [[shipments.commodity_category]]; most first.",
+        "Count completely unpaid invoices (zero matching payment rows) across commodity categories.",
+        "Uncollected invoices by commodity?"),
+"M143": ("Which five customers sent us the most money in reconciled payments?",
+        "Join [[payments]] to [[customers]] where [[payments.is_reconciled]] = 1; return [[customers.name]], [[customers.country]], and SUM([[payments.amount_usd]]) rounded to 2; top 5 descending.",
+        "Identify the top five customer accounts by total reconciled USD cash receipts.",
+        "Top paying customers?"),
+"M144": ("For reconciled non-USD payments, how many came in each currency and what's the total original amount?",
+        "Filter [[payments]] to [[payments.is_reconciled]] = 1 and [[payments.original_currency]] <> 'USD'; per [[payments.original_currency]] return COUNT(*) and SUM([[payments.original_amount]]) rounded to 2; most payments first.",
+        "Summarize reconciled foreign-currency payment volume and total local-currency amounts by currency.",
+        "Reconciled FX payments?"),
+"M145": ("Month by month, how much did we invoice for express shipments?",
+        "Join [[invoices]] to [[shipments]] where [[shipments.service_level]] = 'express'; group by substr([[invoices.issued_date]], 1, 7) and return SUM([[invoices.amount_usd]]) rounded to 2; ordered by month.",
+        "Track monthly billed revenue in USD generated by express-service shipments.",
+        "Monthly express revenue?"),
+"M146": ("Across origin regions, how much did we bill in security and handling fees combined?",
+        "Join [[invoices]] to [[shipments]] and [[airports]] on [[shipments.origin_airport_id]]; return [[airports.region]] and SUM([[invoices.security_fee_usd]] + [[invoices.handling_fee_usd]]) rounded to 2; highest first.",
+        "Aggregate combined security and ground handling fee billing by shipment origin region.",
+        "Security & handling by region?"),
+"M147": ("How many incidents occurred at each type of warehouse?",
+        "Join [[incidents]] to [[warehouses]]; count per [[warehouses.warehouse_type]]; most first, then warehouse type.",
+        "Break down warehouse-related cargo incidents by warehouse facility type.",
+        "Incidents by warehouse type?"),
+"M148": ("For each airport region, how many incidents were reported there and what share are resolved?",
+        "Join [[incidents]] to [[airports]]; per [[airports.region]] return COUNT(*) and percent with [[incidents.resolved]] = 1 rounded to 1; highest share first.",
+        "Evaluate incident volume and closure rate across reporting station regions.",
+        "Incident closure by region?"),
+"M149": ("Which five customers experienced the most incidents on their shipments?",
+        "Join [[incidents]] to [[flight_cargo]], [[shipments]] and [[customers]]; return [[customers.name]], [[customers.country]], and COUNT(*); top 5 descending.",
+        "Identify the top five customer accounts with the highest number of reported cargo incidents.",
+        "Customers with most incidents?"),
+"M150": ("For each kind of incident, how many insurance claims were filed and what's the average claimed amount?",
+        "Join [[insurance_claims]] to [[incidents]]; per [[incidents.incident_type]] return COUNT(*) and AVG([[insurance_claims.claimed_amount_usd]]) rounded to 2; most claims first.",
+        "Summarize cargo insurance claim frequency and mean claimed amount by underlying incident category.",
+        "Claims by incident type?"),
+"M151": ("How many insurance claims were rejected for each type of customer?",
+        "Join [[insurance_claims]] to [[customers]] where [[insurance_claims.status]] = 'rejected'; count per [[customers.customer_type]]; most first, then customer type.",
+        "Analyze denied insurance claim counts across customer business segments.",
+        "Rejected claims by customer type?"),
+"M152": ("For each insurer, how many claims were approved or paid, and what's their total deductible?",
+        "Filter [[insurance_claims]] to [[insurance_claims.status]] IN ('approved', 'paid'); per [[insurance_claims.insurer_name]] return COUNT(*) and SUM([[insurance_claims.deductible_usd]]) rounded to 2; most claims first.",
+        "Report accepted (approved or paid) claim counts and total deductibles across insurance underwriters.",
+        "Accepted claims by insurer?"),
+"M153": ("How many held customs declarations are sitting at each warehouse operator's facilities?",
+        "Join [[customs_declarations]] to [[warehouses]] where [[customs_declarations.status]] = 'held'; count per [[warehouses.operator_name]]; most first, then operator.",
+        "Quantify held customs entries broken down by bonded warehouse operator.",
+        "Held customs by handler?"),
+"M154": ("Which five customers brought in the highest total import customs value?",
+        "Join [[customs_declarations]] to [[shipments]] and [[customers]] where [[customs_declarations.declaration_type]] = 'import'; return [[customers.name]], [[customers.country]], and SUM([[customs_declarations.customs_value_usd]]) rounded to 2; top 5.",
+        "Identify the top five importers by cumulative declared customs value in USD.",
+        "Top importing customers?"),
+"M155": ("For inspected export vs import customs filings, what percentage passed inspection?",
+        "Filter [[customs_declarations]] to [[customs_declarations.inspection_required]] = 1; per [[customs_declarations.declaration_type]] return COUNT(*) and percent with [[customs_declarations.inspection_result]] = 'passed' rounded to 1; ordered by type.",
+        "Compare customs examination pass rates between export and import declarations.",
+        "Customs pass rate by direction?"),
+"M156": ("Which commodity categories ran into the most customs inspection discrepancies?",
+        "Join [[customs_declarations]] to [[shipments]] where [[customs_declarations.inspection_result]] = 'discrepancy'; count per [[shipments.commodity_category]]; most first.",
+        "Rank commodity categories by number of customs inspection discrepancy findings.",
+        "Customs discrepancies by commodity?"),
+"M157": ("How many final delivery (DLV) scans happened at standard versus high-security warehouses?",
+        "Join [[tracking_events]] to [[warehouses]] where [[tracking_events.event_code]] = 'DLV'; count per [[warehouses.security_level]]; ordered by security level.",
+        "Break down DLV handover milestone counts by warehouse security tier.",
+        "Deliveries by warehouse security?"),
+"M158": ("For temperature-monitored cargo, how many probe readings and what average temperature did each commodity get?",
+        "Join [[tracking_events]] to [[shipments]] where [[tracking_events.temperature_c]] IS NOT NULL; per [[shipments.commodity_category]] return COUNT(*) and AVG([[tracking_events.temperature_c]]) rounded to 1; ordered by category.",
+        "Report telemetry reading counts and mean recorded cargo temperature by commodity vertical.",
+        "Cargo temps by commodity?"),
+"M159": ("Which five airports logged the most goods-acceptance (RCS) tracking scans?",
+        "Join [[tracking_events]] to [[airports]] where [[tracking_events.event_code]] = 'RCS'; return [[airports.iata_code]] and COUNT(*); top 5 descending.",
+        "Identify the top five origin stations by RCS warehouse acceptance scan volume.",
+        "Top acceptance scan airports?"),
+"M160": ("How many departure (DEP) tracking scans were recorded for each airline's flights?",
+        "Join [[tracking_events]] to [[flights]], [[aircraft]] and [[airlines]] where [[tracking_events.event_code]] = 'DEP'; count per [[airlines.name]]; most first, then name.",
+        "Summarize flight departure tracking milestone volume by operating carrier.",
+        "Departure scans per airline?"),
 })
 
 TALK_HARD.update({
@@ -2108,4 +4011,324 @@ TALK_HARD.update({
         "Self-join [[flight_cargo]] on [[flight_cargo.shipment_id]] (leg 1 and leg 2), map each leg to its airline via [[flights]] and [[aircraft]]; count shipments where the airlines differ, per leg-1 [[airlines.name]]; most first.",
         "How many connecting shipments did each carrier hand over to another airline for the onward leg (interline)?",
         "Interline transfers?"),
+"H81": ("Which aircraft logged the most completed flying hours in each airline?",
+        "Per [[airlines.name]], use ROW_NUMBER() over SUM((julianday([[flights.actual_arrival]]) - julianday([[flights.actual_departure]])) * 24) for completed [[flights]] by [[aircraft.tail_number]] (ties: smaller tail number); return airline, tail number, hours rounded to 1; ordered by airline.",
+        "Identify the highest-utilization airframe by completed block hours within each carrier.",
+        "Top plane per airline by hours?"),
+"H82": ("From each origin airport, which destination gets the most completed flights?",
+        "Group completed [[flights]] by [[flights.origin_airport_id]] and [[flights.destination_airport_id]]; pick the top destination [[airports.iata_code]] per origin with ROW_NUMBER() (ties: destination code); ordered by origin.",
+        "Determine the primary destination station by completed frequency for every departure airport.",
+        "Top destination per airport?"),
+"H83": ("How many completed flights did we run each month, what's the year-to-date running total, and the percentage change vs the month before?",
+        "Group completed [[flights]] by month of [[flights.actual_departure]]; return month, COUNT(*), running SUM(flights) OVER (ORDER BY month), and percent change vs LAG(flights) rounded to 1 (NULL first month); ordered by month.",
+        "Report monthly operated flight volume alongside cumulative YTD flights and MoM percentage growth.",
+        "Monthly flights YTD and MoM?"),
+"H84": ("Who are each airline's top two aircraft by total distance flown on completed flights?",
+        "Per [[airlines.name]], rank [[aircraft.tail_number]] by SUM([[flights.distance_km]]) on completed [[flights]] with ROW_NUMBER() (ties: tail number); keep ranks 1 and 2; ordered by airline, distance descending.",
+        "List the top two airframes per carrier based on cumulative completed distance flown.",
+        "Top two planes per airline by km?"),
+"H85": ("For each aircraft model, what's the average payload load factor across completed flights carrying cargo?",
+        "Pre-aggregate SUM([[shipments.total_weight_kg]]) per [[flight_cargo.flight_id]] on flown legs; join to completed [[flights]], [[aircraft]] and [[aircraft_types]]; per [[aircraft_types.model]] return flight count and AVG(100 * load / [[aircraft_types.max_payload_kg]]) rounded to 1; highest first.",
+        "Calculate mean payload weight utilization percentage across operated cargo flights by aircraft type.",
+        "Payload utilization by model?"),
+"H86": ("Which aircraft models ran completed flights loaded over 70% of their max payload weight, and how many?",
+        "Pre-aggregate SUM([[shipments.total_weight_kg]]) per [[flight_cargo.flight_id]] on flown legs; join to completed [[flights]], [[aircraft]] and [[aircraft_types]]; count flights exceeding 0.70 * [[aircraft_types.max_payload_kg]] per [[aircraft_types.model]]; most first.",
+        "Count completed sectors per aircraft type operating above 70% maximum payload weight capacity.",
+        "Heavy payload flights by model?"),
+"H87": ("Which airlines have completed flights into every region in our airport network?",
+        "Join completed [[flights]] to [[aircraft]], [[airlines]] and destination [[airports]]; keep [[airlines.name]] where COUNT(DISTINCT [[airports.region]]) equals total distinct regions in [[airports]]; ordered by name.",
+        "Identify carriers whose operated route network reaches every geographic region represented in the airport directory.",
+        "Airlines flying to every region?"),
+"H88": ("At airports with at least 20 aircraft turnarounds, how many hours do planes wait between landing and taking off again on average?",
+        "For completed [[flights]], use LAG([[flights.actual_arrival]]) and LAG([[flights.destination_airport_id]]) per [[flights.aircraft_id]] ordered by [[flights.actual_departure]]; keep turns where previous destination equals [[flights.origin_airport_id]]; per [[airports.iata_code]] with >= 20 turns return count and AVG hours rounded to 1; longest first.",
+        "Measure average same-station airframe turnaround duration in hours across hubs with at least 20 consecutive turns.",
+        "Airport turnaround times?"),
+"H89": ("Which origin airports saw worse departure delays in Q4 2025 than in Q1 2025?",
+        "For completed [[flights]] by [[flights.actual_departure]], compute Q1 (Jan-Mar) and Q4 (Oct-Dec) AVG departure delay in minutes per origin [[airports.iata_code]]; return airports where Q4 > Q1, rounded to 1; ordered by code.",
+        "Flag departure stations whose mean departure delay deteriorated from Q1 2025 to Q4 2025.",
+        "Airports with worsening delays?"),
+"H90": ("How do cancellation rates compare across aircraft build-year cohorts (before 2010, 2010-2017, and 2018 onward)?",
+        "Bucket [[aircraft.year_manufactured]] into 'Before 2010', '2010-2017', '2018+'; join [[flights]] with status in ('completed', 'cancelled'); return cohort, COUNT(DISTINCT [[aircraft.aircraft_id]]), flight count, and percent cancelled rounded to 1; highest rate first.",
+        "Evaluate operational cancellation rate across fleet age cohorts.",
+        "Cancellations by plane age?"),
+"H91": ("For each airline, how many completed flights were followed immediately by the same plane flying straight back on the reverse route?",
+        "Use LEAD([[flights.origin_airport_id]]) and LEAD([[flights.destination_airport_id]]) per [[flights.aircraft_id]] ordered by [[flights.actual_departure]] on completed [[flights]]; count rows where next origin = destination and next destination = origin, per [[airlines.name]]; most first.",
+        "Count direct out-and-back return rotations per carrier where an airframe's immediately subsequent completed flight reverses the airport pair.",
+        "Direct return flights per airline?"),
+"H92": ("Within each aircraft model, what's the split of completed flights between scheduled and charter?",
+        "Group completed [[flights]] by [[aircraft_types.model]] and [[flights.flight_type]]; return count and 100 * count / SUM(count) OVER (PARTITION BY model) rounded to 1; ordered by model, flight type.",
+        "Compute the scheduled versus charter mix share within each fleet aircraft type.",
+        "Scheduled vs charter per model?"),
+"H93": ("In every month of 2025, how many completed flights departed more than an hour late (including zero months)?",
+        "Generate months 2025-01 to 2025-12 with a recursive CTE; LEFT JOIN completed [[flights]] with departure delay > 60 minutes by month of [[flights.actual_departure]] and COUNT; ordered by month.",
+        "Produce a complete 12-month series of severe (>60 minute) departure delays for 2025.",
+        "Severe delays by month?"),
+"H94": ("Which origin airports had more completed departures than the average airport?",
+        "Count completed departures per origin [[airports.iata_code]] in a CTE; keep airports strictly above the mean count across those airports; most first.",
+        "Identify departure stations generating above-average completed flight volume.",
+        "Above-average busy airports?"),
+"H95": ("If we split completed flights into four equal distance groups, what's the average distance and arrival delay of each group?",
+        "Assign NTILE(4) over completed [[flights]] ordered by [[flights.distance_km]], [[flights.flight_id]]; per quartile return count, AVG([[flights.distance_km]]) rounded to 0, and AVG arrival delay in minutes rounded to 1; ordered by quartile.",
+        "Compare completed flight volume, mean stage length, and mean arrival delay across distance quartiles.",
+        "Delays by distance quartile?"),
+"H96": ("Month by month, how many tonnes of CO2 did fuel uplifts produce, and what's the cumulative total?",
+        "Group [[fuel_uplifts]] by month of [[fuel_uplifts.uplift_time]]; return month, SUM([[fuel_uplifts.co2_emissions_kg]]) / 1000.0, and running SUM OVER (ORDER BY month), both rounded to 1; ordered by month.",
+        "Track monthly and cumulative year-to-date CO2 emissions in metric tonnes.",
+        "Cumulative CO2 by month?"),
+"H97": ("In each region, which airport spent the most on fuel uplifts?",
+        "Sum [[fuel_uplifts.total_cost_usd]] per [[airports.region]] and [[airports.iata_code]]; pick the top airport per region with ROW_NUMBER() (ties: code), spend rounded to 2; ordered by region.",
+        "Identify the highest fuel-spend airport station within each geographic region.",
+        "Top fuel airport per region?"),
+"H98": ("For each aircraft model, how far does actual fuel burned differ in percent from the model's hourly burn rate multiplied by block hours?",
+        "Join [[fuel_uplifts]] to completed [[flights]], [[aircraft]] and [[aircraft_types]]; compute AVG(100 * ([[fuel_uplifts.fuel_burned_kg]] - theo) / theo) where theo = [[aircraft_types.fuel_burn_kg_per_hour]] * actual flight hours, rounded to 1; ordered by model.",
+        "Measure mean percentage variance between actual trip fuel burn and theoretical handbook burn by aircraft model.",
+        "Actual vs spec fuel burn?"),
+"H99": ("How did the average Jet A-1 fuel price per litre change from month to month?",
+        "Filter [[fuel_uplifts]] to [[fuel_uplifts.fuel_type]] = 'Jet A-1'; per month of [[fuel_uplifts.uplift_time]] compute AVG([[fuel_uplifts.price_usd_per_litre]]) rounded to 4 and difference vs LAG(avg) rounded to 4; ordered by month.",
+        "Report monthly average Jet A-1 fuel prices and month-over-month unit price changes.",
+        "Monthly Jet A-1 price change?"),
+"H100": ("For each airline, what share of fuel uplifts used sustainable aviation fuel, and what was the average SAF blend when they did?",
+        "Join [[fuel_uplifts]] to [[flights]], [[aircraft]] and [[airlines]]; per [[airlines.name]] return uplifts, percent with [[fuel_uplifts.saf_blend_pct]] > 0 rounded to 1, and AVG([[fuel_uplifts.saf_blend_pct]]) where > 0 rounded to 2; ordered by airline.",
+        "Compare SAF uplift adoption rate and mean blend concentration when SAF is uplifted across airlines.",
+        "Airline SAF adoption and blend?"),
+"H101": ("Which airports charge above the network average fuel price per litre?",
+        "Compute AVG([[fuel_uplifts.price_usd_per_litre]]) per [[airports.iata_code]]; keep airports exceeding the overall AVG([[fuel_uplifts.price_usd_per_litre]]) across [[fuel_uplifts]], rounded to 4; highest first.",
+        "Identify refueling stations with unit fuel costs above the network-wide mean.",
+        "Expensive fuel airports?"),
+"H102": ("Who is the top fuel supplier by total spend in each airport region?",
+        "Sum [[fuel_uplifts.total_cost_usd]] per [[airports.region]] and [[fuel_uplifts.supplier_name]]; use ROW_NUMBER() per region (ties: supplier) to get the #1 supplier and spend rounded to 2; ordered by region.",
+        "Determine the leading aviation fuel vendor by spend within every geographic region.",
+        "Top fuel vendor per region?"),
+"H103": ("For our fuel suppliers, how much did we spend with each, what share is that, and what's the running cumulative share?",
+        "Aggregate SUM([[fuel_uplifts.total_cost_usd]]) per [[fuel_uplifts.supplier_name]]; compute share and cumulative share ordered by spend DESC (ties: supplier) using window SUM() OVER, rounded to 2 and 1; highest first.",
+        "Produce a Pareto spend breakdown across fuel suppliers showing individual and cumulative revenue shares.",
+        "Fuel supplier concentration?"),
+"H104": ("In each airline, who is the active crew member with the most career flight hours?",
+        "Join active [[crew_members]] ([[crew_members.is_active]] = 1) to [[airlines]]; pick the highest [[crew_members.total_flight_hours]] per airline with ROW_NUMBER() (ties: [[crew_members.employee_number]]); return airline, employee number, names, hours; ordered by airline.",
+        "Identify the highest-hour active crew member in each partner airline.",
+        "Most experienced crew per airline?"),
+"H105": ("For each airline's crew, what share of completed duties with logged rest had less than 24 hours of rest beforehand?",
+        "Join completed [[crew_assignments]] (where [[crew_assignments.rest_minutes_before]] IS NOT NULL) to [[crew_members]] and [[airlines]]; compute count and percent with rest < 1440 rounded to 1; highest share first.",
+        "Calculate the proportion of completed crew duties preceded by under 24 hours of rest, by airline.",
+        "Short crew rest by airline?"),
+"H106": ("What is the median credited block minutes on completed crew assignments for each duty role?",
+        "Order completed [[crew_assignments]] by [[crew_assignments.block_minutes_credited]], [[crew_assignments.assignment_id]] per [[crew_assignments.duty_role]] with ROW_NUMBER() and COUNT() OVER; average the middle 1 or 2 rows rounded to 1; ordered by role.",
+        "Compute the median credited flight block time in minutes per duty role on completed assignments.",
+        "Median block minutes by role?"),
+"H107": ("Which MRO provider handled the most completed maintenance jobs for each aircraft model?",
+        "Count completed [[maintenance_records]] per [[aircraft_types.model]] and [[maintenance_records.mro_provider]]; pick rn = 1 per model via ROW_NUMBER() (ties: provider); ordered by model.",
+        "Identify the primary maintenance contractor by completed work-order volume for every fleet aircraft type.",
+        "Top MRO per plane type?"),
+"H108": ("Which five aircraft have the highest completed maintenance cost per 1,000 career flight hours?",
+        "Join completed [[maintenance_records]] to [[aircraft]]; compute SUM([[maintenance_records.parts_cost_usd]] + [[maintenance_records.labor_cost_usd]]) / ([[aircraft.total_flight_hours]] / 1000.0) per [[aircraft.tail_number]], rounded to 2; top 5 descending.",
+        "Rank the top five airframes by normalized completed maintenance cost per 1,000 cumulative flight hours.",
+        "Costliest planes per flight hour?"),
+"H109": ("For each maintenance check type, what's the total completed cost and what share of all maintenance spending is that?",
+        "Aggregate count and SUM([[maintenance_records.parts_cost_usd]] + [[maintenance_records.labor_cost_usd]]) per [[maintenance_records.check_type]] for completed jobs; compute 100 * cost / SUM(cost) OVER (), rounded to 2 and 1; highest cost first.",
+        "Break down completed maintenance expenditure and total-spend share across check classifications.",
+        "Maintenance cost share by check?"),
+"H110": ("Side by side for each airline, how much went to completed maintenance versus fuel uplifts?",
+        "Pre-aggregate completed [[maintenance_records]] cost per airline in one CTE and [[fuel_uplifts]] cost per airline in a second CTE; join both to [[airlines]]; round both to 2; ordered by airline name.",
+        "Compare each carrier's total completed maintenance spend alongside its aviation fuel expenditure without join fan-out.",
+        "Airline maintenance vs fuel cost?"),
+"H111": ("Month by month in 2025, how many AOG maintenance events started, including months with none?",
+        "Generate months 2025-01 to 2025-12 with a recursive CTE; LEFT JOIN [[maintenance_records]] with [[maintenance_records.is_aog]] = 1 on month of [[maintenance_records.start_time]] and COUNT; ordered by month.",
+        "Produce a 12-month timeline of unplanned AOG maintenance incidents in 2025, zero-filling empty months.",
+        "Monthly AOG events?"),
+"H112": ("For each airline, how many active pilots hold a licence expiring before June 2026, and what percentage is that?",
+        "Join active pilots ([[crew_members.is_active]] = 1 and rank in ('captain', 'first_officer')) to [[airlines]]; count all active pilots, count with [[crew_members.license_expiry_date]] < '2026-06-01', and percent rounded to 1; highest share first.",
+        "Assess upcoming pilot license renewal exposure before June 2026 across partner airlines.",
+        "Expiring pilot licences by airline?"),
+"H113": ("Which crew members have flown as captain on completed flights into every cargo hub airport?",
+        "Join completed [[crew_assignments]] ([[crew_assignments.duty_role]] = 'captain') to [[crew_members]], [[flights]] and hub [[airports]] ([[airports.is_cargo_hub]] = 1); keep [[crew_members.employee_number]] where COUNT(DISTINCT hub) = total hubs; ordered.",
+        "Identify captains who have operated completed arrivals at every cargo hub station in the network.",
+        "Captains who landed at all hubs?"),
+"H114": ("How did completed maintenance spending change from month to month in 2025?",
+        "Group completed [[maintenance_records]] in 2025 by month of [[maintenance_records.start_time]]; return month, SUM(parts + labor) rounded to 2, and difference vs LAG(cost) rounded to 2; ordered by month.",
+        "Track monthly completed maintenance spend and month-over-month dollar variance throughout 2025.",
+        "Monthly maintenance cost change?"),
+"H115": ("Within each airline, which crew member worked the most completed block hours?",
+        "Sum [[crew_assignments.block_minutes_credited]] / 60.0 per crew member on completed assignments; rank inside each [[crew_members.airline_id]] with ROW_NUMBER() (ties: [[crew_members.employee_number]]); return airline, employee number, names, hours rounded to 1; ordered by airline.",
+        "Find the top crew member by completed credited block hours within each carrier.",
+        "Top crew by hours per airline?"),
+"H116": ("For each loyalty tier, how many open invoices are there and what is the true remaining unpaid balance after subtracting payments?",
+        "Pre-aggregate SUM([[payments.amount_usd]]) per [[payments.invoice_id]] in a CTE; LEFT JOIN to open [[invoices]] (unpaid or partially_paid), [[shipments]] and [[customers]]; per [[customers.loyalty_tier]] return count and SUM(amount - COALESCE(paid, 0)) rounded to 2; largest balance first.",
+        "Calculate remaining accounts receivable open balance by customer loyalty tier using pre-aggregated payments.",
+        "Open balance by loyalty tier?"),
+"H117": ("In each sales region, how much was invoiced, how much came back in reconciled payments, and what is the collection percentage?",
+        "Pre-aggregate [[invoices]] per customer and reconciled [[payments]] per customer in two CTEs; join to [[customers]]; per [[customers.sales_region]] return total invoiced, total collected (rounded 2) and collection percent (rounded 1); highest rate first.",
+        "Compare billed revenue, reconciled cash collections, and net collection efficiency across sales regions.",
+        "Collection rate by region?"),
+"H118": ("Who are our top 10 revenue customers, and how fast does the cumulative share of all revenue climb across them?",
+        "Sum [[invoices.amount_usd]] per customer; rank top 10 with ROW_NUMBER() (ties: [[customers.customer_id]]); compute running cumulative share over all customers rounded to 1; ordered by rank.",
+        "Show the top ten billing customers with their individual USD totals and cumulative revenue concentration.",
+        "Top 10 customers revenue Pareto?"),
+"H119": ("What is the median actual shipment weight on delivered shipments for each customer type?",
+        "Join delivered [[shipments]] to [[customers]]; order by [[shipments.total_weight_kg]], [[shipments.shipment_id]] per [[customers.customer_type]] with ROW_NUMBER() and COUNT() OVER; average the middle 1 or 2 rows rounded to 1; ordered by customer type.",
+        "Compute the median delivered actual cargo weight in kg across customer segments.",
+        "Median shipment weight by type?"),
+"H120": ("For each commodity, what share of delivered shipments are charged by volume rather than actual weight, and how does that compare to the overall average?",
+        "Compute percent of delivered [[shipments]] where [[shipments.chargeable_weight_kg]] > [[shipments.total_weight_kg]] per [[shipments.commodity_category]] and overall across all delivered shipments; return percent and difference in percentage points rounded to 1; highest share first.",
+        "Benchmark commodity-level volumetric rating incidence against the network-wide delivered shipment average.",
+        "Volumetric share vs average?"),
+"H121": ("On two-leg flown shipments that switched aircraft models between legs, which model pairs happen most often?",
+        "Self-join [[flight_cargo]] on [[flight_cargo.shipment_id]] (leg 1 and leg 2, both 'flown'); map both legs to [[aircraft_types.model]] via [[flights]] and [[aircraft]]; keep rows where [[aircraft_types.type_id]] differs and count per model pair; most first.",
+        "Quantify gauge-change connections across flown two-leg shipments where onward transport uses a different aircraft type.",
+        "Aircraft switches on connections?"),
+"H122": ("At which connecting airports do two-leg flown shipments transfer most often, and how long is the average layover?",
+        "Self-join [[flight_cargo]] on [[flight_cargo.shipment_id]] (leg 1 and leg 2, both 'flown'); join [[flights]] for both legs where leg 1 destination = leg 2 origin; per connecting [[airports.iata_code]] return count and AVG((julianday(f2 actual departure) - julianday(f1 actual arrival)) * 24) rounded to 1; most first.",
+        "Identify primary cargo transshipment hubs and average hub dwell hours between connecting flown flights.",
+        "Connection layovers by airport?"),
+"H123": ("Which customers have booked non-cancelled cargo across every single commodity category?",
+        "Join non-cancelled [[shipments]] to [[customers]]; keep accounts where COUNT(DISTINCT [[shipments.commodity_category]]) equals total distinct categories in [[shipments]]; return [[customers.name]] and [[customers.country]], ordered.",
+        "Identify multi-vertical accounts with active or completed bookings spanning all seven commodity categories.",
+        "Customers shipping all commodities?"),
+"H124": ("Which customers have shipped non-cancelled cargo out of every airport region in the network?",
+        "Join non-cancelled [[shipments]] to [[customers]] and origin [[airports]]; keep accounts where COUNT(DISTINCT [[airports.region]]) equals total regions in [[airports]]; return [[customers.name]] and [[customers.country]], ordered.",
+        "Identify global accounts whose non-cancelled shipments originate from every geographic region.",
+        "Customers using every region?"),
+"H125": ("For each airline, how many completed flights had zero cargo booked on them, and what percentage of completed flights is that?",
+        "Pre-aggregate [[flight_cargo.flight_id]] counts in [[flight_cargo]]; LEFT JOIN to completed [[flights]], [[aircraft]] and [[airlines]]; per [[airlines.name]] return completed flights, empty flights (no match), and empty share rounded to 1; highest share first.",
+        "Calculate the proportion of completed sectors per carrier that flew without any assigned shipment cargo.",
+        "Empty flights by airline?"),
+"H126": ("In each loyalty tier, how many invoices were paid across multiple instalments (two or more payments)?",
+        "Find [[payments.invoice_id]] values with COUNT(*) >= 2 in a CTE; join to [[invoices]], [[shipments]] and [[customers]]; count per [[customers.loyalty_tier]]; most first.",
+        "Count split-settlement invoices (settled via two or more separate payments) across loyalty tiers.",
+        "Split-paid invoices by tier?"),
+"H127": ("On fully paid invoices, do customers in each loyalty tier pay before or after the due date on average, and by how many days?",
+        "Pre-aggregate MAX([[payments.payment_date]]) per [[payments.invoice_id]] in a CTE; join to paid [[invoices]], [[shipments]] and [[customers]]; compute AVG(julianday(final_pay) - julianday([[invoices.due_date]])) per [[customers.loyalty_tier]] rounded to 1; ordered by tier.",
+        "Measure mean settlement timing variance in days relative to invoice due date across loyalty tiers.",
+        "Payment timing vs due date by tier?"),
+"H128": ("Which customers ship heavier loads on average than the typical customer in their sales region?",
+        "Compute AVG([[shipments.total_weight_kg]]) per customer on non-cancelled shipments; compute AVG of those customer averages per [[customers.sales_region]] using a window; keep customers strictly above their region average, rounded to 1; ordered by region, name.",
+        "Identify accounts whose mean shipment weight exceeds their regional peer average of customer means.",
+        "Heavy shippers for their region?"),
+"H129": ("Month by month in 2025, how many tonnes of cargo were booked and what is the three-month rolling average?",
+        "Sum [[shipments.total_weight_kg]] / 1000.0 per month of [[shipments.booking_date]] in 2025 for non-cancelled bookings; add AVG() OVER (ORDER BY month ROWS 2 PRECEDING), both rounded to 1; ordered by month.",
+        "Track monthly non-cancelled booked freight tonnage alongside a 3-month rolling trend.",
+        "Monthly booked tonnage trend?"),
+"H130": ("Within each service level, what are the top three busiest origin-destination lanes by delivered shipments?",
+        "Count delivered [[shipments]] per [[shipments.service_level]], origin [[airports.iata_code]] and destination [[airports.iata_code]]; keep rn <= 3 per service level via ROW_NUMBER() (ties: origin, destination); ordered by service level, count descending.",
+        "Identify the top three origin-destination pairs by delivered shipment volume within each product service tier.",
+        "Top 3 lanes per service tier?"),
+"H131": ("For partially paid invoices, how many belong to each customer type and how much unpaid balance remains?",
+        "Pre-aggregate SUM([[payments.amount_usd]]) per [[payments.invoice_id]]; LEFT JOIN to [[invoices]] with status 'partially_paid', [[shipments]] and [[customers]]; per [[customers.customer_type]] return count and remaining USD rounded to 2; highest balance first.",
+        "Quantify partially settled invoice count and residual receivable balances by customer business segment.",
+        "Partial invoice balances?"),
+"H132": ("Which customers grew their invoiced spending by at least 25% from the first half of 2025 to the second half?",
+        "Compute H1 (Jan-Jun) and H2 (Jul-Dec) SUM([[invoices.amount_usd]]) per customer via [[shipments]] and [[customers]]; keep H1 > 0 and H2 >= 1.25 * H1; return name, country, H1, H2 rounded 2, growth percent rounded 1; fastest growth first.",
+        "Identify expanding customer accounts whose billed revenue rose 25% or more between H1 and H2 2025.",
+        "Fast-growing accounts H1 to H2?"),
+"H133": ("For each foreign payment currency, what percentage gets eaten by bank charges and how does it rank?",
+        "Filter [[payments]] to [[payments.original_currency]] <> 'USD'; per currency return count, SUM([[payments.amount_usd]]), SUM([[payments.bank_charges_usd]]) rounded 2, fee percent rounded 2, and RANK() by fee percent descending; ordered by rank, currency.",
+        "Rank non-USD payment currencies by bank processing fee rate relative to total USD collected.",
+        "FX bank fee rates ranked?"),
+"H134": ("For delivered shipments with a DLV scan, how often did we miss the requested delivery date in each service tier?",
+        "Join [[shipments]] to [[tracking_events]] with [[tracking_events.event_code]] = 'DLV'; per [[shipments.service_level]] count total, count where substr([[tracking_events.event_time]], 1, 10) > [[shipments.requested_delivery_date]], and on-time percent rounded to 1; ordered by tier.",
+        "Evaluate on-time delivery compliance against customer requested dates across service tiers.",
+        "On-time delivery by service level?"),
+"H135": ("For each commodity category, how much did we invoice versus how much was paid out on insurance claims?",
+        "Pre-aggregate [[invoices]] per [[shipments.commodity_category]] in one CTE and paid [[insurance_claims]] per commodity in a second CTE; LEFT JOIN both; round to 2; highest invoiced first.",
+        "Compare gross billed revenue against settled paid insurance payouts across cargo verticals without join multiplication.",
+        "Revenue vs paid claims by commodity?"),
+"H136": ("In each customer type, which customer sent us the most money in reconciled payments?",
+        "Sum [[payments.amount_usd]] where [[payments.is_reconciled]] = 1 per customer; use ROW_NUMBER() OVER (PARTITION BY [[customers.customer_type]]) (ties: [[customers.customer_id]]) to pick rank 1, rounded to 2; ordered by customer type.",
+        "Identify the leading account by reconciled cash receipts within each customer segment.",
+        "Top payer per customer type?"),
+"H137": ("Within each commodity category, if we divide non-cancelled shipments into four equal value quartiles, what's the average declared value of each quartile?",
+        "Assign NTILE(4) within each [[shipments.commodity_category]] ordered by [[shipments.declared_value_usd]], [[shipments.shipment_id]] for non-cancelled [[shipments]]; per (category, quartile) return count and AVG([[shipments.declared_value_usd]]) rounded to 2.",
+        "Profile declared value quartile averages inside every commodity vertical for non-cancelled shipments.",
+        "Shipment value quartiles?"),
+"H138": ("For each airline, how many completed flights carried both electronics and pharmaceuticals on board together?",
+        "Find [[flight_cargo.flight_id]] values carrying both 'electronics' and 'pharmaceuticals' shipments in a CTE; count completed [[flights]] per [[airlines.name]]; most first.",
+        "Count operated sectors per carrier transporting both electronics and pharmaceutical consignments on the same flight.",
+        "Mixed electronics-pharma flights?"),
+"H139": ("On average across loyalty tiers, what percentage of the pre-discount invoice bill consists of surcharges and fees?",
+        "Join [[invoices]] to [[shipments]] and [[customers]]; per [[customers.loyalty_tier]] compute AVG(100 * (fuel + security + handling + dg) / (amount + discount)) rounded to 2; ordered by tier.",
+        "Measure average surcharge-and-fee share of gross pre-discount invoice charges across loyalty tiers.",
+        "Fee share of bill by tier?"),
+"H140": ("When an invoice receives multiple payments, how many days typically pass between one payment and the next for each customer type?",
+        "Use LAG([[payments.payment_date]]) partitioned by [[payments.invoice_id]] ordered by date, [[payments.payment_id]]; join to [[customers]] where previous date IS NOT NULL; per [[customers.customer_type]] return count and AVG day gap rounded to 1; longest gap first.",
+        "Calculate mean interval in days between consecutive instalment receipts on multi-payment invoices by customer type.",
+        "Days between instalment payments?"),
+"H141": ("Month by month in 2025, how much reconciled cash did we collect and what's the running total (including empty months)?",
+        "Generate months 2025-01 to 2025-12 with a recursive CTE; LEFT JOIN reconciled [[payments]] by month of [[payments.payment_date]] using COALESCE(..., 0); add cumulative SUM OVER (ORDER BY month), both rounded to 2; ordered by month.",
+        "Report monthly and cumulative 2025 reconciled cash collections across all 12 calendar months.",
+        "Monthly reconciled collections YTD?"),
+"H142": ("By shipment origin region, what percentage of paid invoices were settled in full on or before their due date?",
+        "Pre-aggregate MAX([[payments.payment_date]]) per [[payments.invoice_id]]; join paid [[invoices]] to [[shipments]] and origin [[airports]]; per [[airports.region]] return paid count, count settled <= [[invoices.due_date]], and percent rounded to 1; highest first.",
+        "Assess on-time full-settlement performance across shipment originating regions.",
+        "On-time paid invoices by region?"),
+"H143": ("For each commodity, how many flown legs did it take, how many incidents occurred, and what's the incident rate per 100 flown legs?",
+        "Pre-aggregate flown [[flight_cargo]] legs per [[shipments.commodity_category]] in one CTE and incidents on flown legs per commodity in another CTE; LEFT JOIN and compute 100 * incidents / legs rounded to 2; highest rate first.",
+        "Compute cargo incident frequency per 100 flown sectors across commodity categories without join distortion.",
+        "Incident rate per 100 legs?"),
+"H144": ("When export customs is cleared, how often does the destination country hold the shipment's import customs declaration?",
+        "Self-join [[customs_declarations]] on [[customs_declarations.shipment_id]] where export is 'cleared' and import exists; per import [[customs_declarations.customs_country]] count shipments, count with import 'held', and percent held rounded to 1; highest rate first.",
+        "Measure destination import customs hold rates among shipments with cleared export filings by importing country.",
+        "Import hold rate by country?"),
+"H145": ("How many hours pass on average from goods acceptance (RCS) to final delivery (DLV) across customer loyalty tiers?",
+        "In a CTE compute MIN RCS time and MIN DLV time per [[tracking_events.shipment_id]]; join to [[shipments]] and [[customers]] where both exist; per [[customers.loyalty_tier]] return count and AVG hours rounded to 1; ordered by tier.",
+        "Measure average warehouse-to-handover transit cycle time in hours from RCS to DLV across loyalty tiers.",
+        "RCS-to-DLV hours by tier?"),
+"H146": ("How many temperature-controlled shipments in each commodity experienced at least one tracking reading outside their required temperature range?",
+        "Join [[tracking_events]] to [[shipments]] where [[shipments.is_temperature_controlled]] = 1 and [[tracking_events.temperature_c]] is outside [min, max]; COUNT(DISTINCT [[shipments.shipment_id]]) per [[shipments.commodity_category]]; most first.",
+        "Count temperature-controlled air waybills per commodity that logged telemetry excursions outside permitted bounds.",
+        "Out-of-range temp shipments?"),
+"H147": ("On approved or paid claims, what average percentage of the claimed amount did each insurer pay out, and how do insurers rank?",
+        "Filter [[insurance_claims]] to status in ('approved', 'paid') and claimed > 0; per [[insurance_claims.insurer_name]] compute count, AVG(100 * approved / claimed) rounded to 1, and RANK() descending; ordered by rank, insurer.",
+        "Rank insurance carriers by average claim payout settlement ratio across accepted claims.",
+        "Insurer payout ratios ranked?"),
+"H148": ("At each warehouse type, how many hours pass between freight check-in (RCF) and pickup notification (NFD) for a shipment at the same warehouse?",
+        "Self-join [[tracking_events]] on [[tracking_events.shipment_id]] and [[tracking_events.warehouse_id]] (RCF matched to NFD); join [[warehouses]]; per [[warehouses.warehouse_type]] return count and AVG hours rounded to 2; longest first.",
+        "Measure average warehouse processing dwell time between RCF arrival scan and NFD customer notification by facility type.",
+        "RCF to NFD time by warehouse type?"),
+"H149": ("At airports with at least 50 shipment transfers from flight arrival (ARR) to warehouse check-in (RCF), how long does the transfer take on average?",
+        "In two CTEs compute MIN ARR time and MIN RCF time per ([[tracking_events.shipment_id]], [[tracking_events.airport_id]]); join with [[airports]]; HAVING COUNT(*) >= 50; return code, transfers, AVG hours rounded to 2; slowest first.",
+        "Evaluate ramp-to-warehouse transfer speed (first ARR scan to first RCF scan) at stations with 50 or more transfers.",
+        "Ramp to warehouse time?"),
+"H150": ("What share of non-cancelled shipments require a multi-leg connection in each service level?",
+        "In a CTE find MAX([[flight_cargo.leg_number]]) per non-cancelled shipment via LEFT JOIN; per [[shipments.service_level]] return total, count with max_leg >= 2, and percent connecting rounded to 1; highest share first.",
+        "Measure multi-leg itinerary prevalence across express, standard, and economy product service levels.",
+        "Connecting share by tier?"),
+"H151": ("For incidents that resulted in a paid insurance claim, how did the total paid claim compare against the initial incident estimate by commodity?",
+        "Join paid [[insurance_claims]] to [[incidents]], [[flight_cargo]] and [[shipments]] where [[incidents.claim_amount_usd]] > 0; per [[shipments.commodity_category]] return SUM(incident claim), SUM(approved claim) rounded 2, and ratio percent rounded 1; highest ratio first.",
+        "Compare settled insurance payouts against preliminary operational incident estimates across cargo verticals.",
+        "Claim recovery vs estimate?"),
+"H152": ("For each customs broker, how many filings did they submit, how many were inspected, how many had discrepancies, and what's their discrepancy rate?",
+        "Group [[customs_declarations]] by [[customs_declarations.broker_name]]; return COUNT(*), count with [[customs_declarations.inspection_required]] = 1, count with [[customs_declarations.inspection_result]] = 'discrepancy', and 100 * discrepancies / total rounded to 2; worst rate first.",
+        "Audit customs brokerage accuracy by comparing inspection rates and discrepancy incidence across brokers.",
+        "Broker discrepancy rates?"),
+"H153": ("How many warehouse incidents happen per 100 RCS acceptance scans for each warehouse type?",
+        "Pre-aggregate RCS counts per warehouse and incidents per warehouse in two CTEs; LEFT JOIN both from [[warehouses]]; sum by [[warehouses.warehouse_type]] and compute 100 * incidents / scans rounded to 2; highest rate first.",
+        "Compute normalized warehouse incident rates per 100 goods-acceptance scans across warehouse categories.",
+        "Warehouse incidents per 100 scans?"),
+"H154": ("Month by month in 2025, how many cleared import declarations were submitted and how many hours did clearance take on average?",
+        "Generate months 2025-01 to 2025-12 with a recursive CTE; LEFT JOIN cleared import [[customs_declarations]] on month of [[customs_declarations.submitted_at]]; return month, COUNT, and AVG clearance hours rounded to 2; ordered by month.",
+        "Provide a 12-month series tracking cleared import volume and mean customs turnaround duration in hours.",
+        "Monthly import clearance speed?"),
+"H155": ("When we split paid insurance claims into four quartiles by days to settle, what's the average claimed amount and settlement time in each quartile?",
+        "Assign NTILE(4) over paid [[insurance_claims]] ordered by julianday([[insurance_claims.settlement_date]]) - julianday([[insurance_claims.filed_date]]), [[insurance_claims.claim_id]]; per quartile return count, AVG([[insurance_claims.claimed_amount_usd]]) rounded 2, and AVG days rounded 1; ordered by quartile.",
+        "Profile paid claim size and cycle duration across settlement-speed quartiles.",
+        "Claim size vs settlement speed?"),
+"H156": ("Do completed flights that suffered a cargo incident show a worse average departure delay than flights without incidents?",
+        "Classify completed [[flights]] via EXISTS on [[flight_cargo]] + [[incidents]] into 'with_incident' vs 'no_incident'; return group, count, and AVG departure delay in minutes rounded to 1; ordered by group.",
+        "Compare mean departure delay between completed flights experiencing cargo incidents and incident-free flights.",
+        "Delays: flights with vs without incidents?"),
+"H157": ("When cargo is weighed on acceptance (RCS), how big is the average absolute weight difference from booked weight at each warehouse operator?",
+        "Join RCS [[tracking_events]] to [[warehouses]] and [[shipments]]; per [[warehouses.operator_name]] return COUNT(*) and AVG(ABS([[tracking_events.weight_kg]] - [[shipments.total_weight_kg]])) rounded to 2; largest gap first.",
+        "Measure average absolute variance between accepted scale weights and booked weights across ground-handling operators.",
+        "Scale weight vs booked gap?"),
+"H158": ("In each customs country, which broker cleared the highest total import customs value?",
+        "Sum [[customs_declarations.customs_value_usd]] on cleared imports per [[customs_declarations.customs_country]] and [[customs_declarations.broker_name]]; pick rank 1 per country via ROW_NUMBER() (ties: broker), rounded to 2; ordered by country.",
+        "Identify the top customs broker by cleared import value within every jurisdiction.",
+        "Top import broker per country?"),
+"H159": ("For resolved incidents, how often did each root cause end in customer compensation and what was the average claim estimate when it did?",
+        "Filter [[incidents]] to [[incidents.resolved]] = 1; per [[incidents.root_cause]] count total, count with [[incidents.corrective_action]] = 'compensated', compensated percent rounded 1, and AVG([[incidents.claim_amount_usd]]) where compensated rounded 2; most compensated first.",
+        "Analyze compensation frequency and average claim value on compensated incidents across root causes.",
+        "Compensated incidents by cause?"),
+"H160": ("Among active accounts with at least 50 non-cancelled shipments, which five customers have the highest incident rate per 100 shipments?",
+        "Pre-aggregate non-cancelled shipments >= 50 per customer in one CTE and incidents per customer in another CTE; compute 100 * incidents / shipments rounded to 2; top 5 descending.",
+        "Identify the top five high-volume accounts experiencing the highest cargo incident rate per 100 shipments.",
+        "Highest incident rate customers?"),
 })
