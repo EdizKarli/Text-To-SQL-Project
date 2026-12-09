@@ -153,7 +153,7 @@ class Schema:
                     connected.append(x)
         keep = set(connected)
         cols = list(dict.fromkeys(columns))
-        for t in keep:
+        for t in [x for x in self.tables if x in keep]:      # schema order, not set order: same prompt every run
             cols += [f"{t}.{c}" for c in self.pk[t]]
             cols += [f"{t}.{c}" for c, rt, _ in self.fks[t] if rt in keep]
         cols = [c for c in dict.fromkeys(cols) if c.split(".")[0] in keep]
