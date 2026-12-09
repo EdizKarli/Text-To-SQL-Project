@@ -112,7 +112,7 @@ function sortable(el, cols, rows, st, onRow) {
 
 const FLOW_DIAGRAM = `
 <div class="diagram">
-  <div class="box"><b>1. Question</b>One of 960 questions (240 bases × 4 styles), in one schema: normal, mixed or cryptic.</div>
+  <div class="box"><b>1. Question</b>One of 1920 questions (480 bases × 4 styles), in one schema: normal, mixed or cryptic.</div>
   <div class="arrow">→</div>
   <div class="box"><b>2. Model</b><b class="small muted" style="display:inline">one-pass:</b> full schema (+ dictionary) → SQL.<br>
     <b class="small muted" style="display:inline">two-pass:</b> Pass 1 picks tables (LLM or BM25), Pass 2 writes SQL, one retry on error.</div>
@@ -181,7 +181,7 @@ async function pageRuns() {
       ${select("f-var", [["", "all"], ...VARIANTS], st.variant, "Schema")}
       ${select("f-kind", [["", "all"], ...kinds], st.kind, "Pipeline")}
       ${select("f-model", [["", "all"], ...models], st.model, "Model")}
-      ${select("f-n", [["", "any"], ["120", "≥ 120"], ["192", "≥ 192"], ["480", "≥ 480"]], st.minN, "Questions")}
+      ${select("f-n", [["", "any"], ["120", "≥ 120"], ["192", "≥ 192"], ["480", "≥ 480"], ["1152", "≥ 1152"]], st.minN, "Questions")}
       ${search("f-q", st.q, "Search", "name, tag, linker…")}
     </div>
     <div id="tbl"></div>

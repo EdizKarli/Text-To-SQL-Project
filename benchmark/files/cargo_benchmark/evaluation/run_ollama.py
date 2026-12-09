@@ -171,9 +171,9 @@ def main():
     ap.add_argument("--style", choices=["casual", "schema_aware", "business_executive", "vague"], help="run one style only")
     ap.add_argument("--ids", help="comma-separated question IDs (e.g. E01-CAS,H07-VAG)")
     ap.add_argument("--split", choices=["train", "dev", "test"], help="run one part of splits/split_80_20.json")
-    ap.add_argument("--bases-per-difficulty", type=int, choices=range(1, 81), metavar="1-80",
+    ap.add_argument("--bases-per-difficulty", type=int, choices=range(1, 161), metavar="1-160",
                     help="run only the first N base questions of each difficulty, all 4 styles (12 x N questions); "
-                         "40 = the original 480 questions (E/M/H01-40)")
+                         "80 = 960-question set; 40 = earlier 480-question set")
     ap.add_argument("--reasoning", choices=["none", "hint"], default="none",
                     help="hint: reasoning in the hint format before the SQL (fine-tuning condition B)")
     ap.add_argument("--num-predict", type=int, default=None,

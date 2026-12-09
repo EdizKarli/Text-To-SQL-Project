@@ -447,6 +447,452 @@
    "is_reconciled"
   ]
  },
+ "E81": {
+  "airports": [
+   "region"
+  ]
+ },
+ "E82": {
+  "airports": [
+   "iata_code",
+   "longest_runway_m"
+  ]
+ },
+ "E83": {
+  "airports": [
+   "annual_cargo_capacity_t",
+   "iata_code",
+   "is_cargo_hub"
+  ]
+ },
+ "E84": {
+  "airports": [
+   "city",
+   "country",
+   "iata_code",
+   "name"
+  ]
+ },
+ "E85": {
+  "airlines": [
+   "alliance"
+  ]
+ },
+ "E86": {
+  "airlines": [
+   "country",
+   "headquarters_city",
+   "name"
+  ]
+ },
+ "E87": {
+  "airlines": [
+   "alliance"
+  ]
+ },
+ "E88": {
+  "airlines": [
+   "iata_code",
+   "icao_code",
+   "is_cargo_only",
+   "name"
+  ]
+ },
+ "E89": {
+  "aircraft_types": [
+   "main_deck_positions",
+   "model"
+  ]
+ },
+ "E90": {
+  "aircraft_types": [
+   "model",
+   "wingspan_m"
+  ]
+ },
+ "E91": {
+  "aircraft_types": [
+   "engine_count",
+   "fuel_burn_kg_per_hour",
+   "model"
+  ]
+ },
+ "E92": {
+  "aircraft_types": [
+   "cruise_speed_kmh"
+  ]
+ },
+ "E93": {
+  "aircraft": [
+   "status"
+  ]
+ },
+ "E94": {
+  "aircraft": [
+   "ownership",
+   "tail_number",
+   "year_manufactured"
+  ]
+ },
+ "E95": {
+  "aircraft": [
+   "status"
+  ]
+ },
+ "E96": {
+  "aircraft": [
+   "last_heavy_check_date"
+  ]
+ },
+ "E97": {
+  "customers": [
+   "customer_type"
+  ]
+ },
+ "E98": {
+  "customers": [
+   "credit_limit_usd",
+   "sales_region"
+  ]
+ },
+ "E99": {
+  "customers": [
+   "country",
+   "name",
+   "website"
+  ]
+ },
+ "E100": {
+  "customers": [
+   "payment_terms_days"
+  ]
+ },
+ "E101": {
+  "customers": [
+   "credit_limit_usd"
+  ]
+ },
+ "E102": {
+  "warehouses": [
+   "capacity_tonnes",
+   "warehouse_code"
+  ]
+ },
+ "E103": {
+  "warehouses": [
+   "has_dg_area"
+  ]
+ },
+ "E104": {
+  "warehouses": [
+   "min_temperature_c"
+  ]
+ },
+ "E105": {
+  "warehouses": [
+   "dock_door_count",
+   "security_level"
+  ]
+ },
+ "E106": {
+  "warehouses": [
+   "opened_year"
+  ]
+ },
+ "E107": {
+  "crew_members": [
+   "crew_rank",
+   "is_active"
+  ]
+ },
+ "E108": {
+  "crew_members": [
+   "crew_rank",
+   "employee_number",
+   "first_name",
+   "last_name",
+   "total_flight_hours"
+  ]
+ },
+ "E109": {
+  "crew_members": [
+   "is_active"
+  ]
+ },
+ "E110": {
+  "crew_members": [
+   "seniority_number"
+  ]
+ },
+ "E111": {
+  "flights": [
+   "status"
+  ]
+ },
+ "E112": {
+  "flights": [
+   "cancellation_reason",
+   "status"
+  ]
+ },
+ "E113": {
+  "flights": [
+   "status",
+   "takeoff_weight_kg"
+  ]
+ },
+ "E114": {
+  "flights": [
+   "delay_code"
+  ]
+ },
+ "E115": {
+  "flights": [
+   "scheduled_departure"
+  ]
+ },
+ "E116": {
+  "crew_assignments": [
+   "is_pilot_flying"
+  ]
+ },
+ "E117": {
+  "crew_assignments": [
+   "duty_role"
+  ]
+ },
+ "E118": {
+  "crew_assignments": [
+   "rest_minutes_before"
+  ]
+ },
+ "E119": {
+  "crew_assignments": [
+   "per_diem_usd"
+  ]
+ },
+ "E120": {
+  "maintenance_records": [
+   "check_type"
+  ]
+ },
+ "E121": {
+  "maintenance_records": [
+   "labor_cost_usd",
+   "status"
+  ]
+ },
+ "E122": {
+  "maintenance_records": [
+   "deferred_items_count"
+  ]
+ },
+ "E123": {
+  "maintenance_records": [
+   "check_type",
+   "labor_hours",
+   "status"
+  ]
+ },
+ "E124": {
+  "fuel_uplifts": [
+   "delivery_method"
+  ]
+ },
+ "E125": {
+  "fuel_uplifts": [
+   "supplier_name",
+   "total_cost_usd"
+  ]
+ },
+ "E126": {
+  "fuel_uplifts": [
+   "fuel_type",
+   "price_usd_per_litre"
+  ]
+ },
+ "E127": {
+  "fuel_uplifts": [
+   "co2_emissions_kg"
+  ]
+ },
+ "E128": {
+  "shipments": [
+   "commodity_category"
+  ]
+ },
+ "E129": {
+  "shipments": [
+   "status"
+  ]
+ },
+ "E130": {
+  "shipments": [
+   "chargeable_weight_kg",
+   "status"
+  ]
+ },
+ "E131": {
+  "shipments": [
+   "customer_reference"
+  ]
+ },
+ "E132": {
+  "shipments": [
+   "awb_number",
+   "declared_value_usd"
+  ]
+ },
+ "E133": {
+  "flight_cargo": [
+   "uld_type"
+  ]
+ },
+ "E134": {
+  "flight_cargo": [
+   "seal_number"
+  ]
+ },
+ "E135": {
+  "flight_cargo": [
+   "leg_status"
+  ]
+ },
+ "E136": {
+  "flight_cargo": [
+   "deck",
+   "leg_status"
+  ]
+ },
+ "E137": {
+  "invoices": [
+   "sent_via"
+  ]
+ },
+ "E138": {
+  "invoices": [
+   "amount_usd",
+   "status"
+  ]
+ },
+ "E139": {
+  "invoices": [
+   "freight_charge_usd"
+  ]
+ },
+ "E140": {
+  "invoices": [
+   "status"
+  ]
+ },
+ "E141": {
+  "payments": [
+   "amount_usd",
+   "original_currency"
+  ]
+ },
+ "E142": {
+  "payments": [
+   "bank_charges_usd"
+  ]
+ },
+ "E143": {
+  "payments": [
+   "original_currency"
+  ]
+ },
+ "E144": {
+  "payments": [
+   "amount_usd"
+  ]
+ },
+ "E145": {
+  "incidents": [
+   "incident_type"
+  ]
+ },
+ "E146": {
+  "incidents": [
+   "reported_by"
+  ]
+ },
+ "E147": {
+  "incidents": [
+   "delay_minutes",
+   "incident_type"
+  ]
+ },
+ "E148": {
+  "incidents": [
+   "resolved",
+   "severity"
+  ]
+ },
+ "E149": {
+  "insurance_claims": [
+   "status"
+  ]
+ },
+ "E150": {
+  "insurance_claims": [
+   "approved_amount_usd",
+   "status"
+  ]
+ },
+ "E151": {
+  "insurance_claims": [
+   "coverage_type"
+  ]
+ },
+ "E152": {
+  "insurance_claims": [
+   "rejection_reason",
+   "status"
+  ]
+ },
+ "E153": {
+  "customs_declarations": [
+   "declaration_type"
+  ]
+ },
+ "E154": {
+  "customs_declarations": [
+   "declaration_type",
+   "duty_amount_usd",
+   "vat_amount_usd"
+  ]
+ },
+ "E155": {
+  "customs_declarations": [
+   "inspection_result"
+  ]
+ },
+ "E156": {
+  "customs_declarations": [
+   "broker_name"
+  ]
+ },
+ "E157": {
+  "tracking_events": [
+   "event_code"
+  ]
+ },
+ "E158": {
+  "tracking_events": [
+   "recorded_by"
+  ]
+ },
+ "E159": {
+  "tracking_events": [
+   "temperature_c"
+  ]
+ },
+ "E160": {
+  "tracking_events": [
+   "event_code",
+   "weight_kg"
+  ]
+ },
  "M01": {
   "aircraft": [
    "aircraft_id",
@@ -1253,6 +1699,951 @@
   "fuel_uplifts": [
    "flight_id",
    "fuel_burned_kg"
+  ]
+ },
+ "M81": {
+  "airports": [
+   "airport_id",
+   "iata_code"
+  ],
+  "warehouses": [
+   "airport_id",
+   "warehouse_id"
+  ]
+ },
+ "M82": {
+  "airports": [
+   "airport_id",
+   "country"
+  ],
+  "warehouses": [
+   "airport_id",
+   "monthly_rent_usd"
+  ]
+ },
+ "M83": {
+  "airports": [
+   "airport_id",
+   "iata_code"
+  ],
+  "warehouses": [
+   "airport_id",
+   "is_bonded",
+   "operates_24h"
+  ]
+ },
+ "M84": {
+  "warehouses": [
+   "floor_area_m2",
+   "operator_name"
+  ]
+ },
+ "M85": {
+  "airports": [
+   "airport_id",
+   "iata_code"
+  ],
+  "warehouses": [
+   "airport_id",
+   "has_dg_area"
+  ]
+ },
+ "M86": {
+  "tracking_events": [
+   "event_code",
+   "warehouse_id"
+  ],
+  "warehouses": [
+   "is_bonded",
+   "operator_name",
+   "warehouse_id"
+  ]
+ },
+ "M87": {
+  "airports": [
+   "airport_id",
+   "country"
+  ],
+  "flights": [
+   "destination_airport_id",
+   "origin_airport_id",
+   "status"
+  ]
+ },
+ "M88": {
+  "airports": [
+   "airport_id",
+   "region"
+  ],
+  "shipments": [
+   "destination_airport_id",
+   "origin_airport_id",
+   "status",
+   "total_weight_kg"
+  ]
+ },
+ "M89": {
+  "aircraft": [
+   "total_flight_hours",
+   "type_id"
+  ],
+  "aircraft_types": [
+   "model",
+   "type_id"
+  ]
+ },
+ "M90": {
+  "aircraft": [
+   "home_airport_id"
+  ],
+  "airports": [
+   "airport_id",
+   "iata_code"
+  ]
+ },
+ "M91": {
+  "aircraft": [
+   "lessor_name",
+   "ownership",
+   "total_cycles"
+  ]
+ },
+ "M92": {
+  "aircraft": [
+   "aircraft_id",
+   "airline_id"
+  ],
+  "airlines": [
+   "airline_id",
+   "name"
+  ],
+  "flights": [
+   "aircraft_id",
+   "flight_type",
+   "status"
+  ]
+ },
+ "M93": {
+  "aircraft": [
+   "aircraft_id",
+   "type_id"
+  ],
+  "aircraft_types": [
+   "model",
+   "type_id"
+  ],
+  "flights": [
+   "aircraft_id",
+   "distance_km",
+   "status"
+  ]
+ },
+ "M94": {
+  "airports": [
+   "airport_id",
+   "iata_code"
+  ],
+  "flights": [
+   "destination_airport_id",
+   "status"
+  ]
+ },
+ "M95": {
+  "aircraft": [
+   "aircraft_id",
+   "tail_number"
+  ],
+  "flights": [
+   "aircraft_id",
+   "distance_km",
+   "status"
+  ]
+ },
+ "M96": {
+  "aircraft": [
+   "aircraft_id",
+   "airline_id"
+  ],
+  "airlines": [
+   "airline_id",
+   "name"
+  ],
+  "flights": [
+   "actual_departure",
+   "aircraft_id",
+   "scheduled_departure",
+   "status"
+  ]
+ },
+ "M97": {
+  "aircraft": [
+   "aircraft_id",
+   "type_id"
+  ],
+  "aircraft_types": [
+   "model",
+   "type_id"
+  ],
+  "flights": [
+   "aircraft_id",
+   "status"
+  ]
+ },
+ "M98": {
+  "airports": [
+   "airport_id",
+   "region"
+  ],
+  "flights": [
+   "actual_departure",
+   "origin_airport_id",
+   "scheduled_departure",
+   "status"
+  ]
+ },
+ "M99": {
+  "aircraft": [
+   "aircraft_id",
+   "airline_id"
+  ],
+  "airlines": [
+   "airline_id",
+   "name"
+  ],
+  "flights": [
+   "aircraft_id",
+   "flight_id",
+   "status"
+  ]
+ },
+ "M100": {
+  "airports": [
+   "airport_id",
+   "iata_code"
+  ],
+  "flights": [
+   "actual_arrival",
+   "destination_airport_id",
+   "origin_airport_id",
+   "scheduled_arrival",
+   "status"
+  ]
+ },
+ "M101": {
+  "aircraft": [
+   "status",
+   "type_id"
+  ],
+  "aircraft_types": [
+   "model",
+   "type_id"
+  ]
+ },
+ "M102": {
+  "aircraft": [
+   "aircraft_id",
+   "tail_number"
+  ],
+  "flights": [
+   "actual_departure",
+   "aircraft_id",
+   "status"
+  ]
+ },
+ "M103": {
+  "airports": [
+   "airport_id",
+   "iata_code"
+  ],
+  "fuel_uplifts": [
+   "airport_id",
+   "co2_emissions_kg"
+  ]
+ },
+ "M104": {
+  "aircraft": [
+   "aircraft_id",
+   "airline_id"
+  ],
+  "airlines": [
+   "airline_id",
+   "name"
+  ],
+  "flights": [
+   "aircraft_id",
+   "flight_id"
+  ],
+  "fuel_uplifts": [
+   "flight_id",
+   "total_cost_usd"
+  ]
+ },
+ "M105": {
+  "aircraft": [
+   "aircraft_id",
+   "type_id"
+  ],
+  "aircraft_types": [
+   "model",
+   "type_id"
+  ],
+  "flights": [
+   "aircraft_id",
+   "flight_id"
+  ],
+  "fuel_uplifts": [
+   "flight_id",
+   "saf_blend_pct"
+  ]
+ },
+ "M106": {
+  "airports": [
+   "airport_id",
+   "region"
+  ],
+  "fuel_uplifts": [
+   "airport_id",
+   "delivery_method"
+  ]
+ },
+ "M107": {
+  "fuel_uplifts": [
+   "quantity_litres",
+   "total_cost_usd",
+   "uplift_time"
+  ]
+ },
+ "M108": {
+  "airports": [
+   "airport_id",
+   "country"
+  ],
+  "fuel_uplifts": [
+   "airport_id",
+   "fuel_type",
+   "price_usd_per_litre"
+  ]
+ },
+ "M109": {
+  "aircraft": [
+   "aircraft_id",
+   "type_id"
+  ],
+  "aircraft_types": [
+   "model",
+   "type_id"
+  ],
+  "flights": [
+   "aircraft_id",
+   "distance_km",
+   "flight_id"
+  ],
+  "fuel_uplifts": [
+   "flight_id",
+   "fuel_burned_kg"
+  ]
+ },
+ "M110": {
+  "airports": [
+   "airport_id",
+   "iata_code"
+  ],
+  "fuel_uplifts": [
+   "airport_id",
+   "saf_blend_pct"
+  ]
+ },
+ "M111": {
+  "airlines": [
+   "airline_id",
+   "name"
+  ],
+  "crew_members": [
+   "airline_id",
+   "crew_member_id",
+   "is_active"
+  ]
+ },
+ "M112": {
+  "aircraft_types": [
+   "model",
+   "type_id"
+  ],
+  "crew_members": [
+   "is_active",
+   "total_flight_hours",
+   "type_rating_id"
+  ]
+ },
+ "M113": {
+  "crew_assignments": [
+   "assignment_status",
+   "block_minutes_credited",
+   "duty_role"
+  ]
+ },
+ "M114": {
+  "airports": [
+   "airport_id",
+   "iata_code"
+  ],
+  "crew_assignments": [
+   "assignment_status",
+   "crew_member_id",
+   "per_diem_usd"
+  ],
+  "crew_members": [
+   "base_airport_id",
+   "crew_member_id"
+  ]
+ },
+ "M115": {
+  "airports": [
+   "airport_id",
+   "iata_code"
+  ],
+  "crew_assignments": [
+   "flight_id",
+   "hotel_required"
+  ],
+  "flights": [
+   "destination_airport_id",
+   "flight_id"
+  ]
+ },
+ "M116": {
+  "airlines": [
+   "airline_id",
+   "name"
+  ],
+  "crew_assignments": [
+   "crew_member_id",
+   "rest_minutes_before"
+  ],
+  "crew_members": [
+   "airline_id",
+   "crew_member_id"
+  ]
+ },
+ "M117": {
+  "crew_assignments": [
+   "crew_member_id",
+   "hotel_required"
+  ],
+  "crew_members": [
+   "crew_member_id",
+   "employee_number",
+   "first_name",
+   "last_name"
+  ]
+ },
+ "M118": {
+  "airports": [
+   "airport_id",
+   "region"
+  ],
+  "maintenance_records": [
+   "airport_id",
+   "end_time",
+   "start_time",
+   "status"
+  ]
+ },
+ "M119": {
+  "aircraft": [
+   "aircraft_id",
+   "airline_id"
+  ],
+  "airlines": [
+   "airline_id",
+   "name"
+  ],
+  "maintenance_records": [
+   "aircraft_id",
+   "is_aog",
+   "labor_cost_usd",
+   "parts_cost_usd",
+   "status"
+  ]
+ },
+ "M120": {
+  "aircraft": [
+   "aircraft_id",
+   "type_id"
+  ],
+  "aircraft_types": [
+   "model",
+   "type_id"
+  ],
+  "maintenance_records": [
+   "aircraft_id",
+   "labor_hours",
+   "status"
+  ]
+ },
+ "M121": {
+  "aircraft": [
+   "aircraft_id",
+   "airline_id"
+  ],
+  "airlines": [
+   "airline_id",
+   "name"
+  ],
+  "maintenance_records": [
+   "aircraft_id",
+   "deferred_items_count"
+  ]
+ },
+ "M122": {
+  "airports": [
+   "airport_id",
+   "iata_code"
+  ],
+  "maintenance_records": [
+   "airport_id",
+   "is_aog"
+  ]
+ },
+ "M123": {
+  "customers": [
+   "customer_id",
+   "customer_type"
+  ],
+  "shipments": [
+   "customer_id",
+   "shipment_id",
+   "status"
+  ]
+ },
+ "M124": {
+  "customers": [
+   "customer_id",
+   "loyalty_tier"
+  ],
+  "shipments": [
+   "customer_id",
+   "service_level"
+  ]
+ },
+ "M125": {
+  "customers": [
+   "customer_id",
+   "customer_type"
+  ],
+  "shipments": [
+   "customer_id",
+   "declared_value_usd",
+   "status"
+  ]
+ },
+ "M126": {
+  "airports": [
+   "airport_id",
+   "iata_code"
+  ],
+  "shipments": [
+   "chargeable_weight_kg",
+   "destination_airport_id",
+   "origin_airport_id",
+   "status"
+  ]
+ },
+ "M127": {
+  "customers": [
+   "customer_id",
+   "loyalty_tier"
+  ],
+  "shipments": [
+   "customer_id",
+   "status"
+  ]
+ },
+ "M128": {
+  "aircraft": [
+   "aircraft_id",
+   "airline_id"
+  ],
+  "airlines": [
+   "airline_id",
+   "name"
+  ],
+  "flight_cargo": [
+   "deck",
+   "flight_id",
+   "leg_status"
+  ],
+  "flights": [
+   "aircraft_id",
+   "flight_id"
+  ]
+ },
+ "M129": {
+  "flight_cargo": [
+   "leg_status",
+   "seal_number",
+   "shipment_id"
+  ],
+  "shipments": [
+   "commodity_category",
+   "shipment_id"
+  ]
+ },
+ "M130": {
+  "airports": [
+   "airport_id",
+   "iata_code"
+  ],
+  "flight_cargo": [
+   "flight_id",
+   "leg_status"
+  ],
+  "flights": [
+   "flight_id",
+   "origin_airport_id"
+  ]
+ },
+ "M131": {
+  "airports": [
+   "airport_id",
+   "iata_code"
+  ],
+  "shipments": [
+   "commodity_category",
+   "origin_airport_id",
+   "status",
+   "total_volume_m3"
+  ]
+ },
+ "M132": {
+  "customers": [
+   "customer_id",
+   "is_known_shipper"
+  ],
+  "shipments": [
+   "customer_id",
+   "is_dangerous_goods"
+  ]
+ },
+ "M133": {
+  "customers": [
+   "customer_id",
+   "loyalty_tier"
+  ],
+  "shipments": [
+   "commodity_category",
+   "customer_id"
+  ]
+ },
+ "M134": {
+  "customers": [
+   "country",
+   "customer_id",
+   "name"
+  ],
+  "shipments": [
+   "chargeable_weight_kg",
+   "customer_id",
+   "status"
+  ]
+ },
+ "M135": {
+  "aircraft": [
+   "aircraft_id",
+   "type_id"
+  ],
+  "aircraft_types": [
+   "model",
+   "type_id"
+  ],
+  "flight_cargo": [
+   "flight_id",
+   "uld_type"
+  ],
+  "flights": [
+   "aircraft_id",
+   "flight_id"
+  ]
+ },
+ "M136": {
+  "shipments": [
+   "chargeable_weight_kg",
+   "commodity_category",
+   "status",
+   "total_weight_kg"
+  ]
+ },
+ "M137": {
+  "customers": [
+   "customer_id",
+   "loyalty_tier"
+  ],
+  "invoices": [
+   "discount_usd",
+   "shipment_id"
+  ],
+  "shipments": [
+   "customer_id",
+   "shipment_id"
+  ]
+ },
+ "M138": {
+  "invoices": [
+   "dg_surcharge_usd",
+   "shipment_id"
+  ],
+  "shipments": [
+   "dg_class",
+   "is_dangerous_goods",
+   "shipment_id"
+  ]
+ },
+ "M139": {
+  "customers": [
+   "customer_id",
+   "customer_type"
+  ],
+  "invoices": [
+   "due_date",
+   "shipment_id",
+   "status"
+  ],
+  "shipments": [
+   "customer_id",
+   "shipment_id"
+  ]
+ },
+ "M140": {
+  "invoices": [
+   "invoice_id",
+   "sent_via"
+  ],
+  "payments": [
+   "bank_charges_usd",
+   "invoice_id"
+  ]
+ },
+ "M141": {
+  "customers": [
+   "customer_id",
+   "sales_region"
+  ],
+  "payments": [
+   "bank_charges_usd",
+   "customer_id"
+  ]
+ },
+ "M142": {
+  "invoices": [
+   "invoice_id",
+   "shipment_id"
+  ],
+  "payments": [
+   "invoice_id"
+  ],
+  "shipments": [
+   "commodity_category",
+   "shipment_id"
+  ]
+ },
+ "M143": {
+  "customers": [
+   "country",
+   "customer_id",
+   "name"
+  ],
+  "payments": [
+   "amount_usd",
+   "customer_id",
+   "is_reconciled"
+  ]
+ },
+ "M144": {
+  "payments": [
+   "is_reconciled",
+   "original_amount",
+   "original_currency"
+  ]
+ },
+ "M145": {
+  "invoices": [
+   "amount_usd",
+   "issued_date",
+   "shipment_id"
+  ],
+  "shipments": [
+   "service_level",
+   "shipment_id"
+  ]
+ },
+ "M146": {
+  "airports": [
+   "airport_id",
+   "region"
+  ],
+  "invoices": [
+   "handling_fee_usd",
+   "security_fee_usd",
+   "shipment_id"
+  ],
+  "shipments": [
+   "origin_airport_id",
+   "shipment_id"
+  ]
+ },
+ "M147": {
+  "incidents": [
+   "warehouse_id"
+  ],
+  "warehouses": [
+   "warehouse_id",
+   "warehouse_type"
+  ]
+ },
+ "M148": {
+  "airports": [
+   "airport_id",
+   "region"
+  ],
+  "incidents": [
+   "airport_id",
+   "resolved"
+  ]
+ },
+ "M149": {
+  "customers": [
+   "country",
+   "customer_id",
+   "name"
+  ],
+  "flight_cargo": [
+   "flight_cargo_id",
+   "shipment_id"
+  ],
+  "incidents": [
+   "flight_cargo_id"
+  ],
+  "shipments": [
+   "customer_id",
+   "shipment_id"
+  ]
+ },
+ "M150": {
+  "incidents": [
+   "incident_id",
+   "incident_type"
+  ],
+  "insurance_claims": [
+   "claimed_amount_usd",
+   "incident_id"
+  ]
+ },
+ "M151": {
+  "customers": [
+   "customer_id",
+   "customer_type"
+  ],
+  "insurance_claims": [
+   "customer_id",
+   "status"
+  ]
+ },
+ "M152": {
+  "insurance_claims": [
+   "deductible_usd",
+   "insurer_name",
+   "status"
+  ]
+ },
+ "M153": {
+  "customs_declarations": [
+   "status",
+   "warehouse_id"
+  ],
+  "warehouses": [
+   "operator_name",
+   "warehouse_id"
+  ]
+ },
+ "M154": {
+  "customers": [
+   "country",
+   "customer_id",
+   "name"
+  ],
+  "customs_declarations": [
+   "customs_value_usd",
+   "declaration_type",
+   "shipment_id"
+  ],
+  "shipments": [
+   "customer_id",
+   "shipment_id"
+  ]
+ },
+ "M155": {
+  "customs_declarations": [
+   "declaration_type",
+   "inspection_required",
+   "inspection_result"
+  ]
+ },
+ "M156": {
+  "customs_declarations": [
+   "inspection_result",
+   "shipment_id"
+  ],
+  "shipments": [
+   "commodity_category",
+   "shipment_id"
+  ]
+ },
+ "M157": {
+  "tracking_events": [
+   "event_code",
+   "warehouse_id"
+  ],
+  "warehouses": [
+   "security_level",
+   "warehouse_id"
+  ]
+ },
+ "M158": {
+  "shipments": [
+   "commodity_category",
+   "shipment_id"
+  ],
+  "tracking_events": [
+   "shipment_id",
+   "temperature_c"
+  ]
+ },
+ "M159": {
+  "airports": [
+   "airport_id",
+   "iata_code"
+  ],
+  "tracking_events": [
+   "airport_id",
+   "event_code"
+  ]
+ },
+ "M160": {
+  "aircraft": [
+   "aircraft_id",
+   "airline_id"
+  ],
+  "airlines": [
+   "airline_id",
+   "name"
+  ],
+  "flights": [
+   "aircraft_id",
+   "flight_id"
+  ],
+  "tracking_events": [
+   "event_code",
+   "flight_id"
   ]
  },
  "H01": {
@@ -2348,6 +3739,1097 @@
   "flights": [
    "aircraft_id",
    "flight_id"
+  ]
+ },
+ "H81": {
+  "aircraft": [
+   "aircraft_id",
+   "airline_id",
+   "tail_number"
+  ],
+  "airlines": [
+   "airline_id",
+   "name"
+  ],
+  "flights": [
+   "actual_arrival",
+   "actual_departure",
+   "aircraft_id",
+   "status"
+  ]
+ },
+ "H82": {
+  "airports": [
+   "airport_id",
+   "iata_code"
+  ],
+  "flights": [
+   "destination_airport_id",
+   "origin_airport_id",
+   "status"
+  ]
+ },
+ "H83": {
+  "flights": [
+   "actual_departure",
+   "status"
+  ]
+ },
+ "H84": {
+  "aircraft": [
+   "aircraft_id",
+   "airline_id",
+   "tail_number"
+  ],
+  "airlines": [
+   "airline_id",
+   "name"
+  ],
+  "flights": [
+   "aircraft_id",
+   "distance_km",
+   "status"
+  ]
+ },
+ "H85": {
+  "aircraft": [
+   "aircraft_id",
+   "type_id"
+  ],
+  "aircraft_types": [
+   "max_payload_kg",
+   "model",
+   "type_id"
+  ],
+  "flight_cargo": [
+   "flight_id",
+   "leg_status",
+   "shipment_id"
+  ],
+  "flights": [
+   "aircraft_id",
+   "flight_id",
+   "status"
+  ],
+  "shipments": [
+   "shipment_id",
+   "total_weight_kg"
+  ]
+ },
+ "H86": {
+  "aircraft": [
+   "aircraft_id",
+   "type_id"
+  ],
+  "aircraft_types": [
+   "max_payload_kg",
+   "model",
+   "type_id"
+  ],
+  "flight_cargo": [
+   "flight_id",
+   "leg_status",
+   "shipment_id"
+  ],
+  "flights": [
+   "aircraft_id",
+   "flight_id",
+   "status"
+  ],
+  "shipments": [
+   "shipment_id",
+   "total_weight_kg"
+  ]
+ },
+ "H87": {
+  "aircraft": [
+   "aircraft_id",
+   "airline_id"
+  ],
+  "airlines": [
+   "airline_id",
+   "name"
+  ],
+  "airports": [
+   "airport_id",
+   "region"
+  ],
+  "flights": [
+   "aircraft_id",
+   "destination_airport_id",
+   "status"
+  ]
+ },
+ "H88": {
+  "airports": [
+   "airport_id",
+   "iata_code"
+  ],
+  "flights": [
+   "actual_arrival",
+   "actual_departure",
+   "aircraft_id",
+   "destination_airport_id",
+   "origin_airport_id",
+   "status"
+  ]
+ },
+ "H89": {
+  "airports": [
+   "airport_id",
+   "iata_code"
+  ],
+  "flights": [
+   "actual_departure",
+   "origin_airport_id",
+   "scheduled_departure",
+   "status"
+  ]
+ },
+ "H90": {
+  "aircraft": [
+   "aircraft_id",
+   "year_manufactured"
+  ],
+  "flights": [
+   "aircraft_id",
+   "status"
+  ]
+ },
+ "H91": {
+  "aircraft": [
+   "aircraft_id",
+   "airline_id"
+  ],
+  "airlines": [
+   "airline_id",
+   "name"
+  ],
+  "flights": [
+   "actual_departure",
+   "aircraft_id",
+   "destination_airport_id",
+   "origin_airport_id",
+   "status"
+  ]
+ },
+ "H92": {
+  "aircraft": [
+   "aircraft_id",
+   "type_id"
+  ],
+  "aircraft_types": [
+   "model",
+   "type_id"
+  ],
+  "flights": [
+   "aircraft_id",
+   "flight_type",
+   "status"
+  ]
+ },
+ "H93": {
+  "flights": [
+   "actual_departure",
+   "flight_id",
+   "scheduled_departure",
+   "status"
+  ]
+ },
+ "H94": {
+  "airports": [
+   "airport_id",
+   "iata_code"
+  ],
+  "flights": [
+   "origin_airport_id",
+   "status"
+  ]
+ },
+ "H95": {
+  "flights": [
+   "actual_arrival",
+   "distance_km",
+   "flight_id",
+   "scheduled_arrival",
+   "status"
+  ]
+ },
+ "H96": {
+  "fuel_uplifts": [
+   "co2_emissions_kg",
+   "uplift_time"
+  ]
+ },
+ "H97": {
+  "airports": [
+   "airport_id",
+   "iata_code",
+   "region"
+  ],
+  "fuel_uplifts": [
+   "airport_id",
+   "total_cost_usd"
+  ]
+ },
+ "H98": {
+  "aircraft": [
+   "aircraft_id",
+   "type_id"
+  ],
+  "aircraft_types": [
+   "fuel_burn_kg_per_hour",
+   "model",
+   "type_id"
+  ],
+  "flights": [
+   "actual_arrival",
+   "actual_departure",
+   "aircraft_id",
+   "flight_id",
+   "status"
+  ],
+  "fuel_uplifts": [
+   "flight_id",
+   "fuel_burned_kg"
+  ]
+ },
+ "H99": {
+  "fuel_uplifts": [
+   "fuel_type",
+   "price_usd_per_litre",
+   "uplift_time"
+  ]
+ },
+ "H100": {
+  "aircraft": [
+   "aircraft_id",
+   "airline_id"
+  ],
+  "airlines": [
+   "airline_id",
+   "name"
+  ],
+  "flights": [
+   "aircraft_id",
+   "flight_id"
+  ],
+  "fuel_uplifts": [
+   "flight_id",
+   "saf_blend_pct"
+  ]
+ },
+ "H101": {
+  "airports": [
+   "airport_id",
+   "iata_code"
+  ],
+  "fuel_uplifts": [
+   "airport_id",
+   "price_usd_per_litre"
+  ]
+ },
+ "H102": {
+  "airports": [
+   "airport_id",
+   "region"
+  ],
+  "fuel_uplifts": [
+   "airport_id",
+   "supplier_name",
+   "total_cost_usd"
+  ]
+ },
+ "H103": {
+  "fuel_uplifts": [
+   "supplier_name",
+   "total_cost_usd"
+  ]
+ },
+ "H104": {
+  "airlines": [
+   "airline_id",
+   "name"
+  ],
+  "crew_members": [
+   "airline_id",
+   "employee_number",
+   "first_name",
+   "is_active",
+   "last_name",
+   "total_flight_hours"
+  ]
+ },
+ "H105": {
+  "airlines": [
+   "airline_id",
+   "name"
+  ],
+  "crew_assignments": [
+   "assignment_status",
+   "crew_member_id",
+   "rest_minutes_before"
+  ],
+  "crew_members": [
+   "airline_id",
+   "crew_member_id"
+  ]
+ },
+ "H106": {
+  "crew_assignments": [
+   "assignment_id",
+   "assignment_status",
+   "block_minutes_credited",
+   "duty_role"
+  ]
+ },
+ "H107": {
+  "aircraft": [
+   "aircraft_id",
+   "type_id"
+  ],
+  "aircraft_types": [
+   "model",
+   "type_id"
+  ],
+  "maintenance_records": [
+   "aircraft_id",
+   "mro_provider",
+   "status"
+  ]
+ },
+ "H108": {
+  "aircraft": [
+   "aircraft_id",
+   "tail_number",
+   "total_flight_hours"
+  ],
+  "maintenance_records": [
+   "aircraft_id",
+   "labor_cost_usd",
+   "parts_cost_usd",
+   "status"
+  ]
+ },
+ "H109": {
+  "maintenance_records": [
+   "check_type",
+   "labor_cost_usd",
+   "parts_cost_usd",
+   "status"
+  ]
+ },
+ "H110": {
+  "aircraft": [
+   "aircraft_id",
+   "airline_id"
+  ],
+  "airlines": [
+   "airline_id",
+   "name"
+  ],
+  "flights": [
+   "aircraft_id",
+   "flight_id"
+  ],
+  "fuel_uplifts": [
+   "flight_id",
+   "total_cost_usd"
+  ],
+  "maintenance_records": [
+   "aircraft_id",
+   "labor_cost_usd",
+   "parts_cost_usd",
+   "status"
+  ]
+ },
+ "H111": {
+  "maintenance_records": [
+   "is_aog",
+   "maintenance_id",
+   "start_time"
+  ]
+ },
+ "H112": {
+  "airlines": [
+   "airline_id",
+   "name"
+  ],
+  "crew_members": [
+   "airline_id",
+   "crew_rank",
+   "is_active",
+   "license_expiry_date"
+  ]
+ },
+ "H113": {
+  "airports": [
+   "airport_id",
+   "is_cargo_hub"
+  ],
+  "crew_assignments": [
+   "assignment_status",
+   "crew_member_id",
+   "duty_role",
+   "flight_id"
+  ],
+  "crew_members": [
+   "crew_member_id",
+   "employee_number"
+  ],
+  "flights": [
+   "destination_airport_id",
+   "flight_id"
+  ]
+ },
+ "H114": {
+  "maintenance_records": [
+   "labor_cost_usd",
+   "parts_cost_usd",
+   "start_time",
+   "status"
+  ]
+ },
+ "H115": {
+  "airlines": [
+   "airline_id",
+   "name"
+  ],
+  "crew_assignments": [
+   "assignment_status",
+   "block_minutes_credited",
+   "crew_member_id"
+  ],
+  "crew_members": [
+   "airline_id",
+   "crew_member_id",
+   "employee_number",
+   "first_name",
+   "last_name"
+  ]
+ },
+ "H116": {
+  "customers": [
+   "customer_id",
+   "loyalty_tier"
+  ],
+  "invoices": [
+   "amount_usd",
+   "invoice_id",
+   "shipment_id",
+   "status"
+  ],
+  "payments": [
+   "amount_usd",
+   "invoice_id"
+  ],
+  "shipments": [
+   "customer_id",
+   "shipment_id"
+  ]
+ },
+ "H117": {
+  "customers": [
+   "customer_id",
+   "sales_region"
+  ],
+  "invoices": [
+   "amount_usd",
+   "shipment_id"
+  ],
+  "payments": [
+   "amount_usd",
+   "customer_id",
+   "is_reconciled"
+  ],
+  "shipments": [
+   "customer_id",
+   "shipment_id"
+  ]
+ },
+ "H118": {
+  "customers": [
+   "country",
+   "customer_id",
+   "name"
+  ],
+  "invoices": [
+   "amount_usd",
+   "shipment_id"
+  ],
+  "shipments": [
+   "customer_id",
+   "shipment_id"
+  ]
+ },
+ "H119": {
+  "customers": [
+   "customer_id",
+   "customer_type"
+  ],
+  "shipments": [
+   "customer_id",
+   "shipment_id",
+   "status",
+   "total_weight_kg"
+  ]
+ },
+ "H120": {
+  "shipments": [
+   "chargeable_weight_kg",
+   "commodity_category",
+   "status",
+   "total_weight_kg"
+  ]
+ },
+ "H121": {
+  "aircraft": [
+   "aircraft_id",
+   "type_id"
+  ],
+  "aircraft_types": [
+   "model",
+   "type_id"
+  ],
+  "flight_cargo": [
+   "flight_id",
+   "leg_number",
+   "leg_status",
+   "shipment_id"
+  ],
+  "flights": [
+   "aircraft_id",
+   "flight_id"
+  ]
+ },
+ "H122": {
+  "airports": [
+   "airport_id",
+   "iata_code"
+  ],
+  "flight_cargo": [
+   "flight_id",
+   "leg_number",
+   "leg_status",
+   "shipment_id"
+  ],
+  "flights": [
+   "actual_arrival",
+   "actual_departure",
+   "destination_airport_id",
+   "flight_id",
+   "origin_airport_id"
+  ]
+ },
+ "H123": {
+  "customers": [
+   "country",
+   "customer_id",
+   "name"
+  ],
+  "shipments": [
+   "commodity_category",
+   "customer_id",
+   "status"
+  ]
+ },
+ "H124": {
+  "airports": [
+   "airport_id",
+   "region"
+  ],
+  "customers": [
+   "country",
+   "customer_id",
+   "name"
+  ],
+  "shipments": [
+   "customer_id",
+   "origin_airport_id",
+   "status"
+  ]
+ },
+ "H125": {
+  "aircraft": [
+   "aircraft_id",
+   "airline_id"
+  ],
+  "airlines": [
+   "airline_id",
+   "name"
+  ],
+  "flight_cargo": [
+   "flight_id"
+  ],
+  "flights": [
+   "aircraft_id",
+   "flight_id",
+   "status"
+  ]
+ },
+ "H126": {
+  "customers": [
+   "customer_id",
+   "loyalty_tier"
+  ],
+  "invoices": [
+   "invoice_id",
+   "shipment_id"
+  ],
+  "payments": [
+   "invoice_id"
+  ],
+  "shipments": [
+   "customer_id",
+   "shipment_id"
+  ]
+ },
+ "H127": {
+  "customers": [
+   "customer_id",
+   "loyalty_tier"
+  ],
+  "invoices": [
+   "due_date",
+   "invoice_id",
+   "shipment_id",
+   "status"
+  ],
+  "payments": [
+   "invoice_id",
+   "payment_date"
+  ],
+  "shipments": [
+   "customer_id",
+   "shipment_id"
+  ]
+ },
+ "H128": {
+  "customers": [
+   "customer_id",
+   "name",
+   "sales_region"
+  ],
+  "shipments": [
+   "customer_id",
+   "status",
+   "total_weight_kg"
+  ]
+ },
+ "H129": {
+  "shipments": [
+   "booking_date",
+   "status",
+   "total_weight_kg"
+  ]
+ },
+ "H130": {
+  "airports": [
+   "airport_id",
+   "iata_code"
+  ],
+  "shipments": [
+   "destination_airport_id",
+   "origin_airport_id",
+   "service_level",
+   "status"
+  ]
+ },
+ "H131": {
+  "customers": [
+   "customer_id",
+   "customer_type"
+  ],
+  "invoices": [
+   "amount_usd",
+   "invoice_id",
+   "shipment_id",
+   "status"
+  ],
+  "payments": [
+   "amount_usd",
+   "invoice_id"
+  ],
+  "shipments": [
+   "customer_id",
+   "shipment_id"
+  ]
+ },
+ "H132": {
+  "customers": [
+   "country",
+   "customer_id",
+   "name"
+  ],
+  "invoices": [
+   "amount_usd",
+   "issued_date",
+   "shipment_id"
+  ],
+  "shipments": [
+   "customer_id",
+   "shipment_id"
+  ]
+ },
+ "H133": {
+  "payments": [
+   "amount_usd",
+   "bank_charges_usd",
+   "original_currency"
+  ]
+ },
+ "H134": {
+  "shipments": [
+   "requested_delivery_date",
+   "service_level",
+   "shipment_id"
+  ],
+  "tracking_events": [
+   "event_code",
+   "event_time",
+   "shipment_id"
+  ]
+ },
+ "H135": {
+  "flight_cargo": [
+   "flight_cargo_id",
+   "shipment_id"
+  ],
+  "incidents": [
+   "flight_cargo_id",
+   "incident_id"
+  ],
+  "insurance_claims": [
+   "approved_amount_usd",
+   "incident_id",
+   "status"
+  ],
+  "invoices": [
+   "amount_usd",
+   "shipment_id"
+  ],
+  "shipments": [
+   "commodity_category",
+   "shipment_id"
+  ]
+ },
+ "H136": {
+  "customers": [
+   "customer_id",
+   "customer_type",
+   "name"
+  ],
+  "payments": [
+   "amount_usd",
+   "customer_id",
+   "is_reconciled"
+  ]
+ },
+ "H137": {
+  "shipments": [
+   "commodity_category",
+   "declared_value_usd",
+   "shipment_id",
+   "status"
+  ]
+ },
+ "H138": {
+  "aircraft": [
+   "aircraft_id",
+   "airline_id"
+  ],
+  "airlines": [
+   "airline_id",
+   "name"
+  ],
+  "flight_cargo": [
+   "flight_id",
+   "shipment_id"
+  ],
+  "flights": [
+   "aircraft_id",
+   "flight_id",
+   "status"
+  ],
+  "shipments": [
+   "commodity_category",
+   "shipment_id"
+  ]
+ },
+ "H139": {
+  "customers": [
+   "customer_id",
+   "loyalty_tier"
+  ],
+  "invoices": [
+   "amount_usd",
+   "dg_surcharge_usd",
+   "discount_usd",
+   "fuel_surcharge_usd",
+   "handling_fee_usd",
+   "security_fee_usd",
+   "shipment_id"
+  ],
+  "shipments": [
+   "customer_id",
+   "shipment_id"
+  ]
+ },
+ "H140": {
+  "customers": [
+   "customer_id",
+   "customer_type"
+  ],
+  "payments": [
+   "customer_id",
+   "invoice_id",
+   "payment_date",
+   "payment_id"
+  ]
+ },
+ "H141": {
+  "payments": [
+   "amount_usd",
+   "is_reconciled",
+   "payment_date"
+  ]
+ },
+ "H142": {
+  "airports": [
+   "airport_id",
+   "region"
+  ],
+  "invoices": [
+   "due_date",
+   "invoice_id",
+   "shipment_id",
+   "status"
+  ],
+  "payments": [
+   "invoice_id",
+   "payment_date"
+  ],
+  "shipments": [
+   "origin_airport_id",
+   "shipment_id"
+  ]
+ },
+ "H143": {
+  "flight_cargo": [
+   "flight_cargo_id",
+   "leg_status",
+   "shipment_id"
+  ],
+  "incidents": [
+   "flight_cargo_id"
+  ],
+  "shipments": [
+   "commodity_category",
+   "shipment_id"
+  ]
+ },
+ "H144": {
+  "customs_declarations": [
+   "customs_country",
+   "declaration_type",
+   "shipment_id",
+   "status"
+  ]
+ },
+ "H145": {
+  "customers": [
+   "customer_id",
+   "loyalty_tier"
+  ],
+  "shipments": [
+   "customer_id",
+   "shipment_id"
+  ],
+  "tracking_events": [
+   "event_code",
+   "event_time",
+   "shipment_id"
+  ]
+ },
+ "H146": {
+  "shipments": [
+   "commodity_category",
+   "is_temperature_controlled",
+   "max_temperature_c",
+   "min_temperature_c",
+   "shipment_id"
+  ],
+  "tracking_events": [
+   "shipment_id",
+   "temperature_c"
+  ]
+ },
+ "H147": {
+  "insurance_claims": [
+   "approved_amount_usd",
+   "claimed_amount_usd",
+   "insurer_name",
+   "status"
+  ]
+ },
+ "H148": {
+  "tracking_events": [
+   "event_code",
+   "event_time",
+   "shipment_id",
+   "warehouse_id"
+  ],
+  "warehouses": [
+   "warehouse_id",
+   "warehouse_type"
+  ]
+ },
+ "H149": {
+  "airports": [
+   "airport_id",
+   "iata_code"
+  ],
+  "tracking_events": [
+   "airport_id",
+   "event_code",
+   "event_time",
+   "shipment_id"
+  ]
+ },
+ "H150": {
+  "flight_cargo": [
+   "leg_number",
+   "shipment_id"
+  ],
+  "shipments": [
+   "service_level",
+   "shipment_id",
+   "status"
+  ]
+ },
+ "H151": {
+  "flight_cargo": [
+   "flight_cargo_id",
+   "shipment_id"
+  ],
+  "incidents": [
+   "claim_amount_usd",
+   "flight_cargo_id",
+   "incident_id"
+  ],
+  "insurance_claims": [
+   "approved_amount_usd",
+   "incident_id",
+   "status"
+  ],
+  "shipments": [
+   "commodity_category",
+   "shipment_id"
+  ]
+ },
+ "H152": {
+  "customs_declarations": [
+   "broker_name",
+   "inspection_required",
+   "inspection_result"
+  ]
+ },
+ "H153": {
+  "incidents": [
+   "warehouse_id"
+  ],
+  "tracking_events": [
+   "event_code",
+   "warehouse_id"
+  ],
+  "warehouses": [
+   "warehouse_id",
+   "warehouse_type"
+  ]
+ },
+ "H154": {
+  "customs_declarations": [
+   "cleared_at",
+   "declaration_id",
+   "declaration_type",
+   "status",
+   "submitted_at"
+  ]
+ },
+ "H155": {
+  "insurance_claims": [
+   "claim_id",
+   "claimed_amount_usd",
+   "filed_date",
+   "settlement_date",
+   "status"
+  ]
+ },
+ "H156": {
+  "flight_cargo": [
+   "flight_cargo_id",
+   "flight_id"
+  ],
+  "flights": [
+   "actual_departure",
+   "flight_id",
+   "scheduled_departure",
+   "status"
+  ],
+  "incidents": [
+   "flight_cargo_id"
+  ]
+ },
+ "H157": {
+  "shipments": [
+   "shipment_id",
+   "total_weight_kg"
+  ],
+  "tracking_events": [
+   "event_code",
+   "shipment_id",
+   "warehouse_id",
+   "weight_kg"
+  ],
+  "warehouses": [
+   "operator_name",
+   "warehouse_id"
+  ]
+ },
+ "H158": {
+  "customs_declarations": [
+   "broker_name",
+   "customs_country",
+   "customs_value_usd",
+   "declaration_type",
+   "status"
+  ]
+ },
+ "H159": {
+  "incidents": [
+   "claim_amount_usd",
+   "corrective_action",
+   "resolved",
+   "root_cause"
+  ]
+ },
+ "H160": {
+  "customers": [
+   "country",
+   "customer_id",
+   "name"
+  ],
+  "flight_cargo": [
+   "flight_cargo_id",
+   "shipment_id"
+  ],
+  "incidents": [
+   "flight_cargo_id"
+  ],
+  "shipments": [
+   "customer_id",
+   "shipment_id",
+   "status"
   ]
  }
 }

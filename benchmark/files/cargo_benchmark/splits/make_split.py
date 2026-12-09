@@ -1,19 +1,17 @@
 #!/usr/bin/env python3
-"""Make the 80/20 train/test split of the 960 questions for fine-tuning.
+"""Make the train/dev/test split of the 1920 questions (480 bases).
 
 The split is made on BASE questions, not on single questions: the 4 phrasings of a base question (casual,
 schema_aware, business_executive, vague) and its 3 schema variants share one Gold result, so they must all be on
 the same side. Otherwise the model would see the answer of a test question during training.
 
-  240 base questions = 80 easy + 80 moderate + 80 hard
-  test   48 bases (20%) = 16 per difficulty                -> 192 questions per variant
-  train 192 bases (80%) = 64 per difficulty, of which
-        dev 21 bases = 7 per difficulty (held out from training, used for early stopping / choosing the epoch)
-        train 171 bases = 57 per difficulty               -> 684 questions per variant
+  480 base questions = 160 easy + 160 moderate + 160 hard
+  test  288 bases = 96 per difficulty (8 from 01-40 + 8 from 41-80 + all 80 from 81-160) -> 1152 questions/variant
+  dev    21 bases = 7 per difficulty (drawn from 01-80 only, preserved from original split) -> 84 questions/variant
+  train 171 bases = 57 per difficulty (drawn from 01-80 only, preserved from original split) -> 684 questions/variant
 
-Inside each difficulty the test bases are drawn half from the first 40 bases (01-40, the original 480-question
-set) and half from the new ones (41-80), so results on the old questions stay comparable. Seeded, so it is
-reproducible: re-running gives the same split.
+Bases 81-160 are strictly test-only and never appear in train or dev. Because the seeded random draws run on
+bases 01-40 and 41-80 identically to before, train and dev remain 100% unchanged.
 
 Writes splits/split_80_20.json:
   {"seed", "counts", "bases": {"train": [...], "dev": [...], "test": [...]},
@@ -43,11 +41,12 @@ def make(seed):
     split = {"train": [], "dev": [], "test": []}
     for letter, _ in DIFFS:
         old = [b for b in bases if b[0] == letter and int(b[1:]) <= 40]
-        new = [b for b in bases if b[0] == letter and int(b[1:]) > 40]
-        test = rng.sample(old, TEST_PER_HALF) + rng.sample(new, TEST_PER_HALF)
-        rest = [b for b in old + new if b not in test]
+        ext1 = [b for b in bases if b[0] == letter and 40 < int(b[1:]) <= 80]
+        ext2 = [b for b in bases if b[0] == letter and int(b[1:]) > 80]
+        test = rng.sample(old, TEST_PER_HALF) + rng.sample(ext1, TEST_PER_HALF) + ext2
+        rest = [b for b in old + ext1 if b not in test]
         dev = rng.sample(rest, DEV_PER_DIFF)
-        split["test"] += sorted(test)
+        split["test"] += sorted(test, key=lambda x: (x[0], int(x[1:])))
         split["dev"] += sorted(dev)
         split["train"] += sorted(b for b in rest if b not in dev)
     by_base = {}

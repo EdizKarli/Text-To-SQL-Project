@@ -2,8 +2,9 @@
 """Check splits/split_80_20.json.
 
   1. train, dev and test share no base question and no question id
-  2. together they cover all 240 base questions and all 960 question ids, with 4 phrasings per base
-  3. sizes: test 48 bases (16 per difficulty, 8 from 01-40 and 8 from 41-80), dev 21 (7 per difficulty), train 171
+  2. together they cover all 480 base questions and all 1920 question ids, with 4 phrasings per base
+  3. sizes: test 288 bases (96 per difficulty: 8 from 01-40, 8 from 41-80, 80 from 81-160), dev 21 (7 per difficulty), train 171 (57 per difficulty)
+  4. no base > 80 (test-only extension) appears in train or dev
   4. every style is equally present in each part (each base brings all 4 styles)
   5. no Gold query of a test base also appears as the Gold query of a train/dev base (exact text, all 3 variants)
   6. the file is what make_split.py produces with the stored seed (nobody edited it by hand)
@@ -39,17 +40,22 @@ def main():
             check(f"no question id in both {x} and {y}", not set(q[x]) & set(q[y]))
     questions = json.load(open(os.path.join(ROOT, "questions", "questions_normal.json"), encoding="utf-8"))
     all_bases = {x["base_id"] for x in questions}
-    check("all 240 base questions covered", set().union(*map(set, b.values())) == all_bases and len(all_bases) == 240)
-    check("all 960 question ids covered", set().union(*map(set, q.values())) == {x["id"] for x in questions})
+    check("all 480 base questions covered", set().union(*map(set, b.values())) == all_bases and len(all_bases) == 480)
+    check("all 1920 question ids covered", set().union(*map(set, q.values())) == {x["id"] for x in questions})
     for p in parts:
         check(f"{p}: 4 question ids per base", len(q[p]) == 4 * len(b[p]))
-    want = {"train": 57, "dev": 7, "test": 16}
+    want = {"train": 57, "dev": 7, "test": 96}
     for p in parts:
         per = collections.Counter(x[0] for x in b[p])
         check(f"{p}: {want[p]} bases per difficulty", all(per[d] == want[p] for d in "EMH"), dict(per))
     for d in "EMH":
         old = sum(1 for x in b["test"] if x[0] == d and int(x[1:]) <= 40)
-        check(f"test {d}: 8 bases from 01-40 and 8 from 41-80", old == 8, old)
+        ext1 = sum(1 for x in b["test"] if x[0] == d and 40 < int(x[1:]) <= 80)
+        ext2 = sum(1 for x in b["test"] if x[0] == d and int(x[1:]) > 80)
+        check(f"test {d}: 8 from 01-40, 8 from 41-80, 80 from 81-160", old == 8 and ext1 == 8 and ext2 == 80,
+              (old, ext1, ext2))
+    check("no new test-only base (> 80) in train", not [x for x in b["train"] if int(x[1:]) > 80])
+    check("no new test-only base (> 80) in dev", not [x for x in b["dev"] if int(x[1:]) > 80])
     style_of = {x["id"]: x["style"] for x in questions}
     for p in parts:
         c = collections.Counter(style_of[i] for i in q[p])

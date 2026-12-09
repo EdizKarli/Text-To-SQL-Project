@@ -272,7 +272,7 @@ def question_info(qid):
 
 
 def question_table():
-    """All 960 questions with how often runs got them right (per schema)."""
+    """All 1920 questions with how often runs got them right (per schema)."""
     tally = {v: collections.defaultdict(lambda: [0, 0]) for v in VARIANTS}
     nruns = collections.Counter()
     for f in glob.glob(os.path.join(PRED_DIR, "*_results.json")):
