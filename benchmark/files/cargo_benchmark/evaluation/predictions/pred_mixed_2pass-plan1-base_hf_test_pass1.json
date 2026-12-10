@@ -1,0 +1,10204 @@
+{
+ "E11-CAS": {
+  "tables": [
+   "flges",
+   "lfz",
+   "bes_mitgl",
+   "bes_eins"
+  ],
+  "columns": [
+   "bes_mitgl.aktiv_kz",
+   "bes_mitgl.dienstgrad",
+   "lfz.stat",
+   "bes_eins.funktion",
+   "flges.flges_nr",
+   "lfz.lfz_nr",
+   "lfz.flges_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.flges_nr",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr"
+  ],
+  "matches": [
+   [
+    "lfz",
+    "stat",
+    "active"
+   ],
+   [
+    "bes_mitgl",
+    "dienstgrad",
+    "captain"
+   ],
+   [
+    "bes_eins",
+    "funktion",
+    "captain"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.025,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E11-SCH": {
+  "tables": [
+   "bes_mitgl",
+   "bes_eins"
+  ],
+  "columns": [
+   "bes_mitgl.dienstgrad",
+   "bes_mitgl.aktiv_kz",
+   "bes_eins.funktion",
+   "bes_eins.hotel_kz",
+   "bes_eins.pf_kz",
+   "bes_eins.eins_id",
+   "bes_eins.flug_id",
+   "bes_eins.pers_nr",
+   "bes_mitgl.pers_nr"
+  ],
+  "matches": [
+   [
+    "bes_mitgl",
+    "dienstgrad",
+    "captain"
+   ],
+   [
+    "bes_eins",
+    "funktion",
+    "captain"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.016,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E11-BIZ": {
+  "tables": [
+   "flges",
+   "lfz",
+   "bes_mitgl",
+   "bes_eins"
+  ],
+  "columns": [
+   "lfz.stat",
+   "bes_mitgl.dienstgrad",
+   "bes_mitgl.aktiv_kz",
+   "bes_eins.funktion",
+   "flges.flges_nr",
+   "lfz.lfz_nr",
+   "lfz.flges_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.flges_nr",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr"
+  ],
+  "matches": [
+   [
+    "lfz",
+    "stat",
+    "active"
+   ],
+   [
+    "bes_mitgl",
+    "dienstgrad",
+    "captain"
+   ],
+   [
+    "bes_eins",
+    "funktion",
+    "captain"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.007,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E11-VAG": {
+  "tables": [
+   "bes_mitgl",
+   "bes_eins"
+  ],
+  "columns": [
+   "bes_mitgl.dienstgrad",
+   "bes_eins.funktion",
+   "bes_mitgl.pers_nr",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr"
+  ],
+  "matches": [
+   [
+    "bes_mitgl",
+    "dienstgrad",
+    "captain"
+   ],
+   [
+    "bes_eins",
+    "funktion",
+    "captain"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.008,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E22-CAS": {
+  "tables": [
+   "flghf",
+   "lfz_typ",
+   "lfz",
+   "flug",
+   "wartg",
+   "betankg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "betankg.krst_art",
+   "betankg.menge_l",
+   "betankg.dichte",
+   "betankg.preis_usd_l",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "lfz.typ_nr",
+   "lfz.lfz_nr",
+   "lfz.baujahr",
+   "lfz.flges_nr",
+   "lfz.stat",
+   "lfz.ausl_dat",
+   "flug_ladg.uld_typ",
+   "flug_ladg.pos_cd",
+   "lfz_typ.typ_nr",
+   "lfz_typ.anz_trw",
+   "lfz_typ.spannw_m",
+   "lfz_typ.max_reichw_km",
+   "lfz_typ.leergew_kg",
+   "lfz_typ.reise_geschw_kmh",
+   "wartg.lfz_nr",
+   "wartg.aog_kz",
+   "wartg.ata_kap",
+   "wartg.auftr_nr",
+   "wartg.beginn",
+   "wartg.wartg_id",
+   "flghf.fh_nr",
+   "lfz.heimat_fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "flug.lfz_nr",
+   "wartg.fh_nr",
+   "betankg.betank_id",
+   "betankg.fh_nr",
+   "betankg.flug_id",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [
+   [
+    "betankg",
+    "krst_art",
+    "Jet A"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.012,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 7
+  }
+ },
+ "E22-SCH": {
+  "tables": [
+   "flghf",
+   "lfz",
+   "wartg",
+   "betankg"
+  ],
+  "columns": [
+   "betankg.krst_art",
+   "betankg.menge_l",
+   "betankg.fh_nr",
+   "betankg.menge_kg",
+   "betankg.preis_usd_l",
+   "betankg.liefer_art",
+   "wartg.fh_nr",
+   "wartg.chk_art",
+   "wartg.lfz_nr",
+   "wartg.aog_kz",
+   "wartg.ata_kap",
+   "wartg.auftr_nr",
+   "lfz.eigt_art",
+   "lfz.typ_nr",
+   "lfz.lfz_nr",
+   "lfz.baujahr",
+   "lfz.flges_nr",
+   "lfz.stat",
+   "flghf.fh_nr",
+   "lfz.heimat_fh_nr",
+   "wartg.wartg_id",
+   "betankg.betank_id"
+  ],
+  "matches": [
+   [
+    "betankg",
+    "krst_art",
+    "Jet A"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.014,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E22-BIZ": {
+  "tables": [
+   "flghf",
+   "lfz_typ",
+   "lfz",
+   "wartg",
+   "betankg",
+   "sndg"
+  ],
+  "columns": [
+   "betankg.krst_art",
+   "betankg.menge_l",
+   "betankg.dichte",
+   "betankg.preis_usd_l",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "lfz_typ.max_vol_m3",
+   "lfz_typ.typ_nr",
+   "lfz_typ.anz_trw",
+   "lfz_typ.spannw_m",
+   "lfz_typ.max_reichw_km",
+   "lfz_typ.leergew_kg",
+   "lfz.typ_nr",
+   "lfz.lfz_nr",
+   "lfz.baujahr",
+   "lfz.flges_nr",
+   "lfz.stat",
+   "lfz.ausl_dat",
+   "sndg.ges_vol_m3",
+   "sndg.fracht_gew_kg",
+   "wartg.lfz_nr",
+   "wartg.aog_kz",
+   "wartg.ata_kap",
+   "wartg.auftr_nr",
+   "wartg.beginn",
+   "wartg.wartg_id",
+   "flghf.fh_nr",
+   "lfz.heimat_fh_nr",
+   "wartg.fh_nr",
+   "betankg.betank_id",
+   "betankg.fh_nr",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh"
+  ],
+  "matches": [
+   [
+    "betankg",
+    "krst_art",
+    "Jet A"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.012,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 6
+  }
+ },
+ "E22-VAG": {
+  "tables": [
+   "flghf",
+   "lfz_typ",
+   "lfz",
+   "wartg",
+   "betankg"
+  ],
+  "columns": [
+   "betankg.krst_art",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "betankg.betank_id",
+   "betankg.flug_id",
+   "betankg.menge_kg",
+   "lfz.typ_nr",
+   "lfz.lfz_nr",
+   "lfz.baujahr",
+   "lfz.flges_nr",
+   "lfz.stat",
+   "lfz.ausl_dat",
+   "lfz_typ.typ_nr",
+   "lfz_typ.anz_trw",
+   "lfz_typ.spannw_m",
+   "lfz_typ.max_reichw_km",
+   "lfz_typ.leergew_kg",
+   "lfz_typ.reise_geschw_kmh",
+   "wartg.lfz_nr",
+   "wartg.aog_kz",
+   "wartg.ata_kap",
+   "wartg.auftr_nr",
+   "wartg.beginn",
+   "wartg.wartg_id",
+   "flghf.fh_nr",
+   "lfz.heimat_fh_nr",
+   "wartg.fh_nr",
+   "betankg.fh_nr"
+  ],
+  "matches": [
+   [
+    "betankg",
+    "krst_art",
+    "Jet A"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.005,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "E26-CAS": {
+  "tables": [
+   "flghf",
+   "flges",
+   "knd_stamm",
+   "sndg",
+   "rech_kopf",
+   "vers_schad",
+   "zoll_anm"
+  ],
+  "columns": [
+   "sndg.waren_kat",
+   "sndg.dekl_wert_usd",
+   "sndg.knd_ref",
+   "sndg.sndg_nr",
+   "sndg.kunnr",
+   "sndg.buch_dat",
+   "zoll_anm.sndg_nr",
+   "zoll_anm.anm_nr",
+   "zoll_anm.anm_id",
+   "zoll_anm.eingereicht",
+   "zoll_anm.freigabe",
+   "zoll_anm.anm_art",
+   "rech_kopf.sndg_nr",
+   "rech_kopf.belnr",
+   "rech_kopf.rech_id",
+   "rech_kopf.rabatt_usd",
+   "rech_kopf.ausst_dat",
+   "rech_kopf.faell_dat",
+   "knd_stamm.ort",
+   "knd_stamm.land",
+   "knd_stamm.name1",
+   "knd_stamm.kunnr",
+   "knd_stamm.ansp_tel",
+   "knd_stamm.kredlim_usd",
+   "vers_schad.kunnr",
+   "flges.hub_fh_nr",
+   "flghf.fh_nr",
+   "flges.flges_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "vers_schad.schad_id"
+  ],
+  "matches": [
+   [
+    "sndg",
+    "waren_kat",
+    "electronics"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.012,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 7
+  }
+ },
+ "E26-SCH": {
+  "tables": [
+   "knd_stamm",
+   "sndg",
+   "zahlg"
+  ],
+  "columns": [
+   "sndg.waren_kat",
+   "sndg.dekl_wert_usd",
+   "sndg.sndg_nr",
+   "zahlg.orig_waehr",
+   "zahlg.betr_usd",
+   "zahlg.bankgeb_usd",
+   "zahlg.wkurs_usd",
+   "knd_stamm.kunnr",
+   "sndg.kunnr",
+   "zahlg.zahlg_id",
+   "zahlg.kunnr"
+  ],
+  "matches": [
+   [
+    "sndg",
+    "waren_kat",
+    "electronics"
+   ],
+   [
+    "zahlg",
+    "orig_waehr",
+    "USD"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.023,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "E26-BIZ": {
+  "tables": [
+   "sndg",
+   "rech_kopf",
+   "zahlg",
+   "zoll_anm"
+  ],
+  "columns": [
+   "sndg.dekl_wert_usd",
+   "sndg.waren_kat",
+   "sndg.anz_stk",
+   "sndg.sndg_nr",
+   "sndg.kunnr",
+   "sndg.buch_dat",
+   "zoll_anm.sndg_nr",
+   "zoll_anm.zollwert_usd",
+   "zoll_anm.eust_usd",
+   "zoll_anm.zoll_betr_usd",
+   "zoll_anm.anm_nr",
+   "zoll_anm.anm_id",
+   "rech_kopf.rabatt_usd",
+   "rech_kopf.fracht_usd",
+   "rech_kopf.treibst_zuschl_usd",
+   "rech_kopf.sich_geb_usd",
+   "rech_kopf.abfert_geb_usd",
+   "rech_kopf.gefgut_zuschl_usd",
+   "zahlg.orig_waehr",
+   "zahlg.betr_usd",
+   "zahlg.bankgeb_usd",
+   "zahlg.wkurs_usd",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr",
+   "zahlg.zahlg_id",
+   "zahlg.rech_id"
+  ],
+  "matches": [
+   [
+    "sndg",
+    "waren_kat",
+    "electronics"
+   ],
+   [
+    "zahlg",
+    "orig_waehr",
+    "USD"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.014,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E26-VAG": {
+  "tables": [
+   "knd_stamm",
+   "sndg",
+   "flug_ladg",
+   "rech_kopf",
+   "zoll_anm",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "sndg.waren_kat",
+   "sndg.sndg_nr",
+   "sndg.kunnr",
+   "sndg.buch_dat",
+   "sndg.urspr_fh",
+   "sndg.temp_kz",
+   "knd_stamm.name1",
+   "knd_stamm.kunnr",
+   "knd_stamm.ansp_tel",
+   "knd_stamm.kredlim_usd",
+   "knd_stamm.erdat",
+   "knd_stamm.plz",
+   "flug_ladg.sndg_nr",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id",
+   "flug_ladg.lade_folge",
+   "flug_ladg.abschn_nr",
+   "flug_ladg.uld_nr",
+   "rech_kopf.sndg_nr",
+   "rech_kopf.belnr",
+   "rech_kopf.rech_id",
+   "rech_kopf.rabatt_usd",
+   "rech_kopf.ausst_dat",
+   "rech_kopf.faell_dat",
+   "sdg_verfolg.sndg_nr",
+   "sdg_verfolg.temp_c",
+   "sdg_verfolg.ereig_id",
+   "sdg_verfolg.fh_nr",
+   "sdg_verfolg.ereig_zeit",
+   "sdg_verfolg.anz_stk",
+   "zoll_anm.sndg_nr",
+   "zoll_anm.anm_nr",
+   "zoll_anm.anm_id",
+   "zoll_anm.eingereicht",
+   "zoll_anm.freigabe",
+   "zoll_anm.anm_art"
+  ],
+  "matches": [
+   [
+    "knd_stamm",
+    "name1",
+    "Apex Electronics"
+   ],
+   [
+    "sndg",
+    "waren_kat",
+    "electronics"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.007,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 6
+  }
+ },
+ "E28-CAS": {
+  "tables": [
+   "sndg",
+   "flug_ladg",
+   "rech_kopf",
+   "vorf"
+  ],
+  "columns": [
+   "flug_ladg.uld_nr",
+   "flug_ladg.uld_typ",
+   "flug_ladg.ladg_id",
+   "flug_ladg.abschn_nr",
+   "flug_ladg.geladen_um",
+   "flug_ladg.sndg_nr",
+   "vorf.ladg_id",
+   "vorf.fh_nr",
+   "vorf.vorf_id",
+   "vorf.meld_zeit",
+   "vorf.betr_stk",
+   "vorf.erledigt_am",
+   "sndg.stat",
+   "sndg.sndg_nr",
+   "sndg.kunnr",
+   "sndg.buch_dat",
+   "sndg.urspr_fh",
+   "sndg.temp_kz",
+   "rech_kopf.sndg_nr",
+   "rech_kopf.belnr",
+   "rech_kopf.rech_id",
+   "rech_kopf.rabatt_usd",
+   "rech_kopf.ausst_dat",
+   "rech_kopf.faell_dat"
+  ],
+  "matches": [
+   [
+    "flug_ladg",
+    "uld_typ",
+    "BULK"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.013,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E28-SCH": {
+  "tables": [
+   "flghf",
+   "lfz_typ",
+   "lfz",
+   "flug",
+   "betankg",
+   "sndg",
+   "flug_ladg",
+   "vorf"
+  ],
+  "columns": [
+   "flug_ladg.uld_typ",
+   "flug_ladg.uld_nr",
+   "flug_ladg.deck_cd",
+   "flug_ladg.plomben_nr",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id",
+   "sndg.urspr_fh",
+   "sndg.anz_stk",
+   "sndg.sndg_nr",
+   "sndg.kunnr",
+   "sndg.ziel_fh",
+   "sndg.buch_dat",
+   "flug.flug_id",
+   "flug.flug_art",
+   "flug.abfl_fh",
+   "flug.ziel_fh",
+   "flug.lfz_nr",
+   "flug.abfl_plan",
+   "betankg.fh_nr",
+   "betankg.flug_id",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "betankg.betank_id",
+   "betankg.menge_kg",
+   "vorf.ladg_id",
+   "vorf.fh_nr",
+   "lfz_typ.typ_nr",
+   "lfz_typ.icao_typ",
+   "lfz_typ.anz_trw",
+   "lfz_typ.spannw_m",
+   "lfz_typ.max_reichw_km",
+   "lfz_typ.leergew_kg",
+   "flghf.fh_nr",
+   "lfz.lfz_nr",
+   "lfz.heimat_fh_nr",
+   "lfz.typ_nr",
+   "flug_ladg.sndg_nr",
+   "vorf.vorf_id"
+  ],
+  "matches": [
+   [
+    "flug_ladg",
+    "uld_typ",
+    "BULK"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.013,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 8
+  }
+ },
+ "E28-BIZ": {
+  "tables": [
+   "flug_ladg",
+   "vorf"
+  ],
+  "columns": [
+   "flug_ladg.uld_nr",
+   "flug_ladg.uld_typ",
+   "flug_ladg.plomben_nr",
+   "flug_ladg.ladg_id",
+   "flug_ladg.abschn_nr",
+   "flug_ladg.geladen_um",
+   "vorf.ladg_id",
+   "vorf.fh_nr",
+   "vorf.vorf_id",
+   "vorf.meld_zeit",
+   "vorf.betr_stk",
+   "vorf.erledigt_am"
+  ],
+  "matches": [
+   [
+    "flug_ladg",
+    "uld_typ",
+    "BULK"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.015,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E28-VAG": {
+  "tables": [
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug_ladg.uld_typ",
+   "flug_ladg.uld_nr",
+   "flug_ladg.ladg_id"
+  ],
+  "matches": [
+   [
+    "flug_ladg",
+    "uld_typ",
+    "BULK"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.004,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E31-CAS": {
+  "tables": [
+   "zahlg"
+  ],
+  "columns": [
+   "zahlg.zahl_art",
+   "zahlg.zahlg_id",
+   "zahlg.zahl_ref",
+   "zahlg.zahl_dat",
+   "zahlg.kunnr",
+   "zahlg.rech_id"
+  ],
+  "matches": [
+   [
+    "zahlg",
+    "zahl_art",
+    "credit_card"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.011,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E31-SCH": {
+  "tables": [
+   "flghf",
+   "knd_stamm",
+   "betankg",
+   "sndg",
+   "zahlg"
+  ],
+  "columns": [
+   "zahlg.zahl_art",
+   "zahlg.zahlg_id",
+   "zahlg.zahl_ref",
+   "zahlg.zahl_dat",
+   "sndg.urspr_fh",
+   "sndg.anz_stk",
+   "sndg.sndg_nr",
+   "sndg.kunnr",
+   "sndg.ziel_fh",
+   "sndg.buch_dat",
+   "betankg.fh_nr",
+   "betankg.krst_art",
+   "betankg.liefer_art",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "betankg.betank_id",
+   "flghf.fh_nr",
+   "knd_stamm.kunnr",
+   "zahlg.kunnr"
+  ],
+  "matches": [
+   [
+    "zahlg",
+    "zahl_art",
+    "credit_card"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.013,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "E31-BIZ": {
+  "tables": [
+   "knd_stamm",
+   "zahlg",
+   "vorf",
+   "vers_schad"
+  ],
+  "columns": [
+   "zahlg.zahl_art",
+   "zahlg.zahlg_id",
+   "zahlg.zahl_ref",
+   "zahlg.zahl_dat",
+   "zahlg.kunnr",
+   "zahlg.rech_id",
+   "knd_stamm.kredlim_usd",
+   "knd_stamm.zahlbed_tg",
+   "knd_stamm.kunnr",
+   "knd_stamm.erdat",
+   "knd_stamm.bek_versender_kz",
+   "knd_stamm.vertr_reg",
+   "vorf.gemeldet_von",
+   "vorf.ford_betr_usd",
+   "vorf.vorf_id",
+   "vers_schad.schad_id",
+   "vers_schad.kunnr",
+   "vers_schad.vorf_id"
+  ],
+  "matches": [
+   [
+    "zahlg",
+    "zahl_art",
+    "credit_card"
+   ],
+   [
+    "vorf",
+    "gemeldet_von",
+    "customer"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.013,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E31-VAG": {
+  "tables": [
+   "zahlg"
+  ],
+  "columns": [
+   "zahlg.zahl_art",
+   "zahlg.zahlg_id",
+   "zahlg.zahl_ref",
+   "zahlg.zahl_dat",
+   "zahlg.kunnr",
+   "zahlg.rech_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.003,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E32-CAS": {
+  "tables": [
+   "knd_stamm",
+   "sndg",
+   "rech_kopf",
+   "zahlg"
+  ],
+  "columns": [
+   "zahlg.zahlg_id",
+   "zahlg.zahl_ref",
+   "zahlg.zahl_dat",
+   "zahlg.zahl_art",
+   "zahlg.kunnr",
+   "zahlg.rech_id",
+   "rech_kopf.faell_dat",
+   "rech_kopf.zahlbed_tg",
+   "knd_stamm.zahlbed_tg",
+   "knd_stamm.kunnr",
+   "sndg.sndg_nr",
+   "sndg.kunnr",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.017,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E32-SCH": {
+  "tables": [
+   "zahlg"
+  ],
+  "columns": [
+   "zahlg.orig_waehr",
+   "zahlg.orig_betr",
+   "zahlg.zahlg_id",
+   "zahlg.betr_usd"
+  ],
+  "matches": [
+   [
+    "zahlg",
+    "orig_waehr",
+    "EUR"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.026,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E32-BIZ": {
+  "tables": [
+   "zahlg"
+  ],
+  "columns": [
+   "zahlg.orig_waehr",
+   "zahlg.zahlg_id",
+   "zahlg.zahl_ref",
+   "zahlg.zahl_dat",
+   "zahlg.kunnr",
+   "zahlg.rech_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.016,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E32-VAG": {
+  "tables": [
+   "knd_stamm",
+   "sndg",
+   "rech_kopf",
+   "zahlg"
+  ],
+  "columns": [
+   "zahlg.zahlg_id",
+   "zahlg.zahl_ref",
+   "zahlg.zahl_dat",
+   "zahlg.zahl_art",
+   "zahlg.kunnr",
+   "zahlg.rech_id",
+   "rech_kopf.faell_dat",
+   "rech_kopf.zahlbed_tg",
+   "knd_stamm.zahlbed_tg",
+   "knd_stamm.kunnr",
+   "sndg.sndg_nr",
+   "sndg.kunnr",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.003,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E35-CAS": {
+  "tables": [
+   "vers_schad"
+  ],
+  "columns": [
+   "vers_schad.ablehn_grund",
+   "vers_schad.stat",
+   "vers_schad.schad_id",
+   "vers_schad.vorf_id",
+   "vers_schad.meld_dat",
+   "vers_schad.reg_dat"
+  ],
+  "matches": [
+   [
+    "vers_schad",
+    "stat",
+    "rejected"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.013,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E35-SCH": {
+  "tables": [
+   "vers_schad"
+  ],
+  "columns": [
+   "vers_schad.stat",
+   "vers_schad.schad_nr",
+   "vers_schad.ablehn_grund",
+   "vers_schad.schad_id",
+   "vers_schad.police_nr"
+  ],
+  "matches": [
+   [
+    "vers_schad",
+    "stat",
+    "rejected"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.011,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E35-BIZ": {
+  "tables": [
+   "vers_schad"
+  ],
+  "columns": [
+   "vers_schad.schad_id",
+   "vers_schad.vorf_id",
+   "vers_schad.meld_dat",
+   "vers_schad.reg_dat",
+   "vers_schad.kunnr",
+   "vers_schad.schad_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.009,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E35-VAG": {
+  "tables": [
+   "vers_schad"
+  ],
+  "columns": [
+   "vers_schad.ablehn_grund",
+   "vers_schad.stat",
+   "vers_schad.schad_id",
+   "vers_schad.vorf_id",
+   "vers_schad.meld_dat",
+   "vers_schad.reg_dat"
+  ],
+  "matches": [
+   [
+    "vers_schad",
+    "stat",
+    "rejected"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.003,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E37-CAS": {
+  "tables": [
+   "lgr",
+   "vorf",
+   "zoll_anm"
+  ],
+  "columns": [
+   "zoll_anm.stat",
+   "zoll_anm.anm_art",
+   "zoll_anm.anm_nr",
+   "zoll_anm.anm_id",
+   "zoll_anm.eingereicht",
+   "zoll_anm.freigabe",
+   "vorf.gemeldet_von",
+   "lgr.lgr_nr",
+   "vorf.vorf_id",
+   "vorf.lgr_nr",
+   "zoll_anm.lgr_nr"
+  ],
+  "matches": [
+   [
+    "vorf",
+    "gemeldet_von",
+    "customs"
+   ],
+   [
+    "zoll_anm",
+    "anm_art",
+    "import"
+   ],
+   [
+    "zoll_anm",
+    "stat",
+    "held"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.012,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "E37-SCH": {
+  "tables": [
+   "zoll_anm"
+  ],
+  "columns": [
+   "zoll_anm.stat",
+   "zoll_anm.anm_art",
+   "zoll_anm.anm_nr",
+   "zoll_anm.anm_id",
+   "zoll_anm.zoll_betr_usd",
+   "zoll_anm.eust_usd"
+  ],
+  "matches": [
+   [
+    "zoll_anm",
+    "anm_art",
+    "import"
+   ],
+   [
+    "zoll_anm",
+    "stat",
+    "held"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.016,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E37-BIZ": {
+  "tables": [
+   "flghf",
+   "lgr",
+   "bes_mitgl",
+   "vorf",
+   "zoll_anm"
+  ],
+  "columns": [
+   "zoll_anm.zollagent",
+   "zoll_anm.freigabe",
+   "zoll_anm.zollwert_usd",
+   "zoll_anm.zoll_land",
+   "zoll_anm.anm_nr",
+   "zoll_anm.anm_id",
+   "bes_mitgl.aktiv_kz",
+   "vorf.gemeldet_von",
+   "lgr.zolllager_kz",
+   "flghf.zoll_24h_kz",
+   "flghf.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.basis_fh",
+   "vorf.vorf_id",
+   "vorf.lgr_nr",
+   "vorf.fh_nr",
+   "zoll_anm.lgr_nr"
+  ],
+  "matches": [
+   [
+    "vorf",
+    "gemeldet_von",
+    "customs"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.013,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "E37-VAG": {
+  "tables": [
+   "flghf",
+   "lgr",
+   "vorf",
+   "zoll_anm"
+  ],
+  "columns": [
+   "zoll_anm.zollagent",
+   "zoll_anm.freigabe",
+   "zoll_anm.zollwert_usd",
+   "zoll_anm.zoll_land",
+   "zoll_anm.anm_nr",
+   "zoll_anm.anm_id",
+   "vorf.gemeldet_von",
+   "lgr.zolllager_kz",
+   "flghf.zoll_24h_kz",
+   "flghf.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "vorf.vorf_id",
+   "vorf.lgr_nr",
+   "vorf.fh_nr",
+   "zoll_anm.lgr_nr"
+  ],
+  "matches": [
+   [
+    "vorf",
+    "gemeldet_von",
+    "customs"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.003,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E45-CAS": {
+  "tables": [
+   "flghf",
+   "flges",
+   "lgr",
+   "bes_mitgl",
+   "flug",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flges.aoc_nr",
+   "flges.bez",
+   "flges.nur_fracht_kz",
+   "flges.flges_nr",
+   "flges.gruend_jahr",
+   "flges.hub_fh_nr",
+   "lgr.kap_t",
+   "lgr.lgr_nr",
+   "lgr.anz_kuehlr",
+   "lgr.fh_nr",
+   "lgr.anz_tore",
+   "lgr.eroeff_jahr",
+   "bes_mitgl.flges_nr",
+   "bes_mitgl.dienstalter_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.eintr_dat",
+   "bes_mitgl.basis_fh",
+   "bes_mitgl.lizenz_ablauf",
+   "flug_ladg.uld_nr",
+   "flug_ladg.sndg_nr",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id",
+   "flug_ladg.lade_folge",
+   "flug_ladg.abschn_nr",
+   "flghf.fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.01,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 6
+  }
+ },
+ "E45-SCH": {
+  "tables": [
+   "flghf",
+   "flges",
+   "lgr",
+   "wartg",
+   "sndg",
+   "zoll_anm"
+  ],
+  "columns": [
+   "flges.bez",
+   "flges.nur_fracht_kz",
+   "flges.flges_nr",
+   "flghf.bez",
+   "flghf.hub_kz",
+   "flghf.nachtflugverb_kz",
+   "flghf.zoll_24h_kz",
+   "lgr.fh_nr",
+   "lgr.zolllager_kz",
+   "lgr.gefgut_ber_kz",
+   "lgr.betr_24h_kz",
+   "wartg.fh_nr",
+   "wartg.aog_kz",
+   "sndg.urspr_fh",
+   "sndg.empf_name",
+   "sndg.fracht_gew_kg",
+   "sndg.gefgut_kz",
+   "sndg.temp_kz",
+   "zoll_anm.lgr_nr",
+   "zoll_anm.waren_bez",
+   "zoll_anm.beschau_kz",
+   "flghf.fh_nr",
+   "flges.hub_fh_nr",
+   "lgr.lgr_nr",
+   "wartg.wartg_id",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "zoll_anm.anm_id",
+   "zoll_anm.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.015,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 6
+  }
+ },
+ "E45-BIZ": {
+  "tables": [
+   "flghf",
+   "flges",
+   "lfz_typ",
+   "lgr",
+   "bes_mitgl"
+  ],
+  "columns": [
+   "flges.nur_fracht_kz",
+   "flges.flges_nr",
+   "flges.bez",
+   "flges.gruend_jahr",
+   "flges.rufz",
+   "flges.hub_fh_nr",
+   "lfz_typ.max_nutzl_kg",
+   "lfz_typ.max_vol_m3",
+   "lfz_typ.anz_trw",
+   "lfz_typ.typ_nr",
+   "lfz_typ.spannw_m",
+   "lfz_typ.max_reichw_km",
+   "lgr.betreiber",
+   "lgr.lgr_nr",
+   "lgr.anz_kuehlr",
+   "lgr.fh_nr",
+   "lgr.kap_t",
+   "lgr.anz_tore",
+   "flghf.fh_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.musterber_typ",
+   "bes_mitgl.basis_fh",
+   "bes_mitgl.flges_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.02,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "E45-VAG": {
+  "tables": [
+   "flghf",
+   "flges",
+   "lgr",
+   "bes_mitgl",
+   "sndg",
+   "flug_ladg",
+   "vorf",
+   "vers_schad"
+  ],
+  "columns": [
+   "flges.bez",
+   "flges.nur_fracht_kz",
+   "flges.flges_nr",
+   "flges.gruend_jahr",
+   "flges.hub_fh_nr",
+   "flges.land",
+   "sndg.gefgut_kl",
+   "sndg.sndg_nr",
+   "sndg.kunnr",
+   "sndg.buch_dat",
+   "sndg.urspr_fh",
+   "sndg.temp_kz",
+   "bes_mitgl.flges_nr",
+   "bes_mitgl.dienstalter_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.eintr_dat",
+   "bes_mitgl.basis_fh",
+   "bes_mitgl.lizenz_ablauf",
+   "lgr.lgr_nr",
+   "lgr.anz_kuehlr",
+   "lgr.fh_nr",
+   "lgr.kap_t",
+   "lgr.anz_tore",
+   "lgr.eroeff_jahr",
+   "flug_ladg.uld_nr",
+   "flug_ladg.sndg_nr",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id",
+   "flug_ladg.lade_folge",
+   "flug_ladg.abschn_nr",
+   "vers_schad.genehm_usd",
+   "vers_schad.versicherer",
+   "vers_schad.kunnr",
+   "flghf.fh_nr",
+   "sndg.ziel_fh",
+   "vorf.vorf_id",
+   "vorf.lgr_nr",
+   "vorf.fh_nr",
+   "vorf.ladg_id",
+   "vers_schad.schad_id",
+   "vers_schad.vorf_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.005,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 8
+  }
+ },
+ "E55-CAS": {
+  "tables": [
+   "flghf",
+   "lgr"
+  ],
+  "columns": [
+   "lgr.betr_24h_kz",
+   "lgr.kap_t",
+   "lgr.lgr_cd",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "lgr.eroeff_jahr",
+   "flghf.zoll_24h_kz",
+   "flghf.iata_cd",
+   "flghf.icao_cd",
+   "flghf.kap_jahr_t",
+   "flghf.fh_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.018,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E55-SCH": {
+  "tables": [
+   "lgr",
+   "flug_ladg",
+   "vorf",
+   "zoll_anm"
+  ],
+  "columns": [
+   "lgr.betr_24h_kz",
+   "lgr.lgr_cd",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "lgr.lgr_typ",
+   "lgr.zolllager_kz",
+   "zoll_anm.lgr_nr",
+   "zoll_anm.zoll_betr_usd",
+   "zoll_anm.beschau_kz",
+   "flug_ladg.deck_cd",
+   "flug_ladg.pos_cd",
+   "flug_ladg.ladg_id",
+   "vorf.vorf_id",
+   "vorf.lgr_nr",
+   "vorf.ladg_id",
+   "zoll_anm.anm_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.017,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E55-BIZ": {
+  "tables": [
+   "flghf",
+   "lgr",
+   "flug",
+   "vorf"
+  ],
+  "columns": [
+   "lgr.betreiber",
+   "lgr.lgr_cd",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "lgr.eroeff_jahr",
+   "lgr.zolllager_kz",
+   "flug.flug_art",
+   "flug.stat",
+   "flug.flugnr",
+   "flug.versp_cd",
+   "vorf.ursache",
+   "vorf.lgr_nr",
+   "flghf.fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "vorf.vorf_id",
+   "vorf.fh_nr"
+  ],
+  "matches": [
+   [
+    "vorf",
+    "ursache",
+    "handling"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.018,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E55-VAG": {
+  "tables": [
+   "lgr",
+   "vorf",
+   "zoll_anm",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "lgr.eroeff_jahr",
+   "lgr.zolllager_kz",
+   "lgr.betreiber",
+   "lgr.lgr_typ",
+   "vorf.lgr_nr",
+   "zoll_anm.lgr_nr",
+   "sdg_verfolg.lgr_nr",
+   "vorf.vorf_id",
+   "zoll_anm.anm_id",
+   "sdg_verfolg.ereig_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.004,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E56-CAS": {
+  "tables": [
+   "lgr"
+  ],
+  "columns": [
+   "lgr.miete_mon_usd",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "lgr.eroeff_jahr",
+   "lgr.zolllager_kz",
+   "lgr.betreiber"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.016,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E56-SCH": {
+  "tables": [
+   "flghf",
+   "knd_stamm",
+   "lgr",
+   "sndg",
+   "zahlg"
+  ],
+  "columns": [
+   "lgr.miete_mon_usd",
+   "lgr.lgr_cd",
+   "lgr.lgr_nr",
+   "lgr.lgr_typ",
+   "zahlg.orig_waehr",
+   "zahlg.betr_usd",
+   "zahlg.bankgeb_usd",
+   "zahlg.wkurs_usd",
+   "flghf.fh_nr",
+   "knd_stamm.kunnr",
+   "lgr.fh_nr",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sndg.kunnr",
+   "zahlg.zahlg_id",
+   "zahlg.kunnr"
+  ],
+  "matches": [
+   [
+    "zahlg",
+    "orig_waehr",
+    "USD"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.019,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "E56-BIZ": {
+  "tables": [
+   "flghf",
+   "lfz",
+   "lgr",
+   "wartg",
+   "sndg",
+   "flug_ladg",
+   "zoll_anm"
+  ],
+  "columns": [
+   "lgr.miete_mon_usd",
+   "zoll_anm.zoll_betr_usd",
+   "zoll_anm.zollwert_usd",
+   "zoll_anm.eust_usd",
+   "wartg.teile_kost_usd",
+   "wartg.lohn_kost_usd",
+   "lfz.leas_ende_dat",
+   "lfz.eigt_art",
+   "sndg.temp_max_c",
+   "sndg.dekl_wert_usd",
+   "flug_ladg.flug_id",
+   "flghf.fh_nr",
+   "lfz.lfz_nr",
+   "lfz.heimat_fh_nr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "wartg.wartg_id",
+   "wartg.fh_nr",
+   "wartg.lfz_nr",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "flug_ladg.ladg_id",
+   "flug_ladg.sndg_nr",
+   "zoll_anm.anm_id",
+   "zoll_anm.lgr_nr",
+   "zoll_anm.sndg_nr"
+  ],
+  "matches": [
+   [
+    "lfz",
+    "eigt_art",
+    "leased"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.021,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 7
+  }
+ },
+ "E56-VAG": {
+  "tables": [
+   "lgr",
+   "vorf",
+   "zoll_anm",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "lgr.eroeff_jahr",
+   "lgr.zolllager_kz",
+   "lgr.betreiber",
+   "lgr.lgr_typ",
+   "vorf.lgr_nr",
+   "zoll_anm.lgr_nr",
+   "sdg_verfolg.lgr_nr",
+   "vorf.vorf_id",
+   "zoll_anm.anm_id",
+   "sdg_verfolg.ereig_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.003,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E63-CAS": {
+  "tables": [
+   "lfz_typ",
+   "lfz",
+   "flug",
+   "bes_eins",
+   "wartg",
+   "betankg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "betankg.flug_id",
+   "betankg.verbr_kg",
+   "betankg.co2_kg",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "betankg.betank_id",
+   "flug.entf_km",
+   "flug.stat",
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "flug.tow_kg",
+   "flug.versp_cd",
+   "bes_eins.eins_stat",
+   "bes_eins.block_min",
+   "bes_eins.flug_id",
+   "bes_eins.pf_kz",
+   "bes_eins.funktion",
+   "bes_eins.eins_id",
+   "lfz_typ.max_reichw_km",
+   "lfz_typ.reise_geschw_kmh",
+   "flug_ladg.abschn_nr",
+   "flug_ladg.flug_id",
+   "flug_ladg.lade_folge",
+   "flug_ladg.sndg_nr",
+   "flug_ladg.ladg_id",
+   "flug_ladg.uld_nr",
+   "wartg.stat",
+   "wartg.arb_std",
+   "wartg.teile_kost_usd",
+   "wartg.lohn_kost_usd",
+   "lfz_typ.typ_nr",
+   "lfz.lfz_nr",
+   "lfz.typ_nr",
+   "flug.flug_id",
+   "flug.lfz_nr",
+   "wartg.wartg_id",
+   "wartg.lfz_nr"
+  ],
+  "matches": [
+   [
+    "flug",
+    "stat",
+    "completed"
+   ],
+   [
+    "bes_eins",
+    "eins_stat",
+    "completed"
+   ],
+   [
+    "wartg",
+    "stat",
+    "completed"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.011,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 7
+  }
+ },
+ "E63-SCH": {
+  "tables": [
+   "flghf",
+   "lgr",
+   "flug",
+   "bes_eins",
+   "wartg",
+   "betankg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug.entf_km",
+   "flug.stat",
+   "flug.flug_id",
+   "flug.flug_art",
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "betankg.fh_nr",
+   "betankg.flug_id",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "betankg.betank_id",
+   "betankg.menge_kg",
+   "wartg.stat",
+   "wartg.fh_nr",
+   "wartg.arb_std",
+   "wartg.teile_kost_usd",
+   "wartg.lohn_kost_usd",
+   "flug_ladg.deck_cd",
+   "flug_ladg.flug_id",
+   "flug_ladg.abschn_stat",
+   "bes_eins.eins_stat",
+   "bes_eins.flug_id",
+   "bes_eins.block_min",
+   "lgr.fh_nr",
+   "flghf.fh_nr",
+   "lgr.lgr_nr",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "bes_eins.eins_id",
+   "wartg.wartg_id",
+   "flug_ladg.ladg_id"
+  ],
+  "matches": [
+   [
+    "flug",
+    "stat",
+    "completed"
+   ],
+   [
+    "bes_eins",
+    "eins_stat",
+    "completed"
+   ],
+   [
+    "wartg",
+    "stat",
+    "completed"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.017,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 7
+  }
+ },
+ "E63-BIZ": {
+  "tables": [
+   "flghf"
+  ],
+  "columns": [
+   "flghf.max_slb_m",
+   "flghf.fh_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.018,
+  "error": null,
+  "recall": {
+   "tables_found": 0.0,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.0,
+   "tables_kept": 1
+  }
+ },
+ "E63-VAG": {
+  "tables": [
+   "flghf",
+   "flug",
+   "bes_eins",
+   "betankg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flghf.max_slb_m",
+   "flug.flug_id",
+   "flug.lfz_nr",
+   "flug.entf_km",
+   "flug.flugnr",
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "betankg.flug_id",
+   "betankg.verbr_kg",
+   "betankg.co2_kg",
+   "betankg.fh_nr",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "bes_eins.flug_id",
+   "bes_eins.pf_kz",
+   "bes_eins.funktion",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr",
+   "bes_eins.eins_stat",
+   "flug_ladg.abschn_nr",
+   "flug_ladg.flug_id",
+   "flug_ladg.lade_folge",
+   "flug_ladg.sndg_nr",
+   "flug_ladg.ladg_id",
+   "flug_ladg.uld_nr",
+   "flghf.fh_nr",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "betankg.betank_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.004,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "E64-CAS": {
+  "tables": [
+   "flghf",
+   "flges",
+   "flug",
+   "bes_eins",
+   "betankg",
+   "flug_ladg",
+   "vorf"
+  ],
+  "columns": [
+   "flug.versp_cd",
+   "flug.flugnr",
+   "flug.flug_id",
+   "flug.lfz_nr",
+   "flug.entf_km",
+   "flug.abfl_ist",
+   "vorf.vorf_art",
+   "vorf.versp_min",
+   "vorf.vorf_id",
+   "vorf.meld_zeit",
+   "vorf.betr_stk",
+   "vorf.erledigt_am",
+   "betankg.flug_id",
+   "betankg.verbr_kg",
+   "betankg.co2_kg",
+   "betankg.fh_nr",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "flges.iata_cd",
+   "flges.icao_cd",
+   "bes_eins.flug_id",
+   "bes_eins.pf_kz",
+   "bes_eins.funktion",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr",
+   "bes_eins.eins_stat",
+   "flug_ladg.abschn_nr",
+   "flug_ladg.flug_id",
+   "flug_ladg.lade_folge",
+   "flug_ladg.sndg_nr",
+   "flug_ladg.ladg_id",
+   "flug_ladg.uld_nr",
+   "flghf.fh_nr",
+   "flges.flges_nr",
+   "flges.hub_fh_nr",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "betankg.betank_id",
+   "vorf.fh_nr",
+   "vorf.ladg_id"
+  ],
+  "matches": [
+   [
+    "vorf",
+    "vorf_art",
+    "delay"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.01,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 7
+  }
+ },
+ "E64-SCH": {
+  "tables": [
+   "flghf",
+   "lgr",
+   "flug",
+   "bes_eins",
+   "betankg",
+   "sndg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug.versp_cd",
+   "flug.flug_id",
+   "flug.flug_art",
+   "flug.abfl_fh",
+   "flug.ziel_fh",
+   "flug.lfz_nr",
+   "flug_ladg.deck_cd",
+   "flug_ladg.flug_id",
+   "flug_ladg.pos_cd",
+   "sndg.urspr_fh",
+   "sndg.anz_stk",
+   "sndg.sndg_nr",
+   "sndg.kunnr",
+   "sndg.ziel_fh",
+   "sndg.buch_dat",
+   "betankg.fh_nr",
+   "betankg.flug_id",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "betankg.betank_id",
+   "betankg.menge_kg",
+   "bes_eins.flug_id",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr",
+   "bes_eins.eins_stat",
+   "bes_eins.meld_zeit",
+   "bes_eins.ende_zeit",
+   "lgr.fh_nr",
+   "lgr.lgr_cd",
+   "flghf.fh_nr",
+   "lgr.lgr_nr",
+   "flug_ladg.ladg_id",
+   "flug_ladg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.01,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 7
+  }
+ },
+ "E64-BIZ": {
+  "tables": [
+   "flghf",
+   "flges",
+   "lfz_typ",
+   "lfz",
+   "bes_mitgl",
+   "flug",
+   "vorf"
+  ],
+  "columns": [
+   "flug.versp_cd",
+   "flug.flugnr",
+   "flug.lfz_nr",
+   "vorf.vorf_art",
+   "vorf.versp_min",
+   "vorf.vorf_id",
+   "vorf.meld_zeit",
+   "vorf.betr_stk",
+   "vorf.erledigt_am",
+   "flges.iata_cd",
+   "flges.icao_cd",
+   "flghf.iata_cd",
+   "flghf.icao_cd",
+   "lfz_typ.icao_typ",
+   "lfz_typ.typ_nr",
+   "lfz_typ.anz_trw",
+   "lfz_typ.spannw_m",
+   "lfz_typ.max_reichw_km",
+   "lfz_typ.leergew_kg",
+   "lfz.typ_nr",
+   "lfz.lfz_nr",
+   "lfz.baujahr",
+   "lfz.flges_nr",
+   "lfz.stat",
+   "lfz.ausl_dat",
+   "flghf.fh_nr",
+   "flges.flges_nr",
+   "flges.hub_fh_nr",
+   "lfz.heimat_fh_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.musterber_typ",
+   "bes_mitgl.basis_fh",
+   "bes_mitgl.flges_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "vorf.fh_nr"
+  ],
+  "matches": [
+   [
+    "vorf",
+    "vorf_art",
+    "delay"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.018,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 7
+  }
+ },
+ "E64-VAG": {
+  "tables": [
+   "flghf",
+   "flges",
+   "lfz_typ",
+   "knd_stamm",
+   "bes_mitgl",
+   "flug",
+   "sndg",
+   "vorf",
+   "zoll_anm"
+  ],
+  "columns": [
+   "vorf.vorf_art",
+   "vorf.versp_min",
+   "vorf.vorf_id",
+   "vorf.meld_zeit",
+   "vorf.betr_stk",
+   "vorf.erledigt_am",
+   "flug.versp_cd",
+   "flug.flugnr",
+   "knd_stamm.plz",
+   "knd_stamm.kto_cd",
+   "zoll_anm.zolltarif_nr",
+   "flges.icao_cd",
+   "flges.iata_cd",
+   "lfz_typ.icao_typ",
+   "flghf.fh_nr",
+   "flges.flges_nr",
+   "flges.hub_fh_nr",
+   "lfz_typ.typ_nr",
+   "knd_stamm.kunnr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.musterber_typ",
+   "bes_mitgl.basis_fh",
+   "bes_mitgl.flges_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sndg.kunnr",
+   "vorf.fh_nr",
+   "zoll_anm.anm_id",
+   "zoll_anm.sndg_nr"
+  ],
+  "matches": [
+   [
+    "vorf",
+    "vorf_art",
+    "delay"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.004,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 9
+  }
+ },
+ "E66-CAS": {
+  "tables": [
+   "flghf",
+   "bes_mitgl",
+   "bes_eins",
+   "sndg",
+   "rech_kopf",
+   "zahlg",
+   "vorf",
+   "vers_schad"
+  ],
+  "columns": [
+   "bes_mitgl.dienstgrad",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.flges_nr",
+   "bes_mitgl.eintr_dat",
+   "bes_mitgl.basis_fh",
+   "bes_mitgl.lizenz_ablauf",
+   "rech_kopf.stat",
+   "vers_schad.stat",
+   "vers_schad.reg_dat",
+   "zahlg.kunnr",
+   "zahlg.rech_id",
+   "zahlg.betr_usd",
+   "zahlg.orig_waehr",
+   "bes_eins.funktion",
+   "bes_eins.spesen_usd",
+   "flghf.fh_nr",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr",
+   "zahlg.zahlg_id",
+   "vorf.vorf_id",
+   "vorf.fh_nr",
+   "vers_schad.schad_id",
+   "vers_schad.vorf_id"
+  ],
+  "matches": [
+   [
+    "bes_mitgl",
+    "dienstgrad",
+    "loadmaster"
+   ],
+   [
+    "bes_eins",
+    "funktion",
+    "loadmaster"
+   ],
+   [
+    "rech_kopf",
+    "stat",
+    "paid"
+   ],
+   [
+    "vers_schad",
+    "stat",
+    "paid"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.012,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 8
+  }
+ },
+ "E66-SCH": {
+  "tables": [
+   "flghf",
+   "knd_stamm",
+   "lgr",
+   "bes_mitgl",
+   "bes_eins",
+   "wartg",
+   "sndg",
+   "zahlg",
+   "zoll_anm"
+  ],
+  "columns": [
+   "bes_eins.funktion",
+   "bes_eins.spesen_usd",
+   "bes_eins.eins_id",
+   "bes_eins.eins_stat",
+   "bes_mitgl.dienstgrad",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.flges_nr",
+   "bes_mitgl.eintr_dat",
+   "bes_mitgl.basis_fh",
+   "bes_mitgl.lizenz_ablauf",
+   "lgr.fh_nr",
+   "lgr.miete_mon_usd",
+   "wartg.fh_nr",
+   "wartg.teile_kost_usd",
+   "wartg.lohn_kost_usd",
+   "sndg.urspr_fh",
+   "sndg.dekl_wert_usd",
+   "zoll_anm.lgr_nr",
+   "zoll_anm.zollwert_usd",
+   "zoll_anm.eust_usd",
+   "zoll_anm.zoll_betr_usd",
+   "zahlg.orig_waehr",
+   "zahlg.betr_usd",
+   "zahlg.bankgeb_usd",
+   "zahlg.wkurs_usd",
+   "flghf.fh_nr",
+   "knd_stamm.kunnr",
+   "lgr.lgr_nr",
+   "bes_eins.pers_nr",
+   "wartg.wartg_id",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.kunnr",
+   "zahlg.zahlg_id",
+   "zahlg.kunnr",
+   "zoll_anm.anm_id",
+   "zoll_anm.sndg_nr"
+  ],
+  "matches": [
+   [
+    "bes_mitgl",
+    "dienstgrad",
+    "loadmaster"
+   ],
+   [
+    "bes_eins",
+    "funktion",
+    "loadmaster"
+   ],
+   [
+    "zahlg",
+    "orig_waehr",
+    "USD"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.018,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 9
+  }
+ },
+ "E66-BIZ": {
+  "tables": [
+   "flghf",
+   "bes_mitgl",
+   "bes_eins",
+   "wartg",
+   "sndg",
+   "rech_kopf",
+   "zahlg",
+   "zoll_anm"
+  ],
+  "columns": [
+   "bes_eins.spesen_usd",
+   "bes_eins.funktion",
+   "bes_eins.block_min",
+   "bes_eins.ruhe_min_vor",
+   "bes_eins.flug_id",
+   "bes_eins.pers_nr",
+   "wartg.teile_kost_usd",
+   "wartg.lohn_kost_usd",
+   "zoll_anm.zoll_betr_usd",
+   "zoll_anm.zollwert_usd",
+   "zoll_anm.eust_usd",
+   "zoll_anm.zollsatz_pct",
+   "bes_mitgl.dienstgrad",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.flges_nr",
+   "bes_mitgl.eintr_dat",
+   "bes_mitgl.basis_fh",
+   "bes_mitgl.lizenz_ablauf",
+   "zahlg.orig_waehr",
+   "zahlg.betr_usd",
+   "zahlg.bankgeb_usd",
+   "zahlg.wkurs_usd",
+   "rech_kopf.rabatt_usd",
+   "rech_kopf.fracht_usd",
+   "rech_kopf.treibst_zuschl_usd",
+   "rech_kopf.sich_geb_usd",
+   "rech_kopf.abfert_geb_usd",
+   "rech_kopf.gefgut_zuschl_usd",
+   "flghf.fh_nr",
+   "bes_eins.eins_id",
+   "wartg.wartg_id",
+   "wartg.fh_nr",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr",
+   "zahlg.zahlg_id",
+   "zahlg.rech_id",
+   "zoll_anm.anm_id",
+   "zoll_anm.sndg_nr"
+  ],
+  "matches": [
+   [
+    "bes_mitgl",
+    "dienstgrad",
+    "loadmaster"
+   ],
+   [
+    "bes_eins",
+    "funktion",
+    "loadmaster"
+   ],
+   [
+    "zahlg",
+    "orig_waehr",
+    "USD"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.015,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 8
+  }
+ },
+ "E66-VAG": {
+  "tables": [
+   "bes_mitgl",
+   "bes_eins"
+  ],
+  "columns": [
+   "bes_mitgl.dienstgrad",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.flges_nr",
+   "bes_mitgl.eintr_dat",
+   "bes_mitgl.basis_fh",
+   "bes_mitgl.lizenz_ablauf",
+   "bes_eins.spesen_usd",
+   "bes_eins.funktion",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr"
+  ],
+  "matches": [
+   [
+    "bes_mitgl",
+    "dienstgrad",
+    "loadmaster"
+   ],
+   [
+    "bes_eins",
+    "funktion",
+    "loadmaster"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.003,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E69-CAS": {
+  "tables": [
+   "lfz",
+   "wartg"
+  ],
+  "columns": [
+   "wartg.ata_kap",
+   "wartg.mro_dienstl",
+   "wartg.wartg_id",
+   "wartg.lfz_nr",
+   "wartg.auftr_nr",
+   "wartg.aog_kz",
+   "lfz.leasgeb",
+   "lfz.stat",
+   "lfz.letzt_c_chk_dat",
+   "lfz.typ_nr",
+   "lfz.lfz_nr",
+   "lfz.baujahr"
+  ],
+  "matches": [
+   [
+    "lfz",
+    "stat",
+    "maintenance"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.01,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E69-SCH": {
+  "tables": [
+   "wartg"
+  ],
+  "columns": [
+   "wartg.mro_dienstl",
+   "wartg.wartg_id",
+   "wartg.auftr_nr",
+   "wartg.lfz_nr",
+   "wartg.beginn",
+   "wartg.anz_zurueckgest"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.011,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E69-BIZ": {
+  "tables": [
+   "lfz",
+   "wartg"
+  ],
+  "columns": [
+   "wartg.mro_dienstl",
+   "wartg.chk_art",
+   "wartg.wartg_id",
+   "wartg.auftr_nr",
+   "wartg.lfz_nr",
+   "wartg.beginn",
+   "lfz.stat",
+   "lfz.letzt_c_chk_dat",
+   "lfz.lfz_nr"
+  ],
+  "matches": [
+   [
+    "lfz",
+    "stat",
+    "maintenance"
+   ],
+   [
+    "wartg",
+    "chk_art",
+    "line"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.014,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E69-VAG": {
+  "tables": [
+   "lfz",
+   "wartg"
+  ],
+  "columns": [
+   "wartg.wartg_id",
+   "wartg.mro_dienstl",
+   "wartg.auftr_nr",
+   "wartg.lfz_nr",
+   "wartg.beginn",
+   "wartg.anz_zurueckgest",
+   "lfz.stat",
+   "lfz.letzt_c_chk_dat",
+   "lfz.lfz_nr"
+  ],
+  "matches": [
+   [
+    "lfz",
+    "stat",
+    "maintenance"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.005,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E71-CAS": {
+  "tables": [
+   "flghf",
+   "flges",
+   "lfz",
+   "lgr",
+   "flug",
+   "wartg"
+  ],
+  "columns": [
+   "wartg.wartg_id",
+   "wartg.mro_dienstl",
+   "wartg.auftr_nr",
+   "wartg.lfz_nr",
+   "wartg.beginn",
+   "wartg.anz_zurueckgest",
+   "flug.stat",
+   "lfz.stat",
+   "lfz.zul_land",
+   "lfz.letzt_c_chk_dat",
+   "flges.land",
+   "lgr.kap_t",
+   "flghf.land",
+   "flghf.kap_jahr_t",
+   "flghf.fh_nr",
+   "flges.flges_nr",
+   "flges.hub_fh_nr",
+   "lfz.lfz_nr",
+   "lfz.heimat_fh_nr",
+   "lfz.flges_nr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "flug.lfz_nr",
+   "wartg.fh_nr"
+  ],
+  "matches": [
+   [
+    "lfz",
+    "stat",
+    "maintenance"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.016,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 6
+  }
+ },
+ "E71-SCH": {
+  "tables": [
+   "flghf",
+   "flug",
+   "bes_eins",
+   "wartg",
+   "betankg"
+  ],
+  "columns": [
+   "wartg.stat",
+   "wartg.auftr_nr",
+   "wartg.fh_nr",
+   "wartg.wartg_id",
+   "wartg.arb_std",
+   "wartg.teile_kost_usd",
+   "bes_eins.eins_stat",
+   "bes_eins.block_min",
+   "bes_eins.pers_nr",
+   "bes_eins.eins_id",
+   "bes_eins.flug_id",
+   "bes_eins.meld_zeit",
+   "betankg.fh_nr",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "betankg.betank_id",
+   "betankg.flug_id",
+   "betankg.menge_kg",
+   "flug.stat",
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "flug.tow_kg",
+   "flug.versp_cd",
+   "flug.lfz_nr",
+   "flghf.fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh"
+  ],
+  "matches": [
+   [
+    "flug",
+    "stat",
+    "completed"
+   ],
+   [
+    "bes_eins",
+    "eins_stat",
+    "completed"
+   ],
+   [
+    "wartg",
+    "stat",
+    "completed"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.017,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "E71-BIZ": {
+  "tables": [
+   "flghf",
+   "bes_mitgl",
+   "flug",
+   "bes_eins",
+   "wartg",
+   "flug_ladg",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "wartg.stat",
+   "wartg.ende",
+   "wartg.auftr_nr",
+   "wartg.beginn",
+   "wartg.fh_nr",
+   "wartg.arb_std",
+   "bes_eins.eins_stat",
+   "bes_eins.eins_id",
+   "bes_eins.flug_id",
+   "bes_eins.pers_nr",
+   "bes_eins.meld_zeit",
+   "bes_eins.ende_zeit",
+   "flug_ladg.abschn_stat",
+   "flug_ladg.lade_folge",
+   "sdg_verfolg.ereig_id",
+   "sdg_verfolg.sndg_nr",
+   "sdg_verfolg.fh_nr",
+   "sdg_verfolg.ereig_zeit",
+   "sdg_verfolg.anz_stk",
+   "sdg_verfolg.flug_id",
+   "flghf.fh_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.basis_fh",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "wartg.wartg_id",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [
+   [
+    "wartg",
+    "stat",
+    "in_progress"
+   ],
+   [
+    "wartg",
+    "stat",
+    "planned"
+   ],
+   [
+    "flug_ladg",
+    "abschn_stat",
+    "planned"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.019,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 7
+  }
+ },
+ "E71-VAG": {
+  "tables": [
+   "flghf",
+   "lgr",
+   "bes_mitgl",
+   "bes_eins",
+   "wartg"
+  ],
+  "columns": [
+   "wartg.auftr_nr",
+   "wartg.beginn",
+   "wartg.fh_nr",
+   "wartg.arb_std",
+   "wartg.teile_kost_usd",
+   "wartg.lohn_kost_usd",
+   "bes_eins.eins_id",
+   "bes_eins.flug_id",
+   "bes_eins.pers_nr",
+   "bes_eins.eins_stat",
+   "bes_eins.meld_zeit",
+   "bes_eins.ende_zeit",
+   "flghf.zoll_24h_kz",
+   "lgr.betr_24h_kz",
+   "flghf.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.basis_fh",
+   "wartg.wartg_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.004,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "M01-CAS": {
+  "tables": [
+   "flghf",
+   "flges",
+   "lfz_typ",
+   "lfz",
+   "bes_mitgl",
+   "wartg",
+   "betankg"
+  ],
+  "columns": [
+   "lfz.flges_nr",
+   "lfz.ausl_dat",
+   "lfz.lfz_nr",
+   "lfz.baujahr",
+   "lfz.typ_nr",
+   "lfz.ges_flugstd",
+   "flges.flges_nr",
+   "flges.gruend_jahr",
+   "flges.hub_fh_nr",
+   "flges.land",
+   "flges.allianz",
+   "flges.icao_cd",
+   "bes_mitgl.musterber_typ",
+   "bes_mitgl.flges_nr",
+   "bes_mitgl.dienstalter_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.eintr_dat",
+   "bes_mitgl.basis_fh",
+   "lfz_typ.typ_nr",
+   "lfz_typ.anz_trw",
+   "lfz_typ.spannw_m",
+   "lfz_typ.max_reichw_km",
+   "lfz_typ.leergew_kg",
+   "lfz_typ.reise_geschw_kmh",
+   "wartg.lfz_nr",
+   "wartg.aog_kz",
+   "wartg.ata_kap",
+   "wartg.auftr_nr",
+   "wartg.beginn",
+   "wartg.wartg_id",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "betankg.betank_id",
+   "betankg.flug_id",
+   "betankg.menge_kg",
+   "betankg.menge_l",
+   "flghf.fh_nr",
+   "lfz.heimat_fh_nr",
+   "wartg.fh_nr",
+   "betankg.fh_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.017,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 7
+  }
+ },
+ "M01-SCH": {
+  "tables": [
+   "flghf",
+   "flges",
+   "lfz_typ",
+   "lfz",
+   "bes_mitgl",
+   "wartg",
+   "betankg"
+  ],
+  "columns": [
+   "lfz.flges_nr",
+   "lfz.lfz_nr",
+   "lfz.ausl_dat",
+   "lfz.typ_nr",
+   "lfz.heimat_fh_nr",
+   "lfz.baujahr",
+   "flges.flges_nr",
+   "flges.bez",
+   "flges.hub_fh_nr",
+   "flges.aoc_nr",
+   "flges.gruend_jahr",
+   "flges.land",
+   "wartg.lfz_nr",
+   "wartg.auftr_nr",
+   "wartg.fh_nr",
+   "wartg.aog_kz",
+   "wartg.ata_kap",
+   "wartg.beginn",
+   "lfz_typ.mdl",
+   "lfz_typ.trw_mdl",
+   "lfz_typ.typ_nr",
+   "lfz_typ.anz_trw",
+   "lfz_typ.spannw_m",
+   "lfz_typ.max_reichw_km",
+   "bes_mitgl.flges_nr",
+   "bes_mitgl.vorname",
+   "bes_mitgl.nachname",
+   "bes_mitgl.musterber_typ",
+   "bes_mitgl.dienstalter_nr",
+   "bes_mitgl.pers_nr",
+   "betankg.beleg_nr",
+   "betankg.fh_nr",
+   "betankg.betank_zeit",
+   "betankg.betank_id",
+   "betankg.flug_id",
+   "betankg.menge_kg",
+   "flghf.fh_nr",
+   "bes_mitgl.basis_fh",
+   "wartg.wartg_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.027,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 7
+  }
+ },
+ "M01-BIZ": {
+  "tables": [
+   "flghf",
+   "flges",
+   "lfz_typ",
+   "lfz",
+   "bes_mitgl",
+   "wartg",
+   "betankg"
+  ],
+  "columns": [
+   "lfz.lfz_nr",
+   "lfz.baujahr",
+   "lfz.flges_nr",
+   "lfz.typ_nr",
+   "lfz.ausl_dat",
+   "lfz.ges_flugstd",
+   "flges.flges_nr",
+   "flges.gruend_jahr",
+   "flges.rufz",
+   "flges.hub_fh_nr",
+   "flges.sitz_ort",
+   "flges.land",
+   "lfz_typ.typ_nr",
+   "lfz_typ.anz_trw",
+   "lfz_typ.spannw_m",
+   "lfz_typ.max_reichw_km",
+   "lfz_typ.leergew_kg",
+   "lfz_typ.reise_geschw_kmh",
+   "wartg.lfz_nr",
+   "wartg.aog_kz",
+   "wartg.ata_kap",
+   "wartg.auftr_nr",
+   "wartg.beginn",
+   "wartg.wartg_id",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "betankg.betank_id",
+   "betankg.flug_id",
+   "betankg.menge_kg",
+   "betankg.menge_l",
+   "flghf.fh_nr",
+   "lfz.heimat_fh_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.musterber_typ",
+   "bes_mitgl.basis_fh",
+   "bes_mitgl.flges_nr",
+   "wartg.fh_nr",
+   "betankg.fh_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.012,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 7
+  }
+ },
+ "M01-VAG": {
+  "tables": [
+   "flges",
+   "lfz_typ",
+   "lfz",
+   "bes_mitgl",
+   "wartg"
+  ],
+  "columns": [
+   "lfz.flges_nr",
+   "lfz.ausl_dat",
+   "lfz.lfz_nr",
+   "lfz.baujahr",
+   "lfz.typ_nr",
+   "lfz.ges_flugstd",
+   "flges.flges_nr",
+   "flges.gruend_jahr",
+   "flges.hub_fh_nr",
+   "flges.land",
+   "flges.allianz",
+   "flges.icao_cd",
+   "bes_mitgl.musterber_typ",
+   "bes_mitgl.flges_nr",
+   "bes_mitgl.dienstalter_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.eintr_dat",
+   "bes_mitgl.basis_fh",
+   "lfz_typ.typ_nr",
+   "lfz_typ.anz_trw",
+   "lfz_typ.spannw_m",
+   "lfz_typ.max_reichw_km",
+   "lfz_typ.leergew_kg",
+   "lfz_typ.reise_geschw_kmh",
+   "wartg.lfz_nr",
+   "wartg.aog_kz",
+   "wartg.ata_kap",
+   "wartg.auftr_nr",
+   "wartg.beginn",
+   "wartg.wartg_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.004,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "M14-CAS": {
+  "tables": [
+   "lfz",
+   "wartg"
+  ],
+  "columns": [
+   "wartg.wartg_id",
+   "wartg.naechst_faell",
+   "wartg.chk_art",
+   "wartg.auftr_nr",
+   "wartg.lfz_nr",
+   "wartg.beginn",
+   "lfz.letzt_c_chk_dat",
+   "lfz.stat",
+   "lfz.lfz_nr"
+  ],
+  "matches": [
+   [
+    "lfz",
+    "stat",
+    "maintenance"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.018,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.25,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M14-SCH": {
+  "tables": [
+   "flghf",
+   "lfz",
+   "knd_stamm",
+   "flug",
+   "bes_eins",
+   "wartg",
+   "betankg",
+   "sndg",
+   "zahlg"
+  ],
+  "columns": [
+   "wartg.teile_kost_usd",
+   "wartg.lohn_kost_usd",
+   "wartg.stat",
+   "wartg.wartg_id",
+   "wartg.chk_art",
+   "wartg.arb_std",
+   "betankg.ges_kost_usd",
+   "betankg.preis_usd_l",
+   "betankg.krst_art",
+   "betankg.liefer_art",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "flug.stat",
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "flug.tow_kg",
+   "flug.versp_cd",
+   "flug.flug_art",
+   "bes_eins.eins_stat",
+   "bes_eins.spesen_usd",
+   "bes_eins.block_min",
+   "bes_eins.eins_id",
+   "bes_eins.flug_id",
+   "bes_eins.pers_nr",
+   "sndg.dekl_wert_usd",
+   "sndg.stat",
+   "sndg.anz_stk",
+   "sndg.sndg_nr",
+   "sndg.kunnr",
+   "sndg.ziel_fh",
+   "lfz.stat",
+   "lfz.letzt_c_chk_dat",
+   "lfz.eigt_art",
+   "lfz.lfz_nr",
+   "lfz.msn",
+   "lfz.baujahr",
+   "zahlg.orig_waehr",
+   "zahlg.betr_usd",
+   "zahlg.bankgeb_usd",
+   "zahlg.wkurs_usd",
+   "zahlg.zahl_art",
+   "flghf.fh_nr",
+   "lfz.heimat_fh_nr",
+   "knd_stamm.kunnr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "flug.lfz_nr",
+   "wartg.fh_nr",
+   "wartg.lfz_nr",
+   "betankg.betank_id",
+   "betankg.fh_nr",
+   "betankg.flug_id",
+   "sndg.urspr_fh",
+   "zahlg.zahlg_id",
+   "zahlg.kunnr"
+  ],
+  "matches": [
+   [
+    "flug",
+    "stat",
+    "completed"
+   ],
+   [
+    "bes_eins",
+    "eins_stat",
+    "completed"
+   ],
+   [
+    "wartg",
+    "stat",
+    "completed"
+   ],
+   [
+    "zahlg",
+    "orig_waehr",
+    "USD"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.025,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 9
+  }
+ },
+ "M14-BIZ": {
+  "tables": [
+   "lfz",
+   "flug",
+   "wartg",
+   "betankg"
+  ],
+  "columns": [
+   "wartg.teile_kost_usd",
+   "wartg.lohn_kost_usd",
+   "wartg.stat",
+   "wartg.arb_std",
+   "wartg.chk_art",
+   "wartg.wartg_id",
+   "betankg.krst_art",
+   "betankg.ges_kost_usd",
+   "betankg.preis_usd_l",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "betankg.betank_id",
+   "lfz.letzt_c_chk_dat",
+   "lfz.stat",
+   "flug.stat",
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "flug.tow_kg",
+   "flug.versp_cd",
+   "lfz.lfz_nr",
+   "flug.flug_id",
+   "flug.lfz_nr",
+   "wartg.lfz_nr",
+   "betankg.flug_id"
+  ],
+  "matches": [
+   [
+    "lfz",
+    "stat",
+    "maintenance"
+   ],
+   [
+    "flug",
+    "stat",
+    "completed"
+   ],
+   [
+    "bes_eins",
+    "eins_stat",
+    "completed"
+   ],
+   [
+    "wartg",
+    "chk_art",
+    "B_check"
+   ],
+   [
+    "wartg",
+    "stat",
+    "completed"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.019,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "M14-VAG": {
+  "tables": [
+   "lfz",
+   "wartg"
+  ],
+  "columns": [
+   "wartg.teile_kost_usd",
+   "wartg.lohn_kost_usd",
+   "wartg.chk_art",
+   "wartg.wartg_id",
+   "wartg.naechst_faell",
+   "wartg.auftr_nr",
+   "lfz.letzt_c_chk_dat",
+   "lfz.stat",
+   "lfz.lfz_nr",
+   "wartg.lfz_nr"
+  ],
+  "matches": [
+   [
+    "lfz",
+    "stat",
+    "maintenance"
+   ],
+   [
+    "wartg",
+    "chk_art",
+    "B_check"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.006,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M17-CAS": {
+  "tables": [
+   "flghf",
+   "lfz_typ",
+   "lfz",
+   "flug",
+   "sndg",
+   "flug_ladg",
+   "rech_kopf",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "sndg.fracht_gew_kg",
+   "sndg.ges_gew_kg",
+   "sndg.stat",
+   "sndg.gefgut_kl",
+   "sndg.knd_ref",
+   "sndg.dekl_wert_usd",
+   "sdg_verfolg.gew_kg",
+   "sdg_verfolg.ereig_cd",
+   "sdg_verfolg.sndg_nr",
+   "sdg_verfolg.temp_c",
+   "sdg_verfolg.ereig_id",
+   "sdg_verfolg.fh_nr",
+   "lfz_typ.leergew_kg",
+   "lfz_typ.max_nutzl_kg",
+   "lfz_typ.mtow_kg",
+   "lfz_typ.typ_nr",
+   "lfz_typ.icao_typ",
+   "lfz_typ.tank_kap_kg",
+   "flug.tow_kg",
+   "rech_kopf.sndg_nr",
+   "rech_kopf.gefgut_zuschl_usd",
+   "rech_kopf.belnr",
+   "rech_kopf.rech_id",
+   "rech_kopf.rabatt_usd",
+   "rech_kopf.ausst_dat",
+   "flug_ladg.uld_typ",
+   "flug_ladg.sndg_nr",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id",
+   "flug_ladg.lade_folge",
+   "flug_ladg.abschn_nr",
+   "flghf.fh_nr",
+   "lfz.lfz_nr",
+   "lfz.heimat_fh_nr",
+   "lfz.typ_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "flug.lfz_nr",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sdg_verfolg.flug_id"
+  ],
+  "matches": [
+   [
+    "sndg",
+    "stat",
+    "delivered"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.017,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6666666666666666,
+   "columns_in_schema": 1.0,
+   "tables_kept": 8
+  }
+ },
+ "M17-SCH": {
+  "tables": [
+   "flghf",
+   "lfz",
+   "lgr",
+   "wartg",
+   "betankg",
+   "sndg",
+   "zoll_anm"
+  ],
+  "columns": [
+   "sndg.stat",
+   "sndg.fracht_gew_kg",
+   "sndg.waren_kat",
+   "sndg.urspr_fh",
+   "sndg.ges_gew_kg",
+   "lfz.ausl_dat",
+   "lfz.stat",
+   "betankg.liefer_art",
+   "betankg.fh_nr",
+   "betankg.menge_kg",
+   "betankg.verbr_kg",
+   "betankg.co2_kg",
+   "betankg.dichte",
+   "lgr.fh_nr",
+   "wartg.fh_nr",
+   "wartg.stat",
+   "zoll_anm.lgr_nr",
+   "zoll_anm.stat",
+   "zoll_anm.waren_bez",
+   "flghf.fh_nr",
+   "lfz.lfz_nr",
+   "lfz.heimat_fh_nr",
+   "lgr.lgr_nr",
+   "wartg.wartg_id",
+   "wartg.lfz_nr",
+   "betankg.betank_id",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "zoll_anm.anm_id",
+   "zoll_anm.sndg_nr"
+  ],
+  "matches": [
+   [
+    "sndg",
+    "stat",
+    "delivered"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.018,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 7
+  }
+ },
+ "M17-BIZ": {
+  "tables": [
+   "flghf",
+   "lfz_typ",
+   "lfz",
+   "flug",
+   "sndg",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "sndg.ges_gew_kg",
+   "sndg.fracht_gew_kg",
+   "sndg.stat",
+   "sndg.anz_stk",
+   "sndg.sndg_nr",
+   "sndg.kunnr",
+   "sdg_verfolg.gew_kg",
+   "sdg_verfolg.ereig_cd",
+   "sdg_verfolg.sndg_nr",
+   "sdg_verfolg.temp_c",
+   "sdg_verfolg.ereig_id",
+   "sdg_verfolg.fh_nr",
+   "lfz_typ.leergew_kg",
+   "lfz_typ.max_nutzl_kg",
+   "lfz_typ.mtow_kg",
+   "lfz_typ.tank_kap_kg",
+   "lfz_typ.verbr_kg_h",
+   "flug.tow_kg",
+   "flghf.fh_nr",
+   "lfz_typ.typ_nr",
+   "lfz.lfz_nr",
+   "lfz.heimat_fh_nr",
+   "lfz.typ_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "flug.lfz_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sdg_verfolg.flug_id"
+  ],
+  "matches": [
+   [
+    "sndg",
+    "stat",
+    "delivered"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.015,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6666666666666666,
+   "columns_in_schema": 1.0,
+   "tables_kept": 6
+  }
+ },
+ "M17-VAG": {
+  "tables": [
+   "flghf",
+   "lfz_typ",
+   "lfz",
+   "flug",
+   "sndg",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "sndg.fracht_gew_kg",
+   "sndg.ges_gew_kg",
+   "lfz_typ.leergew_kg",
+   "lfz_typ.max_nutzl_kg",
+   "lfz_typ.mtow_kg",
+   "lfz_typ.tank_kap_kg",
+   "lfz_typ.verbr_kg_h",
+   "sdg_verfolg.gew_kg",
+   "flug.tow_kg",
+   "flghf.fh_nr",
+   "lfz_typ.typ_nr",
+   "lfz.lfz_nr",
+   "lfz.heimat_fh_nr",
+   "lfz.typ_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "flug.lfz_nr",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sdg_verfolg.ereig_id",
+   "sdg_verfolg.fh_nr",
+   "sdg_verfolg.flug_id",
+   "sdg_verfolg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.006,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 1.0,
+   "tables_kept": 6
+  }
+ },
+ "M18-CAS": {
+  "tables": [
+   "flghf",
+   "knd_stamm",
+   "sndg",
+   "rech_kopf",
+   "zahlg"
+  ],
+  "columns": [
+   "knd_stamm.vertr_reg",
+   "knd_stamm.zahlbed_tg",
+   "rech_kopf.belnr",
+   "rech_kopf.rech_id",
+   "rech_kopf.ausst_dat",
+   "rech_kopf.versand_weg",
+   "rech_kopf.rabatt_usd",
+   "rech_kopf.faell_dat",
+   "zahlg.rech_id",
+   "zahlg.kunnr",
+   "zahlg.zahlg_id",
+   "zahlg.zahl_ref",
+   "zahlg.zahl_dat",
+   "zahlg.betr_usd",
+   "flghf.reg",
+   "flghf.fh_nr",
+   "knd_stamm.kunnr",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sndg.kunnr",
+   "rech_kopf.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.011,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8333333333333334,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "M18-SCH": {
+  "tables": [
+   "knd_stamm",
+   "sndg",
+   "rech_kopf",
+   "zahlg",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "rech_kopf.brutto_usd",
+   "rech_kopf.sndg_nr",
+   "rech_kopf.rech_id",
+   "rech_kopf.rabatt_usd",
+   "rech_kopf.fracht_usd",
+   "rech_kopf.treibst_zuschl_usd",
+   "knd_stamm.vertr_reg",
+   "knd_stamm.kredlim_usd",
+   "knd_stamm.knd_typ",
+   "sndg.sndg_nr",
+   "sndg.knd_ref",
+   "sndg.dekl_wert_usd",
+   "sdg_verfolg.sndg_nr",
+   "zahlg.orig_waehr",
+   "zahlg.rech_id",
+   "zahlg.betr_usd",
+   "zahlg.bankgeb_usd",
+   "zahlg.wkurs_usd",
+   "knd_stamm.kunnr",
+   "sndg.kunnr",
+   "zahlg.zahlg_id",
+   "zahlg.kunnr",
+   "sdg_verfolg.ereig_id"
+  ],
+  "matches": [
+   [
+    "zahlg",
+    "orig_waehr",
+    "USD"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.027,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "M18-BIZ": {
+  "tables": [
+   "flghf",
+   "knd_stamm",
+   "sndg",
+   "rech_kopf",
+   "zahlg",
+   "vorf",
+   "vers_schad"
+  ],
+  "columns": [
+   "rech_kopf.sndg_nr",
+   "rech_kopf.brutto_usd",
+   "rech_kopf.belnr",
+   "rech_kopf.rech_id",
+   "rech_kopf.ausst_dat",
+   "rech_kopf.versand_weg",
+   "zahlg.betr_usd",
+   "zahlg.orig_betr",
+   "zahlg.rech_id",
+   "zahlg.kunnr",
+   "zahlg.zahlg_id",
+   "zahlg.zahl_ref",
+   "knd_stamm.vertr_reg",
+   "knd_stamm.zahlbed_tg",
+   "flghf.reg",
+   "vers_schad.ford_usd",
+   "vers_schad.genehm_usd",
+   "vorf.ford_betr_usd",
+   "flghf.fh_nr",
+   "knd_stamm.kunnr",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sndg.kunnr",
+   "vorf.vorf_id",
+   "vorf.fh_nr",
+   "vers_schad.schad_id",
+   "vers_schad.kunnr",
+   "vers_schad.vorf_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.009,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 7
+  }
+ },
+ "M18-VAG": {
+  "tables": [
+   "flghf",
+   "knd_stamm",
+   "sndg",
+   "rech_kopf",
+   "zahlg",
+   "vorf",
+   "vers_schad"
+  ],
+  "columns": [
+   "zahlg.betr_usd",
+   "zahlg.orig_betr",
+   "zahlg.rech_id",
+   "zahlg.kunnr",
+   "zahlg.zahlg_id",
+   "zahlg.zahl_ref",
+   "rech_kopf.brutto_usd",
+   "rech_kopf.belnr",
+   "rech_kopf.rech_id",
+   "rech_kopf.ausst_dat",
+   "rech_kopf.versand_weg",
+   "rech_kopf.rabatt_usd",
+   "flghf.reg",
+   "knd_stamm.vertr_reg",
+   "knd_stamm.zahlbed_tg",
+   "vers_schad.ford_usd",
+   "vers_schad.genehm_usd",
+   "vorf.ford_betr_usd",
+   "flghf.fh_nr",
+   "knd_stamm.kunnr",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sndg.kunnr",
+   "rech_kopf.sndg_nr",
+   "vorf.vorf_id",
+   "vorf.fh_nr",
+   "vers_schad.schad_id",
+   "vers_schad.kunnr",
+   "vers_schad.vorf_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.004,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 7
+  }
+ },
+ "M33-CAS": {
+  "tables": [
+   "lfz_typ",
+   "lfz",
+   "flug",
+   "bes_eins",
+   "betankg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug.flug_art",
+   "flug.stat",
+   "flug.lfz_nr",
+   "flug.flug_id",
+   "flug.entf_km",
+   "flug.flugnr",
+   "betankg.flug_id",
+   "betankg.verbr_kg",
+   "betankg.co2_kg",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "betankg.betank_id",
+   "lfz.ges_flugstd",
+   "lfz.ges_zyklen",
+   "lfz.typ_nr",
+   "lfz.lfz_nr",
+   "lfz.baujahr",
+   "lfz.flges_nr",
+   "bes_eins.pf_kz",
+   "bes_eins.flug_id",
+   "bes_eins.funktion",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr",
+   "bes_eins.eins_stat",
+   "flug_ladg.pos_cd",
+   "flug_ladg.abschn_nr",
+   "flug_ladg.flug_id",
+   "flug_ladg.lade_folge",
+   "flug_ladg.sndg_nr",
+   "flug_ladg.ladg_id",
+   "lfz_typ.typ_nr",
+   "lfz_typ.anz_trw",
+   "lfz_typ.spannw_m",
+   "lfz_typ.max_reichw_km",
+   "lfz_typ.leergew_kg",
+   "lfz_typ.reise_geschw_kmh"
+  ],
+  "matches": [
+   [
+    "flug",
+    "flug_art",
+    "scheduled"
+   ],
+   [
+    "flug",
+    "stat",
+    "scheduled"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.014,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 6
+  }
+ },
+ "M33-SCH": {
+  "tables": [
+   "lfz",
+   "flug",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug.abfl_plan",
+   "flug.flug_id",
+   "flug.flug_art",
+   "flug.ank_plan",
+   "flug.abfl_fh",
+   "flug.abfl_ist",
+   "flug_ladg.flug_id",
+   "lfz.kennz",
+   "lfz.lfz_nr",
+   "flug.lfz_nr",
+   "flug_ladg.ladg_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.017,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M33-BIZ": {
+  "tables": [
+   "lfz",
+   "flug",
+   "bes_eins",
+   "betankg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "lfz.ges_flugstd",
+   "lfz.ges_zyklen",
+   "lfz.lfz_nr",
+   "lfz.msn",
+   "lfz.baujahr",
+   "lfz.flges_nr",
+   "flug.flug_id",
+   "flug.lfz_nr",
+   "flug.entf_km",
+   "flug.flugnr",
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "betankg.flug_id",
+   "betankg.verbr_kg",
+   "betankg.co2_kg",
+   "betankg.fh_nr",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "bes_eins.flug_id",
+   "bes_eins.pf_kz",
+   "bes_eins.funktion",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr",
+   "bes_eins.eins_stat",
+   "flug_ladg.abschn_nr",
+   "flug_ladg.flug_id",
+   "flug_ladg.lade_folge",
+   "flug_ladg.sndg_nr",
+   "flug_ladg.ladg_id",
+   "flug_ladg.uld_nr",
+   "betankg.betank_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.021,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "M33-VAG": {
+  "tables": [
+   "lfz_typ",
+   "lfz",
+   "flug",
+   "bes_eins",
+   "betankg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "betankg.flug_id",
+   "betankg.verbr_kg",
+   "betankg.co2_kg",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "betankg.betank_id",
+   "flug.lfz_nr",
+   "flug.flug_id",
+   "flug.entf_km",
+   "flug.flugnr",
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "lfz.ges_flugstd",
+   "lfz.ges_zyklen",
+   "lfz.typ_nr",
+   "lfz.lfz_nr",
+   "lfz.baujahr",
+   "lfz.flges_nr",
+   "bes_eins.pf_kz",
+   "bes_eins.flug_id",
+   "bes_eins.funktion",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr",
+   "bes_eins.eins_stat",
+   "flug_ladg.pos_cd",
+   "flug_ladg.abschn_nr",
+   "flug_ladg.flug_id",
+   "flug_ladg.lade_folge",
+   "flug_ladg.sndg_nr",
+   "flug_ladg.ladg_id",
+   "lfz_typ.typ_nr",
+   "lfz_typ.anz_trw",
+   "lfz_typ.spannw_m",
+   "lfz_typ.max_reichw_km",
+   "lfz_typ.leergew_kg",
+   "lfz_typ.reise_geschw_kmh"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.005,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 6
+  }
+ },
+ "M38-CAS": {
+  "tables": [
+   "flges",
+   "lfz_typ",
+   "lfz",
+   "bes_mitgl",
+   "flug",
+   "bes_eins"
+  ],
+  "columns": [
+   "bes_mitgl.dienstgrad",
+   "bes_mitgl.musterber_typ",
+   "bes_mitgl.aktiv_kz",
+   "bes_eins.funktion",
+   "bes_eins.pf_kz",
+   "lfz.stat",
+   "lfz_typ.mdl",
+   "flug.lfz_nr",
+   "flges.nur_fracht_kz",
+   "flges.flges_nr",
+   "lfz_typ.typ_nr",
+   "lfz.lfz_nr",
+   "lfz.flges_nr",
+   "lfz.typ_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.flges_nr",
+   "flug.flug_id",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr",
+   "bes_eins.flug_id"
+  ],
+  "matches": [
+   [
+    "lfz_typ",
+    "mdl",
+    "747-8F"
+   ],
+   [
+    "lfz",
+    "stat",
+    "active"
+   ],
+   [
+    "bes_mitgl",
+    "dienstgrad",
+    "captain"
+   ],
+   [
+    "bes_mitgl",
+    "dienstgrad",
+    "first_officer"
+   ],
+   [
+    "bes_eins",
+    "funktion",
+    "captain"
+   ],
+   [
+    "bes_eins",
+    "funktion",
+    "first_officer"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.017,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 6
+  }
+ },
+ "M38-SCH": {
+  "tables": [
+   "flghf",
+   "lfz_typ",
+   "lfz",
+   "bes_mitgl",
+   "sndg"
+  ],
+  "columns": [
+   "lfz_typ.mdl",
+   "lfz_typ.trw_mdl",
+   "lfz_typ.typ_nr",
+   "lfz_typ.icao_typ",
+   "lfz_typ.anz_trw",
+   "lfz_typ.spannw_m",
+   "lfz.stat",
+   "lfz.typ_nr",
+   "lfz.lfz_nr",
+   "lfz.msn",
+   "lfz.baujahr",
+   "lfz.flges_nr",
+   "bes_mitgl.musterber_typ",
+   "bes_mitgl.aktiv_kz",
+   "bes_mitgl.dienstgrad",
+   "sndg.empf_name",
+   "sndg.anz_stk",
+   "sndg.sndg_nr",
+   "sndg.kunnr",
+   "sndg.ziel_fh",
+   "sndg.buch_dat",
+   "flghf.fh_nr",
+   "lfz.heimat_fh_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.basis_fh",
+   "sndg.urspr_fh"
+  ],
+  "matches": [
+   [
+    "lfz_typ",
+    "mdl",
+    "747-8F"
+   ],
+   [
+    "lfz",
+    "stat",
+    "active"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.025,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "M38-BIZ": {
+  "tables": [
+   "lfz_typ",
+   "bes_mitgl",
+   "bes_eins"
+  ],
+  "columns": [
+   "bes_mitgl.dienstgrad",
+   "bes_mitgl.musterber_typ",
+   "bes_mitgl.dienstalter_nr",
+   "bes_mitgl.lizenz_ablauf",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.med_ablauf",
+   "bes_eins.funktion",
+   "bes_eins.pf_kz",
+   "bes_eins.pers_nr",
+   "bes_eins.meld_zeit",
+   "bes_eins.ende_zeit",
+   "bes_eins.eins_id",
+   "lfz_typ.mdl",
+   "lfz_typ.typ_nr"
+  ],
+  "matches": [
+   [
+    "lfz_typ",
+    "mdl",
+    "747-8F"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.011,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M38-VAG": {
+  "tables": [
+   "flges",
+   "lfz",
+   "bes_mitgl",
+   "flug",
+   "bes_eins"
+  ],
+  "columns": [
+   "flug.lfz_nr",
+   "flges.nur_fracht_kz",
+   "bes_mitgl.musterber_typ",
+   "lfz.stat",
+   "bes_eins.pf_kz",
+   "flges.flges_nr",
+   "lfz.lfz_nr",
+   "lfz.flges_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.flges_nr",
+   "flug.flug_id",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr",
+   "bes_eins.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.006,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.2,
+   "columns_in_schema": 0.6,
+   "tables_kept": 5
+  }
+ },
+ "M39-CAS": {
+  "tables": [
+   "flghf",
+   "lgr",
+   "vorf"
+  ],
+  "columns": [
+   "lgr.lgr_typ",
+   "lgr.min_temp_c",
+   "lgr.anz_kuehlr",
+   "lgr.kap_t",
+   "lgr.fh_nr",
+   "lgr.lgr_nr",
+   "flghf.kap_jahr_t",
+   "flghf.bez",
+   "flghf.fh_nr",
+   "flghf.hub_kz",
+   "flghf.nachtflugverb_kz",
+   "flghf.reg",
+   "vorf.lgr_nr",
+   "vorf.fh_nr",
+   "vorf.vorf_id",
+   "vorf.meld_zeit",
+   "vorf.betr_stk",
+   "vorf.erledigt_am"
+  ],
+  "matches": [
+   [
+    "lgr",
+    "lgr_typ",
+    "cold_chain"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.01,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M39-SCH": {
+  "tables": [
+   "flghf",
+   "flges",
+   "lgr",
+   "vorf"
+  ],
+  "columns": [
+   "lgr.lgr_typ",
+   "lgr.min_temp_c",
+   "lgr.lgr_nr",
+   "lgr.lgr_cd",
+   "lgr.anz_kuehlr",
+   "flghf.iata_cd",
+   "flghf.icao_cd",
+   "flghf.anz_slb",
+   "flghf.breite",
+   "flghf.laenge",
+   "flghf.fh_nr",
+   "vorf.lgr_nr",
+   "vorf.korr_massn",
+   "vorf.vorf_id",
+   "vorf.meld_zeit",
+   "vorf.betr_stk",
+   "vorf.erledigt_am",
+   "flges.iata_cd",
+   "flges.icao_cd",
+   "flges.flges_nr",
+   "flges.gruend_jahr",
+   "flges.rufz",
+   "flges.hub_fh_nr",
+   "lgr.fh_nr",
+   "vorf.fh_nr"
+  ],
+  "matches": [
+   [
+    "lgr",
+    "lgr_typ",
+    "cold_chain"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.018,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "M39-BIZ": {
+  "tables": [
+   "lgr",
+   "vorf",
+   "zoll_anm"
+  ],
+  "columns": [
+   "lgr.lgr_typ",
+   "lgr.min_temp_c",
+   "lgr.anz_kuehlr",
+   "lgr.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.eroeff_jahr",
+   "vorf.ladg_id",
+   "vorf.fh_nr",
+   "vorf.lgr_nr",
+   "vorf.vorf_id",
+   "vorf.meld_zeit",
+   "vorf.betr_stk",
+   "zoll_anm.lgr_nr",
+   "zoll_anm.anm_id"
+  ],
+  "matches": [
+   [
+    "lgr",
+    "lgr_typ",
+    "cold_chain"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.012,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.5,
+   "columns_in_schema": 0.5,
+   "tables_kept": 3
+  }
+ },
+ "M39-VAG": {
+  "tables": [
+   "flghf",
+   "lgr",
+   "vorf"
+  ],
+  "columns": [
+   "lgr.min_temp_c",
+   "lgr.kap_t",
+   "lgr.anz_kuehlr",
+   "lgr.lgr_typ",
+   "lgr.fh_nr",
+   "lgr.lgr_nr",
+   "vorf.fh_nr",
+   "vorf.vorf_id",
+   "vorf.meld_zeit",
+   "vorf.betr_stk",
+   "vorf.erledigt_am",
+   "vorf.lgr_nr",
+   "flghf.bez",
+   "flghf.fh_nr",
+   "flghf.hub_kz",
+   "flghf.nachtflugverb_kz",
+   "flghf.reg",
+   "flghf.anz_slb"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.006,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M40-CAS": {
+  "tables": [
+   "flghf",
+   "betankg",
+   "sndg",
+   "rech_kopf"
+  ],
+  "columns": [
+   "betankg.lieferant",
+   "betankg.menge_l",
+   "betankg.dichte",
+   "betankg.preis_usd_l",
+   "betankg.beleg_nr",
+   "betankg.betank_id",
+   "rech_kopf.treibst_zuschl_usd",
+   "flghf.fh_nr",
+   "betankg.fh_nr",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.011,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "M40-SCH": {
+  "tables": [
+   "betankg"
+  ],
+  "columns": [
+   "betankg.menge_l",
+   "betankg.lieferant",
+   "betankg.menge_kg",
+   "betankg.preis_usd_l",
+   "betankg.betank_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.011,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M40-BIZ": {
+  "tables": [
+   "flghf",
+   "betankg",
+   "sndg",
+   "rech_kopf"
+  ],
+  "columns": [
+   "betankg.lieferant",
+   "betankg.beleg_nr",
+   "betankg.betank_id",
+   "betankg.flug_id",
+   "betankg.menge_kg",
+   "betankg.menge_l",
+   "rech_kopf.treibst_zuschl_usd",
+   "flghf.fh_nr",
+   "betankg.fh_nr",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.008,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "M40-VAG": {
+  "tables": [
+   "flghf",
+   "betankg",
+   "sndg",
+   "rech_kopf"
+  ],
+  "columns": [
+   "betankg.lieferant",
+   "betankg.beleg_nr",
+   "betankg.betank_id",
+   "betankg.flug_id",
+   "betankg.menge_kg",
+   "betankg.menge_l",
+   "rech_kopf.treibst_zuschl_usd",
+   "flghf.fh_nr",
+   "betankg.fh_nr",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.003,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "M41-CAS": {
+  "tables": [
+   "flghf",
+   "flges",
+   "lgr",
+   "bes_mitgl"
+  ],
+  "columns": [
+   "flges.hub_fh_nr",
+   "flges.flges_nr",
+   "flges.gruend_jahr",
+   "flges.land",
+   "flges.allianz",
+   "flges.icao_cd",
+   "flghf.hub_kz",
+   "flghf.bez",
+   "flghf.fh_nr",
+   "flghf.nachtflugverb_kz",
+   "flghf.reg",
+   "flghf.anz_slb",
+   "bes_mitgl.basis_fh",
+   "bes_mitgl.flges_nr",
+   "bes_mitgl.dienstalter_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.eintr_dat",
+   "bes_mitgl.lizenz_ablauf",
+   "lgr.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.anz_kuehlr",
+   "lgr.kap_t",
+   "lgr.anz_tore",
+   "lgr.eroeff_jahr"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.011,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "M41-SCH": {
+  "tables": [
+   "flghf",
+   "flges",
+   "lgr",
+   "bes_mitgl"
+  ],
+  "columns": [
+   "flges.hub_fh_nr",
+   "flges.bez",
+   "flges.flges_nr",
+   "flges.iata_cd",
+   "flges.icao_cd",
+   "flges.aoc_nr",
+   "flghf.fh_nr",
+   "flghf.bez",
+   "flghf.hub_kz",
+   "flghf.iata_cd",
+   "flghf.icao_cd",
+   "flghf.nachtflugverb_kz",
+   "bes_mitgl.flges_nr",
+   "bes_mitgl.vorname",
+   "bes_mitgl.nachname",
+   "bes_mitgl.basis_fh",
+   "bes_mitgl.dienstalter_nr",
+   "bes_mitgl.pers_nr",
+   "lgr.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.lgr_cd",
+   "lgr.anz_kuehlr",
+   "lgr.kap_t",
+   "lgr.anz_tore"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.023,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "M41-BIZ": {
+  "tables": [
+   "flghf",
+   "flges",
+   "lgr",
+   "bes_mitgl"
+  ],
+  "columns": [
+   "flges.hub_fh_nr",
+   "flges.icao_cd",
+   "flges.iata_cd",
+   "flges.flges_nr",
+   "flges.gruend_jahr",
+   "flges.land",
+   "flghf.hub_kz",
+   "flghf.iata_cd",
+   "flghf.icao_cd",
+   "flghf.bez",
+   "flghf.fh_nr",
+   "flghf.nachtflugverb_kz",
+   "lgr.fh_nr",
+   "lgr.lgr_cd",
+   "lgr.lgr_nr",
+   "lgr.anz_kuehlr",
+   "lgr.kap_t",
+   "lgr.anz_tore",
+   "bes_mitgl.basis_fh",
+   "bes_mitgl.flges_nr",
+   "bes_mitgl.dienstalter_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.eintr_dat",
+   "bes_mitgl.lizenz_ablauf"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.019,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "M41-VAG": {
+  "tables": [
+   "flghf",
+   "flges",
+   "lgr",
+   "bes_mitgl"
+  ],
+  "columns": [
+   "flges.hub_fh_nr",
+   "flges.flges_nr",
+   "flges.gruend_jahr",
+   "flges.land",
+   "flges.allianz",
+   "flges.icao_cd",
+   "flghf.hub_kz",
+   "flghf.bez",
+   "flghf.fh_nr",
+   "flghf.nachtflugverb_kz",
+   "flghf.reg",
+   "flghf.anz_slb",
+   "bes_mitgl.basis_fh",
+   "bes_mitgl.flges_nr",
+   "bes_mitgl.dienstalter_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.eintr_dat",
+   "bes_mitgl.lizenz_ablauf",
+   "lgr.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.anz_kuehlr",
+   "lgr.kap_t",
+   "lgr.anz_tore",
+   "lgr.eroeff_jahr"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.003,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "M54-CAS": {
+  "tables": [
+   "flghf",
+   "lfz",
+   "knd_stamm",
+   "lgr",
+   "sndg",
+   "zahlg",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "sndg.stat",
+   "sndg.urspr_fh",
+   "sndg.ziel_fh",
+   "sndg.sndg_nr",
+   "sndg.kunnr",
+   "sndg.buch_dat",
+   "sdg_verfolg.ereig_cd",
+   "sdg_verfolg.fh_nr",
+   "sdg_verfolg.sndg_nr",
+   "sdg_verfolg.temp_c",
+   "sdg_verfolg.ereig_id",
+   "sdg_verfolg.ereig_zeit",
+   "zahlg.kunnr",
+   "zahlg.zahlg_id",
+   "zahlg.zahl_ref",
+   "zahlg.rech_id",
+   "zahlg.zahl_dat",
+   "zahlg.betr_usd",
+   "flghf.bez",
+   "flghf.fh_nr",
+   "flghf.hub_kz",
+   "flghf.nachtflugverb_kz",
+   "flghf.reg",
+   "flghf.anz_slb",
+   "lgr.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.anz_kuehlr",
+   "lgr.kap_t",
+   "lgr.anz_tore",
+   "lgr.eroeff_jahr",
+   "lfz.ausl_dat",
+   "lfz.heimat_fh_nr",
+   "lfz.lfz_nr",
+   "knd_stamm.kunnr",
+   "sdg_verfolg.lgr_nr"
+  ],
+  "matches": [
+   [
+    "sndg",
+    "stat",
+    "delivered"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.01,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 7
+  }
+ },
+ "M54-SCH": {
+  "tables": [
+   "flghf",
+   "flges",
+   "lfz",
+   "flug",
+   "betankg",
+   "sndg"
+  ],
+  "columns": [
+   "sndg.stat",
+   "sndg.ziel_fh",
+   "sndg.sndg_nr",
+   "sndg.urspr_fh",
+   "sndg.anz_stk",
+   "sndg.kunnr",
+   "flghf.iata_cd",
+   "flghf.fh_nr",
+   "flghf.icao_cd",
+   "flghf.anz_slb",
+   "flghf.breite",
+   "flghf.laenge",
+   "flug.ziel_fh",
+   "flug.versp_cd",
+   "flug.stat",
+   "flug.flugnr",
+   "flug.abfl_fh",
+   "flug.flug_id",
+   "lfz.ausl_dat",
+   "lfz.stat",
+   "lfz.heimat_fh_nr",
+   "lfz.lfz_nr",
+   "lfz.msn",
+   "lfz.baujahr",
+   "flges.iata_cd",
+   "flges.hub_fh_nr",
+   "flges.icao_cd",
+   "flges.flges_nr",
+   "flges.gruend_jahr",
+   "flges.rufz",
+   "betankg.liefer_art",
+   "betankg.fh_nr",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "betankg.betank_id",
+   "betankg.flug_id",
+   "lfz.flges_nr",
+   "flug.lfz_nr"
+  ],
+  "matches": [
+   [
+    "sndg",
+    "stat",
+    "delivered"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.022,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 6
+  }
+ },
+ "M54-BIZ": {
+  "tables": [
+   "flghf",
+   "lfz",
+   "betankg",
+   "sndg",
+   "flug_ladg",
+   "vorf",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "sndg.stat",
+   "sndg.ziel_fh",
+   "sndg.sndg_nr",
+   "sndg.kunnr",
+   "sndg.buch_dat",
+   "sndg.urspr_fh",
+   "vorf.fh_nr",
+   "vorf.ladg_id",
+   "vorf.vorf_id",
+   "vorf.meld_zeit",
+   "vorf.betr_stk",
+   "vorf.erledigt_am",
+   "sdg_verfolg.ereig_cd",
+   "sdg_verfolg.sndg_nr",
+   "sdg_verfolg.temp_c",
+   "sdg_verfolg.ereig_id",
+   "sdg_verfolg.fh_nr",
+   "sdg_verfolg.ereig_zeit",
+   "lfz.ausl_dat",
+   "betankg.liefer_art",
+   "flug_ladg.sndg_nr",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id",
+   "flug_ladg.lade_folge",
+   "flug_ladg.abschn_nr",
+   "flug_ladg.uld_nr",
+   "flghf.fh_nr",
+   "lfz.lfz_nr",
+   "lfz.heimat_fh_nr",
+   "betankg.betank_id",
+   "betankg.fh_nr"
+  ],
+  "matches": [
+   [
+    "sndg",
+    "stat",
+    "delivered"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.012,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 7
+  }
+ },
+ "M54-VAG": {
+  "tables": [
+   "flghf",
+   "sndg",
+   "vorf"
+  ],
+  "columns": [
+   "sndg.ziel_fh",
+   "vorf.fh_nr",
+   "flghf.fh_nr",
+   "sndg.sndg_nr",
+   "sndg.urspr_fh",
+   "vorf.vorf_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.002,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M56-CAS": {
+  "tables": [
+   "flghf",
+   "sndg",
+   "vorf",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "sndg.temp_min_c",
+   "sndg.temp_max_c",
+   "sndg.temp_kz",
+   "sndg.stat",
+   "sndg.kunnr",
+   "sndg.buch_dat",
+   "sdg_verfolg.temp_c",
+   "sdg_verfolg.ereig_cd",
+   "sdg_verfolg.sndg_nr",
+   "sdg_verfolg.ereig_id",
+   "sdg_verfolg.fh_nr",
+   "sdg_verfolg.ereig_zeit",
+   "vorf.ladg_id",
+   "vorf.vorf_id",
+   "vorf.meld_zeit",
+   "vorf.betr_stk",
+   "vorf.erledigt_am",
+   "vorf.lgr_nr",
+   "flghf.fh_nr",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "vorf.fh_nr"
+  ],
+  "matches": [
+   [
+    "sndg",
+    "stat",
+    "booked"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.011,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "M56-SCH": {
+  "tables": [
+   "sndg",
+   "flug_ladg",
+   "zoll_anm",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "sndg.buch_dat",
+   "sndg.temp_kz",
+   "sndg.sndg_nr",
+   "sndg.temp_min_c",
+   "sndg.temp_max_c",
+   "sndg.wunsch_lief_dat",
+   "sdg_verfolg.sndg_nr",
+   "sdg_verfolg.temp_c",
+   "flug_ladg.sndg_nr",
+   "zoll_anm.sndg_nr",
+   "zoll_anm.beschau_kz",
+   "flug_ladg.ladg_id",
+   "zoll_anm.anm_id",
+   "sdg_verfolg.ereig_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.034,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "M56-BIZ": {
+  "tables": [
+   "flghf",
+   "lgr",
+   "sndg",
+   "vorf",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "sndg.temp_min_c",
+   "sndg.temp_max_c",
+   "sndg.temp_kz",
+   "sndg.kunnr",
+   "sndg.buch_dat",
+   "sndg.stat",
+   "sdg_verfolg.temp_c",
+   "sdg_verfolg.ereig_cd",
+   "sdg_verfolg.sndg_nr",
+   "sdg_verfolg.ereig_id",
+   "sdg_verfolg.fh_nr",
+   "sdg_verfolg.ereig_zeit",
+   "vorf.ladg_id",
+   "vorf.vorf_id",
+   "vorf.meld_zeit",
+   "vorf.betr_stk",
+   "vorf.erledigt_am",
+   "vorf.lgr_nr",
+   "lgr.miete_mon_usd",
+   "lgr.min_temp_c",
+   "flghf.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "vorf.fh_nr",
+   "sdg_verfolg.lgr_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.013,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "M56-VAG": {
+  "tables": [
+   "flghf",
+   "lgr",
+   "sndg",
+   "flug_ladg",
+   "rech_kopf",
+   "vorf",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "vorf.ladg_id",
+   "vorf.vorf_id",
+   "vorf.meld_zeit",
+   "vorf.betr_stk",
+   "vorf.erledigt_am",
+   "vorf.lgr_nr",
+   "lgr.min_temp_c",
+   "lgr.anz_kuehlr",
+   "lgr.lgr_typ",
+   "sndg.temp_min_c",
+   "sndg.temp_max_c",
+   "sndg.temp_kz",
+   "sndg.sndg_nr",
+   "sndg.kunnr",
+   "sndg.buch_dat",
+   "sdg_verfolg.temp_c",
+   "sdg_verfolg.sndg_nr",
+   "sdg_verfolg.ereig_id",
+   "sdg_verfolg.fh_nr",
+   "sdg_verfolg.ereig_zeit",
+   "sdg_verfolg.anz_stk",
+   "flug_ladg.sndg_nr",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id",
+   "flug_ladg.lade_folge",
+   "flug_ladg.abschn_nr",
+   "flug_ladg.uld_nr",
+   "rech_kopf.sndg_nr",
+   "rech_kopf.belnr",
+   "rech_kopf.rech_id",
+   "rech_kopf.rabatt_usd",
+   "rech_kopf.ausst_dat",
+   "rech_kopf.faell_dat",
+   "flghf.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "vorf.fh_nr",
+   "sdg_verfolg.lgr_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.006,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 7
+  }
+ },
+ "M59-CAS": {
+  "tables": [
+   "flghf",
+   "flges",
+   "lgr",
+   "sndg",
+   "rech_kopf",
+   "zahlg",
+   "vorf",
+   "vers_schad"
+  ],
+  "columns": [
+   "rech_kopf.sndg_nr",
+   "rech_kopf.belnr",
+   "rech_kopf.rech_id",
+   "rech_kopf.ausst_dat",
+   "rech_kopf.versand_weg",
+   "rech_kopf.rabatt_usd",
+   "zahlg.rech_id",
+   "zahlg.kunnr",
+   "zahlg.zahlg_id",
+   "zahlg.zahl_ref",
+   "zahlg.zahl_dat",
+   "zahlg.betr_usd",
+   "lgr.sich_stufe",
+   "lgr.betreiber",
+   "sndg.knd_ref",
+   "vers_schad.kunnr",
+   "flges.hub_fh_nr",
+   "flghf.fh_nr",
+   "flges.flges_nr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "vorf.vorf_id",
+   "vorf.lgr_nr",
+   "vorf.fh_nr",
+   "vers_schad.schad_id",
+   "vers_schad.vorf_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.011,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 8
+  }
+ },
+ "M59-SCH": {
+  "tables": [
+   "flghf",
+   "lgr",
+   "betankg",
+   "sndg",
+   "rech_kopf",
+   "zahlg",
+   "zoll_anm",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "rech_kopf.brutto_usd",
+   "rech_kopf.sndg_nr",
+   "rech_kopf.rech_id",
+   "rech_kopf.rabatt_usd",
+   "rech_kopf.fracht_usd",
+   "rech_kopf.treibst_zuschl_usd",
+   "sndg.serv_lvl",
+   "sndg.sndg_nr",
+   "sndg.dekl_wert_usd",
+   "lgr.sich_stufe",
+   "lgr.betreiber",
+   "lgr.miete_mon_usd",
+   "zoll_anm.zollagent",
+   "zoll_anm.sndg_nr",
+   "zoll_anm.zollwert_usd",
+   "zoll_anm.eust_usd",
+   "zoll_anm.zoll_betr_usd",
+   "betankg.lieferant",
+   "betankg.ges_kost_usd",
+   "betankg.preis_usd_l",
+   "sdg_verfolg.sndg_nr",
+   "zahlg.orig_waehr",
+   "zahlg.rech_id",
+   "zahlg.betr_usd",
+   "zahlg.bankgeb_usd",
+   "zahlg.wkurs_usd",
+   "flghf.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "betankg.betank_id",
+   "betankg.fh_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "zahlg.zahlg_id",
+   "zoll_anm.anm_id",
+   "zoll_anm.lgr_nr",
+   "sdg_verfolg.ereig_id",
+   "sdg_verfolg.lgr_nr",
+   "sdg_verfolg.fh_nr"
+  ],
+  "matches": [
+   [
+    "zahlg",
+    "orig_waehr",
+    "USD"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.033,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 8
+  }
+ },
+ "M59-BIZ": {
+  "tables": [
+   "flghf",
+   "knd_stamm",
+   "lgr",
+   "sndg",
+   "rech_kopf",
+   "zahlg"
+  ],
+  "columns": [
+   "sndg.serv_lvl",
+   "sndg.sndg_nr",
+   "sndg.kunnr",
+   "sndg.buch_dat",
+   "sndg.urspr_fh",
+   "sndg.temp_kz",
+   "rech_kopf.brutto_usd",
+   "rech_kopf.belnr",
+   "rech_kopf.rech_id",
+   "rech_kopf.ausst_dat",
+   "rech_kopf.versand_weg",
+   "rech_kopf.rabatt_usd",
+   "zahlg.betr_usd",
+   "zahlg.orig_betr",
+   "zahlg.rech_id",
+   "zahlg.kunnr",
+   "zahlg.zahlg_id",
+   "zahlg.zahl_ref",
+   "knd_stamm.treue_stufe",
+   "knd_stamm.zahlbed_tg",
+   "knd_stamm.kunnr",
+   "knd_stamm.ansp_tel",
+   "knd_stamm.kredlim_usd",
+   "knd_stamm.erdat",
+   "lgr.sich_stufe",
+   "lgr.lgr_typ",
+   "flghf.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "sndg.ziel_fh",
+   "rech_kopf.sndg_nr"
+  ],
+  "matches": [
+   [
+    "lgr",
+    "lgr_typ",
+    "express"
+   ],
+   [
+    "lgr",
+    "sich_stufe",
+    "standard"
+   ],
+   [
+    "sndg",
+    "serv_lvl",
+    "standard"
+   ],
+   [
+    "sndg",
+    "serv_lvl",
+    "express"
+   ],
+   [
+    "sndg",
+    "serv_lvl",
+    "economy"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.02,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 6
+  }
+ },
+ "M59-VAG": {
+  "tables": [
+   "flghf",
+   "knd_stamm",
+   "lgr",
+   "betankg",
+   "sndg",
+   "rech_kopf",
+   "zahlg",
+   "zoll_anm"
+  ],
+  "columns": [
+   "rech_kopf.belnr",
+   "rech_kopf.rech_id",
+   "rech_kopf.ausst_dat",
+   "rech_kopf.versand_weg",
+   "rech_kopf.rabatt_usd",
+   "rech_kopf.faell_dat",
+   "zahlg.rech_id",
+   "zahlg.kunnr",
+   "zahlg.zahlg_id",
+   "zahlg.zahl_ref",
+   "zahlg.zahl_dat",
+   "zahlg.betr_usd",
+   "lgr.betreiber",
+   "zoll_anm.zollagent",
+   "betankg.lieferant",
+   "knd_stamm.name1",
+   "knd_stamm.zahlbed_tg",
+   "flghf.fh_nr",
+   "knd_stamm.kunnr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "betankg.betank_id",
+   "betankg.fh_nr",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sndg.kunnr",
+   "rech_kopf.sndg_nr",
+   "zoll_anm.anm_id",
+   "zoll_anm.lgr_nr",
+   "zoll_anm.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.006,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 8
+  }
+ },
+ "M62-CAS": {
+  "tables": [
+   "vorf",
+   "vers_schad"
+  ],
+  "columns": [
+   "vorf.ursache",
+   "vorf.erledigt_am",
+   "vorf.korr_massn",
+   "vorf.erledigt_kz",
+   "vorf.vorf_id",
+   "vorf.versp_min",
+   "vers_schad.ablehn_grund",
+   "vers_schad.vorf_id",
+   "vers_schad.schad_id",
+   "vers_schad.selbstbeh_usd",
+   "vers_schad.entsch_dat",
+   "vers_schad.meld_dat"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.017,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M62-SCH": {
+  "tables": [
+   "flghf",
+   "wartg",
+   "vorf"
+  ],
+  "columns": [
+   "vorf.ursache",
+   "vorf.erledigt_kz",
+   "vorf.vorf_id",
+   "vorf.vorf_art",
+   "vorf.erledigt_am",
+   "wartg.auftr_nr",
+   "wartg.aog_kz",
+   "wartg.lfz_nr",
+   "wartg.beginn",
+   "wartg.wartg_id",
+   "wartg.anz_zurueckgest",
+   "flghf.fh_nr",
+   "wartg.fh_nr",
+   "vorf.fh_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.021,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M62-BIZ": {
+  "tables": [
+   "vorf",
+   "vers_schad"
+  ],
+  "columns": [
+   "vorf.ursache",
+   "vorf.erledigt_am",
+   "vorf.korr_massn",
+   "vorf.erledigt_kz",
+   "vorf.vorf_id",
+   "vorf.versp_min",
+   "vers_schad.ablehn_grund",
+   "vers_schad.vorf_id",
+   "vers_schad.schad_id",
+   "vers_schad.selbstbeh_usd",
+   "vers_schad.entsch_dat",
+   "vers_schad.meld_dat"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.017,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M62-VAG": {
+  "tables": [
+   "vorf",
+   "vers_schad"
+  ],
+  "columns": [
+   "vers_schad.ablehn_grund",
+   "vers_schad.vorf_id",
+   "vers_schad.schad_id",
+   "vers_schad.selbstbeh_usd",
+   "vers_schad.entsch_dat",
+   "vers_schad.meld_dat",
+   "vorf.ursache",
+   "vorf.vorf_id",
+   "vorf.versp_min",
+   "vorf.korr_massn",
+   "vorf.vorf_art",
+   "vorf.meld_zeit"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.004,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M72-CAS": {
+  "tables": [
+   "flghf",
+   "flges",
+   "bes_mitgl",
+   "flug",
+   "bes_eins",
+   "betankg"
+  ],
+  "columns": [
+   "bes_eins.spesen_usd",
+   "bes_eins.eins_stat",
+   "bes_eins.block_min",
+   "bes_eins.pers_nr",
+   "bes_eins.meld_zeit",
+   "bes_eins.ende_zeit",
+   "bes_mitgl.flges_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.eintr_dat",
+   "bes_mitgl.basis_fh",
+   "bes_mitgl.ges_flugstd",
+   "bes_mitgl.dienstalter_nr",
+   "flges.flges_nr",
+   "flges.gruend_jahr",
+   "flges.hub_fh_nr",
+   "flges.land",
+   "flges.allianz",
+   "flges.icao_cd",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "betankg.betank_id",
+   "betankg.flug_id",
+   "betankg.menge_kg",
+   "betankg.menge_l",
+   "flug.stat",
+   "flug.storno_grund",
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "flug.tow_kg",
+   "flug.versp_cd",
+   "flghf.fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "bes_eins.eins_id",
+   "bes_eins.flug_id",
+   "betankg.fh_nr"
+  ],
+  "matches": [
+   [
+    "flug",
+    "storno_grund",
+    "crew"
+   ],
+   [
+    "flug",
+    "stat",
+    "completed"
+   ],
+   [
+    "bes_eins",
+    "eins_stat",
+    "completed"
+   ],
+   [
+    "wartg",
+    "stat",
+    "completed"
+   ],
+   [
+    "rech_kopf",
+    "stat",
+    "paid"
+   ],
+   [
+    "vorf",
+    "gemeldet_von",
+    "crew"
+   ],
+   [
+    "vers_schad",
+    "stat",
+    "paid"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.018,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8571428571428571,
+   "columns_in_schema": 1.0,
+   "tables_kept": 6
+  }
+ },
+ "M72-SCH": {
+  "tables": [
+   "flghf",
+   "flges",
+   "lfz",
+   "knd_stamm",
+   "bes_mitgl",
+   "flug",
+   "bes_eins",
+   "wartg",
+   "betankg",
+   "sndg",
+   "zahlg"
+  ],
+  "columns": [
+   "bes_eins.eins_stat",
+   "bes_eins.spesen_usd",
+   "bes_eins.eins_id",
+   "bes_eins.block_min",
+   "bes_eins.pers_nr",
+   "flges.flges_nr",
+   "flges.bez",
+   "flges.hub_fh_nr",
+   "flges.aoc_nr",
+   "bes_mitgl.flges_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.dienstalter_nr",
+   "bes_mitgl.ma_nr",
+   "bes_mitgl.lizenz_nr",
+   "betankg.fh_nr",
+   "betankg.ges_kost_usd",
+   "betankg.preis_usd_l",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "betankg.betank_id",
+   "lfz.flges_nr",
+   "lfz.stat",
+   "lfz.lfz_nr",
+   "lfz.typ_nr",
+   "lfz.heimat_fh_nr",
+   "wartg.stat",
+   "wartg.fh_nr",
+   "wartg.teile_kost_usd",
+   "wartg.lohn_kost_usd",
+   "wartg.arb_std",
+   "wartg.auftr_nr",
+   "flug.stat",
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "flug.tow_kg",
+   "flug.versp_cd",
+   "flug.lfz_nr",
+   "zahlg.orig_waehr",
+   "zahlg.betr_usd",
+   "zahlg.bankgeb_usd",
+   "zahlg.wkurs_usd",
+   "flghf.fh_nr",
+   "knd_stamm.kunnr",
+   "bes_mitgl.basis_fh",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "bes_eins.flug_id",
+   "wartg.wartg_id",
+   "wartg.lfz_nr",
+   "betankg.flug_id",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sndg.kunnr",
+   "zahlg.zahlg_id",
+   "zahlg.kunnr"
+  ],
+  "matches": [
+   [
+    "flug",
+    "stat",
+    "completed"
+   ],
+   [
+    "bes_eins",
+    "eins_stat",
+    "completed"
+   ],
+   [
+    "wartg",
+    "stat",
+    "completed"
+   ],
+   [
+    "zahlg",
+    "orig_waehr",
+    "USD"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.038,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 11
+  }
+ },
+ "M72-BIZ": {
+  "tables": [
+   "flghf",
+   "flges",
+   "lgr",
+   "bes_mitgl",
+   "flug",
+   "bes_eins",
+   "wartg",
+   "betankg",
+   "zoll_anm"
+  ],
+  "columns": [
+   "bes_eins.eins_stat",
+   "bes_eins.spesen_usd",
+   "bes_eins.block_min",
+   "bes_eins.pers_nr",
+   "bes_eins.meld_zeit",
+   "bes_eins.ende_zeit",
+   "bes_mitgl.dienstalter_nr",
+   "bes_mitgl.dienstgrad",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.flges_nr",
+   "bes_mitgl.eintr_dat",
+   "bes_mitgl.basis_fh",
+   "wartg.teile_kost_usd",
+   "wartg.lohn_kost_usd",
+   "wartg.stat",
+   "wartg.arb_std",
+   "betankg.ges_kost_usd",
+   "betankg.preis_usd_l",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "betankg.betank_id",
+   "betankg.flug_id",
+   "flges.flges_nr",
+   "flges.gruend_jahr",
+   "flges.rufz",
+   "flges.hub_fh_nr",
+   "flges.sitz_ort",
+   "flges.land",
+   "zoll_anm.zoll_betr_usd",
+   "zoll_anm.zollsatz_pct",
+   "zoll_anm.zollwert_usd",
+   "zoll_anm.eust_usd",
+   "flug.stat",
+   "flug.storno_grund",
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "flug.tow_kg",
+   "flug.versp_cd",
+   "flghf.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "bes_eins.eins_id",
+   "bes_eins.flug_id",
+   "wartg.wartg_id",
+   "wartg.fh_nr",
+   "betankg.fh_nr",
+   "zoll_anm.anm_id",
+   "zoll_anm.lgr_nr"
+  ],
+  "matches": [
+   [
+    "flug",
+    "storno_grund",
+    "crew"
+   ],
+   [
+    "flug",
+    "stat",
+    "completed"
+   ],
+   [
+    "bes_eins",
+    "eins_stat",
+    "completed"
+   ],
+   [
+    "wartg",
+    "stat",
+    "completed"
+   ],
+   [
+    "vorf",
+    "gemeldet_von",
+    "crew"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.017,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8571428571428571,
+   "columns_in_schema": 1.0,
+   "tables_kept": 9
+  }
+ },
+ "M72-VAG": {
+  "tables": [
+   "flges",
+   "lfz",
+   "bes_mitgl",
+   "flug"
+  ],
+  "columns": [
+   "flges.flges_nr",
+   "flges.gruend_jahr",
+   "flges.hub_fh_nr",
+   "flges.land",
+   "flges.allianz",
+   "flges.icao_cd",
+   "bes_mitgl.flges_nr",
+   "bes_mitgl.dienstalter_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.eintr_dat",
+   "bes_mitgl.basis_fh",
+   "bes_mitgl.lizenz_ablauf",
+   "lfz.flges_nr",
+   "lfz.ausl_dat",
+   "flug.flugnr",
+   "lfz.lfz_nr",
+   "flug.flug_id",
+   "flug.lfz_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.005,
+  "error": null,
+  "recall": {
+   "tables_found": 0.6666666666666666,
+   "all_tables_found": false,
+   "columns_listed": 0.42857142857142855,
+   "columns_in_schema": 0.5714285714285714,
+   "tables_kept": 4
+  }
+ },
+ "M74-CAS": {
+  "tables": [
+   "flghf",
+   "flug",
+   "bes_eins",
+   "betankg",
+   "sndg",
+   "flug_ladg",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "flug.stat",
+   "flug.storno_grund",
+   "flug.flug_id",
+   "flug.lfz_nr",
+   "flug.entf_km",
+   "flug.flugnr",
+   "sndg.stat",
+   "betankg.flug_id",
+   "betankg.verbr_kg",
+   "betankg.co2_kg",
+   "betankg.fh_nr",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "bes_eins.flug_id",
+   "bes_eins.pf_kz",
+   "bes_eins.funktion",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr",
+   "bes_eins.eins_stat",
+   "sdg_verfolg.ereig_cd",
+   "sdg_verfolg.flug_id",
+   "flug_ladg.abschn_nr",
+   "flug_ladg.flug_id",
+   "flug_ladg.lade_folge",
+   "flug_ladg.sndg_nr",
+   "flug_ladg.ladg_id",
+   "flug_ladg.uld_nr",
+   "flghf.fh_nr",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "betankg.betank_id",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sdg_verfolg.ereig_id",
+   "sdg_verfolg.fh_nr",
+   "sdg_verfolg.sndg_nr"
+  ],
+  "matches": [
+   [
+    "flug",
+    "stat",
+    "cancelled"
+   ],
+   [
+    "sndg",
+    "stat",
+    "cancelled"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.009,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 7
+  }
+ },
+ "M74-SCH": {
+  "tables": [
+   "flghf",
+   "flug",
+   "sndg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug.stat",
+   "flug.abfl_plan",
+   "flug.storno_grund",
+   "flug.flug_id",
+   "flug.flug_art",
+   "flug.ank_plan",
+   "sndg.stat",
+   "flug_ladg.flug_id",
+   "flug_ladg.abschn_stat",
+   "flghf.fh_nr",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "flug_ladg.ladg_id",
+   "flug_ladg.sndg_nr"
+  ],
+  "matches": [
+   [
+    "flug",
+    "stat",
+    "cancelled"
+   ],
+   [
+    "sndg",
+    "stat",
+    "cancelled"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.02,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "M74-BIZ": {
+  "tables": [
+   "flghf",
+   "lgr",
+   "flug",
+   "bes_eins",
+   "betankg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug.storno_grund",
+   "flug.flug_id",
+   "flug.lfz_nr",
+   "flug.entf_km",
+   "flug.flugnr",
+   "flug.abfl_ist",
+   "lgr.miete_mon_usd",
+   "betankg.flug_id",
+   "betankg.verbr_kg",
+   "betankg.co2_kg",
+   "betankg.fh_nr",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "bes_eins.flug_id",
+   "bes_eins.pf_kz",
+   "bes_eins.funktion",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr",
+   "bes_eins.eins_stat",
+   "flug_ladg.abschn_nr",
+   "flug_ladg.flug_id",
+   "flug_ladg.lade_folge",
+   "flug_ladg.sndg_nr",
+   "flug_ladg.ladg_id",
+   "flug_ladg.uld_nr",
+   "flghf.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "betankg.betank_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.008,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 6
+  }
+ },
+ "M74-VAG": {
+  "tables": [
+   "flug"
+  ],
+  "columns": [
+   "flug.storno_grund",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.004,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M77-CAS": {
+  "tables": [
+   "flghf",
+   "knd_stamm",
+   "lgr",
+   "sndg",
+   "rech_kopf",
+   "vorf",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "sndg.serv_lvl",
+   "sndg.wunsch_lief_dat",
+   "sndg.urspr_fh",
+   "sndg.ziel_fh",
+   "sndg.kunnr",
+   "sndg.buch_dat",
+   "knd_stamm.zahlbed_tg",
+   "knd_stamm.kunnr",
+   "knd_stamm.strasse",
+   "knd_stamm.erdat",
+   "knd_stamm.ansp_tel",
+   "knd_stamm.bek_versender_kz",
+   "rech_kopf.zahlbed_tg",
+   "rech_kopf.sndg_nr",
+   "rech_kopf.belnr",
+   "rech_kopf.rech_id",
+   "rech_kopf.rabatt_usd",
+   "rech_kopf.ausst_dat",
+   "lgr.lgr_typ",
+   "lgr.betr_24h_kz",
+   "lgr.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.anz_kuehlr",
+   "lgr.kap_t",
+   "sdg_verfolg.fh_nr",
+   "sdg_verfolg.erfasst_von",
+   "sdg_verfolg.ereig_cd",
+   "sdg_verfolg.sndg_nr",
+   "sdg_verfolg.temp_c",
+   "sdg_verfolg.ereig_id",
+   "vorf.gemeldet_von",
+   "vorf.fh_nr",
+   "vorf.ford_betr_usd",
+   "vorf.ladg_id",
+   "vorf.vorf_id",
+   "vorf.meld_zeit",
+   "flghf.fh_nr",
+   "sndg.sndg_nr",
+   "vorf.lgr_nr",
+   "sdg_verfolg.lgr_nr"
+  ],
+  "matches": [
+   [
+    "lgr",
+    "lgr_typ",
+    "express"
+   ],
+   [
+    "sndg",
+    "serv_lvl",
+    "express"
+   ],
+   [
+    "vorf",
+    "gemeldet_von",
+    "customer"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.025,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8333333333333334,
+   "columns_in_schema": 1.0,
+   "tables_kept": 7
+  }
+ },
+ "M77-SCH": {
+  "tables": [
+   "flghf",
+   "flges",
+   "lgr",
+   "flug",
+   "wartg",
+   "sndg"
+  ],
+  "columns": [
+   "sndg.serv_lvl",
+   "sndg.wunsch_lief_dat",
+   "sndg.buch_dat",
+   "sndg.urspr_fh",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "flghf.iata_cd",
+   "flghf.icao_cd",
+   "flghf.fh_nr",
+   "wartg.fh_nr",
+   "wartg.auftr_nr",
+   "wartg.lfz_nr",
+   "wartg.beginn",
+   "wartg.wartg_id",
+   "wartg.anz_zurueckgest",
+   "flges.iata_cd",
+   "flges.icao_cd",
+   "flges.hub_fh_nr",
+   "flug.versp_cd",
+   "flug.flugnr",
+   "flug.abfl_fh",
+   "flug.ziel_fh",
+   "lgr.lgr_typ",
+   "lgr.lgr_cd",
+   "lgr.fh_nr",
+   "flges.flges_nr",
+   "lgr.lgr_nr",
+   "flug.flug_id"
+  ],
+  "matches": [
+   [
+    "lgr",
+    "lgr_typ",
+    "express"
+   ],
+   [
+    "sndg",
+    "serv_lvl",
+    "express"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.04,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 6
+  }
+ },
+ "M77-BIZ": {
+  "tables": [
+   "flghf",
+   "knd_stamm",
+   "lgr",
+   "betankg",
+   "sndg",
+   "flug_ladg",
+   "vorf"
+  ],
+  "columns": [
+   "sndg.serv_lvl",
+   "sndg.wunsch_lief_dat",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sndg.kunnr",
+   "sndg.buch_dat",
+   "knd_stamm.strasse",
+   "knd_stamm.kunnr",
+   "knd_stamm.erdat",
+   "knd_stamm.bek_versender_kz",
+   "knd_stamm.vertr_reg",
+   "knd_stamm.knd_typ",
+   "lgr.lgr_typ",
+   "lgr.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.anz_kuehlr",
+   "lgr.kap_t",
+   "lgr.anz_tore",
+   "flghf.zeitz",
+   "flghf.bez",
+   "flghf.fh_nr",
+   "flghf.hub_kz",
+   "flghf.nachtflugverb_kz",
+   "flghf.reg",
+   "betankg.fh_nr",
+   "betankg.betank_zeit",
+   "flug_ladg.geladen_um",
+   "flug_ladg.sndg_nr",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id",
+   "flug_ladg.lade_folge",
+   "flug_ladg.abschn_nr",
+   "vorf.meld_zeit",
+   "vorf.erledigt_am",
+   "vorf.gemeldet_von",
+   "vorf.fh_nr",
+   "vorf.ford_betr_usd",
+   "vorf.ladg_id",
+   "betankg.betank_id",
+   "sndg.sndg_nr",
+   "vorf.vorf_id",
+   "vorf.lgr_nr"
+  ],
+  "matches": [
+   [
+    "lgr",
+    "lgr_typ",
+    "express"
+   ],
+   [
+    "sndg",
+    "serv_lvl",
+    "express"
+   ],
+   [
+    "vorf",
+    "gemeldet_von",
+    "customer"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.02,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8333333333333334,
+   "columns_in_schema": 1.0,
+   "tables_kept": 7
+  }
+ },
+ "M77-VAG": {
+  "tables": [
+   "flghf",
+   "lgr",
+   "flug",
+   "wartg",
+   "betankg",
+   "sndg",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "sndg.serv_lvl",
+   "lgr.lgr_typ",
+   "sdg_verfolg.ereig_zeit",
+   "flug.abfl_plan",
+   "flug.ank_plan",
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "wartg.beginn",
+   "wartg.ende",
+   "betankg.betank_zeit",
+   "flghf.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "wartg.wartg_id",
+   "wartg.fh_nr",
+   "betankg.betank_id",
+   "betankg.fh_nr",
+   "betankg.flug_id",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sdg_verfolg.ereig_id",
+   "sdg_verfolg.lgr_nr",
+   "sdg_verfolg.fh_nr",
+   "sdg_verfolg.flug_id",
+   "sdg_verfolg.sndg_nr"
+  ],
+  "matches": [
+   [
+    "lgr",
+    "lgr_typ",
+    "express"
+   ],
+   [
+    "sndg",
+    "serv_lvl",
+    "express"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.004,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 7
+  }
+ },
+ "H01-CAS": {
+  "tables": [
+   "flges",
+   "lfz",
+   "flug",
+   "bes_eins",
+   "wartg",
+   "betankg"
+  ],
+  "columns": [
+   "betankg.flug_id",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "betankg.verbr_kg",
+   "betankg.co2_kg",
+   "betankg.betank_id",
+   "flug.stat",
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "flug.tow_kg",
+   "flug.flugnr",
+   "flug.versp_cd",
+   "flges.iata_cd",
+   "flges.flges_nr",
+   "flges.gruend_jahr",
+   "flges.hub_fh_nr",
+   "flges.land",
+   "flges.allianz",
+   "bes_eins.eins_stat",
+   "bes_eins.block_min",
+   "bes_eins.pf_kz",
+   "bes_eins.flug_id",
+   "bes_eins.funktion",
+   "bes_eins.eins_id",
+   "wartg.stat",
+   "wartg.arb_std",
+   "wartg.teile_kost_usd",
+   "wartg.lohn_kost_usd",
+   "wartg.lfz_nr",
+   "wartg.aog_kz",
+   "lfz.flges_nr",
+   "lfz.ausl_dat",
+   "lfz.ges_flugstd",
+   "lfz.ges_zyklen",
+   "lfz.typ_nr",
+   "lfz.lfz_nr",
+   "flug.flug_id",
+   "flug.lfz_nr",
+   "wartg.wartg_id"
+  ],
+  "matches": [
+   [
+    "flug",
+    "stat",
+    "completed"
+   ],
+   [
+    "bes_eins",
+    "eins_stat",
+    "completed"
+   ],
+   [
+    "wartg",
+    "stat",
+    "completed"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.032,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.7142857142857143,
+   "columns_in_schema": 1.0,
+   "tables_kept": 6
+  }
+ },
+ "H01-SCH": {
+  "tables": [
+   "lfz",
+   "flug",
+   "bes_eins",
+   "wartg",
+   "betankg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "lfz.kennz",
+   "lfz.zul_land",
+   "lfz.stat",
+   "flug.stat",
+   "flug.flug_id",
+   "flug.flug_art",
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "flug.tow_kg",
+   "betankg.fh_nr",
+   "betankg.flug_id",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "betankg.betank_id",
+   "betankg.menge_kg",
+   "wartg.stat",
+   "wartg.fh_nr",
+   "wartg.arb_std",
+   "wartg.teile_kost_usd",
+   "wartg.lohn_kost_usd",
+   "flug_ladg.deck_cd",
+   "flug_ladg.flug_id",
+   "flug_ladg.abschn_stat",
+   "bes_eins.eins_stat",
+   "bes_eins.flug_id",
+   "bes_eins.block_min",
+   "lfz.lfz_nr",
+   "flug.lfz_nr",
+   "bes_eins.eins_id",
+   "wartg.wartg_id",
+   "wartg.lfz_nr",
+   "flug_ladg.ladg_id"
+  ],
+  "matches": [
+   [
+    "flug",
+    "stat",
+    "completed"
+   ],
+   [
+    "bes_eins",
+    "eins_stat",
+    "completed"
+   ],
+   [
+    "wartg",
+    "stat",
+    "completed"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.024,
+  "error": null,
+  "recall": {
+   "tables_found": 0.6666666666666666,
+   "all_tables_found": false,
+   "columns_listed": 0.5714285714285714,
+   "columns_in_schema": 0.7142857142857143,
+   "tables_kept": 6
+  }
+ },
+ "H01-BIZ": {
+  "tables": [
+   "flges",
+   "lfz",
+   "flug",
+   "bes_eins",
+   "wartg",
+   "betankg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "betankg.flug_id",
+   "betankg.verbr_kg",
+   "betankg.co2_kg",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "betankg.betank_id",
+   "lfz.ges_flugstd",
+   "lfz.ges_zyklen",
+   "lfz.lfz_nr",
+   "lfz.msn",
+   "lfz.baujahr",
+   "lfz.flges_nr",
+   "flug.stat",
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "flug.tow_kg",
+   "flug.versp_cd",
+   "flug.flug_id",
+   "flges.iata_cd",
+   "flges.flges_nr",
+   "flges.gruend_jahr",
+   "flges.rufz",
+   "flges.hub_fh_nr",
+   "flges.sitz_ort",
+   "bes_eins.eins_stat",
+   "bes_eins.block_min",
+   "bes_eins.flug_id",
+   "bes_eins.pf_kz",
+   "bes_eins.funktion",
+   "bes_eins.eins_id",
+   "flug_ladg.abschn_nr",
+   "flug_ladg.flug_id",
+   "flug_ladg.lade_folge",
+   "flug_ladg.sndg_nr",
+   "flug_ladg.ladg_id",
+   "flug_ladg.uld_nr",
+   "wartg.stat",
+   "wartg.arb_std",
+   "wartg.teile_kost_usd",
+   "wartg.lohn_kost_usd",
+   "flug.lfz_nr",
+   "wartg.wartg_id",
+   "wartg.lfz_nr"
+  ],
+  "matches": [
+   [
+    "flug",
+    "stat",
+    "completed"
+   ],
+   [
+    "bes_eins",
+    "eins_stat",
+    "completed"
+   ],
+   [
+    "wartg",
+    "stat",
+    "completed"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.014,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.7142857142857143,
+   "columns_in_schema": 1.0,
+   "tables_kept": 7
+  }
+ },
+ "H01-VAG": {
+  "tables": [
+   "flghf",
+   "flges",
+   "lfz_typ",
+   "lfz",
+   "bes_mitgl",
+   "wartg",
+   "betankg"
+  ],
+  "columns": [
+   "flges.hub_fh_nr",
+   "flges.flges_nr",
+   "flges.gruend_jahr",
+   "flges.land",
+   "flges.allianz",
+   "flges.icao_cd",
+   "lfz.flges_nr",
+   "lfz.ausl_dat",
+   "lfz.typ_nr",
+   "lfz.lfz_nr",
+   "lfz.baujahr",
+   "lfz.stat",
+   "betankg.fh_nr",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "betankg.betank_id",
+   "betankg.flug_id",
+   "betankg.menge_kg",
+   "bes_mitgl.musterber_typ",
+   "bes_mitgl.flges_nr",
+   "bes_mitgl.dienstalter_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.eintr_dat",
+   "bes_mitgl.basis_fh",
+   "lfz_typ.typ_nr",
+   "lfz_typ.anz_trw",
+   "lfz_typ.spannw_m",
+   "lfz_typ.max_reichw_km",
+   "lfz_typ.leergew_kg",
+   "lfz_typ.reise_geschw_kmh",
+   "wartg.lfz_nr",
+   "wartg.aog_kz",
+   "wartg.ata_kap",
+   "wartg.auftr_nr",
+   "wartg.beginn",
+   "wartg.wartg_id",
+   "flghf.fh_nr",
+   "lfz.heimat_fh_nr",
+   "wartg.fh_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.007,
+  "error": null,
+  "recall": {
+   "tables_found": 0.6666666666666666,
+   "all_tables_found": false,
+   "columns_listed": 0.42857142857142855,
+   "columns_in_schema": 0.7142857142857143,
+   "tables_kept": 7
+  }
+ },
+ "H04-CAS": {
+  "tables": [
+   "flghf",
+   "flug",
+   "bes_eins",
+   "wartg",
+   "betankg"
+  ],
+  "columns": [
+   "betankg.flug_id",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "betankg.verbr_kg",
+   "betankg.co2_kg",
+   "betankg.betank_id",
+   "flug.stat",
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "flug.tow_kg",
+   "flug.versp_cd",
+   "flug.flug_id",
+   "bes_eins.eins_stat",
+   "bes_eins.block_min",
+   "bes_eins.flug_id",
+   "bes_eins.pf_kz",
+   "bes_eins.funktion",
+   "bes_eins.eins_id",
+   "wartg.stat",
+   "wartg.arb_std",
+   "wartg.teile_kost_usd",
+   "wartg.lohn_kost_usd",
+   "flghf.fh_nr",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "wartg.wartg_id",
+   "wartg.fh_nr",
+   "betankg.fh_nr"
+  ],
+  "matches": [
+   [
+    "flug",
+    "stat",
+    "completed"
+   ],
+   [
+    "bes_eins",
+    "eins_stat",
+    "completed"
+   ],
+   [
+    "wartg",
+    "stat",
+    "completed"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.024,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "H04-SCH": {
+  "tables": [
+   "flghf",
+   "flug",
+   "bes_eins",
+   "wartg",
+   "betankg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "flug.stat",
+   "flug.flug_id",
+   "flug.flug_art",
+   "flug.tow_kg",
+   "betankg.flug_id",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "betankg.betank_id",
+   "betankg.menge_kg",
+   "betankg.menge_l",
+   "flug_ladg.flug_id",
+   "bes_eins.ruhe_min_vor",
+   "bes_eins.eins_stat",
+   "bes_eins.flug_id",
+   "bes_eins.block_min",
+   "wartg.stat",
+   "wartg.arb_std",
+   "wartg.teile_kost_usd",
+   "wartg.lohn_kost_usd",
+   "flghf.iata_cd",
+   "flghf.fh_nr",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "bes_eins.eins_id",
+   "wartg.wartg_id",
+   "wartg.fh_nr",
+   "betankg.fh_nr",
+   "flug_ladg.ladg_id"
+  ],
+  "matches": [
+   [
+    "flghf",
+    "iata_cd",
+    "IST"
+   ],
+   [
+    "flug",
+    "stat",
+    "completed"
+   ],
+   [
+    "bes_eins",
+    "eins_stat",
+    "completed"
+   ],
+   [
+    "wartg",
+    "stat",
+    "completed"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.026,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 6
+  }
+ },
+ "H04-BIZ": {
+  "tables": [
+   "flghf",
+   "lfz_typ",
+   "lfz",
+   "flug",
+   "bes_eins",
+   "wartg",
+   "betankg",
+   "sndg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "betankg.flug_id",
+   "betankg.verbr_kg",
+   "betankg.co2_kg",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "betankg.betank_id",
+   "flug.stat",
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "flug.tow_kg",
+   "flug.versp_cd",
+   "flug.flug_id",
+   "bes_eins.eins_stat",
+   "bes_eins.block_min",
+   "bes_eins.flug_id",
+   "bes_eins.pf_kz",
+   "bes_eins.funktion",
+   "bes_eins.eins_id",
+   "sndg.ges_vol_m3",
+   "sndg.fracht_gew_kg",
+   "lfz_typ.max_vol_m3",
+   "flug_ladg.abschn_nr",
+   "flug_ladg.flug_id",
+   "flug_ladg.lade_folge",
+   "flug_ladg.sndg_nr",
+   "flug_ladg.ladg_id",
+   "flug_ladg.uld_nr",
+   "wartg.stat",
+   "wartg.arb_std",
+   "wartg.teile_kost_usd",
+   "wartg.lohn_kost_usd",
+   "flghf.fh_nr",
+   "lfz_typ.typ_nr",
+   "lfz.lfz_nr",
+   "lfz.heimat_fh_nr",
+   "lfz.typ_nr",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "flug.lfz_nr",
+   "wartg.wartg_id",
+   "wartg.fh_nr",
+   "wartg.lfz_nr",
+   "betankg.fh_nr",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh"
+  ],
+  "matches": [
+   [
+    "flug",
+    "stat",
+    "completed"
+   ],
+   [
+    "bes_eins",
+    "eins_stat",
+    "completed"
+   ],
+   [
+    "wartg",
+    "stat",
+    "completed"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.015,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 9
+  }
+ },
+ "H04-VAG": {
+  "tables": [
+   "lfz",
+   "flug",
+   "bes_eins",
+   "betankg",
+   "flug_ladg",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "flug.flug_id",
+   "flug.lfz_nr",
+   "flug.entf_km",
+   "flug.flugnr",
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "betankg.flug_id",
+   "betankg.verbr_kg",
+   "betankg.co2_kg",
+   "betankg.fh_nr",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "bes_eins.flug_id",
+   "bes_eins.pf_kz",
+   "bes_eins.funktion",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr",
+   "bes_eins.eins_stat",
+   "flug_ladg.abschn_nr",
+   "flug_ladg.flug_id",
+   "flug_ladg.lade_folge",
+   "flug_ladg.sndg_nr",
+   "flug_ladg.ladg_id",
+   "flug_ladg.uld_nr",
+   "sdg_verfolg.flug_id",
+   "sdg_verfolg.ereig_cd",
+   "lfz.ges_flugstd",
+   "lfz.ges_zyklen",
+   "lfz.lfz_nr",
+   "betankg.betank_id",
+   "sdg_verfolg.ereig_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.01,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 6
+  }
+ },
+ "H07-CAS": {
+  "tables": [
+   "flghf",
+   "flges",
+   "lgr",
+   "bes_mitgl",
+   "sndg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "lgr.kap_t",
+   "lgr.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.anz_kuehlr",
+   "lgr.anz_tore",
+   "lgr.eroeff_jahr",
+   "flghf.kap_jahr_t",
+   "flghf.hub_kz",
+   "flghf.bez",
+   "flghf.fh_nr",
+   "flghf.nachtflugverb_kz",
+   "flghf.reg",
+   "bes_mitgl.dienstalter_nr",
+   "bes_mitgl.dienstgrad",
+   "bes_mitgl.basis_fh",
+   "flges.hub_fh_nr",
+   "flges.bez",
+   "flges.nur_fracht_kz",
+   "flges.flges_nr",
+   "flges.gruend_jahr",
+   "flges.rufz",
+   "flug_ladg.uld_nr",
+   "flug_ladg.sndg_nr",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id",
+   "flug_ladg.lade_folge",
+   "flug_ladg.abschn_nr",
+   "sndg.urspr_fh",
+   "sndg.ziel_fh",
+   "sndg.sndg_nr",
+   "sndg.kunnr",
+   "sndg.buch_dat",
+   "sndg.temp_kz",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.flges_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.025,
+  "error": null,
+  "recall": {
+   "tables_found": 0.75,
+   "all_tables_found": false,
+   "columns_listed": 0.4444444444444444,
+   "columns_in_schema": 0.7777777777777778,
+   "tables_kept": 6
+  }
+ },
+ "H07-SCH": {
+  "tables": [
+   "flghf",
+   "knd_stamm",
+   "lgr",
+   "bes_mitgl",
+   "flug",
+   "sndg",
+   "flug_ladg",
+   "vorf"
+  ],
+  "columns": [
+   "flug_ladg.abschn_stat",
+   "flug_ladg.geladen_um",
+   "flug_ladg.flug_id",
+   "flug_ladg.ladg_id",
+   "flug_ladg.abschn_nr",
+   "flug_ladg.sndg_nr",
+   "flghf.kap_jahr_t",
+   "flghf.bez",
+   "flghf.fh_nr",
+   "flghf.hub_kz",
+   "flghf.nachtflugverb_kz",
+   "flghf.reg",
+   "lgr.kap_t",
+   "lgr.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.anz_kuehlr",
+   "lgr.anz_tore",
+   "lgr.eroeff_jahr",
+   "flug.flug_id",
+   "flug.stat",
+   "flug.flug_art",
+   "flug.abfl_fh",
+   "flug.ziel_fh",
+   "flug.tow_kg",
+   "vorf.fh_nr",
+   "vorf.ladg_id",
+   "vorf.vorf_id",
+   "vorf.meld_zeit",
+   "vorf.betr_stk",
+   "vorf.erledigt_am",
+   "bes_mitgl.dienstalter_nr",
+   "bes_mitgl.dienstgrad",
+   "bes_mitgl.basis_fh",
+   "bes_mitgl.ges_flugstd",
+   "knd_stamm.strasse",
+   "knd_stamm.plz",
+   "knd_stamm.kunnr",
+   "bes_mitgl.pers_nr",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sndg.kunnr",
+   "vorf.lgr_nr"
+  ],
+  "matches": [
+   [
+    "knd_stamm",
+    "plz",
+    "16000"
+   ],
+   [
+    "flug_ladg",
+    "abschn_stat",
+    "flown"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.035,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.7777777777777778,
+   "columns_in_schema": 1.0,
+   "tables_kept": 8
+  }
+ },
+ "H07-BIZ": {
+  "tables": [
+   "bm_param",
+   "flghf",
+   "knd_stamm",
+   "lgr",
+   "flug",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "flghf.bez",
+   "flghf.fh_nr",
+   "flghf.hub_kz",
+   "flghf.nachtflugverb_kz",
+   "flghf.reg",
+   "flghf.anz_slb",
+   "lgr.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.anz_kuehlr",
+   "lgr.kap_t",
+   "lgr.anz_tore",
+   "lgr.eroeff_jahr",
+   "knd_stamm.strasse",
+   "bm_param.param_wert",
+   "flug.abfl_fh",
+   "flug.ziel_fh",
+   "sdg_verfolg.fh_nr",
+   "bm_param.param_schl",
+   "knd_stamm.kunnr",
+   "flug.flug_id",
+   "sdg_verfolg.ereig_id",
+   "sdg_verfolg.lgr_nr",
+   "sdg_verfolg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.015,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 0.4444444444444444,
+   "tables_kept": 6
+  }
+ },
+ "H07-VAG": {
+  "tables": [
+   "flghf",
+   "lgr",
+   "zoll_anm"
+  ],
+  "columns": [
+   "zoll_anm.anm_art",
+   "zoll_anm.anm_nr",
+   "zoll_anm.anm_id",
+   "zoll_anm.sndg_nr",
+   "zoll_anm.eingereicht",
+   "zoll_anm.freigabe",
+   "flghf.bez",
+   "flghf.fh_nr",
+   "flghf.hub_kz",
+   "flghf.nachtflugverb_kz",
+   "flghf.reg",
+   "flghf.anz_slb",
+   "lgr.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.anz_kuehlr",
+   "lgr.kap_t",
+   "lgr.anz_tore",
+   "lgr.eroeff_jahr",
+   "zoll_anm.lgr_nr"
+  ],
+  "matches": [
+   [
+    "zoll_anm",
+    "anm_art",
+    "export"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.005,
+  "error": null,
+  "recall": {
+   "tables_found": 0.25,
+   "all_tables_found": false,
+   "columns_listed": 0.1111111111111111,
+   "columns_in_schema": 0.2222222222222222,
+   "tables_kept": 3
+  }
+ },
+ "H09-CAS": {
+  "tables": [
+   "flghf",
+   "flges",
+   "lfz",
+   "lgr",
+   "sndg"
+  ],
+  "columns": [
+   "flghf.hub_kz",
+   "flghf.kap_jahr_t",
+   "flghf.bez",
+   "flghf.fh_nr",
+   "flghf.nachtflugverb_kz",
+   "flghf.reg",
+   "flges.hub_fh_nr",
+   "flges.bez",
+   "flges.nur_fracht_kz",
+   "flges.flges_nr",
+   "flges.gruend_jahr",
+   "flges.rufz",
+   "lgr.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.anz_kuehlr",
+   "lgr.kap_t",
+   "lgr.anz_tore",
+   "lgr.eroeff_jahr",
+   "lfz.heimat_fh_nr",
+   "lfz.typ_nr",
+   "lfz.lfz_nr",
+   "lfz.baujahr",
+   "lfz.flges_nr",
+   "lfz.stat",
+   "sndg.stat",
+   "sndg.urspr_fh",
+   "sndg.ziel_fh",
+   "sndg.sndg_nr",
+   "sndg.kunnr",
+   "sndg.buch_dat"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.014,
+  "error": null,
+  "recall": {
+   "tables_found": 0.6666666666666666,
+   "all_tables_found": false,
+   "columns_listed": 0.42857142857142855,
+   "columns_in_schema": 0.5714285714285714,
+   "tables_kept": 5
+  }
+ },
+ "H09-SCH": {
+  "tables": [
+   "flghf",
+   "flges",
+   "flug",
+   "bes_eins",
+   "wartg",
+   "betankg",
+   "sndg",
+   "vorf"
+  ],
+  "columns": [
+   "flghf.hub_kz",
+   "flghf.nachtflugverb_kz",
+   "flghf.zoll_24h_kz",
+   "flghf.fh_nr",
+   "flghf.anz_slb",
+   "flghf.breite",
+   "betankg.flug_id",
+   "betankg.fh_nr",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "betankg.betank_id",
+   "betankg.menge_kg",
+   "flug.stat",
+   "flug.flug_id",
+   "flug.flug_art",
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "flug.tow_kg",
+   "flges.hub_fh_nr",
+   "flges.nur_fracht_kz",
+   "flges.flges_nr",
+   "flges.gruend_jahr",
+   "flges.rufz",
+   "flges.sitz_ort",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sndg.gefgut_kz",
+   "sndg.temp_kz",
+   "sndg.anz_stk",
+   "sndg.sndg_nr",
+   "vorf.fh_nr",
+   "vorf.erledigt_kz",
+   "bes_eins.eins_stat",
+   "bes_eins.flug_id",
+   "bes_eins.block_min",
+   "bes_eins.hotel_kz",
+   "bes_eins.pf_kz",
+   "bes_eins.eins_id",
+   "wartg.stat",
+   "wartg.arb_std",
+   "wartg.teile_kost_usd",
+   "wartg.lohn_kost_usd",
+   "wartg.fh_nr",
+   "wartg.aog_kz",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "wartg.wartg_id",
+   "vorf.vorf_id"
+  ],
+  "matches": [
+   [
+    "flug",
+    "stat",
+    "completed"
+   ],
+   [
+    "bes_eins",
+    "eins_stat",
+    "completed"
+   ],
+   [
+    "wartg",
+    "stat",
+    "completed"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.019,
+  "error": null,
+  "recall": {
+   "tables_found": 0.6666666666666666,
+   "all_tables_found": false,
+   "columns_listed": 0.5714285714285714,
+   "columns_in_schema": 0.7142857142857143,
+   "tables_kept": 8
+  }
+ },
+ "H09-BIZ": {
+  "tables": [
+   "flghf",
+   "flges",
+   "lfz",
+   "flug",
+   "bes_eins",
+   "wartg",
+   "betankg"
+  ],
+  "columns": [
+   "flghf.hub_kz",
+   "flghf.fh_nr",
+   "flghf.anz_slb",
+   "flghf.breite",
+   "flghf.laenge",
+   "flghf.hoehe_m",
+   "betankg.fh_nr",
+   "betankg.flug_id",
+   "betankg.verbr_kg",
+   "betankg.co2_kg",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "flges.hub_fh_nr",
+   "flges.iata_cd",
+   "lfz.heimat_fh_nr",
+   "lfz.ges_flugstd",
+   "lfz.ges_zyklen",
+   "lfz.lfz_nr",
+   "lfz.msn",
+   "lfz.baujahr",
+   "flug.stat",
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "flug.tow_kg",
+   "flug.versp_cd",
+   "flug.abfl_fh",
+   "bes_eins.eins_stat",
+   "bes_eins.block_min",
+   "bes_eins.flug_id",
+   "bes_eins.pf_kz",
+   "bes_eins.funktion",
+   "bes_eins.eins_id",
+   "wartg.stat",
+   "wartg.arb_std",
+   "wartg.teile_kost_usd",
+   "wartg.lohn_kost_usd",
+   "wartg.fh_nr",
+   "flges.flges_nr",
+   "lfz.flges_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.lfz_nr",
+   "wartg.wartg_id",
+   "wartg.lfz_nr",
+   "betankg.betank_id"
+  ],
+  "matches": [
+   [
+    "flug",
+    "stat",
+    "completed"
+   ],
+   [
+    "bes_eins",
+    "eins_stat",
+    "completed"
+   ],
+   [
+    "wartg",
+    "stat",
+    "completed"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.013,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8571428571428571,
+   "columns_in_schema": 1.0,
+   "tables_kept": 7
+  }
+ },
+ "H09-VAG": {
+  "tables": [
+   "lfz_typ",
+   "lfz",
+   "flug",
+   "wartg",
+   "betankg"
+  ],
+  "columns": [
+   "lfz.typ_nr",
+   "lfz.lfz_nr",
+   "lfz.baujahr",
+   "lfz.flges_nr",
+   "lfz.stat",
+   "lfz.ausl_dat",
+   "lfz_typ.typ_nr",
+   "lfz_typ.anz_trw",
+   "lfz_typ.spannw_m",
+   "lfz_typ.max_reichw_km",
+   "lfz_typ.leergew_kg",
+   "lfz_typ.reise_geschw_kmh",
+   "wartg.lfz_nr",
+   "wartg.aog_kz",
+   "wartg.ata_kap",
+   "wartg.auftr_nr",
+   "wartg.beginn",
+   "wartg.wartg_id",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "betankg.betank_id",
+   "betankg.flug_id",
+   "betankg.menge_kg",
+   "betankg.menge_l",
+   "flug.lfz_nr",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.006,
+  "error": null,
+  "recall": {
+   "tables_found": 0.6666666666666666,
+   "all_tables_found": false,
+   "columns_listed": 0.2857142857142857,
+   "columns_in_schema": 0.7142857142857143,
+   "tables_kept": 5
+  }
+ },
+ "H15-CAS": {
+  "tables": [
+   "flghf",
+   "knd_stamm",
+   "betankg",
+   "sndg",
+   "rech_kopf",
+   "zahlg",
+   "zoll_anm"
+  ],
+  "columns": [
+   "rech_kopf.rabatt_usd",
+   "rech_kopf.brutto_usd",
+   "rech_kopf.sndg_nr",
+   "rech_kopf.belnr",
+   "rech_kopf.rech_id",
+   "rech_kopf.ausst_dat",
+   "betankg.saf_ant_pct",
+   "betankg.fh_nr",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "betankg.betank_id",
+   "betankg.flug_id",
+   "knd_stamm.treue_stufe",
+   "knd_stamm.ort",
+   "knd_stamm.land",
+   "knd_stamm.zahlbed_tg",
+   "zahlg.rech_id",
+   "zahlg.kunnr",
+   "zahlg.zahlg_id",
+   "zahlg.zahl_ref",
+   "zahlg.zahl_dat",
+   "zahlg.betr_usd",
+   "zoll_anm.zollsatz_pct",
+   "flghf.fh_nr",
+   "knd_stamm.kunnr",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sndg.kunnr",
+   "zoll_anm.anm_id",
+   "zoll_anm.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.021,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 7
+  }
+ },
+ "H15-SCH": {
+  "tables": [
+   "rech_kopf",
+   "zahlg"
+  ],
+  "columns": [
+   "rech_kopf.rabatt_usd",
+   "rech_kopf.brutto_usd",
+   "rech_kopf.fracht_usd",
+   "rech_kopf.treibst_zuschl_usd",
+   "rech_kopf.sich_geb_usd",
+   "rech_kopf.abfert_geb_usd",
+   "zahlg.orig_waehr",
+   "zahlg.betr_usd",
+   "zahlg.bankgeb_usd",
+   "zahlg.wkurs_usd",
+   "zahlg.rech_id",
+   "rech_kopf.rech_id",
+   "zahlg.zahlg_id"
+  ],
+  "matches": [
+   [
+    "zahlg",
+    "orig_waehr",
+    "USD"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.028,
+  "error": null,
+  "recall": {
+   "tables_found": 0.3333333333333333,
+   "all_tables_found": false,
+   "columns_listed": 0.2857142857142857,
+   "columns_in_schema": 0.42857142857142855,
+   "tables_kept": 2
+  }
+ },
+ "H15-BIZ": {
+  "tables": [
+   "knd_stamm",
+   "sndg",
+   "rech_kopf",
+   "zoll_anm"
+  ],
+  "columns": [
+   "knd_stamm.treue_stufe",
+   "zoll_anm.zollsatz_pct",
+   "rech_kopf.rabatt_usd",
+   "rech_kopf.brutto_usd",
+   "knd_stamm.kunnr",
+   "sndg.sndg_nr",
+   "sndg.kunnr",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr",
+   "zoll_anm.anm_id",
+   "zoll_anm.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.014,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "H15-VAG": {
+  "tables": [
+   "knd_stamm",
+   "sndg",
+   "rech_kopf"
+  ],
+  "columns": [
+   "rech_kopf.rabatt_usd",
+   "rech_kopf.brutto_usd",
+   "knd_stamm.treue_stufe",
+   "knd_stamm.kunnr",
+   "sndg.sndg_nr",
+   "sndg.kunnr",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.004,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H21-CAS": {
+  "tables": [
+   "flghf",
+   "lgr",
+   "flug",
+   "bes_eins",
+   "wartg",
+   "betankg"
+  ],
+  "columns": [
+   "betankg.fh_nr",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "betankg.betank_id",
+   "betankg.flug_id",
+   "betankg.menge_kg",
+   "flghf.bez",
+   "flghf.fh_nr",
+   "flghf.hub_kz",
+   "flghf.nachtflugverb_kz",
+   "flghf.reg",
+   "flghf.anz_slb",
+   "flug.abfl_ist",
+   "flug.abfl_fh",
+   "flug.abfl_plan",
+   "flug.abfl_pos",
+   "flug.wetter_abfl",
+   "flug.stat",
+   "lgr.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.anz_kuehlr",
+   "lgr.kap_t",
+   "lgr.anz_tore",
+   "lgr.eroeff_jahr",
+   "wartg.stat",
+   "wartg.arb_std",
+   "wartg.teile_kost_usd",
+   "wartg.lohn_kost_usd",
+   "wartg.fh_nr",
+   "bes_eins.eins_stat",
+   "bes_eins.block_min",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "bes_eins.eins_id",
+   "bes_eins.flug_id",
+   "wartg.wartg_id"
+  ],
+  "matches": [
+   [
+    "flug",
+    "stat",
+    "completed"
+   ],
+   [
+    "bes_eins",
+    "eins_stat",
+    "completed"
+   ],
+   [
+    "wartg",
+    "stat",
+    "completed"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.026,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8,
+   "columns_in_schema": 1.0,
+   "tables_kept": 6
+  }
+ },
+ "H21-SCH": {
+  "tables": [
+   "flghf",
+   "lgr",
+   "flug",
+   "bes_eins",
+   "wartg",
+   "betankg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "betankg.fh_nr",
+   "betankg.flug_id",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "betankg.betank_id",
+   "betankg.menge_kg",
+   "flghf.iata_cd",
+   "flghf.icao_cd",
+   "flghf.bez",
+   "flghf.fh_nr",
+   "flghf.hub_kz",
+   "flghf.nachtflugverb_kz",
+   "flug.abfl_ist",
+   "flug.versp_cd",
+   "flug.ank_ist",
+   "flug.abfl_fh",
+   "flug.stat",
+   "flug.flug_id",
+   "lgr.fh_nr",
+   "lgr.lgr_cd",
+   "lgr.lgr_nr",
+   "lgr.anz_kuehlr",
+   "lgr.kap_t",
+   "lgr.anz_tore",
+   "flug_ladg.deck_cd",
+   "flug_ladg.flug_id",
+   "flug_ladg.pos_cd",
+   "wartg.fh_nr",
+   "wartg.stat",
+   "wartg.arb_std",
+   "wartg.teile_kost_usd",
+   "wartg.lohn_kost_usd",
+   "bes_eins.eins_stat",
+   "bes_eins.flug_id",
+   "bes_eins.block_min",
+   "flug.ziel_fh",
+   "bes_eins.eins_id",
+   "wartg.wartg_id",
+   "flug_ladg.ladg_id"
+  ],
+  "matches": [
+   [
+    "flghf",
+    "iata_cd",
+    "IST"
+   ],
+   [
+    "flug",
+    "stat",
+    "completed"
+   ],
+   [
+    "bes_eins",
+    "eins_stat",
+    "completed"
+   ],
+   [
+    "wartg",
+    "stat",
+    "completed"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.034,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 7
+  }
+ },
+ "H21-BIZ": {
+  "tables": [
+   "flghf",
+   "knd_stamm",
+   "lgr",
+   "flug",
+   "bes_eins",
+   "wartg",
+   "betankg",
+   "sndg"
+  ],
+  "columns": [
+   "betankg.fh_nr",
+   "betankg.flug_id",
+   "betankg.verbr_kg",
+   "betankg.co2_kg",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "flug.stat",
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "flug.tow_kg",
+   "flug.versp_cd",
+   "flug.abfl_fh",
+   "bes_eins.eins_stat",
+   "bes_eins.block_min",
+   "bes_eins.flug_id",
+   "bes_eins.pf_kz",
+   "bes_eins.funktion",
+   "bes_eins.eins_id",
+   "flghf.bez",
+   "flghf.fh_nr",
+   "flghf.hub_kz",
+   "flghf.nachtflugverb_kz",
+   "flghf.reg",
+   "flghf.anz_slb",
+   "lgr.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.anz_kuehlr",
+   "lgr.kap_t",
+   "lgr.anz_tore",
+   "lgr.eroeff_jahr",
+   "knd_stamm.strasse",
+   "wartg.stat",
+   "wartg.arb_std",
+   "wartg.teile_kost_usd",
+   "wartg.lohn_kost_usd",
+   "wartg.fh_nr",
+   "knd_stamm.kunnr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "wartg.wartg_id",
+   "betankg.betank_id",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sndg.kunnr"
+  ],
+  "matches": [
+   [
+    "flug",
+    "stat",
+    "completed"
+   ],
+   [
+    "bes_eins",
+    "eins_stat",
+    "completed"
+   ],
+   [
+    "wartg",
+    "stat",
+    "completed"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.016,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8,
+   "columns_in_schema": 1.0,
+   "tables_kept": 8
+  }
+ },
+ "H21-VAG": {
+  "tables": [
+   "flghf",
+   "lgr",
+   "flug",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "flghf.bez",
+   "flghf.fh_nr",
+   "flghf.hub_kz",
+   "flghf.nachtflugverb_kz",
+   "flghf.reg",
+   "flghf.anz_slb",
+   "lgr.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.anz_kuehlr",
+   "lgr.kap_t",
+   "lgr.anz_tore",
+   "lgr.eroeff_jahr",
+   "flug.abfl_fh",
+   "flug.ziel_fh",
+   "sdg_verfolg.fh_nr",
+   "flug.flug_id",
+   "sdg_verfolg.ereig_id",
+   "sdg_verfolg.lgr_nr",
+   "sdg_verfolg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.005,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.4,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "H26-CAS": {
+  "tables": [
+   "bes_mitgl",
+   "flug",
+   "bes_eins"
+  ],
+  "columns": [
+   "bes_eins.block_min",
+   "bes_eins.eins_stat",
+   "bes_eins.pers_nr",
+   "bes_eins.meld_zeit",
+   "bes_eins.ende_zeit",
+   "bes_eins.ruhe_min_vor",
+   "bes_mitgl.ges_flugstd",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.flges_nr",
+   "bes_mitgl.eintr_dat",
+   "bes_mitgl.basis_fh",
+   "bes_mitgl.lizenz_ablauf",
+   "flug.stat",
+   "flug.storno_grund",
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "flug.tow_kg",
+   "flug.versp_cd",
+   "flug.flug_id",
+   "bes_eins.eins_id",
+   "bes_eins.flug_id"
+  ],
+  "matches": [
+   [
+    "flug",
+    "storno_grund",
+    "crew"
+   ],
+   [
+    "flug",
+    "stat",
+    "completed"
+   ],
+   [
+    "bes_eins",
+    "eins_stat",
+    "completed"
+   ],
+   [
+    "wartg",
+    "stat",
+    "completed"
+   ],
+   [
+    "vorf",
+    "gemeldet_von",
+    "crew"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.021,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8333333333333334,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H26-SCH": {
+  "tables": [
+   "flghf",
+   "bes_mitgl",
+   "flug",
+   "bes_eins",
+   "wartg",
+   "betankg",
+   "vorf"
+  ],
+  "columns": [
+   "bes_eins.block_min",
+   "bes_eins.eins_stat",
+   "bes_eins.meld_zeit",
+   "bes_eins.eins_id",
+   "bes_eins.ende_zeit",
+   "bes_eins.ruhe_min_vor",
+   "betankg.betank_zeit",
+   "betankg.beleg_nr",
+   "betankg.fh_nr",
+   "betankg.betank_id",
+   "betankg.flug_id",
+   "betankg.menge_kg",
+   "bes_mitgl.ma_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.flges_nr",
+   "bes_mitgl.dienstalter_nr",
+   "bes_mitgl.lizenz_nr",
+   "vorf.meld_zeit",
+   "vorf.versp_min",
+   "vorf.lgr_nr",
+   "vorf.fh_nr",
+   "wartg.stat",
+   "wartg.arb_std",
+   "wartg.teile_kost_usd",
+   "wartg.lohn_kost_usd",
+   "wartg.auftr_nr",
+   "wartg.lfz_nr",
+   "flug.stat",
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "flug.tow_kg",
+   "flug.versp_cd",
+   "flug.lfz_nr",
+   "flghf.fh_nr",
+   "bes_mitgl.basis_fh",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "bes_eins.pers_nr",
+   "bes_eins.flug_id",
+   "wartg.wartg_id",
+   "wartg.fh_nr",
+   "vorf.vorf_id"
+  ],
+  "matches": [
+   [
+    "flug",
+    "stat",
+    "completed"
+   ],
+   [
+    "bes_eins",
+    "eins_stat",
+    "completed"
+   ],
+   [
+    "wartg",
+    "stat",
+    "completed"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.037,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 7
+  }
+ },
+ "H26-BIZ": {
+  "tables": [
+   "flghf",
+   "bes_mitgl",
+   "flug",
+   "bes_eins",
+   "vorf"
+  ],
+  "columns": [
+   "bes_eins.block_min",
+   "bes_eins.pers_nr",
+   "bes_eins.meld_zeit",
+   "bes_eins.ende_zeit",
+   "bes_eins.ruhe_min_vor",
+   "bes_eins.eins_id",
+   "bes_mitgl.ges_flugstd",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.flges_nr",
+   "bes_mitgl.eintr_dat",
+   "bes_mitgl.basis_fh",
+   "bes_mitgl.lizenz_ablauf",
+   "flug.storno_grund",
+   "vorf.gemeldet_von",
+   "flghf.fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "bes_eins.flug_id",
+   "vorf.vorf_id",
+   "vorf.fh_nr"
+  ],
+  "matches": [
+   [
+    "flug",
+    "storno_grund",
+    "crew"
+   ],
+   [
+    "vorf",
+    "gemeldet_von",
+    "crew"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.017,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6666666666666666,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "H26-VAG": {
+  "tables": [
+   "bm_param"
+  ],
+  "columns": [
+   "bm_param.param_schl"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.007,
+  "error": null,
+  "recall": {
+   "tables_found": 0.0,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.0,
+   "tables_kept": 1
+  }
+ },
+ "H38-CAS": {
+  "tables": [
+   "flghf",
+   "lfz_typ",
+   "bes_mitgl",
+   "betankg",
+   "sndg",
+   "flug_ladg",
+   "zoll_anm"
+  ],
+  "columns": [
+   "sndg.dekl_wert_usd",
+   "sndg.gefgut_kl",
+   "sndg.gefgut_kz",
+   "sndg.waren_kat",
+   "sndg.empf_name",
+   "zoll_anm.sndg_nr",
+   "zoll_anm.zollwert_usd",
+   "zoll_anm.waren_bez",
+   "betankg.saf_ant_pct",
+   "betankg.krst_art",
+   "bes_mitgl.dienstalter_nr",
+   "bes_mitgl.dienstgrad",
+   "bes_mitgl.musterber_typ",
+   "lfz_typ.typ_nr",
+   "lfz_typ.icao_typ",
+   "flug_ladg.uld_typ",
+   "flghf.fh_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.basis_fh",
+   "betankg.betank_id",
+   "betankg.fh_nr",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "flug_ladg.ladg_id",
+   "flug_ladg.sndg_nr",
+   "zoll_anm.anm_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.026,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6666666666666666,
+   "columns_in_schema": 1.0,
+   "tables_kept": 7
+  }
+ },
+ "H38-SCH": {
+  "tables": [
+   "flghf",
+   "knd_stamm",
+   "flug",
+   "wartg",
+   "sndg",
+   "zahlg"
+  ],
+  "columns": [
+   "sndg.dekl_wert_usd",
+   "sndg.stat",
+   "sndg.waren_kat",
+   "sndg.sndg_nr",
+   "wartg.teile_kost_usd",
+   "wartg.lohn_kost_usd",
+   "wartg.auftr_nr",
+   "wartg.lfz_nr",
+   "wartg.beginn",
+   "wartg.wartg_id",
+   "flug.stat",
+   "flug.storno_grund",
+   "zahlg.orig_waehr",
+   "zahlg.betr_usd",
+   "zahlg.bankgeb_usd",
+   "zahlg.wkurs_usd",
+   "flghf.fh_nr",
+   "knd_stamm.kunnr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "wartg.fh_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sndg.kunnr",
+   "zahlg.zahlg_id",
+   "zahlg.kunnr"
+  ],
+  "matches": [
+   [
+    "zahlg",
+    "orig_waehr",
+    "USD"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.029,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 6
+  }
+ },
+ "H38-BIZ": {
+  "tables": [
+   "flghf",
+   "betankg",
+   "sndg",
+   "zoll_anm"
+  ],
+  "columns": [
+   "zoll_anm.sndg_nr",
+   "sndg.dekl_wert_usd",
+   "betankg.saf_ant_pct",
+   "flghf.fh_nr",
+   "betankg.betank_id",
+   "betankg.fh_nr",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "zoll_anm.anm_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.017,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "H38-VAG": {
+  "tables": [
+   "flghf",
+   "lgr",
+   "sndg",
+   "rech_kopf",
+   "zoll_anm"
+  ],
+  "columns": [
+   "sndg.gefgut_kl",
+   "sndg.dekl_wert_usd",
+   "sndg.gefgut_kz",
+   "sndg.waren_kat",
+   "sndg.empf_name",
+   "zoll_anm.zollwert_usd",
+   "zoll_anm.waren_bez",
+   "lgr.gefgut_ber_kz",
+   "lgr.lgr_typ",
+   "rech_kopf.gefgut_zuschl_usd",
+   "flghf.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr",
+   "zoll_anm.anm_id",
+   "zoll_anm.lgr_nr",
+   "zoll_anm.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.008,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6666666666666666,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "H44-CAS": {
+  "tables": [
+   "flges",
+   "bes_mitgl",
+   "bes_eins"
+  ],
+  "columns": [
+   "bes_mitgl.dienstgrad",
+   "bes_mitgl.ges_flugstd",
+   "bes_mitgl.flges_nr",
+   "bes_mitgl.dienstalter_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.eintr_dat",
+   "bes_eins.funktion",
+   "bes_eins.block_min",
+   "flges.flges_nr",
+   "flges.gruend_jahr",
+   "flges.hub_fh_nr",
+   "flges.land",
+   "flges.allianz",
+   "flges.icao_cd",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr"
+  ],
+  "matches": [
+   [
+    "bes_mitgl",
+    "dienstgrad",
+    "captain"
+   ],
+   [
+    "bes_eins",
+    "funktion",
+    "captain"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.02,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6666666666666666,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H44-SCH": {
+  "tables": [
+   "flghf",
+   "flges",
+   "bes_mitgl",
+   "flug",
+   "bes_eins",
+   "wartg",
+   "betankg"
+  ],
+  "columns": [
+   "bes_mitgl.ma_nr",
+   "bes_mitgl.dienstgrad",
+   "bes_mitgl.flges_nr",
+   "bes_mitgl.ges_flugstd",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.dienstalter_nr",
+   "bes_eins.funktion",
+   "bes_eins.block_min",
+   "bes_eins.eins_stat",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr",
+   "bes_eins.ruhe_min_vor",
+   "betankg.beleg_nr",
+   "betankg.fh_nr",
+   "betankg.betank_zeit",
+   "betankg.betank_id",
+   "betankg.flug_id",
+   "betankg.menge_kg",
+   "flges.flges_nr",
+   "flges.bez",
+   "flges.hub_fh_nr",
+   "flges.aoc_nr",
+   "wartg.arb_std",
+   "wartg.stat",
+   "wartg.teile_kost_usd",
+   "wartg.lohn_kost_usd",
+   "wartg.auftr_nr",
+   "wartg.lfz_nr",
+   "flug.stat",
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "flug.tow_kg",
+   "flug.versp_cd",
+   "flug.lfz_nr",
+   "flghf.fh_nr",
+   "bes_mitgl.basis_fh",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "bes_eins.flug_id",
+   "wartg.wartg_id",
+   "wartg.fh_nr"
+  ],
+  "matches": [
+   [
+    "bes_mitgl",
+    "dienstgrad",
+    "captain"
+   ],
+   [
+    "flug",
+    "stat",
+    "completed"
+   ],
+   [
+    "bes_eins",
+    "funktion",
+    "captain"
+   ],
+   [
+    "bes_eins",
+    "eins_stat",
+    "completed"
+   ],
+   [
+    "wartg",
+    "stat",
+    "completed"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.041,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 7
+  }
+ },
+ "H44-BIZ": {
+  "tables": [
+   "flghf",
+   "flges",
+   "lfz",
+   "lgr",
+   "bes_mitgl",
+   "bes_eins",
+   "wartg"
+  ],
+  "columns": [
+   "bes_eins.block_min",
+   "flges.flges_nr",
+   "flges.gruend_jahr",
+   "flges.rufz",
+   "flges.hub_fh_nr",
+   "flges.sitz_ort",
+   "flges.land",
+   "lfz.ges_flugstd",
+   "wartg.arb_std",
+   "flghf.zoll_24h_kz",
+   "lgr.betr_24h_kz",
+   "flghf.fh_nr",
+   "lfz.lfz_nr",
+   "lfz.heimat_fh_nr",
+   "lfz.flges_nr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.basis_fh",
+   "bes_mitgl.flges_nr",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr",
+   "wartg.wartg_id",
+   "wartg.fh_nr",
+   "wartg.lfz_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.02,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5555555555555556,
+   "columns_in_schema": 1.0,
+   "tables_kept": 7
+  }
+ },
+ "H44-VAG": {
+  "tables": [
+   "flges",
+   "bes_mitgl",
+   "bes_eins"
+  ],
+  "columns": [
+   "bes_mitgl.dienstgrad",
+   "bes_mitgl.flges_nr",
+   "bes_mitgl.dienstalter_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.eintr_dat",
+   "bes_mitgl.basis_fh",
+   "flges.flges_nr",
+   "flges.gruend_jahr",
+   "flges.hub_fh_nr",
+   "flges.land",
+   "flges.allianz",
+   "flges.icao_cd",
+   "bes_eins.funktion",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr"
+  ],
+  "matches": [
+   [
+    "bes_mitgl",
+    "dienstgrad",
+    "captain"
+   ],
+   [
+    "bes_eins",
+    "funktion",
+    "captain"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.006,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5555555555555556,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H56-CAS": {
+  "tables": [
+   "flghf",
+   "flges",
+   "lfz",
+   "bes_mitgl",
+   "betankg",
+   "sndg",
+   "vorf"
+  ],
+  "columns": [
+   "flges.flges_nr",
+   "flges.gruend_jahr",
+   "flges.hub_fh_nr",
+   "flges.land",
+   "flges.allianz",
+   "flges.icao_cd",
+   "bes_mitgl.flges_nr",
+   "bes_mitgl.dienstalter_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.eintr_dat",
+   "bes_mitgl.basis_fh",
+   "bes_mitgl.lizenz_ablauf",
+   "betankg.fh_nr",
+   "sndg.ziel_fh",
+   "vorf.fh_nr",
+   "lfz.flges_nr",
+   "lfz.ausl_dat",
+   "flghf.fh_nr",
+   "lfz.lfz_nr",
+   "lfz.heimat_fh_nr",
+   "betankg.betank_id",
+   "sndg.sndg_nr",
+   "sndg.urspr_fh",
+   "vorf.vorf_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.011,
+  "error": null,
+  "recall": {
+   "tables_found": 0.75,
+   "all_tables_found": false,
+   "columns_listed": 0.4,
+   "columns_in_schema": 0.6,
+   "tables_kept": 7
+  }
+ },
+ "H56-SCH": {
+  "tables": [
+   "bm_param",
+   "flghf",
+   "flges",
+   "flug",
+   "bes_eins",
+   "wartg",
+   "betankg",
+   "sndg"
+  ],
+  "columns": [
+   "flug.versp_cd",
+   "flug.flugnr",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "flug.abfl_ist",
+   "flug.stat",
+   "betankg.fh_nr",
+   "betankg.flug_id",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "betankg.betank_id",
+   "betankg.menge_kg",
+   "flges.iata_cd",
+   "flges.icao_cd",
+   "flges.bez",
+   "flges.hub_fh_nr",
+   "flges.flges_nr",
+   "flges.gruend_jahr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sndg.anz_stk",
+   "sndg.sndg_nr",
+   "sndg.kunnr",
+   "sndg.buch_dat",
+   "flghf.iata_cd",
+   "flghf.icao_cd",
+   "flghf.bez",
+   "flghf.fh_nr",
+   "flghf.anz_slb",
+   "flghf.breite",
+   "bm_param.param_wert",
+   "bm_param.param_schl",
+   "bes_eins.eins_stat",
+   "bes_eins.flug_id",
+   "bes_eins.block_min",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr",
+   "bes_eins.meld_zeit",
+   "wartg.stat",
+   "wartg.arb_std",
+   "wartg.teile_kost_usd",
+   "wartg.lohn_kost_usd",
+   "wartg.fh_nr",
+   "flug.flug_id",
+   "wartg.wartg_id"
+  ],
+  "matches": [
+   [
+    "flug",
+    "stat",
+    "completed"
+   ],
+   [
+    "bes_eins",
+    "eins_stat",
+    "completed"
+   ],
+   [
+    "wartg",
+    "stat",
+    "completed"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.037,
+  "error": null,
+  "recall": {
+   "tables_found": 0.75,
+   "all_tables_found": false,
+   "columns_listed": 0.7,
+   "columns_in_schema": 0.8,
+   "tables_kept": 8
+  }
+ },
+ "H56-BIZ": {
+  "tables": [
+   "bm_param",
+   "flges",
+   "flug",
+   "bes_eins",
+   "wartg",
+   "betankg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flges.sitz_ort",
+   "flges.nur_fracht_kz",
+   "flges.iata_cd",
+   "flges.flges_nr",
+   "flges.gruend_jahr",
+   "flges.rufz",
+   "betankg.flug_id",
+   "betankg.verbr_kg",
+   "betankg.co2_kg",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "betankg.betank_id",
+   "flug_ladg.flug_id",
+   "flug_ladg.abschn_nr",
+   "flug_ladg.lade_folge",
+   "flug_ladg.sndg_nr",
+   "flug_ladg.ladg_id",
+   "flug_ladg.uld_nr",
+   "bm_param.param_wert",
+   "bm_param.param_schl",
+   "flug.stat",
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "flug.tow_kg",
+   "flug.versp_cd",
+   "flug.flug_id",
+   "bes_eins.eins_stat",
+   "bes_eins.block_min",
+   "bes_eins.flug_id",
+   "bes_eins.pf_kz",
+   "bes_eins.funktion",
+   "bes_eins.eins_id",
+   "wartg.stat",
+   "wartg.arb_std",
+   "wartg.teile_kost_usd",
+   "wartg.lohn_kost_usd",
+   "wartg.wartg_id"
+  ],
+  "matches": [
+   [
+    "flug",
+    "stat",
+    "completed"
+   ],
+   [
+    "bes_eins",
+    "eins_stat",
+    "completed"
+   ],
+   [
+    "wartg",
+    "stat",
+    "completed"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.019,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.2,
+   "columns_in_schema": 0.6,
+   "tables_kept": 7
+  }
+ },
+ "H56-VAG": {
+  "tables": [
+   "flghf",
+   "flges",
+   "lfz",
+   "bes_mitgl",
+   "betankg",
+   "sndg",
+   "vorf"
+  ],
+  "columns": [
+   "flges.flges_nr",
+   "flges.gruend_jahr",
+   "flges.hub_fh_nr",
+   "flges.land",
+   "flges.allianz",
+   "flges.icao_cd",
+   "bes_mitgl.flges_nr",
+   "bes_mitgl.dienstalter_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.eintr_dat",
+   "bes_mitgl.basis_fh",
+   "bes_mitgl.lizenz_ablauf",
+   "betankg.fh_nr",
+   "sndg.ziel_fh",
+   "vorf.fh_nr",
+   "lfz.flges_nr",
+   "lfz.ausl_dat",
+   "flghf.fh_nr",
+   "lfz.lfz_nr",
+   "lfz.heimat_fh_nr",
+   "betankg.betank_id",
+   "sndg.sndg_nr",
+   "sndg.urspr_fh",
+   "vorf.vorf_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.005,
+  "error": null,
+  "recall": {
+   "tables_found": 0.75,
+   "all_tables_found": false,
+   "columns_listed": 0.4,
+   "columns_in_schema": 0.6,
+   "tables_kept": 7
+  }
+ },
+ "H63-CAS": {
+  "tables": [
+   "bes_mitgl",
+   "flug",
+   "bes_eins",
+   "flug_ladg"
+  ],
+  "columns": [
+   "bes_mitgl.dienstgrad",
+   "bes_eins.funktion",
+   "flug_ladg.abschn_stat",
+   "flug_ladg.geladen_um",
+   "flug.stat",
+   "bes_mitgl.pers_nr",
+   "flug.flug_id",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr",
+   "bes_eins.flug_id",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [
+   [
+    "bes_mitgl",
+    "dienstgrad",
+    "captain"
+   ],
+   [
+    "bes_mitgl",
+    "dienstgrad",
+    "first_officer"
+   ],
+   [
+    "bes_eins",
+    "funktion",
+    "captain"
+   ],
+   [
+    "bes_eins",
+    "funktion",
+    "first_officer"
+   ],
+   [
+    "flug_ladg",
+    "abschn_stat",
+    "flown"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.014,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6666666666666666,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "H63-SCH": {
+  "tables": [
+   "flghf",
+   "bes_mitgl",
+   "flug",
+   "bes_eins",
+   "wartg",
+   "betankg"
+  ],
+  "columns": [
+   "bes_eins.funktion",
+   "bes_eins.eins_stat",
+   "bes_eins.flug_id",
+   "bes_eins.eins_id",
+   "bes_eins.block_min",
+   "bes_eins.pers_nr",
+   "bes_mitgl.dienstgrad",
+   "bes_mitgl.ma_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.flges_nr",
+   "bes_mitgl.dienstalter_nr",
+   "bes_mitgl.lizenz_nr",
+   "betankg.flug_id",
+   "betankg.betank_id",
+   "betankg.beleg_nr",
+   "betankg.fh_nr",
+   "betankg.betank_zeit",
+   "betankg.menge_kg",
+   "flug.flug_id",
+   "flug.stat",
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "flug.tow_kg",
+   "flug.versp_cd",
+   "wartg.stat",
+   "wartg.arb_std",
+   "wartg.teile_kost_usd",
+   "wartg.lohn_kost_usd",
+   "wartg.auftr_nr",
+   "wartg.wartg_id",
+   "flghf.fh_nr",
+   "bes_mitgl.basis_fh",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "wartg.fh_nr"
+  ],
+  "matches": [
+   [
+    "bes_mitgl",
+    "dienstgrad",
+    "captain"
+   ],
+   [
+    "bes_mitgl",
+    "dienstgrad",
+    "first_officer"
+   ],
+   [
+    "flug",
+    "stat",
+    "completed"
+   ],
+   [
+    "bes_eins",
+    "funktion",
+    "captain"
+   ],
+   [
+    "bes_eins",
+    "funktion",
+    "first_officer"
+   ],
+   [
+    "bes_eins",
+    "eins_stat",
+    "completed"
+   ],
+   [
+    "wartg",
+    "stat",
+    "completed"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.04,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 6
+  }
+ },
+ "H63-BIZ": {
+  "tables": [
+   "bes_mitgl",
+   "bes_eins"
+  ],
+  "columns": [
+   "bes_mitgl.dienstgrad",
+   "bes_eins.funktion",
+   "bes_mitgl.pers_nr",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr"
+  ],
+  "matches": [
+   [
+    "bes_mitgl",
+    "dienstgrad",
+    "first_officer"
+   ],
+   [
+    "bes_eins",
+    "funktion",
+    "first_officer"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.018,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H63-VAG": {
+  "tables": [
+   "flghf",
+   "lfz",
+   "lgr",
+   "bes_mitgl",
+   "bes_eins"
+  ],
+  "columns": [
+   "bes_mitgl.dienstgrad",
+   "bes_eins.funktion",
+   "lfz.leasgeb",
+   "lgr.betreiber",
+   "flghf.fh_nr",
+   "lfz.lfz_nr",
+   "lfz.heimat_fh_nr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.basis_fh",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr"
+  ],
+  "matches": [
+   [
+    "bes_mitgl",
+    "dienstgrad",
+    "captain"
+   ],
+   [
+    "bes_eins",
+    "funktion",
+    "captain"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.005,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "H65-CAS": {
+  "tables": [
+   "flghf",
+   "lfz_typ",
+   "lfz",
+   "lgr",
+   "bes_mitgl",
+   "flug",
+   "wartg"
+  ],
+  "columns": [
+   "lfz.ges_flugstd",
+   "lfz.stat",
+   "lfz.typ_nr",
+   "lfz.lfz_nr",
+   "lfz.baujahr",
+   "lfz.flges_nr",
+   "lgr.betr_24h_kz",
+   "wartg.arb_std",
+   "wartg.lfz_nr",
+   "wartg.aog_kz",
+   "wartg.ata_kap",
+   "wartg.auftr_nr",
+   "wartg.beginn",
+   "lfz_typ.verbr_kg_h",
+   "lfz_typ.typ_nr",
+   "lfz_typ.anz_trw",
+   "lfz_typ.spannw_m",
+   "lfz_typ.max_reichw_km",
+   "lfz_typ.leergew_kg",
+   "flug.lfz_nr",
+   "bes_mitgl.musterber_typ",
+   "bes_mitgl.ges_flugstd",
+   "flghf.fh_nr",
+   "lfz.heimat_fh_nr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.basis_fh",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "wartg.wartg_id",
+   "wartg.fh_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.016,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 1.0,
+   "tables_kept": 7
+  }
+ },
+ "H65-SCH": {
+  "tables": [
+   "flghf",
+   "lfz",
+   "flug",
+   "bes_eins",
+   "wartg",
+   "betankg"
+  ],
+  "columns": [
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "flug.stat",
+   "flug.abfl_fh",
+   "flug.abfl_plan",
+   "flug.tow_kg",
+   "bes_eins.block_min",
+   "bes_eins.eins_stat",
+   "wartg.arb_std",
+   "wartg.stat",
+   "wartg.naechst_faell",
+   "wartg.teile_kost_usd",
+   "wartg.lohn_kost_usd",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "betankg.betank_id",
+   "betankg.flug_id",
+   "betankg.menge_kg",
+   "betankg.menge_l",
+   "flghf.iata_cd",
+   "flghf.zoll_24h_kz",
+   "lfz.ges_flugstd",
+   "lfz.kennz",
+   "lfz.ausl_dat",
+   "lfz.letzt_c_chk_dat",
+   "lfz.leas_ende_dat",
+   "flghf.fh_nr",
+   "lfz.lfz_nr",
+   "lfz.heimat_fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.lfz_nr",
+   "bes_eins.eins_id",
+   "bes_eins.flug_id",
+   "wartg.wartg_id",
+   "wartg.fh_nr",
+   "wartg.lfz_nr",
+   "betankg.fh_nr"
+  ],
+  "matches": [
+   [
+    "flghf",
+    "iata_cd",
+    "IST"
+   ],
+   [
+    "flug",
+    "stat",
+    "completed"
+   ],
+   [
+    "bes_eins",
+    "eins_stat",
+    "completed"
+   ],
+   [
+    "wartg",
+    "stat",
+    "completed"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.03,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 6
+  }
+ },
+ "H65-BIZ": {
+  "tables": [
+   "flghf",
+   "lfz",
+   "knd_stamm",
+   "lgr",
+   "flug",
+   "bes_eins",
+   "sndg",
+   "rech_kopf"
+  ],
+  "columns": [
+   "lfz.flges_nr",
+   "lfz.lfz_nr",
+   "lfz.msn",
+   "lfz.baujahr",
+   "lfz.eigt_art",
+   "lfz.typ_nr",
+   "bes_eins.spesen_usd",
+   "sndg.temp_max_c",
+   "knd_stamm.zahlbed_tg",
+   "rech_kopf.zahlbed_tg",
+   "lgr.betr_24h_kz",
+   "flghf.fh_nr",
+   "lfz.heimat_fh_nr",
+   "knd_stamm.kunnr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "flug.lfz_nr",
+   "bes_eins.eins_id",
+   "bes_eins.flug_id",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sndg.kunnr",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.018,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 1.0,
+   "tables_kept": 8
+  }
+ },
+ "H65-VAG": {
+  "tables": [
+   "lfz_typ",
+   "lfz",
+   "flug",
+   "wartg",
+   "betankg"
+  ],
+  "columns": [
+   "lfz.typ_nr",
+   "lfz.lfz_nr",
+   "lfz.baujahr",
+   "lfz.flges_nr",
+   "lfz.stat",
+   "lfz.ausl_dat",
+   "lfz_typ.typ_nr",
+   "lfz_typ.anz_trw",
+   "lfz_typ.spannw_m",
+   "lfz_typ.max_reichw_km",
+   "lfz_typ.leergew_kg",
+   "lfz_typ.reise_geschw_kmh",
+   "wartg.lfz_nr",
+   "wartg.aog_kz",
+   "wartg.ata_kap",
+   "wartg.auftr_nr",
+   "wartg.beginn",
+   "wartg.wartg_id",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "betankg.betank_id",
+   "betankg.flug_id",
+   "betankg.menge_kg",
+   "betankg.menge_l",
+   "flug.lfz_nr",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.004,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "H66-CAS": {
+  "tables": [
+   "lgr",
+   "vorf",
+   "zoll_anm"
+  ],
+  "columns": [
+   "zoll_anm.zollagent",
+   "zoll_anm.anm_art",
+   "zoll_anm.zoll_land",
+   "zoll_anm.eust_usd",
+   "zoll_anm.freigabe",
+   "zoll_anm.zollwert_usd",
+   "vorf.gemeldet_von",
+   "lgr.lgr_nr",
+   "vorf.vorf_id",
+   "vorf.lgr_nr",
+   "zoll_anm.anm_id",
+   "zoll_anm.lgr_nr"
+  ],
+  "matches": [
+   [
+    "vorf",
+    "gemeldet_von",
+    "customs"
+   ],
+   [
+    "zoll_anm",
+    "anm_art",
+    "export"
+   ],
+   [
+    "zoll_anm",
+    "anm_art",
+    "import"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.026,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H66-SCH": {
+  "tables": [
+   "zoll_anm"
+  ],
+  "columns": [
+   "zoll_anm.freigabe",
+   "zoll_anm.stat",
+   "zoll_anm.zoll_land",
+   "zoll_anm.anm_art",
+   "zoll_anm.sndg_nr",
+   "zoll_anm.zoll_betr_usd",
+   "zoll_anm.anm_id"
+  ],
+  "matches": [
+   [
+    "zoll_anm",
+    "anm_art",
+    "export"
+   ],
+   [
+    "zoll_anm",
+    "anm_art",
+    "import"
+   ],
+   [
+    "zoll_anm",
+    "stat",
+    "cleared"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.045,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "H66-BIZ": {
+  "tables": [
+   "flghf",
+   "lfz",
+   "lgr",
+   "wartg",
+   "vorf",
+   "zoll_anm"
+  ],
+  "columns": [
+   "zoll_anm.zollagent",
+   "zoll_anm.freigabe",
+   "zoll_anm.anm_art",
+   "zoll_anm.eingereicht",
+   "zoll_anm.eust_usd",
+   "zoll_anm.zollwert_usd",
+   "wartg.ende",
+   "wartg.beginn",
+   "lfz.leas_ende_dat",
+   "lfz.ges_zyklen",
+   "vorf.fh_nr",
+   "vorf.gemeldet_von",
+   "vorf.meld_zeit",
+   "vorf.erledigt_am",
+   "flghf.fh_nr",
+   "lfz.lfz_nr",
+   "lfz.heimat_fh_nr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "wartg.wartg_id",
+   "wartg.fh_nr",
+   "wartg.lfz_nr",
+   "vorf.vorf_id",
+   "vorf.lgr_nr",
+   "zoll_anm.anm_id",
+   "zoll_anm.lgr_nr"
+  ],
+  "matches": [
+   [
+    "vorf",
+    "gemeldet_von",
+    "customs"
+   ],
+   [
+    "zoll_anm",
+    "anm_art",
+    "export"
+   ],
+   [
+    "zoll_anm",
+    "anm_art",
+    "import"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.022,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.4,
+   "columns_in_schema": 1.0,
+   "tables_kept": 6
+  }
+ },
+ "H66-VAG": {
+  "tables": [
+   "flghf",
+   "flges",
+   "lfz",
+   "knd_stamm",
+   "sndg",
+   "vorf",
+   "zoll_anm"
+  ],
+  "columns": [
+   "zoll_anm.zoll_land",
+   "zoll_anm.zollagent",
+   "zoll_anm.freigabe",
+   "zoll_anm.zollwert_usd",
+   "zoll_anm.anm_nr",
+   "zoll_anm.anm_id",
+   "flges.land",
+   "lfz.zul_land",
+   "flghf.land",
+   "flghf.zoll_24h_kz",
+   "knd_stamm.land",
+   "vorf.gemeldet_von",
+   "flghf.fh_nr",
+   "flges.flges_nr",
+   "flges.hub_fh_nr",
+   "lfz.lfz_nr",
+   "lfz.heimat_fh_nr",
+   "lfz.flges_nr",
+   "knd_stamm.kunnr",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sndg.kunnr",
+   "vorf.vorf_id",
+   "vorf.fh_nr",
+   "zoll_anm.sndg_nr"
+  ],
+  "matches": [
+   [
+    "vorf",
+    "gemeldet_von",
+    "customs"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.007,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6,
+   "columns_in_schema": 1.0,
+   "tables_kept": 7
+  }
+ },
+ "H68-CAS": {
+  "tables": [
+   "knd_stamm",
+   "sndg",
+   "rech_kopf",
+   "vers_schad"
+  ],
+  "columns": [
+   "vers_schad.reg_dat",
+   "vers_schad.vorf_id",
+   "vers_schad.stat",
+   "vers_schad.meld_dat",
+   "vers_schad.schad_id",
+   "vers_schad.kunnr",
+   "rech_kopf.stat",
+   "rech_kopf.zahlbed_tg",
+   "knd_stamm.kunnr",
+   "sndg.sndg_nr",
+   "sndg.kunnr",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr"
+  ],
+  "matches": [
+   [
+    "rech_kopf",
+    "stat",
+    "paid"
+   ],
+   [
+    "vers_schad",
+    "stat",
+    "paid"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.026,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.5,
+   "columns_in_schema": 0.6666666666666666,
+   "tables_kept": 4
+  }
+ },
+ "H68-SCH": {
+  "tables": [
+   "flghf",
+   "flug",
+   "bes_eins",
+   "betankg",
+   "sndg",
+   "rech_kopf",
+   "vorf",
+   "vers_schad",
+   "zoll_anm"
+  ],
+  "columns": [
+   "vers_schad.stat",
+   "vers_schad.meld_dat",
+   "vers_schad.reg_dat",
+   "vers_schad.versicherer",
+   "vers_schad.vorf_id",
+   "vers_schad.schad_id",
+   "vorf.meld_zeit",
+   "vorf.vorf_id",
+   "vorf.vorf_art",
+   "betankg.saf_ant_pct",
+   "betankg.betank_zeit",
+   "rech_kopf.stat",
+   "rech_kopf.zahlbed_tg",
+   "rech_kopf.ausst_dat",
+   "rech_kopf.faell_dat",
+   "zoll_anm.zollsatz_pct",
+   "zoll_anm.stat",
+   "bes_eins.meld_zeit",
+   "bes_eins.spesen_usd",
+   "bes_eins.eins_stat",
+   "bes_eins.ende_zeit",
+   "flghf.fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "bes_eins.eins_id",
+   "bes_eins.flug_id",
+   "betankg.betank_id",
+   "betankg.fh_nr",
+   "betankg.flug_id",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr",
+   "vorf.fh_nr",
+   "zoll_anm.anm_id",
+   "zoll_anm.sndg_nr"
+  ],
+  "matches": [
+   [
+    "rech_kopf",
+    "stat",
+    "paid"
+   ],
+   [
+    "vers_schad",
+    "stat",
+    "paid"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.036,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 9
+  }
+ },
+ "H68-BIZ": {
+  "tables": [
+   "vorf",
+   "vers_schad"
+  ],
+  "columns": [
+   "vers_schad.vorf_id",
+   "vers_schad.schad_id",
+   "vers_schad.meld_dat",
+   "vers_schad.reg_dat",
+   "vers_schad.kunnr",
+   "vers_schad.schad_nr",
+   "vorf.ford_betr_usd",
+   "vorf.vorf_id",
+   "vorf.versp_min",
+   "vorf.korr_massn",
+   "vorf.vorf_art",
+   "vorf.meld_zeit"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.021,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6666666666666666,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H68-VAG": {
+  "tables": [
+   "bm_param"
+  ],
+  "columns": [
+   "bm_param.param_schl"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.003,
+  "error": null,
+  "recall": {
+   "tables_found": 0.0,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.0,
+   "tables_kept": 1
+  }
+ },
+ "H69-CAS": {
+  "tables": [
+   "knd_stamm",
+   "sndg",
+   "rech_kopf",
+   "vorf",
+   "vers_schad"
+  ],
+  "columns": [
+   "knd_stamm.vertr_reg",
+   "knd_stamm.kunnr",
+   "knd_stamm.erdat",
+   "knd_stamm.bek_versender_kz",
+   "knd_stamm.knd_typ",
+   "knd_stamm.kto_cd",
+   "sndg.kunnr",
+   "sndg.knd_ref",
+   "sndg.wunsch_lief_dat",
+   "sndg.sndg_nr",
+   "sndg.anz_stk",
+   "sndg.buch_dat",
+   "rech_kopf.sndg_nr",
+   "rech_kopf.belnr",
+   "rech_kopf.rech_id",
+   "rech_kopf.rabatt_usd",
+   "rech_kopf.ausst_dat",
+   "rech_kopf.faell_dat",
+   "vorf.gemeldet_von",
+   "vorf.ford_betr_usd",
+   "vorf.ladg_id",
+   "vorf.vorf_id",
+   "vorf.meld_zeit",
+   "vorf.betr_stk",
+   "vers_schad.schad_id",
+   "vers_schad.kunnr",
+   "vers_schad.vorf_id"
+  ],
+  "matches": [
+   [
+    "vorf",
+    "gemeldet_von",
+    "customer"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.022,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "H69-SCH": {
+  "tables": [
+   "flghf",
+   "knd_stamm",
+   "bes_mitgl",
+   "wartg",
+   "sndg",
+   "vorf"
+  ],
+  "columns": [
+   "knd_stamm.vertr_reg",
+   "knd_stamm.name1",
+   "knd_stamm.ansprechp",
+   "knd_stamm.kunnr",
+   "knd_stamm.erdat",
+   "knd_stamm.bek_versender_kz",
+   "bes_mitgl.dienstalter_nr",
+   "bes_mitgl.dienstgrad",
+   "bes_mitgl.vorname",
+   "bes_mitgl.nachname",
+   "sndg.stat",
+   "sndg.sndg_nr",
+   "sndg.empf_name",
+   "sndg.kunnr",
+   "sndg.knd_ref",
+   "sndg.wunsch_lief_dat",
+   "flghf.reg",
+   "flghf.bez",
+   "wartg.auftr_nr",
+   "wartg.lfz_nr",
+   "wartg.beginn",
+   "wartg.wartg_id",
+   "wartg.anz_zurueckgest",
+   "wartg.fh_nr",
+   "vorf.gemeldet_von",
+   "vorf.ford_betr_usd",
+   "flghf.fh_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.basis_fh",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "vorf.vorf_id",
+   "vorf.fh_nr"
+  ],
+  "matches": [
+   [
+    "vorf",
+    "gemeldet_von",
+    "customer"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.034,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 6
+  }
+ },
+ "H69-BIZ": {
+  "tables": [
+   "knd_stamm",
+   "sndg",
+   "rech_kopf"
+  ],
+  "columns": [
+   "knd_stamm.vertr_reg",
+   "knd_stamm.erdat",
+   "knd_stamm.kto_cd",
+   "knd_stamm.kunnr",
+   "knd_stamm.bek_versender_kz",
+   "knd_stamm.knd_typ",
+   "sndg.kunnr",
+   "sndg.knd_ref",
+   "sndg.wunsch_lief_dat",
+   "sndg.sndg_nr",
+   "sndg.anz_stk",
+   "sndg.buch_dat",
+   "rech_kopf.sndg_nr",
+   "rech_kopf.belnr",
+   "rech_kopf.rech_id",
+   "rech_kopf.rabatt_usd",
+   "rech_kopf.ausst_dat",
+   "rech_kopf.faell_dat"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.017,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H69-VAG": {
+  "tables": [
+   "flghf",
+   "knd_stamm",
+   "sndg",
+   "zahlg",
+   "vorf"
+  ],
+  "columns": [
+   "knd_stamm.vertr_reg",
+   "knd_stamm.kunnr",
+   "knd_stamm.erdat",
+   "knd_stamm.bek_versender_kz",
+   "knd_stamm.knd_typ",
+   "knd_stamm.kto_cd",
+   "zahlg.kunnr",
+   "zahlg.orig_waehr",
+   "zahlg.zahlg_id",
+   "zahlg.zahl_ref",
+   "zahlg.rech_id",
+   "zahlg.zahl_dat",
+   "flghf.reg",
+   "sndg.kunnr",
+   "sndg.knd_ref",
+   "sndg.wunsch_lief_dat",
+   "sndg.anz_stk",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "vorf.gemeldet_von",
+   "vorf.ford_betr_usd",
+   "flghf.fh_nr",
+   "sndg.urspr_fh",
+   "vorf.vorf_id",
+   "vorf.fh_nr"
+  ],
+  "matches": [
+   [
+    "vorf",
+    "gemeldet_von",
+    "customer"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.006,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "H75-CAS": {
+  "tables": [
+   "flghf",
+   "flges",
+   "lfz_typ",
+   "lfz",
+   "bes_mitgl",
+   "betankg",
+   "sndg"
+  ],
+  "columns": [
+   "betankg.fh_nr",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "betankg.betank_id",
+   "betankg.flug_id",
+   "betankg.menge_kg",
+   "flghf.max_slb_m",
+   "flghf.anz_slb",
+   "flghf.breite",
+   "flghf.laenge",
+   "flghf.fh_nr",
+   "flghf.hoehe_m",
+   "lfz.lfz_nr",
+   "lfz.typ_nr",
+   "lfz.baujahr",
+   "lfz.flges_nr",
+   "lfz.ausl_dat",
+   "lfz.ges_flugstd",
+   "lfz_typ.typ_nr",
+   "lfz_typ.anz_trw",
+   "lfz_typ.spannw_m",
+   "lfz_typ.max_reichw_km",
+   "lfz_typ.leergew_kg",
+   "lfz_typ.reise_geschw_kmh",
+   "sndg.knd_ref",
+   "sndg.anz_stk",
+   "sndg.sndg_nr",
+   "sndg.kunnr",
+   "sndg.ziel_fh",
+   "sndg.buch_dat",
+   "flges.hub_fh_nr",
+   "flges.flges_nr",
+   "flges.gruend_jahr",
+   "flges.rufz",
+   "flges.sitz_ort",
+   "flges.land",
+   "lfz.heimat_fh_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.musterber_typ",
+   "bes_mitgl.basis_fh",
+   "bes_mitgl.flges_nr",
+   "sndg.urspr_fh"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.02,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.2,
+   "columns_in_schema": 0.4,
+   "tables_kept": 7
+  }
+ },
+ "H75-SCH": {
+  "tables": [
+   "flghf",
+   "lfz",
+   "lgr",
+   "flug",
+   "bes_eins",
+   "wartg",
+   "betankg",
+   "sndg"
+  ],
+  "columns": [
+   "lgr.betreiber",
+   "lfz.kennz",
+   "lfz.ausl_dat",
+   "lfz.letzt_c_chk_dat",
+   "lfz.leas_ende_dat",
+   "lfz.zul_land",
+   "lfz.lfz_nr",
+   "wartg.naechst_faell",
+   "wartg.stat",
+   "wartg.arb_std",
+   "wartg.teile_kost_usd",
+   "wartg.lohn_kost_usd",
+   "wartg.auftr_nr",
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "flug.stat",
+   "flug.tow_kg",
+   "flug.versp_cd",
+   "flug.abfl_fh",
+   "sndg.buch_dat",
+   "sndg.wunsch_lief_dat",
+   "sndg.anz_stk",
+   "sndg.sndg_nr",
+   "sndg.kunnr",
+   "sndg.ziel_fh",
+   "betankg.beleg_nr",
+   "betankg.betank_zeit",
+   "betankg.betank_id",
+   "betankg.flug_id",
+   "betankg.menge_kg",
+   "betankg.menge_l",
+   "flghf.max_slb_m",
+   "flghf.iata_cd",
+   "flghf.anz_slb",
+   "flghf.breite",
+   "flghf.laenge",
+   "flghf.fh_nr",
+   "bes_eins.eins_stat",
+   "bes_eins.block_min",
+   "bes_eins.eins_id",
+   "bes_eins.flug_id",
+   "bes_eins.pers_nr",
+   "bes_eins.meld_zeit",
+   "lfz.heimat_fh_nr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.lfz_nr",
+   "wartg.wartg_id",
+   "wartg.fh_nr",
+   "wartg.lfz_nr",
+   "betankg.fh_nr",
+   "sndg.urspr_fh"
+  ],
+  "matches": [
+   [
+    "flghf",
+    "iata_cd",
+    "IST"
+   ],
+   [
+    "flug",
+    "stat",
+    "completed"
+   ],
+   [
+    "bes_eins",
+    "eins_stat",
+    "completed"
+   ],
+   [
+    "wartg",
+    "stat",
+    "completed"
+   ]
+  ],
+  "hint": null,
+  "seconds": 0.043,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 8
+  }
+ },
+ "H75-BIZ": {
+  "tables": [
+   "flghf",
+   "lfz_typ",
+   "lfz",
+   "knd_stamm",
+   "lgr",
+   "bes_mitgl",
+   "sndg",
+   "rech_kopf"
+  ],
+  "columns": [
+   "lfz.lfz_nr",
+   "lfz.msn",
+   "lfz.baujahr",
+   "lfz.flges_nr",
+   "lfz.eigt_art",
+   "lfz.typ_nr",
+   "flghf.max_slb_m",
+   "lfz_typ.leergew_kg",
+   "knd_stamm.zahlbed_tg",
+   "rech_kopf.zahlbed_tg",
+   "lgr.betr_24h_kz",
+   "flghf.fh_nr",
+   "lfz_typ.typ_nr",
+   "lfz.heimat_fh_nr",
+   "knd_stamm.kunnr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.musterber_typ",
+   "bes_mitgl.basis_fh",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sndg.kunnr",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.014,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.2,
+   "columns_in_schema": 0.4,
+   "tables_kept": 8
+  }
+ },
+ "H75-VAG": {
+  "tables": [
+   "flghf",
+   "bes_mitgl"
+  ],
+  "columns": [
+   "flghf.max_slb_m",
+   "bes_mitgl.aktiv_kz",
+   "flghf.fh_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.basis_fh"
+  ],
+  "matches": [],
+  "hint": null,
+  "seconds": 0.004,
+  "error": null,
+  "recall": {
+   "tables_found": 0.0,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.0,
+   "tables_kept": 2
+  }
+ }
+}
