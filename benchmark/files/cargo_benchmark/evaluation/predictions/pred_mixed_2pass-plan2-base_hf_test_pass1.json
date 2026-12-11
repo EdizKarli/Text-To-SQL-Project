@@ -1,0 +1,6102 @@
+{
+ "E11-CAS": {
+  "tables": [
+   "bes_mitgl",
+   "flug",
+   "bes_eins"
+  ],
+  "columns": [
+   "bes_mitgl.pers_nr",
+   "flug.flug_id",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr",
+   "bes_eins.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, bes_mitgl\n#columns flug.dienstgrad, bes_mitgl.pers_nr",
+  "eval_count": 26,
+  "seconds": 5.326,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "E11-SCH": {
+  "tables": [
+   "bes_mitgl",
+   "flug",
+   "bes_eins",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug_ladg.ladg_id",
+   "bes_mitgl.pers_nr",
+   "flug.flug_id",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr",
+   "bes_eins.flug_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug_ladg, bes_mitgl\n#columns flug_ladg.ladg_id, bes_mitgl.pers_nr",
+  "eval_count": 32,
+  "seconds": 0.714,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E11-BIZ": {
+  "tables": [
+   "bes_mitgl",
+   "flug",
+   "bes_eins"
+  ],
+  "columns": [
+   "bes_mitgl.dienstgrad",
+   "bes_mitgl.pers_nr",
+   "flug.flug_id",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr",
+   "bes_eins.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, bes_mitgl\n#columns flug.fktar, bes_mitgl.dienstgrad",
+  "eval_count": 26,
+  "seconds": 0.595,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "E11-VAG": {
+  "tables": [
+   "bes_mitgl",
+   "flug",
+   "bes_eins",
+   "flug_ladg"
+  ],
+  "columns": [
+   "bes_mitgl.pers_nr",
+   "flug.flug_id",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr",
+   "bes_eins.flug_id",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug_ladg, bes_mitgl\n#columns flug_ladg.pers_nr, bes_mitgl.funktion",
+  "eval_count": 31,
+  "seconds": 0.693,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E22-CAS": {
+  "tables": [
+   "flug",
+   "betankg"
+  ],
+  "columns": [
+   "flug.flug_id",
+   "betankg.menge_l",
+   "betankg.betank_id",
+   "betankg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, betankg\n#columns flug.flug_id, betankg.menge_l",
+  "eval_count": 23,
+  "seconds": 0.536,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E22-SCH": {
+  "tables": [
+   "flug",
+   "betankg"
+  ],
+  "columns": [
+   "betankg.menge_l",
+   "flug.flug_id",
+   "betankg.betank_id",
+   "betankg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables betankg, flug\n#columns betankg.menge_l",
+  "eval_count": 17,
+  "seconds": 0.419,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E22-BIZ": {
+  "tables": [
+   "flug",
+   "betankg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "betankg.menge_l",
+   "flug.flug_id",
+   "betankg.betank_id",
+   "betankg.flug_id",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug_ladg, betankg\n#columns betankg.menge_l",
+  "eval_count": 20,
+  "seconds": 0.478,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "E22-VAG": {
+  "tables": [
+   "flghf",
+   "lfz_typ",
+   "bes_mitgl",
+   "flug",
+   "betankg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug_ladg.ladg_id",
+   "betankg.menge_kg",
+   "lfz_typ.mdl",
+   "flghf.fh_nr",
+   "lfz_typ.typ_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.musterber_typ",
+   "bes_mitgl.basis_fh",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "betankg.betank_id",
+   "betankg.fh_nr",
+   "betankg.flug_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug_ladg, betankg, lfz_typ\n#columns flug_ladg.ladg_id, betankg.menge_kg, lfz_typ.mdl",
+  "eval_count": 40,
+  "seconds": 0.871,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 6
+  }
+ },
+ "E26-CAS": {
+  "tables": [
+   "flghf",
+   "flug",
+   "sndg",
+   "rech_kopf",
+   "zahlg"
+  ],
+  "columns": [
+   "sndg.dekl_wert_usd",
+   "flghf.fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr",
+   "zahlg.zahlg_id",
+   "zahlg.rech_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, sndg, rech_kopf, zahlg\n#columns flug.wunsch_lief_dat, sndg.dekl_wert_usd",
+  "eval_count": 36,
+  "seconds": 0.791,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "E26-SCH": {
+  "tables": [
+   "sndg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "sndg.dekl_wert_usd",
+   "sndg.sndg_nr",
+   "flug_ladg.ladg_id",
+   "flug_ladg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables sndg, flug_ladg, sndg_verfolg\n#columns sndg.dekl_wert_usd",
+  "eval_count": 27,
+  "seconds": 0.615,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E26-BIZ": {
+  "tables": [
+   "flghf",
+   "flug",
+   "sndg",
+   "rech_kopf",
+   "zahlg"
+  ],
+  "columns": [
+   "sndg.dekl_wert_usd",
+   "flghf.fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr",
+   "zahlg.zahlg_id",
+   "zahlg.rech_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, sndg, rech_kopf, zahlg\n#columns flug.wunsch_lief_dat, sndg.dekl_wert_usd",
+  "eval_count": 36,
+  "seconds": 0.791,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "E26-VAG": {
+  "tables": [
+   "flghf",
+   "flug",
+   "sndg",
+   "flug_ladg",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "sndg.waren_kat",
+   "flghf.fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id",
+   "flug_ladg.sndg_nr",
+   "sdg_verfolg.ereig_id",
+   "sdg_verfolg.fh_nr",
+   "sdg_verfolg.flug_id",
+   "sdg_verfolg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, sndg, flug_ladg, sdg_verfolg\n#columns flug.wunsch_lief_dat, sndg.waren_kat",
+  "eval_count": 36,
+  "seconds": 0.791,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "E28-CAS": {
+  "tables": [
+   "sndg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug_ladg.ladg_id",
+   "sndg.sndg_nr",
+   "flug_ladg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug_ladg, sndg\n#columns flug_ladg.ladg_id, sndg.sndg_nr",
+  "eval_count": 29,
+  "seconds": 0.652,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E28-SCH": {
+  "tables": [
+   "lgr",
+   "flug_ladg",
+   "vorf"
+  ],
+  "columns": [
+   "flug_ladg.ladg_id",
+   "lgr.lgr_nr",
+   "vorf.vorf_id",
+   "vorf.lgr_nr",
+   "vorf.ladg_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug_ladg, lgr\n#columns flug_ladg.ladg_id, lgr.lgr_nr",
+  "eval_count": 28,
+  "seconds": 0.636,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "E28-BIZ": {
+  "tables": [
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug_ladg.abschn_nr",
+   "flug_ladg.ladg_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug_ladg, ldr\n#columns flug_ladg.abschn_nr, ldr.uld_typ",
+  "eval_count": 27,
+  "seconds": 0.614,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E28-VAG": {
+  "tables": [
+   "lgr",
+   "flug_ladg",
+   "vorf"
+  ],
+  "columns": [
+   "flug_ladg.ladg_id",
+   "lgr.lgr_nr",
+   "vorf.vorf_id",
+   "vorf.lgr_nr",
+   "vorf.ladg_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug_ladg, lgr\n#columns flug_ladg.ladg_id, lgr.ladg_nr",
+  "eval_count": 29,
+  "seconds": 0.655,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "E31-CAS": {
+  "tables": [
+   "knd_stamm",
+   "sndg",
+   "flug_ladg",
+   "zahlg"
+  ],
+  "columns": [
+   "flug_ladg.ladg_id",
+   "zahlg.zahl_ref",
+   "knd_stamm.kunnr",
+   "sndg.sndg_nr",
+   "sndg.kunnr",
+   "flug_ladg.sndg_nr",
+   "zahlg.zahlg_id",
+   "zahlg.kunnr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug_ladg, zahlg\n#columns flug_ladg.ladg_id, zahlg.zahl_ref",
+  "eval_count": 30,
+  "seconds": 0.673,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E31-SCH": {
+  "tables": [
+   "knd_stamm",
+   "zahlg"
+  ],
+  "columns": [
+   "zahlg.zahl_ref",
+   "knd_stamm.kunnr",
+   "zahlg.zahlg_id",
+   "zahlg.kunnr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables zahlg, knd_stamm\n#columns zahlg.zahl_ref, knd_stamm.kunnr",
+  "eval_count": 27,
+  "seconds": 0.615,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E31-BIZ": {
+  "tables": [
+   "knd_stamm",
+   "zahlg"
+  ],
+  "columns": [
+   "knd_stamm.kunnr",
+   "zahlg.zahl_art",
+   "zahlg.zahlg_id",
+   "zahlg.kunnr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables knd_stamm,zahlg\n#columns knd_stamm.kunnr,zahlg.zahl_art",
+  "eval_count": 25,
+  "seconds": 0.577,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E31-VAG": {
+  "tables": [
+   "flghf",
+   "knd_stamm",
+   "flug",
+   "sndg",
+   "zahlg"
+  ],
+  "columns": [
+   "flug.flug_id",
+   "zahlg.zahl_ref",
+   "flghf.fh_nr",
+   "knd_stamm.kunnr",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sndg.kunnr",
+   "zahlg.zahlg_id",
+   "zahlg.kunnr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, zahlg\n#columns flug.flug_id, zahlg.zahl_ref",
+  "eval_count": 23,
+  "seconds": 0.538,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "E32-CAS": {
+  "tables": [
+   "knd_stamm",
+   "sndg",
+   "flug_ladg",
+   "zahlg"
+  ],
+  "columns": [
+   "flug_ladg.sndg_nr",
+   "zahlg.betr_usd",
+   "knd_stamm.kunnr",
+   "sndg.sndg_nr",
+   "sndg.kunnr",
+   "flug_ladg.ladg_id",
+   "zahlg.zahlg_id",
+   "zahlg.kunnr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug_ladg, zahlg\n#columns flug_ladg.sndg_nr, zahlg.betr_usd",
+  "eval_count": 31,
+  "seconds": 0.694,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E32-SCH": {
+  "tables": [
+   "knd_stamm",
+   "zahlg"
+  ],
+  "columns": [
+   "zahlg.orig_waehr",
+   "zahlg.orig_betr",
+   "knd_stamm.kunnr",
+   "zahlg.zahlg_id",
+   "zahlg.kunnr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables zahlg, knd_stamm\n#columns zahlg.orig_waehr, zahlg.orig_betr",
+  "eval_count": 27,
+  "seconds": 0.617,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E32-BIZ": {
+  "tables": [
+   "knd_stamm",
+   "sndg",
+   "flug_ladg",
+   "rech_kopf",
+   "zahlg"
+  ],
+  "columns": [
+   "flug_ladg.ladg_id",
+   "zahlg.zahl_ref",
+   "rech_kopf.rech_id",
+   "knd_stamm.kunnr",
+   "zahlg.betr_usd",
+   "sndg.sndg_nr",
+   "sndg.kunnr",
+   "flug_ladg.sndg_nr",
+   "rech_kopf.sndg_nr",
+   "zahlg.zahlg_id",
+   "zahlg.kunnr",
+   "zahlg.rech_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug_ladg, zahlg, rech_kopf, knd_stamm\n#columns flug_ladg.ladg_id, zahlg.zahl_ref, rech_kopf.rech_id, knd_stamm.kunnr, zahlg.betr_usd",
+  "eval_count": 66,
+  "seconds": 1.377,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "E32-VAG": {
+  "tables": [
+   "flghf",
+   "knd_stamm",
+   "flug",
+   "sndg",
+   "zahlg"
+  ],
+  "columns": [
+   "zahlg.betr_usd",
+   "flghf.fh_nr",
+   "knd_stamm.kunnr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sndg.kunnr",
+   "zahlg.zahlg_id",
+   "zahlg.kunnr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, zahlg\n#columns flug.flight_id, zahlg.betr_usd",
+  "eval_count": 24,
+  "seconds": 0.559,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "E35-CAS": {
+  "tables": [
+   "flug_ladg",
+   "vorf",
+   "vers_schad"
+  ],
+  "columns": [
+   "flug_ladg.ladg_id",
+   "vers_schad.schad_id",
+   "vorf.vorf_id",
+   "vorf.ladg_id",
+   "vers_schad.vorf_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug_ladg, vers_schad\n#columns flug_ladg.ladg_id, vers_schad.schad_id",
+  "eval_count": 33,
+  "seconds": 0.74,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "E35-SCH": {
+  "tables": [
+   "knd_stamm",
+   "sndg",
+   "vers_schad",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "vers_schad.schad_id",
+   "sdg_verfolg.ereig_cd",
+   "knd_stamm.kunnr",
+   "sndg.sndg_nr",
+   "sndg.kunnr",
+   "vers_schad.kunnr",
+   "sdg_verfolg.ereig_id",
+   "sdg_verfolg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables vers_schad, sdg_verfolg, knd_stamm\n#columns vers_schad.schad_id, sdg_verfolg.ereig_cd",
+  "eval_count": 38,
+  "seconds": 0.83,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E35-BIZ": {
+  "tables": [
+   "knd_stamm",
+   "sndg",
+   "rech_kopf",
+   "vers_schad"
+  ],
+  "columns": [
+   "vers_schad.stat",
+   "knd_stamm.kunnr",
+   "sndg.sndg_nr",
+   "sndg.kunnr",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr",
+   "vers_schad.schad_id",
+   "vers_schad.kunnr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables rech_kopf, vers_schad\n#columns rech_kopf.schad_id, vers_schad.stat",
+  "eval_count": 30,
+  "seconds": 0.675,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E35-VAG": {
+  "tables": [
+   "knd_stamm",
+   "rech_kopf",
+   "zahlg",
+   "vers_schad"
+  ],
+  "columns": [
+   "rech_kopf.rech_id",
+   "zahlg.zahl_ref",
+   "zahlg.betr_usd",
+   "vers_schad.schad_id",
+   "vers_schad.ford_usd",
+   "knd_stamm.kunnr",
+   "zahlg.zahlg_id",
+   "zahlg.kunnr",
+   "zahlg.rech_id",
+   "vers_schad.kunnr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables rech_kopf, zahlg, vers_schad\n#columns rech_kopf.rech_id, zahlg.zahl_ref, zahlg.betr_usd, vers_schad.schad_id, vers_schad.ford_usd",
+  "eval_count": 60,
+  "seconds": 1.255,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E37-CAS": {
+  "tables": [
+   "lgr",
+   "zoll_anm"
+  ],
+  "columns": [
+   "zoll_anm.anm_id",
+   "zoll_anm.anm_nr",
+   "zoll_anm.waren_bez",
+   "zoll_anm.zollwert_usd",
+   "zoll_anm.zollsatz_pct",
+   "zoll_anm.zoll_betr_usd",
+   "zoll_anm.eingereicht",
+   "zoll_anm.freigabe",
+   "zoll_anm.stat",
+   "lgr.lgr_nr",
+   "zoll_anm.lgr_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables zoll_anm, lgr\n#columns zoll_anm.anm_id, zoll_anm.anm_nr, zoll_anm.zoll_tarif_nr, zoll_anm.waren_bez, zoll_anm.zollwert_usd, zoll_anm.zollsatz_pct, zoll_anm.zoll_betr_usd, zoll_anm.eingereicht, zoll_anm.freigabe, zoll_anm.stat",
+  "eval_count": 99,
+  "seconds": 2.021,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E37-SCH": {
+  "tables": [
+   "lgr",
+   "zoll_anm",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "zoll_anm.anm_id",
+   "zoll_anm.anm_nr",
+   "zoll_anm.anm_art",
+   "zoll_anm.zoll_land",
+   "zoll_anm.zolltarif_nr",
+   "zoll_anm.waren_bez",
+   "zoll_anm.zollwert_usd",
+   "zoll_anm.zollsatz_pct",
+   "zoll_anm.zoll_betr_usd",
+   "zoll_anm.eust_usd",
+   "zoll_anm.zollagent",
+   "zoll_anm.beschau_kz",
+   "zoll_anm.beschau_erg",
+   "zoll_anm.eingereicht",
+   "zoll_anm.freigabe",
+   "zoll_anm.stat",
+   "sdg_verfolg.ereig_id",
+   "sdg_verfolg.sndg_nr",
+   "sdg_verfolg.flug_id",
+   "sdg_verfolg.fh_nr",
+   "sdg_verfolg.lgr_nr",
+   "sdg_verfolg.ereig_cd",
+   "sdg_verfolg.ereig_zeit",
+   "sdg_verfolg.anz_stk",
+   "sdg_verfolg.gew_kg",
+   "sdg_verfolg.temp_c",
+   "sdg_verfolg.erfasst_von",
+   "sdg_verfolg.scanner_nr",
+   "lgr.lgr_nr",
+   "zoll_anm.lgr_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables zoll_anm, sdg_verfolg\n#columns zoll_anm.anm_id, zoll_anm.anm_nr, zoll_anm.anm_art, zoll_anm.zoll_land, zoll_anm.zolltarif_nr, zoll_anm.waren_bez, zoll_anm.zollwert_usd, zoll_anm.zollsatz_pct, zoll_anm.zoll_betr_usd, zoll_anm.eust_usd, zoll_anm.zollagent, zoll_anm.beschau_kz, zoll_anm.beschau_erg, zoll_anm.eingereicht, zoll_anm.freigabe, zoll_anm.stat, sdg_verfolg.ereig_id, sdg_verfolg.sndg_nr, sdg_verfolg.flug_id, sdg_verfolg.fh_nr, sdg_verfolg.lgr_nr, sdg_verfolg.ereig_cd, sdg_verfolg.ereig_zeit, sdg_verfolg.anz_stk, sdg_verfolg.gew_kg, sdg_verfolg.temp_c, sdg_verfolg.erfasst_von, sdg_verfolg.scanner_nr",
+  "eval_count": 271,
+  "seconds": 5.41,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "E37-BIZ": {
+  "tables": [
+   "lgr",
+   "zoll_anm",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "zoll_anm.anm_id",
+   "sdg_verfolg.ereig_cd",
+   "lgr.lgr_nr",
+   "zoll_anm.lgr_nr",
+   "sdg_verfolg.ereig_id",
+   "sdg_verfolg.lgr_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables zoll_anm, sdg_verfolg\n#columns zoll_anm.anm_id, sdg_verfolg.ereig_cd",
+  "eval_count": 32,
+  "seconds": 0.715,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "E37-VAG": {
+  "tables": [
+   "flghf",
+   "lgr",
+   "sndg",
+   "zoll_anm"
+  ],
+  "columns": [
+   "flghf.bez",
+   "lgr.lgr_cd",
+   "sndg.buch_dat",
+   "zoll_anm.anm_nr",
+   "flghf.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "zoll_anm.anm_id",
+   "zoll_anm.lgr_nr",
+   "zoll_anm.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, lgr, sndg, zoll_anm\n#columns flghf.bez, lgr.lgr_cd, sndg.buch_dat, zoll_anm.anm_nr",
+  "eval_count": 44,
+  "seconds": 0.947,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E45-CAS": {
+  "tables": [
+   "flghf",
+   "flges",
+   "lfz",
+   "flug",
+   "sndg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flghf.fh_nr",
+   "flges.flges_nr",
+   "flges.hub_fh_nr",
+   "lfz.lfz_nr",
+   "lfz.heimat_fh_nr",
+   "lfz.flges_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "flug.lfz_nr",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id",
+   "flug_ladg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flges, lfz, flug_ladg, sndg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, fl",
+  "eval_count": 300,
+  "seconds": 5.919,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 6
+  }
+ },
+ "E45-SCH": {
+  "tables": [
+   "flghf",
+   "flges",
+   "knd_stamm",
+   "sndg"
+  ],
+  "columns": [
+   "flges.bez",
+   "knd_stamm.name1",
+   "flghf.fh_nr",
+   "flges.flges_nr",
+   "flges.hub_fh_nr",
+   "knd_stamm.kunnr",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sndg.kunnr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flges, knd_stamm\n#columns flges.bez, knd_stamm.name1",
+  "eval_count": 23,
+  "seconds": 0.543,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E45-BIZ": {
+  "tables": [
+   "flges",
+   "lfz_typ",
+   "lfz",
+   "bes_mitgl"
+  ],
+  "columns": [
+   "flges.iata_cd",
+   "lfz_typ.mdl",
+   "lfz.typ_nr",
+   "flges.flges_nr",
+   "lfz_typ.typ_nr",
+   "lfz.lfz_nr",
+   "lfz.flges_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.musterber_typ",
+   "bes_mitgl.flges_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flges, lfz_typ, lfz\n#columns flges.iata_cd, lfz_typ.mdl, lfz.typ_nr",
+  "eval_count": 29,
+  "seconds": 0.656,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E45-VAG": {
+  "tables": [
+   "flghf",
+   "flges",
+   "lfz",
+   "knd_stamm",
+   "flug",
+   "sndg",
+   "flug_ladg",
+   "rech_kopf",
+   "zahlg",
+   "vorf",
+   "vers_schad",
+   "zoll_anm",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "flges.iata_cd",
+   "flges.bez",
+   "flug.flugnr",
+   "flug.lfz_nr",
+   "flug.abfl_fh",
+   "flug.ziel_fh",
+   "flug.stat",
+   "flug_ladg.sndg_nr",
+   "flug_ladg.flug_id",
+   "flug_ladg.abschn_nr",
+   "flug_ladg.uld_typ",
+   "flug_ladg.uld_nr",
+   "flug_ladg.deck_cd",
+   "flug_ladg.pos_cd",
+   "flug_ladg.lade_folge",
+   "flug_ladg.plomben_nr",
+   "flug_ladg.geladen_um",
+   "flug_ladg.abschn_stat",
+   "rech_kopf.rech_id",
+   "rech_kopf.belnr",
+   "rech_kopf.ausst_dat",
+   "rech_kopf.faell_dat",
+   "flghf.fh_nr",
+   "flges.flges_nr",
+   "flges.hub_fh_nr",
+   "lfz.lfz_nr",
+   "lfz.heimat_fh_nr",
+   "lfz.flges_nr",
+   "knd_stamm.kunnr",
+   "flug.flug_id",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sndg.kunnr",
+   "flug_ladg.ladg_id",
+   "rech_kopf.sndg_nr",
+   "zahlg.zahlg_id",
+   "zahlg.kunnr",
+   "zahlg.rech_id",
+   "vorf.vorf_id",
+   "vorf.fh_nr",
+   "vorf.ladg_id",
+   "vers_schad.schad_id",
+   "vers_schad.kunnr",
+   "vers_schad.vorf_id",
+   "zoll_anm.anm_id",
+   "zoll_anm.sndg_nr",
+   "sdg_verfolg.ereig_id",
+   "sdg_verfolg.fh_nr",
+   "sdg_verfolg.flug_id",
+   "sdg_verfolg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flges, lfz, knd_stamm, flug, flug_ladg, rech_kopf, zahlg, vorf, vers_schad, zoll_anm, sdg_verfolg\n#columns flges.iata_cd, flges.bez, flug.flugnr, flug.lfz_nr, flug.abfl_fh, flug.ziel_fh, flug.buch_dat, flug.wunsch_lief_dat, flug.serv_lvl, flug.waren_kat, flug.anz_stk, flug.ges_gew_kg, flug.dekl_wert_usd, flug.versand_weg, flug.stat, flug_ladg.sndg_nr, flug_ladg.flug_id, flug_ladg.abschn_nr, flug_ladg.uld_typ, flug_ladg.uld_nr, flug_ladg.deck_cd, flug_ladg.pos_cd, flug_ladg.lade_folge, flug_ladg.plomben_nr, flug_ladg.geladen_um, flug_ladg.abschn_stat, rech_kopf.rech_id, rech_kopf.belnr, rech_kopf.ausst_dat, rech_kopf.faell_dat, rech_kopf.fracht_us",
+  "eval_count": 300,
+  "seconds": 5.925,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 13
+  }
+ },
+ "E55-CAS": {
+  "tables": [
+   "flghf",
+   "lgr"
+  ],
+  "columns": [
+   "lgr.lgr_cd",
+   "flghf.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables lgr, flghf\n#columns lgr.lgr_cd",
+  "eval_count": 16,
+  "seconds": 0.401,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E55-SCH": {
+  "tables": [
+   "flghf",
+   "lgr"
+  ],
+  "columns": [
+   "lgr.lgr_cd",
+   "flghf.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables lgr, flghf\n#columns lgr.lgr_cd",
+  "eval_count": 16,
+  "seconds": 0.403,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E55-BIZ": {
+  "tables": [
+   "flghf",
+   "lgr"
+  ],
+  "columns": [
+   "flghf.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, lgr\n#columns flghf.lgr_cd",
+  "eval_count": 17,
+  "seconds": 0.421,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E55-VAG": {
+  "tables": [
+   "flghf",
+   "lgr",
+   "sndg",
+   "rech_kopf"
+  ],
+  "columns": [
+   "lgr.lgr_cd",
+   "rech_kopf.stat",
+   "flghf.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables lgr, rech_kopf\n#columns lgr.lgr_cd, rech_kopf.stat",
+  "eval_count": 25,
+  "seconds": 0.576,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E56-CAS": {
+  "tables": [
+   "flghf",
+   "lgr",
+   "sndg",
+   "rech_kopf"
+  ],
+  "columns": [
+   "lgr.lgr_nr",
+   "lgr.miete_mon_usd",
+   "flghf.fh_nr",
+   "lgr.fh_nr",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables lgr, rech_kopf\n#columns lgr.lgr_nr, lgr.miete_mon_usd",
+  "eval_count": 26,
+  "seconds": 0.597,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E56-SCH": {
+  "tables": [
+   "flghf",
+   "lgr"
+  ],
+  "columns": [
+   "lgr.lgr_cd",
+   "lgr.miete_mon_usd",
+   "flghf.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables lgr, flghf\n#columns lgr.lgr_cd, lgr.miete_mon_usd",
+  "eval_count": 24,
+  "seconds": 0.562,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E56-BIZ": {
+  "tables": [
+   "flghf",
+   "lgr",
+   "sndg",
+   "rech_kopf"
+  ],
+  "columns": [
+   "lgr.lgr_cd",
+   "flghf.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables lgr, rech_kopf\n#columns lgr.lgr_cd, rech_kopf.miete_mon_usd",
+  "eval_count": 29,
+  "seconds": 0.655,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E56-VAG": {
+  "tables": [
+   "flghf",
+   "lgr",
+   "betankg"
+  ],
+  "columns": [
+   "lgr.lgr_cd",
+   "betankg.menge_kg",
+   "flghf.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "betankg.betank_id",
+   "betankg.fh_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables lgr, betankg\n#columns lgr.lgr_cd, betankg.menge_kg",
+  "eval_count": 24,
+  "seconds": 0.557,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "E63-CAS": {
+  "tables": [
+   "flug",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug.entf_km",
+   "flug.flug_id",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, flug_ladg\n#columns flug.entf_km",
+  "eval_count": 18,
+  "seconds": 0.439,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E63-SCH": {
+  "tables": [
+   "flghf",
+   "flug",
+   "sndg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug.entf_km",
+   "flghf.fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id",
+   "flug_ladg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, flug_ladg, sndg\n#columns flug.entf_km",
+  "eval_count": 21,
+  "seconds": 0.504,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E63-BIZ": {
+  "tables": [
+   "flug",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug.flug_id",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, fl",
+  "eval_count": 300,
+  "seconds": 5.932,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E63-VAG": {
+  "tables": [
+   "flug",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug.entf_km",
+   "flug.flug_id",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, flug_ladg\n#columns flug.entf_km",
+  "eval_count": 18,
+  "seconds": 0.438,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E64-CAS": {
+  "tables": [
+   "flghf",
+   "flug",
+   "vorf"
+  ],
+  "columns": [
+   "flug.versp_cd",
+   "flghf.fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "vorf.vorf_id",
+   "vorf.fh_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, vorf\n#columns flug.versp_cd",
+  "eval_count": 16,
+  "seconds": 0.4,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "E64-SCH": {
+  "tables": [
+   "flug",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug.versp_cd",
+   "flug.flug_id",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, flug_ladg\n#columns flug.versp_cd",
+  "eval_count": 19,
+  "seconds": 0.468,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E64-BIZ": {
+  "tables": [
+   "flug",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug.flug_id",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, fl",
+  "eval_count": 300,
+  "seconds": 5.924,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E64-VAG": {
+  "tables": [
+   "flug",
+   "flug_ladg",
+   "vorf",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "flug.flugnr",
+   "flug_ladg.ladg_id",
+   "vorf.vorf_id",
+   "sdg_verfolg.ereig_id",
+   "flug.flug_id",
+   "flug_ladg.flug_id",
+   "vorf.ladg_id",
+   "sdg_verfolg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, flug_ladg, vorf, sdg_verfolg\n#columns flug.flugnr, flug_ladg.ladg_id, vorf.vorf_id, sdg_verfolg.ereig_id",
+  "eval_count": 53,
+  "seconds": 1.121,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E66-CAS": {
+  "tables": [
+   "lfz_typ",
+   "lfz",
+   "bes_mitgl",
+   "flug",
+   "bes_eins",
+   "flug_ladg"
+  ],
+  "columns": [
+   "lfz_typ.typ_nr",
+   "lfz.lfz_nr",
+   "lfz.typ_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.musterber_typ",
+   "flug.flug_id",
+   "flug.lfz_nr",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr",
+   "bes_eins.flug_id",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug_ladg, bes_eins, bes_mitgl, lfz, flug, flug_id, lfz_nr, flug_art, lfz_typ, flugnr, flug_id, flugnr, flug_art, lfz_typ, flugnr, flug_id, flugnr, flug_art, lfz_typ, flugnr, flug_id, flugnr, flug_art, lfz_typ, flugnr, flug_id, flugnr, flug_art, lfz_typ, flugnr, flug_id, flugnr, flug_art, lfz_typ, flugnr, flug_id, flugnr, flug_art, lfz_typ, flugnr, flug_id, flugnr, flug_art, lfz_typ, flugnr, flug_id, flugnr, flug_art, lfz_typ, flugnr, flug_id, flugnr, flug_art, lfz_typ, flugnr, flug_id, flugnr, flug_art, lfz_typ, flugnr, flug_id, flugnr, flug_art, lfz_typ, flugnr, flug_id, flugnr, flug_art, lfz_typ, flugnr, flug_id, flugnr, flug_art, lfz_typ, fl",
+  "eval_count": 300,
+  "seconds": 5.924,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 6
+  }
+ },
+ "E66-SCH": {
+  "tables": [
+   "lfz",
+   "flug",
+   "bes_eins"
+  ],
+  "columns": [
+   "bes_eins.funktion",
+   "lfz.lfz_nr",
+   "flug.flug_id",
+   "flug.lfz_nr",
+   "bes_eins.eins_id",
+   "bes_eins.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables bes_eins, lfz\n#columns bes_eins.funktion, lfz.musterber_typ",
+  "eval_count": 24,
+  "seconds": 0.563,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "E66-BIZ": {
+  "tables": [
+   "flghf",
+   "flges",
+   "lfz",
+   "bes_mitgl",
+   "bes_eins",
+   "sndg",
+   "rech_kopf",
+   "zahlg"
+  ],
+  "columns": [
+   "bes_eins.pf_kz",
+   "zahlg.betr_usd",
+   "flghf.fh_nr",
+   "flges.flges_nr",
+   "flges.hub_fh_nr",
+   "lfz.lfz_nr",
+   "lfz.heimat_fh_nr",
+   "lfz.flges_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.basis_fh",
+   "bes_mitgl.flges_nr",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr",
+   "zahlg.zahlg_id",
+   "zahlg.rech_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables lfz, bes_eins, bes_mitgl, rech_kopf, zahlg\n#columns lfz.musterber_typ, bes_eins.pf_kz, rech_kopf.budget, zahlg.betr_usd",
+  "eval_count": 56,
+  "seconds": 1.18,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 8
+  }
+ },
+ "E66-VAG": {
+  "tables": [
+   "lfz_typ",
+   "lfz",
+   "bes_mitgl",
+   "flug",
+   "flug_ladg"
+  ],
+  "columns": [
+   "lfz_typ.typ_nr",
+   "lfz.lfz_nr",
+   "lfz.typ_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.musterber_typ",
+   "flug.flug_id",
+   "flug.lfz_nr",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug_ladg, bes_mitgl, lfz_typ, lfz, flug, flug_arl, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug_ladg, flug",
+  "eval_count": 300,
+  "seconds": 5.931,
+  "error": null,
+  "recall": {
+   "tables_found": 0.0,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.0,
+   "tables_kept": 5
+  }
+ },
+ "E69-CAS": {
+  "tables": [
+   "flghf",
+   "flug",
+   "wartg"
+  ],
+  "columns": [
+   "flug.lfz_nr",
+   "wartg.mro_dienstl",
+   "flghf.fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "wartg.wartg_id",
+   "wartg.fh_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, wartg\n#columns flug.lfz_nr, wartg.mro_dienstl",
+  "eval_count": 25,
+  "seconds": 0.578,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "E69-SCH": {
+  "tables": [
+   "flghf",
+   "flug",
+   "wartg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "wartg.mro_dienstl",
+   "flghf.fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "wartg.wartg_id",
+   "wartg.fh_nr",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables wartg, flug_ladg, flug, flug_id, ladg_id, flug_id, fh_nr, ldr_nr, deck_cd, pos_cd, lade_folge, plomben_nr, geladen_um, abschn_stat\n#columns wartg.mro_dienstl",
+  "eval_count": 68,
+  "seconds": 1.425,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E69-BIZ": {
+  "tables": [
+   "wartg"
+  ],
+  "columns": [
+   "wartg.mro_dienstl",
+   "wartg.wartg_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables wartg, mro_dienstl\n#columns wartg.mro_dienstl",
+  "eval_count": 22,
+  "seconds": 0.52,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E69-VAG": {
+  "tables": [
+   "flghf",
+   "flug",
+   "wartg"
+  ],
+  "columns": [
+   "flug.lfz_nr",
+   "wartg.lfz_nr",
+   "flghf.fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "wartg.wartg_id",
+   "wartg.fh_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, wartg\n#columns flug.lfz_nr, wartg.lfz_nr",
+  "eval_count": 23,
+  "seconds": 0.541,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "E71-CAS": {
+  "tables": [
+   "flghf",
+   "flug",
+   "wartg"
+  ],
+  "columns": [
+   "wartg.stat",
+   "flghf.fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "wartg.wartg_id",
+   "wartg.fh_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables wartg, flug\n#columns wartg.stat",
+  "eval_count": 13,
+  "seconds": 0.349,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "E71-SCH": {
+  "tables": [
+   "flghf",
+   "flug",
+   "wartg"
+  ],
+  "columns": [
+   "wartg.auftr_nr",
+   "wartg.stat",
+   "flghf.fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "wartg.wartg_id",
+   "wartg.fh_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables wartg, flug\n#columns wartg.auftr_nr, wartg.stat",
+  "eval_count": 20,
+  "seconds": 0.481,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "E71-BIZ": {
+  "tables": [
+   "flghf",
+   "wartg",
+   "sndg",
+   "rech_kopf"
+  ],
+  "columns": [
+   "wartg.stat",
+   "rech_kopf.stat",
+   "flghf.fh_nr",
+   "wartg.wartg_id",
+   "wartg.fh_nr",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables wartg, rech_kopf\n#columns wartg.stat, rech_kopf.stat",
+  "eval_count": 23,
+  "seconds": 0.538,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E71-VAG": {
+  "tables": [
+   "flghf",
+   "flug",
+   "wartg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug_ladg.ladg_id",
+   "wartg.wartg_id",
+   "flghf.fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "wartg.fh_nr",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug_ladg, wartg\n#columns flug_ladg.ladg_id, wartg.wartg_id",
+  "eval_count": 29,
+  "seconds": 0.653,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "M01-CAS": {
+  "tables": [
+   "flug",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug.flug_id",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables fluglfz flug flug_ladg flugladg.ladg_id flugladg.sndg_nr flugladg.flug_id flugladg.abschn_nr flugladg.uld_typ flugladg.uld_nr flugladg.deck_cd flugladg.pos_cd flugladg.lade_folge flugladg.plomben_nr flugladg.geladen_um flugladg.abschn_stat flugladg.ladg_stat flugladg.uls_typ flugladg.uls_nr flugladg.ladg_zeit flugladg.anz_stk flugladg.gew_kg flugladg.temp_c flugladg.erfasst_von flugladg.scanner_nr flugladg.ereig_id flugladg.ereig_cd flugladg.ereig_zeit flugladg.ereig_zeit flugladg.ereig_zeit flugladg.ereig_zeit flugladg.ereig_zeit flugladg.ereig_zeit flugladg.ereig_zeit flugladg.ereig_zeit flugladg.ereig_zeit flugladg.ereig_zeit flugladg.ereig_zeit flugladg.ereig_zeit flugladg.ere",
+  "eval_count": 300,
+  "seconds": 5.918,
+  "error": null,
+  "recall": {
+   "tables_found": 0.0,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.0,
+   "tables_kept": 2
+  }
+ },
+ "M01-SCH": {
+  "tables": [
+   "flges",
+   "lfz"
+  ],
+  "columns": [
+   "flges.bez",
+   "flges.flges_nr",
+   "lfz.lfz_nr",
+   "lfz.flges_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flges, lfz\n#columns flges.bez, COUNT(*)",
+  "eval_count": 17,
+  "seconds": 0.422,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M01-BIZ": {
+  "tables": [
+   "flges",
+   "lfz"
+  ],
+  "columns": [
+   "flges.flges_nr",
+   "lfz.lfz_nr",
+   "lfz.flges_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flges, lfz\n#columns flges.flges_nr, COUNT(*)",
+  "eval_count": 18,
+  "seconds": 0.441,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M01-VAG": {
+  "tables": [
+   "flghf",
+   "lfz",
+   "knd_stamm",
+   "flug",
+   "sndg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flghf.fh_nr",
+   "lfz.lfz_nr",
+   "lfz.heimat_fh_nr",
+   "knd_stamm.kunnr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "flug.lfz_nr",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sndg.kunnr",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id",
+   "flug_ladg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flugges, lfz, flug, flug_ladg, knd_stamm, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_lad",
+  "eval_count": 300,
+  "seconds": 5.919,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.25,
+   "columns_in_schema": 0.5,
+   "tables_kept": 6
+  }
+ },
+ "M14-CAS": {
+  "tables": [
+   "lfz_typ",
+   "lfz",
+   "wartg"
+  ],
+  "columns": [
+   "wartg.wartg_id",
+   "wartg.chk_art",
+   "lfz_typ.mdl",
+   "lfz_typ.typ_nr",
+   "lfz.lfz_nr",
+   "lfz.typ_nr",
+   "wartg.lfz_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables wartg, lfz_typ\n#columns wartg.wartg_id, wartg.chk_art, lfz_typ.mdl",
+  "eval_count": 27,
+  "seconds": 0.622,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.25,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M14-SCH": {
+  "tables": [
+   "lfz_typ",
+   "lfz",
+   "wartg"
+  ],
+  "columns": [
+   "wartg.chk_art",
+   "wartg.teile_kost_usd",
+   "wartg.lohn_kost_usd",
+   "lfz_typ.typ_nr",
+   "lfz.lfz_nr",
+   "lfz.typ_nr",
+   "wartg.wartg_id",
+   "wartg.lfz_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables wartg, lfz_typ\n#columns wartg.chk_art, SUM(wartg.teile_kost_usd + wartg.lohn_kost_usd)",
+  "eval_count": 36,
+  "seconds": 0.794,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M14-BIZ": {
+  "tables": [
+   "lfz_typ",
+   "lfz",
+   "wartg"
+  ],
+  "columns": [
+   "wartg.ata_kap",
+   "wartg.arb_std",
+   "lfz.typ_nr",
+   "lfz_typ.typ_nr",
+   "lfz.lfz_nr",
+   "wartg.wartg_id",
+   "wartg.lfz_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables wartg, lfz, lfz_typ\n#columns wartg.ata_kap, wartg.arb_std, lfz.typ_nr, lfz.typ_nr, lfz.typ_nr",
+  "eval_count": 41,
+  "seconds": 0.889,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M14-VAG": {
+  "tables": [
+   "lfz",
+   "wartg"
+  ],
+  "columns": [
+   "wartg.arb_std",
+   "lfz.typ_nr",
+   "lfz.lfz_nr",
+   "wartg.wartg_id",
+   "wartg.lfz_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables wartg, lfz\n#columns wartg.arb_std, lfz.typ_nr",
+  "eval_count": 20,
+  "seconds": 0.48,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M17-CAS": {
+  "tables": [
+   "flghf",
+   "flug",
+   "sndg",
+   "flug_ladg",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "sndg.waren_kat",
+   "flghf.fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id",
+   "flug_ladg.sndg_nr",
+   "sdg_verfolg.ereig_id",
+   "sdg_verfolg.fh_nr",
+   "sdg_verfolg.flug_id",
+   "sdg_verfolg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, sndg, flug_ladg, sdg_verfolg\n#columns flug.laufgew_kg, sndg.waren_kat",
+  "eval_count": 37,
+  "seconds": 0.821,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "M17-SCH": {
+  "tables": [
+   "flghf",
+   "flug",
+   "sndg"
+  ],
+  "columns": [
+   "flghf.fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, sndg\n#columns flug.flight_id, sndg.ware_kat",
+  "eval_count": 22,
+  "seconds": 0.518,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M17-BIZ": {
+  "tables": [
+   "flghf",
+   "flug",
+   "sndg",
+   "rech_kopf",
+   "zahlg"
+  ],
+  "columns": [
+   "sndg.waren_kat",
+   "flghf.fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr",
+   "zahlg.zahlg_id",
+   "zahlg.rech_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, sndg, rech_kopf, zahlg\n#columns flug.ges_gew_kg, sndg.waren_kat",
+  "eval_count": 35,
+  "seconds": 0.773,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "M17-VAG": {
+  "tables": [
+   "flghf",
+   "lfz_typ",
+   "lfz",
+   "flug",
+   "sndg",
+   "flug_ladg",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "flug.lfz_nr",
+   "lfz_typ.mdl",
+   "sndg.waren_kat",
+   "flug_ladg.abschn_nr",
+   "sdg_verfolg.anz_stk",
+   "flghf.fh_nr",
+   "lfz_typ.typ_nr",
+   "lfz.lfz_nr",
+   "lfz.heimat_fh_nr",
+   "lfz.typ_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id",
+   "flug_ladg.sndg_nr",
+   "sdg_verfolg.ereig_id",
+   "sdg_verfolg.fh_nr",
+   "sdg_verfolg.flug_id",
+   "sdg_verfolg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, lfz_typ, sndg, flug_ladg, sdg_verfolg\n#columns flug.lfz_nr, lfz_typ.mdl, sndg.waren_kat, flug_ladg.abschn_nr, sdg_verfolg.anz_stk",
+  "eval_count": 63,
+  "seconds": 1.321,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 1.0,
+   "tables_kept": 7
+  }
+ },
+ "M18-CAS": {
+  "tables": [
+   "knd_stamm",
+   "sndg",
+   "flug_ladg",
+   "rech_kopf"
+  ],
+  "columns": [
+   "flug_ladg.sndg_nr",
+   "knd_stamm.vertr_reg",
+   "knd_stamm.kunnr",
+   "sndg.sndg_nr",
+   "sndg.kunnr",
+   "flug_ladg.ladg_id",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug_ladg, rech_kopf, knd_stamm\n#columns flug_ladg.sndg_nr, rech_kopf.buch_dat, knd_stamm.vertr_reg",
+  "eval_count": 47,
+  "seconds": 1.005,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8333333333333334,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "M18-SCH": {
+  "tables": [
+   "knd_stamm",
+   "sndg",
+   "rech_kopf"
+  ],
+  "columns": [
+   "rech_kopf.rech_id",
+   "sndg.sndg_nr",
+   "knd_stamm.name1",
+   "knd_stamm.kunnr",
+   "sndg.kunnr",
+   "rech_kopf.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables rech_kopf, sndg, knd_stamm\n#columns rech_kopf.rech_id, sndg.sndg_nr, knd_stamm.name1",
+  "eval_count": 40,
+  "seconds": 0.873,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6666666666666666,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M18-BIZ": {
+  "tables": [
+   "sndg",
+   "flug_ladg",
+   "rech_kopf"
+  ],
+  "columns": [
+   "flug_ladg.sndg_nr",
+   "sndg.sndg_nr",
+   "flug_ladg.ladg_id",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug_ladg, rech_kopf\n#columns flug_ladg.sndg_nr, rech_kopf.buch_dat",
+  "eval_count": 34,
+  "seconds": 0.753,
+  "error": null,
+  "recall": {
+   "tables_found": 0.6666666666666666,
+   "all_tables_found": false,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 0.6666666666666666,
+   "tables_kept": 3
+  }
+ },
+ "M18-VAG": {
+  "tables": [
+   "bm_param",
+   "flghf",
+   "flges",
+   "lfz",
+   "knd_stamm",
+   "lgr",
+   "bes_mitgl",
+   "flug",
+   "bes_eins",
+   "wartg",
+   "betankg",
+   "sndg",
+   "flug_ladg",
+   "rech_kopf",
+   "zahlg",
+   "vorf",
+   "vers_schad",
+   "zoll_anm",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "flghf.land",
+   "bm_param.param_schl",
+   "flges.bez",
+   "lfz.typ_nr",
+   "lfz.flges_nr",
+   "knd_stamm.land",
+   "lgr.betreiber",
+   "lgr.lgr_typ",
+   "flug.flugnr",
+   "flug.abfl_fh",
+   "flug.ziel_fh",
+   "flug.ank_plan",
+   "flug.ank_ist",
+   "flug.abfl_pos",
+   "flug.ank_pos",
+   "flug.entf_km",
+   "flug.reiseflughoehe_ft",
+   "flug.tow_kg",
+   "flug.wetter_abfl",
+   "flug.versp_cd",
+   "flug.storno_grund",
+   "flug.stat",
+   "flug_ladg.abschn_nr",
+   "flug_ladg.uld_typ",
+   "flug_ladg.uld_nr",
+   "flug_ladg.deck_cd",
+   "flug_ladg.pos_cd",
+   "flug_ladg.lade_folge",
+   "flug_ladg.plomben_nr",
+   "flug_ladg.geladen_um",
+   "flghf.fh_nr",
+   "flges.flges_nr",
+   "flges.hub_fh_nr",
+   "lfz.lfz_nr",
+   "lfz.heimat_fh_nr",
+   "knd_stamm.kunnr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.basis_fh",
+   "bes_mitgl.flges_nr",
+   "flug.flug_id",
+   "flug.lfz_nr",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr",
+   "bes_eins.flug_id",
+   "wartg.wartg_id",
+   "wartg.fh_nr",
+   "wartg.lfz_nr",
+   "betankg.betank_id",
+   "betankg.fh_nr",
+   "betankg.flug_id",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sndg.kunnr",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id",
+   "flug_ladg.sndg_nr",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr",
+   "zahlg.zahlg_id",
+   "zahlg.kunnr",
+   "zahlg.rech_id",
+   "vorf.vorf_id",
+   "vorf.lgr_nr",
+   "vorf.fh_nr",
+   "vorf.ladg_id",
+   "vers_schad.schad_id",
+   "vers_schad.kunnr",
+   "vers_schad.vorf_id",
+   "zoll_anm.anm_id",
+   "zoll_anm.lgr_nr",
+   "zoll_anm.sndg_nr",
+   "sdg_verfolg.ereig_id",
+   "sdg_verfolg.lgr_nr",
+   "sdg_verfolg.fh_nr",
+   "sdg_verfolg.flug_id",
+   "sdg_verfolg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, bm_param, flges, lfz, knd_stamm, lgr, bes_mitgl, flug, bes_eins, wartg, betankg, sndg, flug_ladg, rech_kopf, zahlg, vorf, vers_schad, zoll_anm, sdg_verfolg\n#columns flghf.land, bm_param.param_schl, flges.bez, lfz.typ_nr, lfz.flges_nr, knd_stamm.land, lgr.betreiber, lgr.lgr_typ, flug.flugnr, flug.abfl_fh, flug.ziel_fh, flug.ank_plan, flug.ank_ist, flug.abfl_pos, flug.ank_pos, flug.entf_km, flug.reiseflughoehe_ft, flug.tow_kg, flug.wetter_abfl, flug.versp_cd, flug.storno_grund, flug.stat, flug_ladg.abschn_nr, flug_ladg.uld_typ, flug_ladg.uld_nr, flug_ladg.deck_cd, flug_ladg.pos_cd, flug_ladg.lade_folge, flug_ladg.plomben_nr, flug_ladg.geladen_um, flug_ladg.abschn",
+  "eval_count": 300,
+  "seconds": 5.933,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6666666666666666,
+   "columns_in_schema": 1.0,
+   "tables_kept": 19
+  }
+ },
+ "M33-CAS": {
+  "tables": [
+   "lfz",
+   "flug"
+  ],
+  "columns": [
+   "flug.flugnr",
+   "lfz.typ_nr",
+   "lfz.lfz_nr",
+   "flug.flug_id",
+   "flug.lfz_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, lfz\n#columns flug.flugnr, lfz.typ_nr",
+  "eval_count": 20,
+  "seconds": 0.481,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M33-SCH": {
+  "tables": [
+   "flug",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug.flug_id",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, fl",
+  "eval_count": 300,
+  "seconds": 5.936,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.5,
+   "tables_kept": 2
+  }
+ },
+ "M33-BIZ": {
+  "tables": [
+   "lfz",
+   "flug"
+  ],
+  "columns": [
+   "flug.lfz_nr",
+   "lfz.lfz_nr",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, lfz\n#columns flug.lfz_nr, COUNT(*)",
+  "eval_count": 19,
+  "seconds": 0.46,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M33-VAG": {
+  "tables": [
+   "lfz",
+   "flug"
+  ],
+  "columns": [
+   "flug.flugnr",
+   "lfz.typ_nr",
+   "lfz.lfz_nr",
+   "flug.flug_id",
+   "flug.lfz_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, lfz\n#columns flug.flugnr, lfz.typ_nr",
+  "eval_count": 20,
+  "seconds": 0.479,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M38-CAS": {
+  "tables": [
+   "flges",
+   "lfz",
+   "bes_mitgl",
+   "flug",
+   "sndg",
+   "flug_ladg",
+   "rech_kopf",
+   "zahlg",
+   "vorf",
+   "vers_schad",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "lfz.typ_nr",
+   "lfz.flges_nr",
+   "flug.lfz_nr",
+   "flug.abfl_fh",
+   "flug.ziel_fh",
+   "flug_ladg.ladg_id",
+   "flug_ladg.sndg_nr",
+   "flug_ladg.abschn_nr",
+   "flug_ladg.uld_nr",
+   "flug_ladg.deck_cd",
+   "flug_ladg.pos_cd",
+   "flug_ladg.lade_folge",
+   "flug_ladg.plomben_nr",
+   "flug_ladg.geladen_um",
+   "flug_ladg.abschn_stat",
+   "rech_kopf.belnr",
+   "rech_kopf.sndg_nr",
+   "rech_kopf.ausst_dat",
+   "rech_kopf.faell_dat",
+   "rech_kopf.zahlbed_tg",
+   "rech_kopf.fracht_usd",
+   "rech_kopf.treibst_zuschl_usd",
+   "rech_kopf.sich_geb_usd",
+   "flges.flges_nr",
+   "lfz.lfz_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.flges_nr",
+   "flug.flug_id",
+   "sndg.sndg_nr",
+   "flug_ladg.flug_id",
+   "rech_kopf.rech_id",
+   "zahlg.zahlg_id",
+   "zahlg.rech_id",
+   "vorf.vorf_id",
+   "vorf.ladg_id",
+   "vers_schad.schad_id",
+   "vers_schad.vorf_id",
+   "sdg_verfolg.ereig_id",
+   "sdg_verfolg.flug_id",
+   "sdg_verfolg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables fluglfztyp lfz bes_mitgl flug flug_ladg rech_kopf zahlg vorf vers_schad sdg_verfolg\n#columns lfz.typ_nr lfz.flges_nr flug.lfz_nr flug.abfl_fh flug.ziel_fh flug_ladg.ladg_id flug_ladg.sndg_nr flug_ladg.abschn_nr flug_ladg.uld_nr flug_ladg.deck_cd flug_ladg.pos_cd flug_ladg.lade_folge flug_ladg.plomben_nr flug_ladg.geladen_um flug_ladg.abschn_stat flug_ladg.ereig_cd flug_ladg.ereig_zeit flug_ladg.anz_stk flug_ladg.gew_kg flug_ladg.temp_c flug_ladg.erfasst_von flug_ladg.scanner_nr rech_kopf.belnr rech_kopf.sndg_nr rech_kopf.ausst_dat rech_kopf.faell_dat rech_kopf.zahlbed_tg rech_kopf.fracht_usd rech_kopf.treibst_zuschl_usd rech_kopf.sich_geb_usd rech_kopf.abfert_geb",
+  "eval_count": 300,
+  "seconds": 5.941,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.6,
+   "tables_kept": 11
+  }
+ },
+ "M38-SCH": {
+  "tables": [
+   "lfz_typ",
+   "lfz",
+   "bes_mitgl",
+   "flug"
+  ],
+  "columns": [
+   "flug.lfz_nr",
+   "bes_mitgl.dienstgrad",
+   "lfz_typ.mdl",
+   "lfz_typ.typ_nr",
+   "lfz.lfz_nr",
+   "lfz.typ_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.musterber_typ",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, bes_mitgl, lfz_typ\n#columns flug.lfz_nr, bes_mitgl.dienstgrad, lfz_typ.mdl",
+  "eval_count": 36,
+  "seconds": 0.794,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "M38-BIZ": {
+  "tables": [
+   "lfz_typ",
+   "lfz",
+   "bes_mitgl"
+  ],
+  "columns": [
+   "lfz.typ_nr",
+   "lfz.msn",
+   "lfz.flges_nr",
+   "lfz.heimat_fh_nr",
+   "lfz.zul_land",
+   "lfz.baujahr",
+   "lfz.ausl_dat",
+   "lfz.eigt_art",
+   "lfz.leasgeb",
+   "lfz.leas_ende_dat",
+   "lfz.ges_flugstd",
+   "lfz.ges_zyklen",
+   "lfz.letzt_c_chk_dat",
+   "lfz.stat",
+   "lfz_typ.mdl",
+   "lfz_typ.icao_typ",
+   "lfz_typ.herst",
+   "lfz_typ.anz_trw",
+   "lfz_typ.trw_mdl",
+   "lfz_typ.max_nutzl_kg",
+   "lfz_typ.max_vol_m3",
+   "lfz_typ.max_reichw_km",
+   "lfz_typ.reise_geschw_kmh",
+   "lfz_typ.leergew_kg",
+   "lfz_typ.tank_kap_kg",
+   "lfz_typ.verbr_kg_h",
+   "lfz_typ.anz_hd_pos",
+   "lfz_typ.spannw_m",
+   "lfz_typ.typ_nr",
+   "lfz.lfz_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.musterber_typ"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables fluglfztyp lfz bes_mitgl\n#columns lfz.typ_nr lfz.msn lfz.flges_nr lfz.heimat_fh_nr lfz.zul_land lfz.baujahr lfz.ausl_dat lfz.eigt_art lfz.leasgeb lfz.leas_ende_dat lfz.ges_flugstd lfz.ges_zyklen lfz.letzt_c_chk_dat lfz.stat lfz_typ.mdl lfz_typ.icao_typ lfz_typ.herst lfz_typ.anz_trw lfz_typ.trw_mdl lfz_typ.max_nutzl_kg lfz_typ.max_vol_m3 lfz_typ.max_reichw_km lfz_typ.reise_geschw_kmh lfz_typ.mtw_kg lfz_typ.leergew_kg lfz_typ.tank_kap_kg lfz_typ.verbr_kg_h lfz_typ.anz_hd_pos lfz_typ.spannw_m lfz_typ.kap_t lfz_typ.anz_kuehlr lfz_typ.min_temp_c lfz_typ.anz_tore lfz_typ.gefgut_ber_kz lfz_typ.zolllager_kz lfz_typ.sich_stufe lfz_typ.betr_24h_kz lfz_typ.eroeff_jahr lfz.miete_mon_usd lfz_typ.hoehe_m lfz_typ.laenge lfz_typ.bre",
+  "eval_count": 300,
+  "seconds": 5.909,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M38-VAG": {
+  "tables": [
+   "lfz",
+   "flug",
+   "flug_ladg"
+  ],
+  "columns": [
+   "lfz.typ_nr",
+   "lfz.lfz_nr",
+   "flug.flug_id",
+   "flug.lfz_nr",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables fluglfztyp lfz flug flugladg flug_ladg.ladg_id flug_ladg.sndg_nr flug_ladg.flug_id flug_ladg.abschn_nr flug_ladg.uld_typ flug_ladg.uld_nr flug_ladg.deck_cd flug_ladg.pos_cd flug_ladg.lade_folge flug_ladg.plomben_nr flug_ladg.geladen_um flug_ladg.abschn_stat flug_ladg.ladg_stat flug_ladg.uls_typ flug_ladg.uls_nr flug_ladg.deck_cd flug_ladg.pos_cd flug_ladg.lade_folge flug_ladg.plomben_nr flug_ladg.geladen_um flug_ladg.abschn_stat flug_ladg.ladg_stat #columns lfz.typ_nr",
+  "eval_count": 205,
+  "seconds": 4.088,
+  "error": null,
+  "recall": {
+   "tables_found": 0.0,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.0,
+   "tables_kept": 3
+  }
+ },
+ "M39-CAS": {
+  "tables": [
+   "flghf",
+   "lgr"
+  ],
+  "columns": [
+   "flghf.icao_cd",
+   "lgr.lgr_cd",
+   "flghf.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, lgr\n#columns flghf.icao_cd, lgr.lgr_cd",
+  "eval_count": 23,
+  "seconds": 0.538,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M39-SCH": {
+  "tables": [
+   "flghf",
+   "lgr"
+  ],
+  "columns": [
+   "flghf.iata_cd",
+   "flghf.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, lgr\n#columns flghf.iata_cd",
+  "eval_count": 17,
+  "seconds": 0.422,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M39-BIZ": {
+  "tables": [
+   "flghf",
+   "lfz_typ",
+   "lfz",
+   "lgr"
+  ],
+  "columns": [
+   "lgr.lgr_cd",
+   "lfz.typ_nr",
+   "flghf.fh_nr",
+   "lfz_typ.typ_nr",
+   "lfz.lfz_nr",
+   "lfz.heimat_fh_nr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables lgr, lfz_typ, lfz\n#columns lgr.lgr_cd, lfz.typ_nr",
+  "eval_count": 24,
+  "seconds": 0.556,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "M39-VAG": {
+  "tables": [
+   "flghf",
+   "lgr"
+  ],
+  "columns": [
+   "flghf.icao_cd",
+   "lgr.lgr_cd",
+   "flghf.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, lgr\n#columns flghf.icao_cd, lgr.lgr_cd",
+  "eval_count": 23,
+  "seconds": 0.536,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M40-CAS": {
+  "tables": [
+   "flug",
+   "betankg"
+  ],
+  "columns": [
+   "flug.flug_id",
+   "betankg.lieferant",
+   "betankg.menge_l",
+   "betankg.betank_id",
+   "betankg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, betankg\n#columns flug.flug_id, betankg.lieferant, betankg.menge_l",
+  "eval_count": 31,
+  "seconds": 0.696,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M40-SCH": {
+  "tables": [
+   "flug",
+   "betankg"
+  ],
+  "columns": [
+   "betankg.lieferant",
+   "betankg.menge_l",
+   "flug.flug_id",
+   "betankg.betank_id",
+   "betankg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, betankg\n#columns betankg.lieferant, sum(betankg.menge_l)",
+  "eval_count": 28,
+  "seconds": 0.636,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M40-BIZ": {
+  "tables": [
+   "flug",
+   "betankg"
+  ],
+  "columns": [
+   "betankg.menge_l",
+   "flug.flug_id",
+   "betankg.betank_id",
+   "betankg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, betankg\n#columns betankg.lfz_nr, betankg.menge_l",
+  "eval_count": 25,
+  "seconds": 0.576,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M40-VAG": {
+  "tables": [
+   "flghf",
+   "lgr",
+   "flug",
+   "betankg",
+   "zoll_anm"
+  ],
+  "columns": [
+   "flug.lfz_nr",
+   "betankg.lieferant",
+   "flghf.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "betankg.betank_id",
+   "betankg.fh_nr",
+   "betankg.flug_id",
+   "zoll_anm.anm_id",
+   "zoll_anm.lgr_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, betankg, zoll_anm\n#columns flug.lfz_nr, betankg.lieferant, zoll_anm.zoll_agent",
+  "eval_count": 38,
+  "seconds": 0.831,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "M41-CAS": {
+  "tables": [
+   "flghf",
+   "flges"
+  ],
+  "columns": [
+   "flghf.hub_kz",
+   "flges.iata_cd",
+   "flghf.fh_nr",
+   "flges.flges_nr",
+   "flges.hub_fh_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, flges\n#columns flghf.hub_kz, flges.iata_cd",
+  "eval_count": 24,
+  "seconds": 0.56,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M41-SCH": {
+  "tables": [
+   "flghf",
+   "flges"
+  ],
+  "columns": [
+   "flges.bez",
+   "flghf.iata_cd",
+   "flghf.fh_nr",
+   "flges.flges_nr",
+   "flges.hub_fh_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flges, flghf\n#columns flges.bez, flghf.iata_cd",
+  "eval_count": 22,
+  "seconds": 0.517,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M41-BIZ": {
+  "tables": [
+   "flghf",
+   "flges"
+  ],
+  "columns": [
+   "flges.hub_fh_nr",
+   "flghf.icao_cd",
+   "flghf.fh_nr",
+   "flges.flges_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flges, flghf\n#columns flges.hub_fh_nr, flghf.icao_cd",
+  "eval_count": 24,
+  "seconds": 0.564,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M41-VAG": {
+  "tables": [
+   "flghf",
+   "flges",
+   "lfz",
+   "bes_mitgl",
+   "flug",
+   "bes_eins",
+   "wartg",
+   "betankg",
+   "sndg",
+   "flug_ladg",
+   "rech_kopf",
+   "zahlg",
+   "vorf",
+   "vers_schad",
+   "zoll_anm",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "flghf.iata_cd",
+   "flges.flges_nr",
+   "lfz.lfz_nr",
+   "bes_mitgl.pers_nr",
+   "flug.flugnr",
+   "bes_eins.funktion",
+   "wartg.auftr_nr",
+   "betankg.menge_kg",
+   "sndg.sndg_nr",
+   "flug_ladg.abschn_nr",
+   "rech_kopf.belnr",
+   "zahlg.zahl_ref",
+   "vorf.vorf_id",
+   "vers_schad.schad_id",
+   "zoll_anm.anm_id",
+   "sdg_verfolg.ereig_id",
+   "flghf.fh_nr",
+   "flges.hub_fh_nr",
+   "lfz.heimat_fh_nr",
+   "lfz.flges_nr",
+   "bes_mitgl.basis_fh",
+   "bes_mitgl.flges_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "flug.lfz_nr",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr",
+   "bes_eins.flug_id",
+   "wartg.wartg_id",
+   "wartg.fh_nr",
+   "wartg.lfz_nr",
+   "betankg.betank_id",
+   "betankg.fh_nr",
+   "betankg.flug_id",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id",
+   "flug_ladg.sndg_nr",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr",
+   "zahlg.zahlg_id",
+   "zahlg.rech_id",
+   "vorf.fh_nr",
+   "vorf.ladg_id",
+   "vers_schad.vorf_id",
+   "zoll_anm.sndg_nr",
+   "sdg_verfolg.fh_nr",
+   "sdg_verfolg.flug_id",
+   "sdg_verfolg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, flges, lfz, bes_mitgl, flug, bes_eins, wartg, betankg, sndg, flug_ladg, rech_kopf, zahlg, vorf, vers_schad, zoll_anm, sdg_verfolg\n#columns flghf.iata_cd, flges.flges_nr, lfz.lfz_nr, bes_mitgl.pers_nr, flug.flugnr, bes_eins.funktion, wartg.auftr_nr, betankg.menge_kg, sndg.sndg_nr, flug_ladg.abschn_nr, rech_kopf.belnr, zahlg.zahl_ref, vorf.vorf_id, vers_schad.schad_id, zoll_anm.anm_id, sdg_verfolg.ereig_id",
+  "eval_count": 191,
+  "seconds": 3.826,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 16
+  }
+ },
+ "M54-CAS": {
+  "tables": [
+   "flghf",
+   "lgr",
+   "flug",
+   "sndg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug_ladg.sndg_nr",
+   "sndg.sndg_nr",
+   "lgr.lgr_nr",
+   "flghf.fh_nr",
+   "lgr.fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, flug_ladg, sndg, lgr\n#columns flug.ladg_id, flug_ladg.sndg_nr, sndg.sndg_nr, lgr.lgr_nr",
+  "eval_count": 48,
+  "seconds": 1.029,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "M54-SCH": {
+  "tables": [
+   "flghf",
+   "sndg"
+  ],
+  "columns": [
+   "sndg.ziel_fh",
+   "flghf.iata_cd",
+   "flghf.fh_nr",
+   "sndg.sndg_nr",
+   "sndg.urspr_fh"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables sndg, flghf\n#columns sndg.ziel_fh, flghf.iata_cd, COUNT(*)",
+  "eval_count": 26,
+  "seconds": 0.603,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M54-BIZ": {
+  "tables": [
+   "flug",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug.ziel_fh",
+   "flug_ladg.ladg_id",
+   "flug_ladg.sndg_nr",
+   "flug.flug_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg\n#columns flug.ziel_fh, flug_ladg.ladg_id, flug_ladg.sndg_nr",
+  "eval_count": 74,
+  "seconds": 1.535,
+  "error": null,
+  "recall": {
+   "tables_found": 0.0,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.0,
+   "tables_kept": 2
+  }
+ },
+ "M54-VAG": {
+  "tables": [
+   "flghf",
+   "sndg"
+  ],
+  "columns": [
+   "flghf.bez",
+   "sndg.ziel_fh",
+   "flghf.fh_nr",
+   "sndg.sndg_nr",
+   "sndg.urspr_fh"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, sndg\n#columns flghf.bez, sndg.ziel_fh",
+  "eval_count": 22,
+  "seconds": 0.52,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M56-CAS": {
+  "tables": [
+   "flghf",
+   "lgr",
+   "sndg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug_ladg.ladg_id",
+   "sndg.wunsch_lief_dat",
+   "flghf.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "flug_ladg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug_ladg, sndg, lgr\n#columns flug_ladg.ladg_id, sndg.wunsch_lief_dat, lgr.treue_stufe",
+  "eval_count": 41,
+  "seconds": 0.889,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "M56-SCH": {
+  "tables": [
+   "flghf",
+   "flug",
+   "sndg",
+   "flug_ladg",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "sndg.temp_kz",
+   "flghf.fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id",
+   "flug_ladg.sndg_nr",
+   "sdg_verfolg.ereig_id",
+   "sdg_verfolg.fh_nr",
+   "sdg_verfolg.flug_id",
+   "sdg_verfolg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, sndg, flug_ladg, sdg_verfolg\n#columns flug.buch_dat, sndg.temp_kz, strftime('%Y-%m', flug.buch_dat)",
+  "eval_count": 46,
+  "seconds": 0.987,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "M56-BIZ": {
+  "tables": [
+   "knd_stamm",
+   "sndg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug_ladg.ladg_id",
+   "sndg.buch_dat",
+   "knd_stamm.name1",
+   "knd_stamm.kunnr",
+   "sndg.sndg_nr",
+   "sndg.kunnr",
+   "flug_ladg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug_ladg, sndg, knd_stamm\n#columns flug_ladg.ladg_id, sndg.buch_dat, knd_stamm.name1",
+  "eval_count": 40,
+  "seconds": 0.869,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M56-VAG": {
+  "tables": [
+   "flghf",
+   "lgr",
+   "flug",
+   "sndg"
+  ],
+  "columns": [
+   "lgr.flaeche_m2",
+   "flghf.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, lgr, sndg\n#columns flug.buch_dat, lgr.flaeche_m2, sndg.warenekat",
+  "eval_count": 34,
+  "seconds": 0.754,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "M59-CAS": {
+  "tables": [
+   "sndg",
+   "flug_ladg",
+   "rech_kopf"
+  ],
+  "columns": [
+   "flug_ladg.sndg_nr",
+   "sndg.sndg_nr",
+   "flug_ladg.ladg_id",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug_ladg, rech_kopf\n#columns flug_ladg.sndg_nr, rech_kopf.buch_dat",
+  "eval_count": 34,
+  "seconds": 0.753,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M59-SCH": {
+  "tables": [
+   "sndg",
+   "rech_kopf"
+  ],
+  "columns": [
+   "rech_kopf.rech_id",
+   "sndg.serv_lvl",
+   "rech_kopf.brutto_usd",
+   "sndg.sndg_nr",
+   "rech_kopf.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables rech_kopf, sndg\n#columns rech_kopf.rech_id, rech_kopf.buch_dat, sndg.serv_lvl, AVG(rech_kopf.brutto_usd)",
+  "eval_count": 47,
+  "seconds": 1.008,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M59-BIZ": {
+  "tables": [
+   "flghf",
+   "knd_stamm",
+   "flug",
+   "sndg",
+   "rech_kopf"
+  ],
+  "columns": [
+   "sndg.waren_kat",
+   "flghf.fh_nr",
+   "knd_stamm.kunnr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sndg.kunnr",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, sndg, rech_kopf, knd_stamm\n#columns flug.serv_lvl, sndg.waren_kat, rech_kopf.buch_usd",
+  "eval_count": 42,
+  "seconds": 0.912,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "M59-VAG": {
+  "tables": [
+   "flghf",
+   "flug",
+   "sndg",
+   "rech_kopf",
+   "zahlg"
+  ],
+  "columns": [
+   "zahlg.betr_usd",
+   "flghf.fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr",
+   "zahlg.zahlg_id",
+   "zahlg.rech_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, rech_kopf, zahlg\n#columns flug.flight_id, rech_kopf.buch_dat, zahlg.betr_usd",
+  "eval_count": 39,
+  "seconds": 0.848,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "M62-CAS": {
+  "tables": [
+   "flug_ladg",
+   "vorf"
+  ],
+  "columns": [
+   "flug_ladg.ladg_id",
+   "vorf.vorf_id",
+   "vorf.ursache",
+   "vorf.ladg_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug_ladg, vorf\n#columns flug_ladg.ladg_id, vorf.vorf_id, vorf.ursache",
+  "eval_count": 34,
+  "seconds": 0.753,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M62-SCH": {
+  "tables": [
+   "flghf",
+   "flug",
+   "vorf"
+  ],
+  "columns": [
+   "flug.flug_id",
+   "vorf.ursache",
+   "flghf.fh_nr",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "vorf.vorf_id",
+   "vorf.fh_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, vorf\n#columns flug.flug_id, vorf.ursache",
+  "eval_count": 21,
+  "seconds": 0.5,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M62-BIZ": {
+  "tables": [
+   "flug_ladg",
+   "vorf"
+  ],
+  "columns": [
+   "flug_ladg.ladg_id",
+   "vorf.vorf_id",
+   "vorf.ursache",
+   "vorf.ladg_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug_ladg, vorf\n#columns flug_ladg.ladg_id, vorf.vorf_id, vorf.ursache",
+  "eval_count": 34,
+  "seconds": 0.753,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M62-VAG": {
+  "tables": [
+   "flghf",
+   "flug",
+   "vorf",
+   "vers_schad"
+  ],
+  "columns": [
+   "flug.flug_id",
+   "vorf.vorf_id",
+   "vers_schad.schad_id",
+   "vorf.ursache",
+   "flghf.fh_nr",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "vorf.fh_nr",
+   "vers_schad.vorf_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, vorf, vers_schad\n#columns flug.flug_id, vorf.vorf_id, vers_schad.schad_id, vorf.ursache",
+  "eval_count": 41,
+  "seconds": 0.889,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "M72-CAS": {
+  "tables": [
+   "bes_mitgl",
+   "flug",
+   "bes_eins",
+   "sndg",
+   "flug_ladg",
+   "rech_kopf",
+   "zahlg"
+  ],
+  "columns": [
+   "flug.lfz_nr",
+   "bes_eins.pers_nr",
+   "bes_mitgl.pers_nr",
+   "flug.flug_id",
+   "bes_eins.eins_id",
+   "bes_eins.flug_id",
+   "sndg.sndg_nr",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id",
+   "flug_ladg.sndg_nr",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr",
+   "zahlg.zahlg_id",
+   "zahlg.rech_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, bes_eins, bes_mitgl, flug_ladg, rech_kopf, zahlg\n#columns flug.lfz_nr, bes_eins.pers_nr, rech_kopf.betr_usd",
+  "eval_count": 55,
+  "seconds": 1.162,
+  "error": null,
+  "recall": {
+   "tables_found": 0.6666666666666666,
+   "all_tables_found": false,
+   "columns_listed": 0.2857142857142857,
+   "columns_in_schema": 0.7142857142857143,
+   "tables_kept": 7
+  }
+ },
+ "M72-SCH": {
+  "tables": [
+   "flges",
+   "bes_mitgl",
+   "bes_eins"
+  ],
+  "columns": [
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr",
+   "bes_eins.funktion",
+   "bes_mitgl.vorname",
+   "bes_mitgl.nachname",
+   "flges.bez",
+   "bes_eins.spesen_usd",
+   "flges.flges_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.flges_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables bes_eins, bes_mitgl, flges\n#columns bes_eins.eins_id, bes_eins.pers_nr, bes_eins.funktion, bes_mitgl.vorname, bes_mitgl.nachname, flges.bez, SUM(bes_eins.spesen_usd)",
+  "eval_count": 69,
+  "seconds": 1.436,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8571428571428571,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M72-BIZ": {
+  "tables": [
+   "flug",
+   "bes_eins",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug.flug_id",
+   "bes_eins.eins_id",
+   "bes_eins.flug_id",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, bes_eins, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_l",
+  "eval_count": 300,
+  "seconds": 5.93,
+  "error": null,
+  "recall": {
+   "tables_found": 0.3333333333333333,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.42857142857142855,
+   "tables_kept": 3
+  }
+ },
+ "M72-VAG": {
+  "tables": [
+   "flug",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug.flug_id",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, fl",
+  "eval_count": 300,
+  "seconds": 5.93,
+  "error": null,
+  "recall": {
+   "tables_found": 0.0,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.0,
+   "tables_kept": 2
+  }
+ },
+ "M74-CAS": {
+  "tables": [
+   "flug",
+   "sndg",
+   "flug_ladg",
+   "rech_kopf",
+   "zahlg"
+  ],
+  "columns": [
+   "flug.ank_ist",
+   "flug.flug_id",
+   "sndg.sndg_nr",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id",
+   "flug_ladg.sndg_nr",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr",
+   "zahlg.zahlg_id",
+   "zahlg.rech_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, flug_ladg, rech_kopf, zahlg\n#columns flug.flg_id, strftime('%Y-%m', flug.ank_ist)",
+  "eval_count": 42,
+  "seconds": 0.913,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "M74-SCH": {
+  "tables": [
+   "flug",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug.flug_id",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, fl",
+  "eval_count": 300,
+  "seconds": 5.927,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M74-BIZ": {
+  "tables": [
+   "flug",
+   "sndg",
+   "flug_ladg",
+   "rech_kopf"
+  ],
+  "columns": [
+   "flug_ladg.ladg_id",
+   "rech_kopf.rech_id",
+   "flug.flug_id",
+   "sndg.sndg_nr",
+   "flug_ladg.flug_id",
+   "flug_ladg.sndg_nr",
+   "rech_kopf.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, flug_ladg, rech_kopf\n#columns flug.flight_id, flug_ladg.ladg_id, rech_kopf.rech_id",
+  "eval_count": 43,
+  "seconds": 0.931,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "M74-VAG": {
+  "tables": [
+   "flug",
+   "sndg",
+   "flug_ladg",
+   "rech_kopf",
+   "zahlg",
+   "vorf",
+   "vers_schad",
+   "zoll_anm",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "flug.ank_ist",
+   "flug_ladg.ladg_id",
+   "rech_kopf.stat",
+   "zahlg.zahl_dat",
+   "vorf.erledigt_kz",
+   "vers_schad.stat",
+   "zoll_anm.eingereicht",
+   "sdg_verfolg.ereig_zeit",
+   "flug.flug_id",
+   "sndg.sndg_nr",
+   "flug_ladg.flug_id",
+   "flug_ladg.sndg_nr",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr",
+   "zahlg.zahlg_id",
+   "zahlg.rech_id",
+   "vorf.vorf_id",
+   "vorf.ladg_id",
+   "vers_schad.schad_id",
+   "vers_schad.vorf_id",
+   "zoll_anm.anm_id",
+   "zoll_anm.sndg_nr",
+   "sdg_verfolg.ereig_id",
+   "sdg_verfolg.flug_id",
+   "sdg_verfolg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, flug_ladg, rech_kopf, zahlg, vorf, vers_schad, zoll_anm, sdg_verfolg\n#columns flug.ank_ist, flug_ladg.ladg_id, rech_kopf.stat, zahlg.zahl_dat, vorf.erledigt_kz, vers_schad.stat, zoll_anm.eingereicht, sdg_verfolg.ereig_zeit",
+  "eval_count": 106,
+  "seconds": 2.158,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 9
+  }
+ },
+ "M77-CAS": {
+  "tables": [
+   "flghf",
+   "knd_stamm",
+   "flug",
+   "sndg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "knd_stamm.land",
+   "flug_ladg.abschn_nr",
+   "sndg.wunsch_lief_dat",
+   "flghf.fh_nr",
+   "knd_stamm.kunnr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sndg.kunnr",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id",
+   "flug_ladg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, knd_stamm, flug_ladg, sndg\n#columns flug.buch_dat, knd_stamm.land, flug_ladg.abschn_nr, sndg.wunsch_lief_dat",
+  "eval_count": 49,
+  "seconds": 1.046,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "M77-SCH": {
+  "tables": [
+   "flghf",
+   "flug",
+   "sndg"
+  ],
+  "columns": [
+   "flghf.fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, flghf, sndg\n#columns flug.serv_lvl, flug.ladg_id, flug.buch_dat, flug.wunsch_lief_dat, flug.urspr_fh, flug.ladg_id, flug.buch_dat, flug.wunsch_lief_dat, flug.urspr_fh, flug.ladg_id, flug.buch_dat, flug.wunsch_lief_dat, flug.urspr_fh, flug.ladg_id, flug.buch_dat, flug.wunsch_lief_dat, flug.urspr_fh, flug.ladg_id, flug.buch_dat, flug.wunsch_lief_dat, flug.urspr_fh, flug.ladg_id, flug.buch_dat, flug.wunsch_lief_dat, flug.urspr_fh, flug.ladg_id, flug.buch_dat, flug.wunsch_lief_dat, flug.urspr_fh, flug.ladg_id, flug.buch_dat, flug.wunsch_lief_dat, flug.urspr_fh, flug.ladg_id, flug.buch_dat, flug.wunsch_lief_dat, flug.urspr_fh, flug.ladg_id, flug.buch_dat, flug.wunsch_lief_dat, flug.urspr_fh, fl",
+  "eval_count": 300,
+  "seconds": 5.929,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M77-BIZ": {
+  "tables": [
+   "flghf",
+   "knd_stamm",
+   "flug",
+   "sndg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug_ladg.abschn_nr",
+   "sndg.wunsch_lief_dat",
+   "knd_stamm.land",
+   "flghf.fh_nr",
+   "knd_stamm.kunnr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sndg.kunnr",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id",
+   "flug_ladg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, flug_ladg, sndg, knd_stamm\n#columns flug.buch_dat, flug_ladg.abschn_nr, sndg.wunsch_lief_dat, knd_stamm.land",
+  "eval_count": 49,
+  "seconds": 1.048,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "M77-VAG": {
+  "tables": [
+   "flug",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug.flug_id",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, fl",
+  "eval_count": 300,
+  "seconds": 5.947,
+  "error": null,
+  "recall": {
+   "tables_found": 0.0,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.0,
+   "tables_kept": 2
+  }
+ },
+ "H01-CAS": {
+  "tables": [
+   "flges",
+   "lfz",
+   "flug"
+  ],
+  "columns": [
+   "flug.flugnr",
+   "lfz.typ_nr",
+   "flges.bez",
+   "flges.flges_nr",
+   "lfz.lfz_nr",
+   "lfz.flges_nr",
+   "flug.flug_id",
+   "flug.lfz_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, lfz, flges\n#columns flug.flugnr, lfz.typ_nr, flges.bez",
+  "eval_count": 28,
+  "seconds": 0.637,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.7142857142857143,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H01-SCH": {
+  "tables": [
+   "flghf",
+   "flug",
+   "sndg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flghf.fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id",
+   "flug_ladg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, flug_ladg, sndg, flug, flug_ladg, sndg, flug, flug_ladg, sndg, flug, flug_ladg, sndg, flug, flug_ladg, sndg, flug, flug_ladg, sndg, flug, flug_ladg, sndg, flug, flug_ladg, sndg, flug, flug_ladg, sndg, flug, flug_ladg, sndg, flug, flug_ladg, sndg, flug, flug_ladg, sndg, flug, flug_ladg, sndg, flug, flug_ladg, sndg, flug, flug_ladg, sndg, flug, flug_ladg, sndg, flug, flug_ladg, sndg, flug, flug_ladg, sndg, flug, flug_ladg, sndg, flug, flug_ladg, sndg, flug, flug_ladg, sndg, flug, flug_ladg, sndg, flug, flug_ladg, sndg, flug, flug_ladg, sndg, flug, flug_ladg, snd",
+  "eval_count": 300,
+  "seconds": 5.933,
+  "error": null,
+  "recall": {
+   "tables_found": 0.3333333333333333,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.2857142857142857,
+   "tables_kept": 4
+  }
+ },
+ "H01-BIZ": {
+  "tables": [
+   "flges",
+   "lfz",
+   "flug"
+  ],
+  "columns": [
+   "flug.lfz_nr",
+   "lfz.typ_nr",
+   "flges.bez",
+   "flges.flges_nr",
+   "lfz.lfz_nr",
+   "lfz.flges_nr",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, lfz, flges\n#columns flug.lfz_nr, lfz.typ_nr, flges.bez",
+  "eval_count": 29,
+  "seconds": 0.654,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.7142857142857143,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H01-VAG": {
+  "tables": [
+   "lfz"
+  ],
+  "columns": [
+   "lfz.lfz_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables fluglfz, lfztyp, lfz\n#columns fluglfz.lfz_nr, lfztyp.mdl",
+  "eval_count": 29,
+  "seconds": 0.652,
+  "error": null,
+  "recall": {
+   "tables_found": 0.3333333333333333,
+   "all_tables_found": false,
+   "columns_listed": 0.14285714285714285,
+   "columns_in_schema": 0.42857142857142855,
+   "tables_kept": 1
+  }
+ },
+ "H04-CAS": {
+  "tables": [
+   "flug",
+   "sndg",
+   "flug_ladg",
+   "rech_kopf"
+  ],
+  "columns": [
+   "flug.flug_id",
+   "flug.abfl_plan",
+   "sndg.sndg_nr",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id",
+   "flug_ladg.sndg_nr",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, flug_ladg, rech_kopf\n#columns flug.flug_id, strftime('%Y-%m', flug.abfl_plan), COUNT(*)",
+  "eval_count": 39,
+  "seconds": 0.853,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "H04-SCH": {
+  "tables": [
+   "flug",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug.flug_id",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, fl",
+  "eval_count": 300,
+  "seconds": 5.921,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H04-BIZ": {
+  "tables": [
+   "flug",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug.flug_id",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, fl",
+  "eval_count": 300,
+  "seconds": 5.922,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H04-VAG": {
+  "tables": [
+   "flug",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug.flug_id",
+   "flug_ladg.ladg_id",
+   "flug.abfl_plan",
+   "flug.ank_plan",
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, flug_ladg, flug, flug_ladg\n#columns flug.flug_id, flug_ladg.ladg_id, flug.abfl_plan, flug.ank_plan, flug.abfl_ist, flug.ank_ist",
+  "eval_count": 63,
+  "seconds": 1.318,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H07-CAS": {
+  "tables": [
+   "flghf",
+   "lfz",
+   "flug"
+  ],
+  "columns": [
+   "flghf.bez",
+   "flug.abfl_plan",
+   "flug.ank_plan",
+   "flghf.fh_nr",
+   "lfz.lfz_nr",
+   "lfz.heimat_fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "flug.lfz_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, lfz, flug\n#columns flghf.bez, lfz.kap_jahr_t, flug.abfl_plan, flug.ank_plan",
+  "eval_count": 39,
+  "seconds": 0.849,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 0.4444444444444444,
+   "tables_kept": 3
+  }
+ },
+ "H07-SCH": {
+  "tables": [
+   "flghf",
+   "flug",
+   "sndg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug_ladg.ladg_id",
+   "flug.ank_pos",
+   "sndg.sndg_nr",
+   "flug_ladg.abschn_nr",
+   "flug_ladg.uld_nr",
+   "flug_ladg.deck_cd",
+   "flug_ladg.pos_cd",
+   "flug_ladg.lade_folge",
+   "flug_ladg.plomben_nr",
+   "flug_ladg.geladen_um",
+   "flghf.fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "flug_ladg.flug_id",
+   "flug_ladg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug_ladg, flug, flghf, sndg\n#columns flug_ladg.ladg_id, flug.fh_nr, flug.ank_pos, sndg.sndg_nr, flug_ladg.abschn_nr, flug_ladg.uld_nr, flug_ladg.deck_cd, flug_ladg.pos_cd, flug_ladg.lade_folge, flug_ladg.plomben_nr, flug_ladg.geladen_um, flug_ladg.anz_stk, flug_ladg.gew_kg, flug_ladg.temp_c, flug.fh_nr, flug.ank_pos, sndg.sndg_nr, flug.fh_nr, flug.ank_pos, sndg.sndg_nr, flug.fh_nr, flug.ank_pos, sndg.sndg_nr, flug.fh_nr, flug.ank_pos, sndg.sndg_nr, flug.fh_nr, flug.ank_pos, sndg.sndg_nr, flug.fh_nr, flug.ank_pos, sndg.sndg_nr, flug.fh_nr, flug.ank_pos, sndg.sndg_nr, flug.fh_nr, flug.ank_pos, sndg.sndg_nr, flug.fh_nr,",
+  "eval_count": 300,
+  "seconds": 5.922,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6666666666666666,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "H07-BIZ": {
+  "tables": [
+   "flug",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug.abfl_plan",
+   "flug.ank_plan",
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "flug.abfl_pos",
+   "flug.ank_pos",
+   "flug.entf_km",
+   "flug.reiseflughoehe_ft",
+   "flug.tow_kg",
+   "flug.wetter_abfl",
+   "flug.versp_cd",
+   "flug.storno_grund",
+   "flug.stat",
+   "flug_ladg.abschn_nr",
+   "flug_ladg.uld_typ",
+   "flug_ladg.uld_nr",
+   "flug_ladg.deck_cd",
+   "flug_ladg.pos_cd",
+   "flug_ladg.lade_folge",
+   "flug_ladg.plomben_nr",
+   "flug_ladg.geladen_um",
+   "flug_ladg.abschn_stat",
+   "flug.flug_id",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg\n#columns flug.abfl_plan, flug.ank_plan, flug.abfl_ist, flug.ank_ist, flug.abfl_pos, flug.ank_pos, flug.entf_km, flug.reiseflughoehe_ft, flug.tow_kg, flug.wetter_abfl, flug.versp_cd, flug.storno_grund, flug.stat, flug_ladg.abschn_nr, flug_ladg.uld_typ, flug_ladg.uld_nr, flug_ladg.deck_cd, flug_ladg.pos_cd, flug_ladg.lade_folge, flug_ladg.plomben_nr, flug_ladg.geladen_um, flug_ladg.abschn_stat, flug_ladg.anz_stk, flug_ladg.gew_kg, flug_ladg.temp_c",
+  "eval_count": 246,
+  "seconds": 4.892,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 0.5555555555555556,
+   "tables_kept": 2
+  }
+ },
+ "H07-VAG": {
+  "tables": [
+   "flghf",
+   "lgr",
+   "zoll_anm"
+  ],
+  "columns": [
+   "flghf.icao_cd",
+   "zoll_anm.zollwert_usd",
+   "flghf.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "zoll_anm.anm_id",
+   "zoll_anm.lgr_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, zoll_anm\n#columns flghf.icao_cd, zoll_anm.zollwert_usd",
+  "eval_count": 29,
+  "seconds": 0.654,
+  "error": null,
+  "recall": {
+   "tables_found": 0.25,
+   "all_tables_found": false,
+   "columns_listed": 0.1111111111111111,
+   "columns_in_schema": 0.2222222222222222,
+   "tables_kept": 3
+  }
+ },
+ "H09-CAS": {
+  "tables": [
+   "flug",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug.flug_id",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, fl",
+  "eval_count": 300,
+  "seconds": 5.932,
+  "error": null,
+  "recall": {
+   "tables_found": 0.3333333333333333,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.42857142857142855,
+   "tables_kept": 2
+  }
+ },
+ "H09-SCH": {
+  "tables": [
+   "flghf",
+   "flug"
+  ],
+  "columns": [
+   "flug.lfz_nr",
+   "flug.ziel_fh",
+   "flghf.hub_kz",
+   "flghf.fh_nr",
+   "flug.flug_id",
+   "flug.abfl_fh"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, flghf\n#columns flug.lfz_nr, flug.ziel_fh, flghf.hub_kz",
+  "eval_count": 31,
+  "seconds": 0.696,
+  "error": null,
+  "recall": {
+   "tables_found": 0.6666666666666666,
+   "all_tables_found": false,
+   "columns_listed": 0.5714285714285714,
+   "columns_in_schema": 0.7142857142857143,
+   "tables_kept": 2
+  }
+ },
+ "H09-BIZ": {
+  "tables": [
+   "flghf",
+   "lfz",
+   "flug"
+  ],
+  "columns": [
+   "flug.flug_id",
+   "lfz.lfz_nr",
+   "flghf.iata_cd",
+   "flghf.fh_nr",
+   "lfz.heimat_fh_nr",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "flug.lfz_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, lfz, flghf\n#columns flug.flug_id, lfz.lfz_nr, flghf.iata_cd",
+  "eval_count": 33,
+  "seconds": 0.733,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5714285714285714,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H09-VAG": {
+  "tables": [
+   "lfz",
+   "flug",
+   "flug_ladg"
+  ],
+  "columns": [
+   "lfz.lfz_nr",
+   "flug.flug_id",
+   "flug.lfz_nr",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, lfz, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_lad",
+  "eval_count": 300,
+  "seconds": 5.921,
+  "error": null,
+  "recall": {
+   "tables_found": 0.6666666666666666,
+   "all_tables_found": false,
+   "columns_listed": 0.2857142857142857,
+   "columns_in_schema": 0.7142857142857143,
+   "tables_kept": 3
+  }
+ },
+ "H15-CAS": {
+  "tables": [
+   "knd_stamm",
+   "sndg",
+   "rech_kopf"
+  ],
+  "columns": [
+   "knd_stamm.kunnr",
+   "sndg.sndg_nr",
+   "sndg.kunnr",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables knd_stamm, rech_kopf\n#columns knd_stamm.treu_stufe, rech_kopf.betrag_usd",
+  "eval_count": 34,
+  "seconds": 0.752,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5714285714285714,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H15-SCH": {
+  "tables": [
+   "knd_stamm",
+   "sndg",
+   "rech_kopf"
+  ],
+  "columns": [
+   "rech_kopf.rabatt_usd",
+   "rech_kopf.brutto_usd",
+   "knd_stamm.kunnr",
+   "sndg.sndg_nr",
+   "sndg.kunnr",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables rech_kopf, knd_stamm\n#columns rech_kopf.rabatt_usd, rech_kopf.brutto_usd, knd_stamm.treu_stufe",
+  "eval_count": 44,
+  "seconds": 0.948,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8571428571428571,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H15-BIZ": {
+  "tables": [
+   "knd_stamm",
+   "sndg",
+   "rech_kopf",
+   "zahlg"
+  ],
+  "columns": [
+   "rech_kopf.rabatt_usd",
+   "knd_stamm.kunnr",
+   "sndg.sndg_nr",
+   "sndg.kunnr",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr",
+   "zahlg.zahlg_id",
+   "zahlg.kunnr",
+   "zahlg.rech_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables knd_stamm, rech_kopf, zahlg\n#columns knd_stamm.treu_stufe, rech_kopf.rabatt_usd",
+  "eval_count": 38,
+  "seconds": 0.83,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.7142857142857143,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "H15-VAG": {
+  "tables": [
+   "flghf",
+   "knd_stamm",
+   "bes_mitgl",
+   "sndg",
+   "rech_kopf",
+   "zahlg"
+  ],
+  "columns": [
+   "knd_stamm.bek_versender_kz",
+   "bes_mitgl.musterber_typ",
+   "rech_kopf.rabatt_usd",
+   "flghf.fh_nr",
+   "knd_stamm.kunnr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.basis_fh",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sndg.kunnr",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr",
+   "zahlg.zahlg_id",
+   "zahlg.kunnr",
+   "zahlg.rech_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables knd_stamm, bes_mitgl, rech_kopf, zahlg\n#columns knd_stamm.bek_versender_kz, bes_mitgl.musterber_typ, rech_kopf.rabatt_usd",
+  "eval_count": 55,
+  "seconds": 1.164,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.7142857142857143,
+   "columns_in_schema": 1.0,
+   "tables_kept": 6
+  }
+ },
+ "H21-CAS": {
+  "tables": [
+   "flug",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug.abfl_plan",
+   "flug.ank_plan",
+   "flug_ladg.abschn_nr",
+   "flug_ladg.uld_nr",
+   "flug.flug_id",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, flug_ladg, flug, flug_ladg\n#columns flug.abfl_plan, flug.ank_plan, flug_ladg.abschn_nr, flug_ladg.uld_nr",
+  "eval_count": 51,
+  "seconds": 1.086,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.6,
+   "tables_kept": 2
+  }
+ },
+ "H21-SCH": {
+  "tables": [
+   "flghf",
+   "knd_stamm",
+   "flug",
+   "sndg"
+  ],
+  "columns": [
+   "flug.abfl_ist",
+   "flug.flugnr",
+   "flug.ank_ist",
+   "flghf.fh_nr",
+   "knd_stamm.kunnr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sndg.kunnr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, flghf, knd_stamm\n#columns flug.abfl_ist, flug.flugnr, flug.ank_ist, flug.ladg_id, flug.ladg_id, flug.ladg_id, flug.ladg_id, flug.ladg_id, flug.ladg_id, flug.ladg_id, flug.ladg_id, flug.ladg_id, flug.ladg_id, flug.ladg_id, flug.ladg_id, flug.ladg_id, flug.ladg_id, flug.ladg_id, flug.ladg_id, flug.ladg_id, flug.ladg_id, flug.ladg_id, flug.ladg_id, flug.ladg_id, flug.ladg_id, flug.ladg_id, flug.ladg_id, flug.ladg_id, flug.ladg_id, flug.ladg_id, flug.ladg_id, flug.ladg_id, flug.ladg_id, flug.ladg_id, flug.ladg_id, flug.ladg_id, flug.ladg_id, flug.ladg_id, flug.ladg_id, flug.ladg_id, flug.ladg",
+  "eval_count": 300,
+  "seconds": 5.932,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "H21-BIZ": {
+  "tables": [
+   "flug",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug.flug_id",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, fl",
+  "eval_count": 300,
+  "seconds": 5.934,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.6,
+   "tables_kept": 2
+  }
+ },
+ "H21-VAG": {
+  "tables": [
+   "bm_param",
+   "flghf"
+  ],
+  "columns": [
+   "flghf.bez",
+   "bm_param.param_schl",
+   "flghf.fh_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, bm_param\n#columns flghf.bez",
+  "eval_count": 16,
+  "seconds": 0.4,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.2,
+   "columns_in_schema": 0.4,
+   "tables_kept": 2
+  }
+ },
+ "H26-CAS": {
+  "tables": [
+   "bes_mitgl",
+   "flug",
+   "bes_eins",
+   "flug_ladg"
+  ],
+  "columns": [
+   "bes_mitgl.pers_nr",
+   "flug.flug_id",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr",
+   "bes_eins.flug_id",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug_ladg, bes_mitgl\n#columns flug_ladg.eins_id, bes_mitgl.pers_nr",
+  "eval_count": 31,
+  "seconds": 0.692,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "H26-SCH": {
+  "tables": [
+   "bes_mitgl",
+   "flug",
+   "bes_eins",
+   "flug_ladg"
+  ],
+  "columns": [
+   "bes_mitgl.pers_nr",
+   "flug.flug_id",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr",
+   "bes_eins.flug_id",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug_ladg, bes_mitgl, flug, flug_id, flugnr, flug_art, lfz_nr, abfl_fh, ziel_fh, abfl_plan, ank_plan, abfl_ist, ank_ist, abfl_pos, ank_pos, entf_km, reiseflughoehe_ft, tow_kg, wetter_abfl, versp_cd, storno_grund, stat, flug_id, flugnr, flug_art, lfz_nr, abfl_fh, ziel_fh, abfl_plan, ank_plan, abfl_ist, ank_ist, abfl_pos, ank_pos, entf_km, reiseflughoehe_ft, tow_kg, wetter_abfl, versp_cd, storno_grund, stat, flug_id, flugnr, flug_art, lfz_nr, abfl_fh, ziel_fh, abfl_plan, ank_plan, abfl_ist, ank_ist, abfl_pos, ank_pos, entf_km, reiseflughoehe_ft, tow_kg, wetter_abfl, versp_cd, storno_grund, stat, flug_id, flugnr, flug_art, lfz_nr, abfl_fh, ziel_fh, abfl_plan, ank_plan, abfl_ist, ank_ist, abfl_pos,",
+  "eval_count": 300,
+  "seconds": 5.926,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "H26-BIZ": {
+  "tables": [
+   "bes_mitgl",
+   "flug",
+   "bes_eins",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug_ladg.ladg_id",
+   "bes_mitgl.basis_fh",
+   "bes_mitgl.dienstgrad",
+   "bes_mitgl.pers_nr",
+   "flug.flug_id",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr",
+   "bes_eins.flug_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug_ladg, bes_mitgl\n#columns flug_ladg.ladg_id, flug_ladg.pers_nr, bes_mitgl.basis_fh, bes_mitgl.dienstgrad, bes_mitgl.block_min",
+  "eval_count": 57,
+  "seconds": 1.2,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "H26-VAG": {
+  "tables": [
+   "bes_mitgl",
+   "flug",
+   "bes_eins"
+  ],
+  "columns": [
+   "flug.lfz_nr",
+   "bes_mitgl.pers_nr",
+   "flug.flug_id",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr",
+   "bes_eins.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, bes_mitgl\n#columns flug.lfz_nr, bes_mitgl.pers_nr",
+  "eval_count": 26,
+  "seconds": 0.594,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H38-CAS": {
+  "tables": [
+   "flghf",
+   "flug",
+   "sndg",
+   "rech_kopf",
+   "zahlg",
+   "vorf",
+   "vers_schad",
+   "zoll_anm",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "sndg.dekl_wert_usd",
+   "rech_kopf.fracht_usd",
+   "zahlg.betr_usd",
+   "vorf.ford_betr_usd",
+   "vers_schad.ford_usd",
+   "zoll_anm.zollwert_usd",
+   "sdg_verfolg.anz_stk",
+   "flghf.fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr",
+   "zahlg.zahlg_id",
+   "zahlg.rech_id",
+   "vorf.vorf_id",
+   "vorf.fh_nr",
+   "vers_schad.schad_id",
+   "vers_schad.vorf_id",
+   "zoll_anm.anm_id",
+   "zoll_anm.sndg_nr",
+   "sdg_verfolg.ereig_id",
+   "sdg_verfolg.fh_nr",
+   "sdg_verfolg.flug_id",
+   "sdg_verfolg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, sndg, rech_kopf, zahlg, vorf, vers_schad, zoll_anm, sdg_verfolg\n#columns flug.warenekat, sndg.dekl_wert_usd, rech_kopf.fracht_usd, zahlg.betr_usd, vorf.ford_betr_usd, vers_schad.ford_usd, zoll_anm.zollwert_usd, sdg_verfolg.anz_stk",
+  "eval_count": 110,
+  "seconds": 2.231,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 1.0,
+   "tables_kept": 9
+  }
+ },
+ "H38-SCH": {
+  "tables": [
+   "flghf",
+   "flug",
+   "sndg",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "sdg_verfolg.anz_stk",
+   "sndg.dekl_wert_usd",
+   "flghf.fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sdg_verfolg.ereig_id",
+   "sdg_verfolg.fh_nr",
+   "sdg_verfolg.flug_id",
+   "sdg_verfolg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, sndg, sdg_verfolg\n#columns flug.warenkat, sum(sdg_verfolg.anz_stk * sndg.dekl_wert_usd) as total_dekl_wert_usd, sum(sdg_verfolg.anz_stk * sndg.dekl_wert_usd) OVER (PARTITION BY flug.warenkat ORDER BY sndg.dekl_wert_usd DESC) as cumulative_percentage",
+  "eval_count": 98,
+  "seconds": 2.001,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "H38-BIZ": {
+  "tables": [
+   "flghf",
+   "knd_stamm",
+   "lgr",
+   "flug",
+   "sndg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flghf.fh_nr",
+   "knd_stamm.kunnr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sndg.kunnr",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id",
+   "flug_ladg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, sndg, sndg_verfolg, flug_ladg, lgr, knd_stamm, flug, flug_ladg, lgr, knd_stamm, flug, flug_ladg, lgr, knd_stamm, flug, flug_ladg, lgr, knd_stamm, flug, flug_ladg, lgr, knd_stamm, flug, flug_ladg, lgr, knd_stamm, flug, flug_ladg, lgr, knd_stamm, flug, flug_ladg, lgr, knd_stamm, flug, flug_ladg, lgr, knd_stamm, flug, flug_ladg, lgr, knd_stamm, flug, flug_ladg, lgr, knd_stamm, flug, flug_ladg, lgr, knd_stamm, flug, flug_ladg, lgr, knd_stamm, flug, flug_ladg, lgr, knd_stamm, flug, flug_ladg, lgr, knd_stamm, flug, flug_ladg, lgr, knd_stamm, flug, flug_ladg, lgr, knd_stamm,",
+  "eval_count": 300,
+  "seconds": 5.927,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 6
+  }
+ },
+ "H38-VAG": {
+  "tables": [
+   "flghf",
+   "knd_stamm",
+   "lgr",
+   "flug",
+   "sndg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug_ladg.sndg_nr",
+   "sndg.waren_kat",
+   "flghf.fh_nr",
+   "knd_stamm.kunnr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sndg.kunnr",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug_ladg, sndg, flug, lgr, knd_stamm\n#columns flug_ladg.sndg_nr, sndg.waren_kat",
+  "eval_count": 40,
+  "seconds": 0.869,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 1.0,
+   "tables_kept": 6
+  }
+ },
+ "H44-CAS": {
+  "tables": [
+   "bes_mitgl",
+   "flug",
+   "bes_eins"
+  ],
+  "columns": [
+   "flug.lfz_nr",
+   "bes_mitgl.pers_nr",
+   "flug.flug_id",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr",
+   "bes_eins.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, bes_mitgl\n#columns flug.lfz_nr, bes_mitgl.pers_nr, bes_mitgl.block_min",
+  "eval_count": 33,
+  "seconds": 0.737,
+  "error": null,
+  "recall": {
+   "tables_found": 0.6666666666666666,
+   "all_tables_found": false,
+   "columns_listed": 0.2222222222222222,
+   "columns_in_schema": 0.7777777777777778,
+   "tables_kept": 3
+  }
+ },
+ "H44-SCH": {
+  "tables": [
+   "flges",
+   "lfz",
+   "bes_mitgl",
+   "flug",
+   "bes_eins",
+   "sndg",
+   "flug_ladg",
+   "rech_kopf",
+   "zahlg",
+   "vorf",
+   "vers_schad",
+   "zoll_anm",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "flug.flugnr",
+   "bes_eins.pers_nr",
+   "bes_eins.block_min",
+   "flges.flges_nr",
+   "lfz.lfz_nr",
+   "lfz.flges_nr",
+   "bes_mitgl.pers_nr",
+   "bes_mitgl.flges_nr",
+   "flug.flug_id",
+   "flug.lfz_nr",
+   "bes_eins.eins_id",
+   "bes_eins.flug_id",
+   "sndg.sndg_nr",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id",
+   "flug_ladg.sndg_nr",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr",
+   "zahlg.zahlg_id",
+   "zahlg.rech_id",
+   "vorf.vorf_id",
+   "vorf.ladg_id",
+   "vers_schad.schad_id",
+   "vers_schad.vorf_id",
+   "zoll_anm.anm_id",
+   "zoll_anm.sndg_nr",
+   "sdg_verfolg.ereig_id",
+   "sdg_verfolg.flug_id",
+   "sdg_verfolg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, bes_eins, bes_mitgl, lfz, flug_ladg, rech_kopf, zahlg, vorf, vers_schad, zoll_anm, sdg_verfolg\n#columns flug.flugnr, bes_eins.pers_nr, round(SUM(bes_eins.block_min) / 60, 1)",
+  "eval_count": 85,
+  "seconds": 1.748,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5555555555555556,
+   "columns_in_schema": 1.0,
+   "tables_kept": 13
+  }
+ },
+ "H44-BIZ": {
+  "tables": [
+   "bes_mitgl",
+   "flug",
+   "bes_eins",
+   "flug_ladg"
+  ],
+  "columns": [
+   "bes_mitgl.pers_nr",
+   "flug.flug_id",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr",
+   "bes_eins.flug_id",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, bes_mitgl, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug",
+  "eval_count": 300,
+  "seconds": 5.921,
+  "error": null,
+  "recall": {
+   "tables_found": 0.6666666666666666,
+   "all_tables_found": false,
+   "columns_listed": 0.2222222222222222,
+   "columns_in_schema": 0.7777777777777778,
+   "tables_kept": 4
+  }
+ },
+ "H44-VAG": {
+  "tables": [
+   "bes_mitgl",
+   "flug",
+   "bes_eins"
+  ],
+  "columns": [
+   "flug.flugnr",
+   "bes_mitgl.pers_nr",
+   "flug.flug_id",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr",
+   "bes_eins.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, bes_mitgl\n#columns flug.flugnr, bes_mitgl.pers_nr",
+  "eval_count": 25,
+  "seconds": 0.576,
+  "error": null,
+  "recall": {
+   "tables_found": 0.6666666666666666,
+   "all_tables_found": false,
+   "columns_listed": 0.2222222222222222,
+   "columns_in_schema": 0.7777777777777778,
+   "tables_kept": 3
+  }
+ },
+ "H56-CAS": {
+  "tables": [
+   "flug",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug.flug_id",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, fl",
+  "eval_count": 300,
+  "seconds": 5.916,
+  "error": null,
+  "recall": {
+   "tables_found": 0.25,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.4,
+   "tables_kept": 2
+  }
+ },
+ "H56-SCH": {
+  "tables": [
+   "flug",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug.flug_id",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, fl",
+  "eval_count": 300,
+  "seconds": 5.925,
+  "error": null,
+  "recall": {
+   "tables_found": 0.25,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.4,
+   "tables_kept": 2
+  }
+ },
+ "H56-BIZ": {
+  "tables": [
+   "flug",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug.flug_id",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, fl",
+  "eval_count": 300,
+  "seconds": 5.926,
+  "error": null,
+  "recall": {
+   "tables_found": 0.25,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.4,
+   "tables_kept": 2
+  }
+ },
+ "H56-VAG": {
+  "tables": [
+   "flug",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug.flug_id",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, fl",
+  "eval_count": 300,
+  "seconds": 5.904,
+  "error": null,
+  "recall": {
+   "tables_found": 0.25,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.4,
+   "tables_kept": 2
+  }
+ },
+ "H63-CAS": {
+  "tables": [
+   "bes_mitgl",
+   "flug",
+   "bes_eins"
+  ],
+  "columns": [
+   "flug.lfz_nr",
+   "bes_mitgl.pers_nr",
+   "flug.flug_id",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr",
+   "bes_eins.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, bes_mitgl\n#columns flug.lfz_nr, bes_mitgl.pers_nr",
+  "eval_count": 26,
+  "seconds": 0.595,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H63-SCH": {
+  "tables": [
+   "flug",
+   "bes_eins"
+  ],
+  "columns": [
+   "bes_eins.pers_nr",
+   "flug.flug_id",
+   "bes_eins.eins_id",
+   "bes_eins.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, bes_eins\n#columns flug.flight_id, bes_eins.pers_nr",
+  "eval_count": 23,
+  "seconds": 0.538,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 0.6666666666666666,
+   "tables_kept": 2
+  }
+ },
+ "H63-BIZ": {
+  "tables": [
+   "flug",
+   "bes_eins"
+  ],
+  "columns": [
+   "bes_eins.pers_nr",
+   "flug.flug_id",
+   "bes_eins.eins_id",
+   "bes_eins.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, bes_eins\n#columns flug.flight_id, bes_eins.pers_nr",
+  "eval_count": 23,
+  "seconds": 0.539,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 0.6666666666666666,
+   "tables_kept": 2
+  }
+ },
+ "H63-VAG": {
+  "tables": [
+   "bes_mitgl",
+   "flug",
+   "bes_eins"
+  ],
+  "columns": [
+   "flug.flug_id",
+   "bes_mitgl.pers_nr",
+   "bes_eins.eins_id",
+   "bes_eins.pers_nr",
+   "bes_eins.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, bes_mitgl\n#columns flug.flug_id, bes_mitgl.pers_nr",
+  "eval_count": 25,
+  "seconds": 0.584,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H65-CAS": {
+  "tables": [
+   "lfz",
+   "flug"
+  ],
+  "columns": [
+   "flug.lfz_nr",
+   "lfz.ges_flugstd",
+   "lfz.lfz_nr",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, lfz\n#columns flug.lfz_nr, lfz.ges_flugstd",
+  "eval_count": 24,
+  "seconds": 0.558,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H65-SCH": {
+  "tables": [
+   "flug",
+   "bes_eins"
+  ],
+  "columns": [
+   "flug.flug_id",
+   "bes_eins.eins_id",
+   "bes_eins.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, bes_eins\n#columns flug.flug_id, bes_eins.eins_id, bes_eins.abfl_ist, bes_eins.ank_ist",
+  "eval_count": 39,
+  "seconds": 0.854,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.6666666666666666,
+   "tables_kept": 2
+  }
+ },
+ "H65-BIZ": {
+  "tables": [
+   "lfz",
+   "flug"
+  ],
+  "columns": [
+   "flug.lfz_nr",
+   "lfz.baujahr",
+   "lfz.lfz_nr",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, lfz\n#columns flug.lfz_nr, lfz.baujahr",
+  "eval_count": 23,
+  "seconds": 0.538,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H65-VAG": {
+  "tables": [
+   "flghf",
+   "lfz",
+   "flug",
+   "sndg",
+   "rech_kopf",
+   "zahlg",
+   "vorf",
+   "vers_schad",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "lfz.lfz_nr",
+   "flug.flugnr",
+   "sdg_verfolg.ereig_cd",
+   "sdg_verfolg.ereig_zeit",
+   "sdg_verfolg.anz_stk",
+   "sdg_verfolg.gew_kg",
+   "sdg_verfolg.temp_c",
+   "sdg_verfolg.erfasst_von",
+   "sdg_verfolg.scanner_nr",
+   "flghf.fh_nr",
+   "lfz.heimat_fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "flug.lfz_nr",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "rech_kopf.rech_id",
+   "rech_kopf.sndg_nr",
+   "zahlg.zahlg_id",
+   "zahlg.rech_id",
+   "vorf.vorf_id",
+   "vorf.fh_nr",
+   "vers_schad.schad_id",
+   "vers_schad.vorf_id",
+   "sdg_verfolg.ereig_id",
+   "sdg_verfolg.fh_nr",
+   "sdg_verfolg.flug_id",
+   "sdg_verfolg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables fluglfztyp lfz flug flugladg rech_kopf zahlg vorf vers_schad sdg_verfolg\n#columns fluglfztyp.mdl lfz.lfz_nr flug.flugnr flugladg.sndg_nr flugladg.abschn_nr flugladg.uld_nr flugladg.deck_cd flugladg.pos_cd flugladg.lade_folge flugladg.plomben_nr flugladg.geladen_um flugladg.abschn_stat sdg_verfolg.ereig_cd sdg_verfolg.ereig_zeit sdg_verfolg.anz_stk sdg_verfolg.gew_kg sdg_verfolg.temp_c sdg_verfolg.erfasst_von sdg_verfolg.scanner_nr",
+  "eval_count": 182,
+  "seconds": 3.634,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 1.0,
+   "tables_kept": 9
+  }
+ },
+ "H66-CAS": {
+  "tables": [
+   "sndg",
+   "flug_ladg",
+   "zoll_anm"
+  ],
+  "columns": [
+   "flug_ladg.ladg_id",
+   "zoll_anm.anm_id",
+   "sndg.sndg_nr",
+   "flug_ladg.sndg_nr",
+   "zoll_anm.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug_ladg, zoll_anm\n#columns flug_ladg.ladg_id, zoll_anm.anm_id",
+  "eval_count": 32,
+  "seconds": 0.714,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.2,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H66-SCH": {
+  "tables": [
+   "sndg",
+   "zoll_anm"
+  ],
+  "columns": [
+   "zoll_anm.anm_id",
+   "zoll_anm.anm_nr",
+   "zoll_anm.sndg_nr",
+   "zoll_anm.zoll_land",
+   "zoll_anm.freigabe",
+   "sndg.buch_dat",
+   "sndg.wunsch_lief_dat",
+   "zoll_anm.eingereicht",
+   "zoll_anm.stat",
+   "sndg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables zoll_anm, sndg\n#columns zoll_anm.anm_id, zoll_anm.anm_nr, zoll_anm.sndg_nr, zoll_anm.zoll_land, zoll_anm.freigabe, sndg.buch_dat, sndg.wunsch_lief_dat, zoll_anm.eingereicht, zoll_anm.freigabe, zoll_anm.stat",
+  "eval_count": 89,
+  "seconds": 1.824,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H66-BIZ": {
+  "tables": [
+   "flghf",
+   "lgr",
+   "flug",
+   "zoll_anm"
+  ],
+  "columns": [
+   "flug.ank_ist",
+   "zoll_anm.eingereicht",
+   "flghf.fh_nr",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "zoll_anm.anm_id",
+   "zoll_anm.lgr_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, zoll_anm, lgr\n#columns flug.ank_ist, zoll_anm.eingereicht, lgr.land",
+  "eval_count": 34,
+  "seconds": 0.754,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "H66-VAG": {
+  "tables": [
+   "flghf",
+   "knd_stamm",
+   "sndg",
+   "zoll_anm"
+  ],
+  "columns": [
+   "flghf.land",
+   "knd_stamm.land",
+   "zoll_anm.zoll_land",
+   "flghf.fh_nr",
+   "knd_stamm.kunnr",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sndg.kunnr",
+   "zoll_anm.anm_id",
+   "zoll_anm.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, knd_stamm, zoll_anm\n#columns flghf.land, knd_stamm.land, zoll_anm.zoll_land",
+  "eval_count": 36,
+  "seconds": 0.791,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.4,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "H68-CAS": {
+  "tables": [
+   "sndg",
+   "flug_ladg",
+   "rech_kopf",
+   "vorf",
+   "vers_schad"
+  ],
+  "columns": [
+   "flug_ladg.ladg_id",
+   "rech_kopf.rech_id",
+   "vers_schad.schad_id",
+   "rech_kopf.ausst_dat",
+   "sndg.sndg_nr",
+   "flug_ladg.sndg_nr",
+   "rech_kopf.sndg_nr",
+   "vorf.vorf_id",
+   "vorf.ladg_id",
+   "vers_schad.vorf_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug_ladg, rech_kopf, vers_schad\n#columns flug_ladg.ladg_id, rech_kopf.rech_id, vers_schad.schad_id, rech_kopf.ausst_dat, rech_kopf.ford_usd",
+  "eval_count": 68,
+  "seconds": 1.416,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "H68-SCH": {
+  "tables": [
+   "vorf",
+   "vers_schad"
+  ],
+  "columns": [
+   "vers_schad.schad_id",
+   "vers_schad.schad_nr",
+   "vorf.vorf_id",
+   "vorf.meld_zeit",
+   "vers_schad.stat",
+   "vers_schad.vorf_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables vers_schad, vorf\n#columns vers_schad.schad_id, vers_schad.schad_nr, vorf.vorf_id, vorf.meld_dat, vorf.meld_zeit, CAST((vorf.meld_dat - vorf.meld_zeit) AS REAL) / 86400 AS avg_days, CAST(SUM(CASE WHEN vers_schad.stat = 'paid' THEN 1 ELSE 0 END) * 100.0 / COUNT(*) AS REAL) AS paid_percent",
+  "eval_count": 117,
+  "seconds": 2.377,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6666666666666666,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H68-BIZ": {
+  "tables": [
+   "flug_ladg",
+   "vorf",
+   "vers_schad"
+  ],
+  "columns": [
+   "flug_ladg.sndg_nr",
+   "vers_schad.stat",
+   "flug_ladg.ladg_id",
+   "vorf.vorf_id",
+   "vorf.ladg_id",
+   "vers_schad.schad_id",
+   "vers_schad.vorf_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug_ladg, vers_schad\n#columns flug_ladg.sndg_nr, vers_schad.stat",
+  "eval_count": 30,
+  "seconds": 0.673,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H68-VAG": {
+  "tables": [
+   "flug",
+   "sndg",
+   "flug_ladg",
+   "rech_kopf",
+   "zahlg",
+   "vorf",
+   "vers_schad",
+   "zoll_anm",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "flug.flug_id",
+   "flug_ladg.ladg_id",
+   "rech_kopf.rech_id",
+   "zahlg.zahlg_id",
+   "vorf.vorf_id",
+   "vers_schad.schad_id",
+   "zoll_anm.anm_id",
+   "sdg_verfolg.ereig_id",
+   "sndg.sndg_nr",
+   "flug_ladg.flug_id",
+   "flug_ladg.sndg_nr",
+   "rech_kopf.sndg_nr",
+   "zahlg.rech_id",
+   "vorf.ladg_id",
+   "vers_schad.vorf_id",
+   "zoll_anm.sndg_nr",
+   "sdg_verfolg.flug_id",
+   "sdg_verfolg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, flug_ladg, rech_kopf, zahlg, vorf, vers_schad, zoll_anm, sdg_verfolg\n#columns flug.flug_id, flug_ladg.ladg_id, rech_kopf.rech_id, zahlg.zahlg_id, vorf.vorf_id, vers_schad.schad_id, zoll_anm.anm_id, sdg_verfolg.ereig_id",
+  "eval_count": 107,
+  "seconds": 2.176,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 1.0,
+   "tables_kept": 9
+  }
+ },
+ "H69-CAS": {
+  "tables": [
+   "knd_stamm",
+   "sndg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug_ladg.sndg_nr",
+   "knd_stamm.name1",
+   "knd_stamm.kunnr",
+   "sndg.sndg_nr",
+   "sndg.kunnr",
+   "flug_ladg.ladg_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug_ladg, knd_stamm\n#columns flug_ladg.sndg_nr, knd_stamm.name1",
+  "eval_count": 31,
+  "seconds": 0.694,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H69-SCH": {
+  "tables": [
+   "flghf",
+   "knd_stamm",
+   "flug",
+   "sndg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flghf.fh_nr",
+   "knd_stamm.kunnr",
+   "flug.flug_id",
+   "flug.ziel_fh",
+   "flug.abfl_fh",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sndg.kunnr",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id",
+   "flug_ladg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, knd_stamm, flug_ladg, sndg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug",
+  "eval_count": 300,
+  "seconds": 5.912,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.4,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "H69-BIZ": {
+  "tables": [
+   "knd_stamm",
+   "sndg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug_ladg.sndg_nr",
+   "knd_stamm.name1",
+   "knd_stamm.kunnr",
+   "sndg.sndg_nr",
+   "sndg.kunnr",
+   "flug_ladg.ladg_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug_ladg, knd_stamm\n#columns flug_ladg.sndg_nr, knd_stamm.name1",
+  "eval_count": 31,
+  "seconds": 0.692,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H69-VAG": {
+  "tables": [
+   "flghf",
+   "knd_stamm",
+   "sndg"
+  ],
+  "columns": [
+   "flghf.land",
+   "knd_stamm.name1",
+   "flghf.fh_nr",
+   "knd_stamm.kunnr",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "sndg.kunnr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, knd_stamm\n#columns flghf.land, knd_stamm.name1",
+  "eval_count": 24,
+  "seconds": 0.557,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H75-CAS": {
+  "tables": [
+   "lfz",
+   "flug"
+  ],
+  "columns": [
+   "flug.flug_id",
+   "lfz.typ_nr",
+   "lfz.lfz_nr",
+   "flug.lfz_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, lfz\n#columns flug.flug_id, lfz.typ_nr",
+  "eval_count": 20,
+  "seconds": 0.48,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.4,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H75-SCH": {
+  "tables": [
+   "flug",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug.flug_id",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, fl",
+  "eval_count": 300,
+  "seconds": 6.349,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.6,
+   "tables_kept": 2
+  }
+ },
+ "H75-BIZ": {
+  "tables": [
+   "lfz",
+   "flug"
+  ],
+  "columns": [
+   "lfz.lfz_nr",
+   "flug.flug_id",
+   "flug.lfz_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, lfz\n#columns flug.ges_flugstd",
+  "eval_count": 17,
+  "seconds": 0.423,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.4,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H75-VAG": {
+  "tables": [
+   "flug",
+   "bes_eins",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug.flug_id",
+   "bes_eins.eins_id",
+   "bes_eins.flug_id",
+   "flug_ladg.ladg_id",
+   "flug_ladg.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug, bes_eins, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_ladg, flug, flug_l",
+  "eval_count": 300,
+  "seconds": 5.953,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.6,
+   "tables_kept": 3
+  }
+ }
+}
