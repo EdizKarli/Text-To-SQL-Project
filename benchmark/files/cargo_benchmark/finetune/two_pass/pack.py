@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Build the plan 1 and plan 2 training data and pack what the cluster needs into one small archive:
+"""Build the two-pass training data (plans 1 to 3) and pack what the cluster needs into one small archive:
 finetune/two_pass/two_pass_bundle.tar.gz
 
-    python finetune/two_pass/pack.py               # from the cargo_benchmark folder
+    python finetune/two_pass/pack.py               # from the cargo_benchmark folder: all plans
+    python finetune/two_pass/pack.py plan3         # only plan 3's data (plans 1 and 2 are already on the cluster)
 
 It holds only what is new for two-pass training: finetune/two_pass/ (code, job files, built data),
 finetune/train_lora.py (which now also accepts P1/P2 data) and evaluation/two_pass.py (pass-2 prompts in a fixed
@@ -33,12 +34,18 @@ def add(tar, path):
     tar.addfile(info, io.BytesIO(data))
 
 
+PLANS = ("plan1", "plan2", "plan3")
+
+
 def main():
-    for plan in ("plan1", "plan2"):
+    plans = [p for p in sys.argv[1:] if p in PLANS] or list(PLANS)
+    for plan in plans:
         subprocess.run([sys.executable, os.path.join(HERE, plan, "build_data.py")], check=True)
     files = [os.path.join(ROOT, "finetune", "train_lora.py"), os.path.join(ROOT, "evaluation", "two_pass.py")]
     for d, dirs, names in os.walk(HERE):
         dirs[:] = sorted(x for x in dirs if x != "__pycache__")
+        if os.path.basename(d) == "data":
+            dirs[:] = [x for x in dirs if x in plans]          # only the data of the plans asked for
         files += [os.path.join(d, n) for n in sorted(names) if not n.endswith((".tar.gz", ".pyc"))]
     with tarfile.open(OUT, "w:gz") as tar:
         for p in files:

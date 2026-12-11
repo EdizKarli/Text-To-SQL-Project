@@ -5,7 +5,9 @@ the functions in this file, so a model is always tested on exactly the kind of p
 
   Pass 1  finds the tables and columns.  plan 1: BM25 (evaluation/two_pass.py, no model)
                                           plan 2: a model trained to answer "#tables ..." and "#columns ..."
-  Pass 2  writes the SQL from the question and the schema of the chosen tables only (SQL only, no reasoning).
+                                          plan 3: a model trained to write a hint (<schema>, <think>, <trace>)
+  Pass 2  writes the SQL (SQL only, no reasoning). plans 1 and 2: from the question and the schema of the chosen
+          tables only. plan 3: from the full schema, the question and the hint.
 """
 import json
 import os
@@ -25,6 +27,13 @@ DEFAULT_MODEL = "Qwen/Qwen2.5-Coder-1.5B-Instruct"
 DATA = os.path.join(HERE, "data")
 
 # The pass-1 task of plan 2. Two lines, both learnable from questions/gold_links.json.
+# The pass-1 task of plan 3: the hint format of hints/hints_<variant>.jsonl, without its <question> and <sql> lines.
+HINT_INSTRUCTION = ("Do not write SQL. Write a plan for the query in exactly this format:\n"
+                    "<schema>the tables the query needs, with the columns it uses</schema>\n"
+                    "<think>\n- Goal: ...\n- Output columns: ...\n- Interpretation: ...\n</think>\n"
+                    "<trace>\n1. Source: ...\n2. Joins: ...\n3. Filters: ...\n4. Grouping/aggregation: ...\n"
+                    "5. Ordering/limits: ...\n6. Traps: ...\n</trace>")
+
 LINK_INSTRUCTION = ("Find the tables and columns needed to answer the question. Do not write SQL.\n"
                     "Answer in exactly these two lines, using only names from the schema above:\n"
                     "#tables <every table the query needs, also tables that are only used to join>\n"
@@ -44,7 +53,7 @@ def questions(variant):
 def split_of():
     """question id -> train / dev / test / holdout (splits/split_80_20.json)."""
     s = load_json("splits", "split_80_20.json")
-    return {qid: part for part in PARTS for qid in s["questions"][part]}
+    return {qid: part for part in PARTS for qid in s["questions"].get(part, [])}   # older files have no holdout
 
 
 class Variant:
@@ -140,6 +149,62 @@ def chat_row(q, variant, part, condition, prompt, answer=None, **extra):
     if answer is not None:
         row["messages"].append({"role": "assistant", "content": answer})
     return row
+
+
+# ---------------------------------------------------------------- plan 3: hints
+
+def load_hints(variant):
+    """question id -> hint text (hints/hints_<variant>.jsonl)."""
+    with open(os.path.join(ROOT, "hints", f"hints_{variant}.jsonl"), encoding="utf-8") as f:
+        return {h["id"]: h["hint"] for h in map(json.loads, f) if h}
+
+
+def hint_body(hint):
+    """The hint without its first line (<question>, repeats the prompt) and its last line (<sql>, the answer):
+    <schema> ... </trace>. This is what the hint writer learns to write and what the SQL writer gets."""
+    lines = hint.split("\n")
+    assert lines[0].startswith("<question>") and lines[1].startswith("<schema>") and lines[-1].startswith("<sql>"), \
+        "unexpected hint format"
+    return "\n".join(lines[1:-1])
+
+
+def clean_hint(raw):
+    """A model-written hint, cut after </trace> (a model may go on and write SQL; that part is dropped)."""
+    i = raw.find("</trace>")
+    return (raw[:i + len("</trace>")] if i >= 0 else raw).strip()
+
+
+def parse_hint_schema(v, hint):
+    """Tables and columns named on the hint's <schema> line, e.g. 'tx7n (flights): c10 (...), c08; tu5q ...' or
+    'invoices(issued_date, amount_usd)'. Used only to measure the hint (recall against the Gold query)."""
+    m = re.search(r"<schema>(.*?)(</schema>|$)", hint, re.S)
+    tables, cols = [], []
+    for seg in (m.group(1).split(";") if m else []):
+        words = re.findall(r"[A-Za-z_][A-Za-z0-9_]*", seg)
+        t = next((w for w in words if w in v.schema.cols), None)
+        if t is None:
+            continue
+        tables.append(t)
+        cols += [f"{t}.{w}" for w in words if w in v.schema.cols[t]]
+    return {"tables": list(dict.fromkeys(tables)), "columns": list(dict.fromkeys(cols)), "matches": [], "hint": None}
+
+
+def hint_prompt(v, q):
+    return ("You are an expert database analyst. Given the following SQLite database schema:\n"
+            f"```sql\n{v.full_text}\n```\n\nQuestion: {q['question']}\n\n" + HINT_INSTRUCTION)
+
+
+def sql_hint_prompt(v, q, hint, previous=None):
+    """The pass-2 prompt of plan 3: full schema, question and hint; answer with the SQL only."""
+    lines = ["You are an expert SQL assistant. Given the following SQLite database schema:",
+             f"```sql\n{v.full_text}\n```", "", f"Question: {q['question']}", "", "A plan for the query:",
+             hint.strip(), "",
+             "Write one valid SQLite query that answers the question using only the tables and columns above. "
+             "Return only the columns the question asks for."]
+    if previous:
+        lines += [f"Your previous query was: {previous[0]}", f"It failed: {previous[1]}", "Write a corrected query."]
+    return "\n".join(lines + ["Output ONLY the SQL statement on a single line, without markdown fences, "
+                               "comments or explanations."]) + "\nSQL:"
 
 
 def write_data(plan, rows_by_cond, note):

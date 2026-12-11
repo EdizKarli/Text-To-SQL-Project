@@ -4,7 +4,8 @@
 #   sbatch --export=ALL,PLAN=plan1,TAG=base finetune/two_pass/slurm/predict.sbatch          # untrained model
 #   sbatch --export=ALL,PLAN=plan1,TAG=trained,SQL_ADAPTER=finetune/runs/plan1-P2-1.5b/adapter \
 #          finetune/two_pass/slurm/predict.sbatch
-#   (plan 2 trained: also LINK_ADAPTER=finetune/runs/plan2-P1-1.5b/adapter)
+#   (plans 2 and 3 trained: also LINK_ADAPTER=finetune/runs/<plan>-P1-1.5b/adapter; plan 3 with GOLD_HINTS=1: the
+#    SQL writer gets the hints from hints/ instead of a hint writer)
 # The separate holdout test set (960 questions per schema): add SPLIT=holdout and e.g. --time=10:00:00.
 #SBATCH --job-name=tp-predict
 #SBATCH --account=cuda
@@ -24,6 +25,7 @@ ARGS=()
 [ -n "${SQL_ADAPTER:-}" ] && ARGS+=(--sql-adapter "$SQL_ADAPTER")
 [ -n "${LINK_ADAPTER:-}" ] && ARGS+=(--link-adapter "$LINK_ADAPTER")
 [ -n "${LIMIT:-}" ] && ARGS+=(--limit "$LIMIT")
+[ -n "${GOLD_HINTS:-}" ] && ARGS+=(--gold-hints)          # plan 3 only: the SQL writer gets the hints from hints/
 
 cd "${SLURM_SUBMIT_DIR:-.}"
 set +u
