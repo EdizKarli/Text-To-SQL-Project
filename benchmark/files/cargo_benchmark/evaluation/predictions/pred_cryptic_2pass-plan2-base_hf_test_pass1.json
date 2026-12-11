@@ -1,0 +1,6253 @@
+{
+ "E11-CAS": {
+  "tables": [
+   "tu5q"
+  ],
+  "columns": [
+   "tu5q.c16",
+   "tu5q.c01"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tw6sc, tu5q\n#columns tw6sc.c02, tu5q.c16",
+  "eval_count": 25,
+  "seconds": 5.795,
+  "error": null,
+  "recall": {
+   "tables_found": 0.0,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.0,
+   "tables_kept": 1
+  }
+ },
+ "E11-SCH": {
+  "tables": [
+   "ts53",
+   "th77",
+   "t6sc",
+   "t89v"
+  ],
+  "columns": [
+   "t6sc.c08",
+   "th77.c01",
+   "ts53.c01",
+   "t6sc.c01",
+   "t6sc.c07",
+   "t89v.c01",
+   "t89v.c07",
+   "t89v.c06",
+   "t89v.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables t6sc, th77\n#columns t6sc.c08, th77.c01",
+  "eval_count": 25,
+  "seconds": 0.579,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E11-BIZ": {
+  "tables": [
+   "ts53",
+   "t6sc"
+  ],
+  "columns": [
+   "ts53.c01",
+   "t6sc.c02",
+   "t6sc.c01",
+   "t6sc.c07"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, t6sc\n#columns ts53.c01, t6sc.c02",
+  "eval_count": 25,
+  "seconds": 0.576,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E11-VAG": {
+  "tables": [
+   "twxv",
+   "t6sc"
+  ],
+  "columns": [
+   "twxv.c01",
+   "t6sc.c01",
+   "t6sc.c06"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables twxv, t6sc\n#columns twxv.c01, t6sc.c01",
+  "eval_count": 25,
+  "seconds": 0.579,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E22-CAS": {
+  "tables": [
+   "ts53",
+   "tumf",
+   "t6sc",
+   "t875"
+  ],
+  "columns": [
+   "tumf.c07",
+   "t875.c08",
+   "ts53.c01",
+   "tumf.c01",
+   "t6sc.c01",
+   "t6sc.c09",
+   "t6sc.c07",
+   "t875.c01",
+   "t875.c04"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tumf, t875\n#columns tumf.c07, t875.c08",
+  "eval_count": 25,
+  "seconds": 0.575,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E22-SCH": {
+  "tables": [
+   "ts53",
+   "t875"
+  ],
+  "columns": [
+   "t875.c10",
+   "ts53.c01",
+   "t875.c01",
+   "t875.c04"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables t875, ts53\n#columns t875.c10",
+  "eval_count": 20,
+  "seconds": 0.482,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E22-BIZ": {
+  "tables": [
+   "ts53",
+   "tumf",
+   "t6sc",
+   "t875"
+  ],
+  "columns": [
+   "tumf.c08",
+   "t875.c10",
+   "ts53.c01",
+   "tumf.c01",
+   "t6sc.c01",
+   "t6sc.c09",
+   "t6sc.c07",
+   "t875.c01",
+   "t875.c04"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tumf, t875\n#columns tumf.c08, t875.c10",
+  "eval_count": 25,
+  "seconds": 0.577,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E22-VAG": {
+  "tables": [
+   "ts53",
+   "tumf",
+   "t6sc"
+  ],
+  "columns": [
+   "ts53.c04",
+   "tumf.c07",
+   "ts53.c01",
+   "tumf.c01",
+   "t6sc.c01",
+   "t6sc.c09",
+   "t6sc.c07"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, tumf\n#columns ts53.c04, tumf.c07",
+  "eval_count": 23,
+  "seconds": 0.54,
+  "error": null,
+  "recall": {
+   "tables_found": 0.0,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.0,
+   "tables_kept": 3
+  }
+ },
+ "E26-CAS": {
+  "tables": [
+   "t89v"
+  ],
+  "columns": [
+   "t89v.c01"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tw89v, t89v.c12\n#columns tw89v.c12",
+  "eval_count": 24,
+  "seconds": 0.555,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E26-SCH": {
+  "tables": [
+   "th77",
+   "t89v"
+  ],
+  "columns": [
+   "t89v.c11",
+   "th77.c16",
+   "th77.c01",
+   "t89v.c01",
+   "t89v.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables t89v, th77\n#columns t89v.c11, th77.c16",
+  "eval_count": 27,
+  "seconds": 0.614,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E26-BIZ": {
+  "tables": [
+   "t89v"
+  ],
+  "columns": [
+   "t89v.c01"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tw89v, t89v.c12, t89v.c13\n#columns tw89v.c12, tw89v.c13",
+  "eval_count": 40,
+  "seconds": 0.872,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E26-VAG": {
+  "tables": [
+   "ts53",
+   "twxv",
+   "t89v",
+   "t3v5"
+  ],
+  "columns": [
+   "twxv.c04",
+   "t89v.c11",
+   "t3v5.c08",
+   "ts53.c01",
+   "twxv.c01",
+   "twxv.c09",
+   "t89v.c01",
+   "t89v.c07",
+   "t89v.c06",
+   "t3v5.c01",
+   "t3v5.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables twxv, t89v, t3v5\n#columns twxv.c04, t89v.c11, t3v5.c08",
+  "eval_count": 40,
+  "seconds": 0.871,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E28-CAS": {
+  "tables": [
+   "t89v",
+   "tg6t"
+  ],
+  "columns": [
+   "t89v.c01",
+   "tg6t.c02",
+   "tg6t.c01"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables t89v, tg6t\n#columns t89v.c01, tg6t.c02",
+  "eval_count": 27,
+  "seconds": 0.619,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E28-SCH": {
+  "tables": [
+   "trhn",
+   "tg6t",
+   "t95g"
+  ],
+  "columns": [
+   "tg6t.c01",
+   "trhn.c01",
+   "t95g.c01",
+   "t95g.c04",
+   "t95g.c02"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tg6t, trhn\n#columns tg6t.c01, trhn.c01",
+  "eval_count": 23,
+  "seconds": 0.539,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "E28-BIZ": {
+  "tables": [
+   "tg6t"
+  ],
+  "columns": [
+   "tg6t.c06",
+   "tg6t.c01"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts5q, tg6t\n#columns ts5q.c03, tg6t.c06",
+  "eval_count": 25,
+  "seconds": 0.588,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E28-VAG": {
+  "tables": [
+   "ts53",
+   "t89v",
+   "tg6t"
+  ],
+  "columns": [
+   "ts53.c12",
+   "t89v.c12",
+   "tg6t.c12",
+   "ts53.c01",
+   "t89v.c01",
+   "t89v.c07",
+   "t89v.c06",
+   "tg6t.c01",
+   "tg6t.c02"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, t89v, tg6t\n#columns ts53.c12, t89v.c12, tg6t.c12",
+  "eval_count": 38,
+  "seconds": 0.842,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "E31-CAS": {
+  "tables": [
+   "th77",
+   "t8tg"
+  ],
+  "columns": [
+   "t8tg.c05",
+   "th77.c02",
+   "th77.c01",
+   "t8tg.c01",
+   "t8tg.c04"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables t8tg, th77\n#columns t8tg.c05, th77.c02",
+  "eval_count": 25,
+  "seconds": 0.584,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E31-SCH": {
+  "tables": [
+   "th77",
+   "t8tg"
+  ],
+  "columns": [
+   "t8tg.c01",
+   "t8tg.c05",
+   "th77.c01",
+   "t8tg.c04"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables t8tg, th77\n#columns t8tg.c01, t8tg.c05",
+  "eval_count": 25,
+  "seconds": 0.582,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E31-BIZ": {
+  "tables": [
+   "th77",
+   "t8tg"
+  ],
+  "columns": [
+   "t8tg.c03",
+   "th77.c01",
+   "t8tg.c01",
+   "t8tg.c04"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables t8tg, th77\n#columns t8tg.c03, th77.c01",
+  "eval_count": 25,
+  "seconds": 0.585,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E31-VAG": {
+  "tables": [
+   "t8tg"
+  ],
+  "columns": [
+   "t8tg.c02",
+   "t8tg.c01"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tw7n, t8tg\n#columns tw7n.c01, t8tg.c02",
+  "eval_count": 25,
+  "seconds": 0.586,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E32-CAS": {
+  "tables": [
+   "th77",
+   "t8tg"
+  ],
+  "columns": [
+   "t8tg.c06",
+   "th77.c07",
+   "th77.c01",
+   "t8tg.c01",
+   "t8tg.c04"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables t8tg, th77\n#columns t8tg.c06, th77.c07",
+  "eval_count": 25,
+  "seconds": 0.583,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E32-SCH": {
+  "tables": [
+   "th77",
+   "t8tg"
+  ],
+  "columns": [
+   "t8tg.c08",
+   "th77.c01",
+   "t8tg.c01",
+   "t8tg.c04"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables t8tg, th77\n#columns t8tg.c08, th77.c01",
+  "eval_count": 25,
+  "seconds": 0.583,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E32-BIZ": {
+  "tables": [
+   "tajj",
+   "t8tg"
+  ],
+  "columns": [
+   "tajj.c01",
+   "t8tg.c01",
+   "t8tg.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables t8tg, tajj\n#columns t8tg.amount_paid_in_usd, tajj.cust_id",
+  "eval_count": 27,
+  "seconds": 0.622,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E32-VAG": {
+  "tables": [
+   "ts53",
+   "twxv",
+   "t89v",
+   "tajj",
+   "t8tg"
+  ],
+  "columns": [
+   "twxv.c02",
+   "tajj.c05",
+   "t8tg.c06",
+   "ts53.c01",
+   "twxv.c01",
+   "twxv.c09",
+   "t89v.c01",
+   "t89v.c07",
+   "t89v.c06",
+   "tajj.c01",
+   "tajj.c03",
+   "t8tg.c01",
+   "t8tg.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables twxv, tajj, t8tg\n#columns twxv.c02, tajj.c05, t8tg.c06",
+  "eval_count": 36,
+  "seconds": 0.8,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "E35-CAS": {
+  "tables": [
+   "trhn",
+   "t95g",
+   "tm8a",
+   "t3v5"
+  ],
+  "columns": [
+   "trhn.c01",
+   "t95g.c01",
+   "t95g.c04",
+   "tm8a.c01",
+   "tm8a.c03",
+   "t3v5.c01",
+   "t3v5.c04"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tm8a, t3v5\n#columns tm8a.claim_number",
+  "eval_count": 19,
+  "seconds": 0.465,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E35-SCH": {
+  "tables": [
+   "tm8a"
+  ],
+  "columns": [
+   "tm8a.c12",
+   "tm8a.c01"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tm8a, tm3v5\n#columns tm8a.c12, tm3v5.c12",
+  "eval_count": 27,
+  "seconds": 0.621,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E35-BIZ": {
+  "tables": [
+   "trhn",
+   "t95g",
+   "tm8a",
+   "t3v5"
+  ],
+  "columns": [
+   "tm8a.c15",
+   "trhn.c01",
+   "t95g.c01",
+   "t95g.c04",
+   "tm8a.c01",
+   "tm8a.c03",
+   "t3v5.c01",
+   "t3v5.c04"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tm8a, t3v5\n#columns tm8a.c15",
+  "eval_count": 19,
+  "seconds": 0.464,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E35-VAG": {
+  "tables": [
+   "t89v",
+   "tg6t",
+   "tajj",
+   "t8tg",
+   "t95g",
+   "tm8a",
+   "t3v5",
+   "t3z7"
+  ],
+  "columns": [
+   "t89v.c01",
+   "tg6t.c01",
+   "tg6t.c02",
+   "tajj.c01",
+   "tajj.c03",
+   "t8tg.c01",
+   "t8tg.c03",
+   "t95g.c01",
+   "t95g.c02",
+   "tm8a.c01",
+   "tm8a.c03",
+   "t3v5.c01",
+   "t3v5.c03",
+   "t3z7.c01",
+   "t3z7.c02"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tm8a, t95g, t3v5, t3z7, t89v, t8tg, tajj, t8tg, t95g, t3v5, t3z7, t89v, t8tg, tajj, t8tg, t95g, t3v5, t3z7, t89v, t8tg, tajj, t8tg, t95g, t3v5, t3z7, t89v, t8tg, tajj, t8tg, t95g, t3v5, t3z7, t89v, t8tg, tajj, t8tg, t95g, t3v5, t3z7, t89v, t8tg, tajj, t8tg, t95g, t3v5, t3z7, t89v, t8tg, tajj, t8tg, t95g, t3v5, t3z7, t89v, t8tg, tajj, t8tg, t95g, t3v5, t3z7, t89v, t8tg, tajj, t8tg, t95g, t",
+  "eval_count": 300,
+  "seconds": 5.984,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 8
+  }
+ },
+ "E37-CAS": {
+  "tables": [
+   "t89v",
+   "t3v5",
+   "t3z7"
+  ],
+  "columns": [
+   "t3v5.c01",
+   "t3z7.c06",
+   "t89v.c01",
+   "t3v5.c03",
+   "t3z7.c01",
+   "t3z7.c02"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables t3v5, t3z7\n#columns t3v5.c01, t3z7.c06",
+  "eval_count": 29,
+  "seconds": 0.661,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "E37-SCH": {
+  "tables": [
+   "trhn",
+   "t3v5"
+  ],
+  "columns": [
+   "t3v5.c05",
+   "t3v5.c18",
+   "trhn.c01",
+   "t3v5.c01",
+   "t3v5.c04"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables t3v5, trhn\n#columns t3v5.c05, t3v5.c18",
+  "eval_count": 27,
+  "seconds": 0.623,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E37-BIZ": {
+  "tables": [
+   "t89v",
+   "t3v5",
+   "t3z7"
+  ],
+  "columns": [
+   "t3v5.c01",
+   "t3z7.c06",
+   "t89v.c01",
+   "t3v5.c03",
+   "t3z7.c01",
+   "t3z7.c02"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables t3v5, t3z7\n#columns t3v5.c01, t3z7.c06",
+  "eval_count": 29,
+  "seconds": 0.661,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "E37-VAG": {
+  "tables": [
+   "ts4p",
+   "ts53",
+   "twxv",
+   "tumf",
+   "tu5q",
+   "th77",
+   "trhn",
+   "t6sc",
+   "tx7n",
+   "tpsn",
+   "tcse",
+   "t875",
+   "t89v",
+   "tg6t",
+   "tajj",
+   "t8tg",
+   "t95g",
+   "tm8a",
+   "t3v5",
+   "t3z7"
+  ],
+  "columns": [
+   "ts4p.c01",
+   "twxv.c02",
+   "ts53.c02",
+   "tumf.c02",
+   "tu5q.c02",
+   "th77.c02",
+   "trhn.c02",
+   "t6sc.c02",
+   "tx7n.c02",
+   "tpsn.c02",
+   "tcse.c02",
+   "t875.c02",
+   "t89v.c02",
+   "tg6t.c02",
+   "tajj.c02",
+   "t8tg.c02",
+   "t95g.c02",
+   "tm8a.c02",
+   "t3v5.c02",
+   "t3z7.c02",
+   "ts53.c01",
+   "twxv.c01",
+   "twxv.c09",
+   "tumf.c01",
+   "tu5q.c01",
+   "tu5q.c06",
+   "tu5q.c05",
+   "tu5q.c04",
+   "th77.c01",
+   "trhn.c01",
+   "trhn.c03",
+   "t6sc.c01",
+   "t6sc.c09",
+   "t6sc.c07",
+   "t6sc.c06",
+   "tx7n.c01",
+   "tx7n.c06",
+   "tx7n.c05",
+   "tx7n.c04",
+   "tpsn.c01",
+   "tpsn.c03",
+   "tcse.c01",
+   "tcse.c04",
+   "tcse.c03",
+   "t875.c01",
+   "t875.c04",
+   "t875.c03",
+   "t89v.c01",
+   "t89v.c07",
+   "t89v.c06",
+   "t89v.c03",
+   "tg6t.c01",
+   "tg6t.c03",
+   "tajj.c01",
+   "tajj.c03",
+   "t8tg.c01",
+   "t8tg.c04",
+   "t8tg.c03",
+   "t95g.c01",
+   "t95g.c04",
+   "t95g.c03",
+   "tm8a.c01",
+   "tm8a.c04",
+   "tm8a.c03",
+   "t3v5.c01",
+   "t3v5.c04",
+   "t3v5.c03",
+   "t3z7.c01",
+   "t3z7.c05",
+   "t3z7.c04",
+   "t3z7.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts4p, twxv, ts53, tumf, tu5q, th77, trhn, t6sc, tx7n, tpsn, tcse, t875, t89v, tg6t, tajj, t8tg, t95g, tm8a, t3v5, t3z7\n#columns ts4p.c01, twxv.c02, ts53.c02, tumf.c02, tu5q.c02, th77.c02, trhn.c02, t6sc.c02, tx7n.c02, tpsn.c02, tcse.c02, t875.c02, t89v.c02, tg6t.c02, tajj.c02, t8tg.c02, t95g.c02, tm8a.c02, t3v5.c02, t3z7.c02",
+  "eval_count": 227,
+  "seconds": 4.578,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 20
+  }
+ },
+ "E45-CAS": {
+  "tables": [
+   "ts53",
+   "twxv",
+   "tumf",
+   "tu5q",
+   "th77",
+   "trhn",
+   "t6sc",
+   "tx7n",
+   "tpsn",
+   "tcse",
+   "t875",
+   "t89v",
+   "tg6t",
+   "tajj",
+   "t8tg",
+   "t95g",
+   "tm8a",
+   "t3v5",
+   "t3z7"
+  ],
+  "columns": [
+   "twxv.c01",
+   "tumf.c01",
+   "tu5q.c01",
+   "th77.c01",
+   "trhn.c01",
+   "t6sc.c01",
+   "tx7n.c01",
+   "tpsn.c01",
+   "tcse.c01",
+   "t875.c01",
+   "t89v.c01",
+   "tg6t.c01",
+   "tajj.c01",
+   "t8tg.c01",
+   "t95g.c01",
+   "tm8a.c01",
+   "t3v5.c01",
+   "t3z7.c01",
+   "ts53.c01",
+   "twxv.c09",
+   "tu5q.c06",
+   "tu5q.c05",
+   "tu5q.c04",
+   "trhn.c03",
+   "t6sc.c09",
+   "t6sc.c07",
+   "t6sc.c06",
+   "tx7n.c06",
+   "tx7n.c05",
+   "tx7n.c04",
+   "tpsn.c03",
+   "tpsn.c02",
+   "tcse.c04",
+   "tcse.c03",
+   "t875.c04",
+   "t875.c03",
+   "t89v.c07",
+   "t89v.c06",
+   "t89v.c03",
+   "tg6t.c03",
+   "tg6t.c02",
+   "tajj.c03",
+   "t8tg.c04",
+   "t8tg.c03",
+   "t95g.c04",
+   "t95g.c03",
+   "t95g.c02",
+   "tm8a.c04",
+   "tm8a.c03",
+   "t3v5.c04",
+   "t3v5.c03",
+   "t3z7.c05",
+   "t3z7.c04",
+   "t3z7.c03",
+   "t3z7.c02"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables twxv, tumf, tu5q, th77, trhn, t6sc, tx7n, tpsn, tcse, t875, t89v, tg6t, tajj, t8tg, t95g, tm8a, t3v5, t3z7\n#columns twxv.c01, tumf.c01, tu5q.c01, th77.c01, trhn.c01, t6sc.c01, tx7n.c01, tpsn.c01, tcse.c01, t875.c01, t89v.c01, tg6t.c01, tajj.c01, t8tg.c01, t95g.c01, tm8a.c01, t3v5.c01, t3z7.c01",
+  "eval_count": 205,
+  "seconds": 4.17,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 19
+  }
+ },
+ "E45-SCH": {
+  "tables": [
+   "ts53",
+   "twxv"
+  ],
+  "columns": [
+   "twxv.c04",
+   "ts53.c04",
+   "ts53.c01",
+   "twxv.c01",
+   "twxv.c09"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables twxv, ts53\n#columns twxv.c04, ts53.c04",
+  "eval_count": 25,
+  "seconds": 0.585,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E45-BIZ": {
+  "tables": [
+   "twxv",
+   "tumf",
+   "t6sc"
+  ],
+  "columns": [
+   "twxv.c01",
+   "tumf.c01",
+   "t6sc.c01",
+   "t6sc.c09",
+   "t6sc.c06"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables twxv, tumf\n#columns twxv.c01, tumf.c01",
+  "eval_count": 23,
+  "seconds": 0.543,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "E45-VAG": {
+  "tables": [
+   "ts53",
+   "twxv",
+   "tumf",
+   "tu5q",
+   "th77",
+   "trhn",
+   "t6sc",
+   "tx7n",
+   "tpsn",
+   "tcse",
+   "t875",
+   "t89v",
+   "tg6t",
+   "tajj",
+   "t8tg",
+   "t95g",
+   "tm8a",
+   "t3v5",
+   "t3z7"
+  ],
+  "columns": [
+   "twxv.c01",
+   "tumf.c01",
+   "tu5q.c01",
+   "th77.c01",
+   "trhn.c01",
+   "t6sc.c01",
+   "tx7n.c01",
+   "tpsn.c01",
+   "tcse.c01",
+   "t875.c01",
+   "t89v.c01",
+   "tg6t.c01",
+   "tajj.c01",
+   "t8tg.c01",
+   "t95g.c01",
+   "tm8a.c01",
+   "t3v5.c01",
+   "t3z7.c01",
+   "ts53.c01",
+   "twxv.c09",
+   "tu5q.c06",
+   "tu5q.c05",
+   "tu5q.c04",
+   "trhn.c03",
+   "t6sc.c09",
+   "t6sc.c07",
+   "t6sc.c06",
+   "tx7n.c06",
+   "tx7n.c05",
+   "tx7n.c04",
+   "tpsn.c03",
+   "tpsn.c02",
+   "tcse.c04",
+   "tcse.c03",
+   "t875.c04",
+   "t875.c03",
+   "t89v.c07",
+   "t89v.c06",
+   "t89v.c03",
+   "tg6t.c03",
+   "tg6t.c02",
+   "tajj.c03",
+   "t8tg.c04",
+   "t8tg.c03",
+   "t95g.c04",
+   "t95g.c03",
+   "t95g.c02",
+   "tm8a.c04",
+   "tm8a.c03",
+   "t3v5.c04",
+   "t3v5.c03",
+   "t3z7.c05",
+   "t3z7.c04",
+   "t3z7.c03",
+   "t3z7.c02"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables twxv, tumf, tu5q, th77, trhn, t6sc, tx7n, tpsn, tcse, t875, t89v, tg6t, tajj, t8tg, t95g, tm8a, t3v5, t3z7\n#columns twxv.c01, tumf.c01, tu5q.c01, th77.c01, trhn.c01, t6sc.c01, tx7n.c01, tpsn.c01, tcse.c01, t875.c01, t89v.c01, tg6t.c01, tajj.c01, t8tg.c01, t95g.c01, tm8a.c01, t3v5.c01, t3z7.c01",
+  "eval_count": 205,
+  "seconds": 4.155,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 19
+  }
+ },
+ "E55-CAS": {
+  "tables": [
+   "ts53",
+   "trhn"
+  ],
+  "columns": [
+   "trhn.c02",
+   "ts53.c01",
+   "trhn.c01",
+   "trhn.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables trhn, ts53\n#columns trhn.c02",
+  "eval_count": 16,
+  "seconds": 0.405,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E55-SCH": {
+  "tables": [
+   "ts53",
+   "trhn"
+  ],
+  "columns": [
+   "trhn.c02",
+   "ts53.c01",
+   "trhn.c01",
+   "trhn.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables trhn, ts53\n#columns trhn.c02",
+  "eval_count": 16,
+  "seconds": 0.404,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E55-BIZ": {
+  "tables": [
+   "trhn",
+   "t3z7"
+  ],
+  "columns": [
+   "trhn.c01",
+   "t3z7.c01",
+   "t3z7.c05"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables trhn, t3z7\n#columns trhn.warehouse_code",
+  "eval_count": 17,
+  "seconds": 0.424,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E55-VAG": {
+  "tables": [
+   "ts53",
+   "trhn",
+   "tcse"
+  ],
+  "columns": [
+   "trhn.c01",
+   "tcse.c01",
+   "ts53.c01",
+   "trhn.c03",
+   "tcse.c04"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables trhn, tcse\n#columns trhn.c01, tcse.c01",
+  "eval_count": 21,
+  "seconds": 0.51,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "E56-CAS": {
+  "tables": [
+   "ts53",
+   "t3z7"
+  ],
+  "columns": [
+   "ts53.c01",
+   "t3z7.c01",
+   "t3z7.c04"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, t3z7\n#columns ts53.c01, t3z7.c16",
+  "eval_count": 27,
+  "seconds": 0.621,
+  "error": null,
+  "recall": {
+   "tables_found": 0.0,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.0,
+   "tables_kept": 2
+  }
+ },
+ "E56-SCH": {
+  "tables": [
+   "th77",
+   "trhn",
+   "t89v",
+   "t3v5"
+  ],
+  "columns": [
+   "trhn.c02",
+   "th77.c16",
+   "th77.c01",
+   "trhn.c01",
+   "t89v.c01",
+   "t89v.c03",
+   "t3v5.c01",
+   "t3v5.c04",
+   "t3v5.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables trhn, th77\n#columns trhn.c02, th77.c16",
+  "eval_count": 23,
+  "seconds": 0.545,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E56-BIZ": {
+  "tables": [
+   "trhn",
+   "t89v",
+   "tajj",
+   "t3v5"
+  ],
+  "columns": [
+   "trhn.c16",
+   "tajj.c13",
+   "trhn.c01",
+   "t89v.c01",
+   "tajj.c01",
+   "tajj.c03",
+   "t3v5.c01",
+   "t3v5.c04",
+   "t3v5.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables trhn, tajj\n#columns trhn.c16, tajj.c13",
+  "eval_count": 23,
+  "seconds": 0.542,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E56-VAG": {
+  "tables": [
+   "ts53",
+   "t3z7"
+  ],
+  "columns": [
+   "ts53.c12",
+   "t3z7.c10",
+   "ts53.c01",
+   "t3z7.c01",
+   "t3z7.c04"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, t3z7\n#columns ts53.c12, t3z7.c10",
+  "eval_count": 27,
+  "seconds": 0.623,
+  "error": null,
+  "recall": {
+   "tables_found": 0.0,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.0,
+   "tables_kept": 2
+  }
+ },
+ "E63-CAS": {
+  "tables": [
+   "ts53",
+   "tx7n"
+  ],
+  "columns": [
+   "ts53.c10",
+   "tx7n.c13",
+   "ts53.c01",
+   "tx7n.c01",
+   "tx7n.c06",
+   "tx7n.c05"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, tx7n\n#columns ts53.c10, tx7n.c13",
+  "eval_count": 25,
+  "seconds": 0.586,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E63-SCH": {
+  "tables": [
+   "trhn",
+   "tx7n",
+   "t89v",
+   "t3z7"
+  ],
+  "columns": [
+   "tx7n.c19",
+   "t89v.c13",
+   "trhn.c01",
+   "tx7n.c01",
+   "t89v.c01",
+   "t3z7.c01",
+   "t3z7.c05",
+   "t3z7.c03",
+   "t3z7.c02"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tx7n, t89v, trhn\n#columns tx7n.c19, t89v.c13",
+  "eval_count": 30,
+  "seconds": 0.681,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E63-BIZ": {
+  "tables": [
+   "ts53",
+   "tx7n"
+  ],
+  "columns": [
+   "ts53.c10",
+   "tx7n.c13",
+   "ts53.c01",
+   "tx7n.c01",
+   "tx7n.c06",
+   "tx7n.c05"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, tx7n\n#columns ts53.c10, tx7n.c13",
+  "eval_count": 25,
+  "seconds": 0.581,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E63-VAG": {
+  "tables": [
+   "ts53",
+   "tx7n"
+  ],
+  "columns": [
+   "ts53.c13",
+   "tx7n.c13",
+   "ts53.c01",
+   "tx7n.c01",
+   "tx7n.c06",
+   "tx7n.c05"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, tx7n\n#columns ts53.c13, tx7n.c13",
+  "eval_count": 25,
+  "seconds": 0.584,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E64-CAS": {
+  "tables": [
+   "ts53",
+   "twxv",
+   "tx7n"
+  ],
+  "columns": [
+   "twxv.c07",
+   "tx7n.c07",
+   "ts53.c01",
+   "twxv.c01",
+   "twxv.c09",
+   "tx7n.c01",
+   "tx7n.c06",
+   "tx7n.c05"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables twxv, tx7n\n#columns twxv.c07, tx7n.c07",
+  "eval_count": 25,
+  "seconds": 0.586,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "E64-SCH": {
+  "tables": [
+   "ts53",
+   "twxv",
+   "trhn",
+   "t6sc",
+   "tx7n",
+   "tcse",
+   "t875",
+   "t89v",
+   "tg6t",
+   "tajj",
+   "t8tg",
+   "t95g",
+   "tm8a",
+   "t3v5",
+   "t3z7"
+  ],
+  "columns": [
+   "tx7n.c01",
+   "ts53.c01",
+   "twxv.c01",
+   "trhn.c01",
+   "t6sc.c01",
+   "tcse.c01",
+   "t875.c01",
+   "t89v.c01",
+   "tg6t.c01",
+   "tajj.c01",
+   "t8tg.c01",
+   "t95g.c01",
+   "tm8a.c01",
+   "t3v5.c01",
+   "t3z7.c01",
+   "twxv.c09",
+   "trhn.c03",
+   "t6sc.c07",
+   "t6sc.c06",
+   "tx7n.c06",
+   "tx7n.c05",
+   "tcse.c04",
+   "t875.c04",
+   "t875.c03",
+   "t89v.c07",
+   "t89v.c06",
+   "tg6t.c03",
+   "tg6t.c02",
+   "tajj.c03",
+   "t8tg.c03",
+   "t95g.c04",
+   "t95g.c03",
+   "t95g.c02",
+   "tm8a.c03",
+   "t3v5.c04",
+   "t3v5.c03",
+   "t3z7.c05",
+   "t3z7.c04",
+   "t3z7.c03",
+   "t3z7.c02"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tx7n, ts53, twxv, ts53, trhn, t6sc, tcse, t875, t89v, tg6t, tajj, t8tg, t95g, tm8a, t3v5, t3z7\n#columns tx7n.c01, ts53.c01, twxv.c01, ts53.c01, trhn.c01, t6sc.c01, tcse.c01, t875.c01, t89v.c01, tg6t.c01, tajj.c01, t8tg.c01, t95g.c01, tm8a.c01, t3v5.c01, t3z7.c01",
+  "eval_count": 185,
+  "seconds": 3.741,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 15
+  }
+ },
+ "E64-BIZ": {
+  "tables": [
+   "t95g"
+  ],
+  "columns": [
+   "t95g.c06",
+   "t95g.c01"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts7n, t95g\n#columns ts7n.c09, t95g.c06",
+  "eval_count": 27,
+  "seconds": 0.621,
+  "error": null,
+  "recall": {
+   "tables_found": 0.0,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.0,
+   "tables_kept": 1
+  }
+ },
+ "E64-VAG": {
+  "tables": [
+   "t95g"
+  ],
+  "columns": [
+   "t95g.c09",
+   "t95g.c01"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts7n, t95g\n#columns ts7n.c08, t95g.c09",
+  "eval_count": 27,
+  "seconds": 0.622,
+  "error": null,
+  "recall": {
+   "tables_found": 0.0,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.0,
+   "tables_kept": 1
+  }
+ },
+ "E66-CAS": {
+  "tables": [
+   "ts53",
+   "t6sc",
+   "t875"
+  ],
+  "columns": [
+   "t6sc.c10",
+   "t875.c11",
+   "ts53.c01",
+   "t6sc.c01",
+   "t6sc.c07",
+   "t875.c01",
+   "t875.c04"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables t6sc, t875\n#columns t6sc.c10, t875.c11",
+  "eval_count": 27,
+  "seconds": 0.622,
+  "error": null,
+  "recall": {
+   "tables_found": 0.0,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.0,
+   "tables_kept": 3
+  }
+ },
+ "E66-SCH": {
+  "tables": [
+   "t6sc",
+   "tpsn"
+  ],
+  "columns": [
+   "tpsn.c04",
+   "t6sc.c02",
+   "t6sc.c01",
+   "tpsn.c01",
+   "tpsn.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tpsn, t6sc\n#columns tpsn.c04, t6sc.c02",
+  "eval_count": 25,
+  "seconds": 0.583,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E66-BIZ": {
+  "tables": [
+   "t6sc",
+   "tpsn"
+  ],
+  "columns": [
+   "t6sc.c10",
+   "tpsn.c10",
+   "t6sc.c01",
+   "tpsn.c01",
+   "tpsn.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables t6sc, tpsn\n#columns t6sc.c10, tpsn.c10",
+  "eval_count": 25,
+  "seconds": 0.583,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E66-VAG": {
+  "tables": [
+   "ts53",
+   "tu5q",
+   "t6sc",
+   "tpsn"
+  ],
+  "columns": [
+   "tu5q.c10",
+   "t6sc.c10",
+   "tpsn.c10",
+   "ts53.c01",
+   "tu5q.c01",
+   "tu5q.c06",
+   "t6sc.c01",
+   "t6sc.c07",
+   "tpsn.c01",
+   "tpsn.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tu5q, t6sc, tpsn\n#columns tu5q.c10, t6sc.c10, tpsn.c10",
+  "eval_count": 36,
+  "seconds": 0.8,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "E69-CAS": {
+  "tables": [
+   "tumf",
+   "tu5q",
+   "tcse"
+  ],
+  "columns": [
+   "tumf.c01",
+   "tcse.c07",
+   "tu5q.c01",
+   "tu5q.c04",
+   "tcse.c01",
+   "tcse.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tumf, tcse\n#columns tumf.c01, tcse.c07",
+  "eval_count": 21,
+  "seconds": 0.503,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "E69-SCH": {
+  "tables": [
+   "ts53",
+   "twxv",
+   "tumf",
+   "trhn",
+   "t6sc",
+   "tx7n",
+   "tpsn",
+   "tcse",
+   "t875",
+   "t89v",
+   "tg6t",
+   "tajj",
+   "t8tg",
+   "t95g",
+   "tm8a",
+   "t3v5",
+   "t3z7"
+  ],
+  "columns": [
+   "tcse.c07",
+   "ts53.c01",
+   "twxv.c01",
+   "twxv.c09",
+   "tumf.c01",
+   "trhn.c01",
+   "trhn.c03",
+   "t6sc.c01",
+   "t6sc.c09",
+   "t6sc.c07",
+   "t6sc.c06",
+   "tx7n.c01",
+   "tx7n.c06",
+   "tx7n.c05",
+   "tpsn.c01",
+   "tpsn.c03",
+   "tpsn.c02",
+   "tcse.c01",
+   "tcse.c04",
+   "t875.c01",
+   "t875.c04",
+   "t875.c03",
+   "t89v.c01",
+   "t89v.c07",
+   "t89v.c06",
+   "tg6t.c01",
+   "tg6t.c03",
+   "tg6t.c02",
+   "tajj.c01",
+   "tajj.c03",
+   "t8tg.c01",
+   "t8tg.c03",
+   "t95g.c01",
+   "t95g.c04",
+   "t95g.c03",
+   "t95g.c02",
+   "tm8a.c01",
+   "tm8a.c03",
+   "t3v5.c01",
+   "t3v5.c04",
+   "t3v5.c03",
+   "t3z7.c01",
+   "t3z7.c05",
+   "t3z7.c04",
+   "t3z7.c03",
+   "t3z7.c02"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tcse, ts53, tumf, twxv, ts53, trhn, t6sc, tx7n, tpsn, tcse, t875, t89v, tg6t, tajj, t8tg, t95g, tm8a, t3v5, t3z7\n#columns tcse.c07, ts53.c01",
+  "eval_count": 93,
+  "seconds": 1.924,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 17
+  }
+ },
+ "E69-BIZ": {
+  "tables": [
+   "tumf",
+   "tu5q",
+   "tcse"
+  ],
+  "columns": [
+   "tumf.c01",
+   "tu5q.c01",
+   "tu5q.c04",
+   "tcse.c01",
+   "tcse.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tcse, tumf\n#columns tcse.maintenance_company",
+  "eval_count": 15,
+  "seconds": 0.384,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "E69-VAG": {
+  "tables": [
+   "ts53",
+   "tcse"
+  ],
+  "columns": [
+   "ts53.c01",
+   "tcse.c03",
+   "tcse.c01",
+   "tcse.c04"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, tcse\n#columns ts53.c01, tcse.c03",
+  "eval_count": 23,
+  "seconds": 0.546,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E71-CAS": {
+  "tables": [
+   "ts53",
+   "tcse",
+   "t875"
+  ],
+  "columns": [
+   "tcse.c16",
+   "t875.c15",
+   "ts53.c01",
+   "tcse.c01",
+   "tcse.c04",
+   "t875.c01",
+   "t875.c04"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tcse, t875\n#columns tcse.c16, t875.c15",
+  "eval_count": 25,
+  "seconds": 0.582,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "E71-SCH": {
+  "tables": [
+   "ts53",
+   "tcse"
+  ],
+  "columns": [
+   "tcse.c02",
+   "tcse.c16",
+   "ts53.c01",
+   "tcse.c01",
+   "tcse.c04"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tcse, ts53\n#columns tcse.c02, tcse.c16",
+  "eval_count": 22,
+  "seconds": 0.523,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E71-BIZ": {
+  "tables": [
+   "tcse"
+  ],
+  "columns": [
+   "tcse.c01",
+   "tcse.c16"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tcse\n#columns tcse.c01, tcse.c16",
+  "eval_count": 18,
+  "seconds": 0.444,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E71-VAG": {
+  "tables": [
+   "ts53",
+   "tcse",
+   "t875"
+  ],
+  "columns": [
+   "tcse.c01",
+   "tcse.c02",
+   "tcse.c03",
+   "tcse.c04",
+   "tcse.c05",
+   "tcse.c06",
+   "tcse.c07",
+   "tcse.c08",
+   "tcse.c09",
+   "tcse.c10",
+   "tcse.c11",
+   "tcse.c12",
+   "tcse.c13",
+   "tcse.c14",
+   "tcse.c15",
+   "ts53.c01",
+   "t875.c01",
+   "t875.c04"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tcse, t875\n#columns tcse.c01, tcse.c02, tcse.c03, tcse.c04, tcse.c05, tcse.c06, tcse.c07, tcse.c08, tcse.c09, tcse.c10, tcse.c11, tcse.c12, tcse.c13, tcse.c14, tcse.c15",
+  "eval_count": 101,
+  "seconds": 2.105,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M01-CAS": {
+  "tables": [
+   "ts53",
+   "twxv",
+   "tu5q"
+  ],
+  "columns": [
+   "twxv.c01",
+   "tu5q.c01",
+   "ts53.c01",
+   "twxv.c09",
+   "tu5q.c06",
+   "tu5q.c05"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables twxv, tu5q, ts53\n#columns twxv.c01, tu5q.c01, ts53.c01",
+  "eval_count": 36,
+  "seconds": 0.799,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M01-SCH": {
+  "tables": [
+   "twxv",
+   "tu5q"
+  ],
+  "columns": [
+   "twxv.c02",
+   "tu5q.c04",
+   "twxv.c01",
+   "tu5q.c01",
+   "tu5q.c05"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables twxv, tu5q\n#columns twxv.c02, tu5q.c04",
+  "eval_count": 25,
+  "seconds": 0.58,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M01-BIZ": {
+  "tables": [
+   "twxv",
+   "tu5q",
+   "t6sc"
+  ],
+  "columns": [
+   "twxv.c01",
+   "tu5q.c01",
+   "t6sc.c01",
+   "tu5q.c05",
+   "t6sc.c06"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables twxv, tu5q, t6sc\n#columns twxv.c01, tu5q.c01, t6sc.c01",
+  "eval_count": 36,
+  "seconds": 0.799,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M01-VAG": {
+  "tables": [
+   "ts53",
+   "twxv",
+   "tu5q",
+   "t6sc",
+   "tcse",
+   "t875",
+   "t89v",
+   "tg6t",
+   "tajj",
+   "t8tg",
+   "t95g",
+   "tm8a",
+   "t3v5",
+   "t3z7"
+  ],
+  "columns": [
+   "twxv.c01",
+   "tu5q.c01",
+   "t6sc.c01",
+   "tcse.c01",
+   "t875.c01",
+   "t89v.c01",
+   "tg6t.c01",
+   "tajj.c01",
+   "t8tg.c01",
+   "t95g.c01",
+   "tm8a.c01",
+   "t3v5.c01",
+   "t3z7.c01",
+   "ts53.c01",
+   "twxv.c09",
+   "tu5q.c06",
+   "tu5q.c05",
+   "t6sc.c07",
+   "t6sc.c06",
+   "tcse.c04",
+   "tcse.c03",
+   "t875.c04",
+   "t89v.c07",
+   "t89v.c06",
+   "tg6t.c02",
+   "tajj.c03",
+   "t8tg.c03",
+   "t95g.c03",
+   "t95g.c02",
+   "tm8a.c03",
+   "t3v5.c03",
+   "t3z7.c04",
+   "t3z7.c02"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables twxv, tu5q, t6sc, tcse, t875, t89v, tg6t, tajj, t8tg, t95g, tm8a, t3v5, t3z7\n#columns twxv.c01, tu5q.c01, t6sc.c01, tcse.c01, t875.c01, t89v.c01, tg6t.c01, tajj.c01, t8tg.c01, t95g.c01, tm8a.c01, t3v5.c01, t3z7.c01",
+  "eval_count": 154,
+  "seconds": 3.161,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 14
+  }
+ },
+ "M14-CAS": {
+  "tables": [
+   "tumf",
+   "tu5q",
+   "tcse"
+  ],
+  "columns": [
+   "tcse.c01",
+   "tcse.c05",
+   "tumf.c02",
+   "tumf.c01",
+   "tu5q.c01",
+   "tu5q.c04",
+   "tcse.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tcse, tumf\n#columns tcse.c01, tcse.c05, tumf.c02",
+  "eval_count": 27,
+  "seconds": 0.62,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.25,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M14-SCH": {
+  "tables": [
+   "ts53",
+   "tcse",
+   "t89v"
+  ],
+  "columns": [
+   "tcse.c01",
+   "tcse.c11",
+   "tcse.c12",
+   "t89v.c05",
+   "ts53.c01",
+   "tcse.c04",
+   "t89v.c01",
+   "t89v.c07",
+   "t89v.c06"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tcse, ts53, t89v\n#columns tcse.c01, tcse.c11, tcse.c12, t89v.c05",
+  "eval_count": 41,
+  "seconds": 0.898,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M14-BIZ": {
+  "tables": [
+   "ts53",
+   "tumf",
+   "t6sc",
+   "tcse"
+  ],
+  "columns": [
+   "tcse.c01",
+   "tcse.c05",
+   "tumf.c02",
+   "ts53.c02",
+   "ts53.c01",
+   "tumf.c01",
+   "t6sc.c01",
+   "t6sc.c09",
+   "t6sc.c07",
+   "tcse.c04"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tcse, tumf, ts53\n#columns tcse.c01, tcse.c05, tumf.c02, ts53.c02",
+  "eval_count": 38,
+  "seconds": 0.84,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.25,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "M14-VAG": {
+  "tables": [
+   "tumf",
+   "tu5q",
+   "tcse"
+  ],
+  "columns": [
+   "tcse.c01",
+   "tcse.c07",
+   "tumf.c01",
+   "tu5q.c01",
+   "tu5q.c04",
+   "tcse.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tcse, tumf\n#columns tcse.c01, tcse.c07",
+  "eval_count": 21,
+  "seconds": 0.503,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M17-CAS": {
+  "tables": [
+   "ts53",
+   "t875",
+   "t89v"
+  ],
+  "columns": [
+   "t89v.c13",
+   "t875.c14",
+   "ts53.c01",
+   "t875.c01",
+   "t875.c04",
+   "t89v.c01",
+   "t89v.c07",
+   "t89v.c06"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables t89v, t875\n#columns t89v.c13, t875.c14",
+  "eval_count": 29,
+  "seconds": 0.66,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M17-SCH": {
+  "tables": [
+   "ts53",
+   "t89v",
+   "t3z7"
+  ],
+  "columns": [
+   "ts53.c11",
+   "t89v.c22",
+   "ts53.c01",
+   "t89v.c01",
+   "t89v.c07",
+   "t89v.c06",
+   "t3z7.c01",
+   "t3z7.c04",
+   "t3z7.c02"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, t89v, t3z7\n#columns ts53.c11, t89v.c22",
+  "eval_count": 32,
+  "seconds": 0.722,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M17-BIZ": {
+  "tables": [
+   "ts53",
+   "t875",
+   "t89v"
+  ],
+  "columns": [
+   "t89v.c13",
+   "t875.c10",
+   "ts53.c01",
+   "t875.c01",
+   "t875.c04",
+   "t89v.c01",
+   "t89v.c07",
+   "t89v.c06"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables t89v, t875\n#columns t89v.c13, t875.c10",
+  "eval_count": 29,
+  "seconds": 0.66,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M17-VAG": {
+  "tables": [
+   "ts53",
+   "twxv",
+   "t89v"
+  ],
+  "columns": [
+   "twxv.c02",
+   "t89v.c13",
+   "ts53.c01",
+   "twxv.c01",
+   "twxv.c09",
+   "t89v.c01",
+   "t89v.c07",
+   "t89v.c06"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables twxv, t89v\n#columns twxv.c02, t89v.c13",
+  "eval_count": 27,
+  "seconds": 0.621,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M18-CAS": {
+  "tables": [
+   "th77",
+   "t89v",
+   "tajj"
+  ],
+  "columns": [
+   "th77.c14",
+   "tajj.c13",
+   "th77.c01",
+   "t89v.c01",
+   "t89v.c03",
+   "tajj.c01",
+   "tajj.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables th77, tajj\n#columns th77.c14, tajj.c13",
+  "eval_count": 25,
+  "seconds": 0.581,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8333333333333334,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M18-SCH": {
+  "tables": [
+   "th77",
+   "t89v",
+   "tajj"
+  ],
+  "columns": [
+   "tajj.c13",
+   "th77.c01",
+   "t89v.c01",
+   "t89v.c03",
+   "tajj.c01",
+   "tajj.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tajj, t89v, th77\n#columns tajj.c13",
+  "eval_count": 23,
+  "seconds": 0.543,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8333333333333334,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M18-BIZ": {
+  "tables": [
+   "th77",
+   "t89v",
+   "tajj"
+  ],
+  "columns": [
+   "th77.c02",
+   "tajj.c13",
+   "th77.c01",
+   "t89v.c01",
+   "t89v.c03",
+   "tajj.c01",
+   "tajj.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables th77, tajj\n#columns th77.c02, tajj.c13",
+  "eval_count": 25,
+  "seconds": 0.585,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8333333333333334,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M18-VAG": {
+  "tables": [
+   "ts4p",
+   "ts53",
+   "twxv",
+   "tumf",
+   "tu5q",
+   "th77",
+   "trhn",
+   "t6sc",
+   "tx7n",
+   "tpsn",
+   "tcse",
+   "t875",
+   "t89v",
+   "tg6t",
+   "tajj",
+   "t8tg",
+   "t95g",
+   "tm8a",
+   "t3v5",
+   "t3z7"
+  ],
+  "columns": [
+   "ts53.c07",
+   "twxv.c04",
+   "tumf.c02",
+   "tu5q.c05",
+   "th77.c05",
+   "trhn.c03",
+   "t6sc.c04",
+   "tx7n.c05",
+   "tpsn.c03",
+   "tcse.c05",
+   "t875.c04",
+   "t89v.c05",
+   "tg6t.c03",
+   "tajj.c03",
+   "t8tg.c03",
+   "t95g.c03",
+   "tm8a.c03",
+   "t3v5.c03",
+   "t3z7.c03",
+   "ts4p.c01",
+   "ts53.c01",
+   "twxv.c01",
+   "twxv.c09",
+   "tumf.c01",
+   "tu5q.c01",
+   "tu5q.c06",
+   "tu5q.c04",
+   "th77.c01",
+   "trhn.c01",
+   "t6sc.c01",
+   "t6sc.c09",
+   "t6sc.c07",
+   "t6sc.c06",
+   "tx7n.c01",
+   "tx7n.c06",
+   "tx7n.c04",
+   "tpsn.c01",
+   "tpsn.c02",
+   "tcse.c01",
+   "tcse.c04",
+   "tcse.c03",
+   "t875.c01",
+   "t875.c03",
+   "t89v.c01",
+   "t89v.c07",
+   "t89v.c06",
+   "t89v.c03",
+   "tg6t.c01",
+   "tg6t.c02",
+   "tajj.c01",
+   "t8tg.c01",
+   "t8tg.c04",
+   "t95g.c01",
+   "t95g.c04",
+   "t95g.c02",
+   "tm8a.c01",
+   "tm8a.c04",
+   "t3v5.c01",
+   "t3v5.c04",
+   "t3z7.c01",
+   "t3z7.c05",
+   "t3z7.c04",
+   "t3z7.c02"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts4p, ts53, twxv, tumf, tu5q, th77, trhn, t6sc, tx7n, tpsn, tcse, t875, t89v, tg6t, tajj, t8tg, t95g, tm8a, t3v5, t3z7\n#columns ts4p.c06, ts53.c07, twxv.c04, tumf.c02, tu5q.c05, th77.c05, trhn.c03, t6sc.c04, tx7n.c05, tpsn.c03, tcse.c05, t875.c04, t89v.c05, tg6t.c03, tajj.c03, t8tg.c03, t95g.c03, tm8a.c03, t3v5.c03, t3z7.c03",
+  "eval_count": 227,
+  "seconds": 4.576,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6666666666666666,
+   "columns_in_schema": 1.0,
+   "tables_kept": 20
+  }
+ },
+ "M33-CAS": {
+  "tables": [
+   "ts53",
+   "tx7n"
+  ],
+  "columns": [
+   "ts53.c01",
+   "tx7n.c04",
+   "tx7n.c01",
+   "tx7n.c06",
+   "tx7n.c05"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, tx7n\n#columns ts53.c01, tx7n.c04",
+  "eval_count": 25,
+  "seconds": 0.582,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.25,
+   "columns_in_schema": 0.5,
+   "tables_kept": 2
+  }
+ },
+ "M33-SCH": {
+  "tables": [
+   "ts53",
+   "tx7n"
+  ],
+  "columns": [
+   "tx7n.c07",
+   "ts53.c02",
+   "ts53.c01",
+   "tx7n.c01",
+   "tx7n.c06",
+   "tx7n.c05"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tx7n, ts53\n#columns tx7n.c07, ts53.c02",
+  "eval_count": 25,
+  "seconds": 0.582,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.25,
+   "columns_in_schema": 0.5,
+   "tables_kept": 2
+  }
+ },
+ "M33-BIZ": {
+  "tables": [
+   "ts53",
+   "tu5q",
+   "t6sc",
+   "tpsn"
+  ],
+  "columns": [
+   "ts53.c01",
+   "tu5q.c01",
+   "tpsn.c02",
+   "tu5q.c06",
+   "t6sc.c01",
+   "t6sc.c07",
+   "tpsn.c01",
+   "tpsn.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, tu5q, tpsn\n#columns ts53.c01, tu5q.c01, tpsn.c02",
+  "eval_count": 36,
+  "seconds": 0.8,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.25,
+   "columns_in_schema": 0.5,
+   "tables_kept": 4
+  }
+ },
+ "M33-VAG": {
+  "tables": [
+   "ts53",
+   "tx7n"
+  ],
+  "columns": [
+   "ts53.c01",
+   "tx7n.c04",
+   "tx7n.c01",
+   "tx7n.c06",
+   "tx7n.c05"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, tx7n\n#columns ts53.c01, tx7n.c04",
+  "eval_count": 25,
+  "seconds": 0.582,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.25,
+   "columns_in_schema": 0.5,
+   "tables_kept": 2
+  }
+ },
+ "M38-CAS": {
+  "tables": [
+   "ts53",
+   "tumf",
+   "t6sc"
+  ],
+  "columns": [
+   "ts53.c01",
+   "tumf.c01",
+   "t6sc.c01",
+   "t6sc.c09",
+   "t6sc.c08",
+   "t6sc.c07"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, tumf, t6sc\n#columns ts53.c01 AS aircraft_id, tumf.c01 AS aircraft_model, t6sc.c01 AS crew_member_id, t6sc.c09 AS aircraft_type, t6sc.c08 AS aircraft_serial_number",
+  "eval_count": 65,
+  "seconds": 1.38,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M38-SCH": {
+  "tables": [
+   "ts53",
+   "tumf",
+   "t6sc"
+  ],
+  "columns": [
+   "ts53.c08",
+   "tumf.c02",
+   "t6sc.c08",
+   "ts53.c01",
+   "tumf.c01",
+   "t6sc.c01",
+   "t6sc.c09",
+   "t6sc.c07"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, tumf, t6sc\n#columns ts53.c08, tumf.c02, t6sc.c08",
+  "eval_count": 34,
+  "seconds": 0.762,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M38-BIZ": {
+  "tables": [
+   "tumf",
+   "t6sc"
+  ],
+  "columns": [
+   "tumf.c01",
+   "t6sc.c02",
+   "t6sc.c01",
+   "t6sc.c09"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tumf, t6sc\n#columns tumf.c01, t6sc.c02",
+  "eval_count": 23,
+  "seconds": 0.548,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.4,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M38-VAG": {
+  "tables": [
+   "twxv",
+   "tumf",
+   "tu5q",
+   "t6sc"
+  ],
+  "columns": [
+   "twxv.c01",
+   "tumf.c01",
+   "tu5q.c04",
+   "tu5q.c01",
+   "tu5q.c05",
+   "t6sc.c01",
+   "t6sc.c09",
+   "t6sc.c06"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables twxv, tumf, tu5q\n#columns twxv.c01, tumf.c01, tu5q.c04",
+  "eval_count": 34,
+  "seconds": 0.763,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.4,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "M39-CAS": {
+  "tables": [
+   "ts53",
+   "trhn"
+  ],
+  "columns": [
+   "ts53.c02",
+   "trhn.c06",
+   "ts53.c01",
+   "trhn.c01",
+   "trhn.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, trhn\n#columns ts53.c02, trhn.c06",
+  "eval_count": 23,
+  "seconds": 0.542,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M39-SCH": {
+  "tables": [
+   "ts53",
+   "trhn"
+  ],
+  "columns": [
+   "ts53.c02",
+   "trhn.c05",
+   "ts53.c01",
+   "trhn.c01",
+   "trhn.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, trhn\n#columns ts53.c02, trhn.c05",
+  "eval_count": 23,
+  "seconds": 0.542,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M39-BIZ": {
+  "tables": [
+   "ts53",
+   "tumf",
+   "trhn",
+   "t6sc"
+  ],
+  "columns": [
+   "trhn.c03",
+   "tumf.c02",
+   "ts53.c01",
+   "tumf.c01",
+   "trhn.c01",
+   "t6sc.c01",
+   "t6sc.c09",
+   "t6sc.c07"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables trhn, tumf\n#columns trhn.c03, tumf.c02",
+  "eval_count": 21,
+  "seconds": 0.508,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "M39-VAG": {
+  "tables": [
+   "ts53",
+   "trhn"
+  ],
+  "columns": [
+   "ts53.c02",
+   "trhn.c06",
+   "ts53.c01",
+   "trhn.c01",
+   "trhn.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, trhn\n#columns ts53.c02, trhn.c06",
+  "eval_count": 23,
+  "seconds": 0.542,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M40-CAS": {
+  "tables": [
+   "ts53",
+   "tumf",
+   "t6sc",
+   "t875"
+  ],
+  "columns": [
+   "tumf.c01",
+   "t875.c09",
+   "ts53.c01",
+   "t6sc.c01",
+   "t6sc.c09",
+   "t6sc.c07",
+   "t875.c01",
+   "t875.c04"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tumf, t875\n#columns tumf.c01, t875.c09",
+  "eval_count": 25,
+  "seconds": 0.582,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "M40-SCH": {
+  "tables": [
+   "ts53",
+   "tx7n"
+  ],
+  "columns": [
+   "ts53.c05",
+   "tx7n.c01",
+   "ts53.c01",
+   "tx7n.c06",
+   "tx7n.c05"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, tx7n\n#columns ts53.c05, COUNT(tx7n.c01)",
+  "eval_count": 27,
+  "seconds": 0.62,
+  "error": null,
+  "recall": {
+   "tables_found": 0.0,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.0,
+   "tables_kept": 2
+  }
+ },
+ "M40-BIZ": {
+  "tables": [
+   "ts53",
+   "tumf",
+   "t6sc",
+   "t875"
+  ],
+  "columns": [
+   "tumf.c08",
+   "t875.c10",
+   "ts53.c01",
+   "tumf.c01",
+   "t6sc.c01",
+   "t6sc.c09",
+   "t6sc.c07",
+   "t875.c01",
+   "t875.c04"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tumf, t875\n#columns tumf.c08, t875.c10",
+  "eval_count": 25,
+  "seconds": 0.587,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "M40-VAG": {
+  "tables": [
+   "ts53",
+   "tumf",
+   "t6sc",
+   "t875"
+  ],
+  "columns": [
+   "tumf.c03",
+   "t875.c04",
+   "ts53.c01",
+   "tumf.c01",
+   "t6sc.c01",
+   "t6sc.c09",
+   "t6sc.c07",
+   "t875.c01"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tumf, t875\n#columns tumf.c03, t875.c04",
+  "eval_count": 25,
+  "seconds": 0.583,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "M41-CAS": {
+  "tables": [
+   "ts53",
+   "twxv"
+  ],
+  "columns": [
+   "twxv.c09",
+   "ts53.c01",
+   "twxv.c01"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables twxv, ts53\n#columns twxv.c09, ts53.c01",
+  "eval_count": 25,
+  "seconds": 0.583,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M41-SCH": {
+  "tables": [
+   "ts53",
+   "twxv"
+  ],
+  "columns": [
+   "twxv.c04",
+   "twxv.c02",
+   "ts53.c01",
+   "twxv.c01",
+   "twxv.c09"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables twxv, ts53\n#columns twxv.c04, twxv.c02",
+  "eval_count": 25,
+  "seconds": 0.582,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M41-BIZ": {
+  "tables": [
+   "ts53",
+   "twxv"
+  ],
+  "columns": [
+   "ts53.c02",
+   "twxv.c09",
+   "ts53.c01",
+   "twxv.c01"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, twxv\n#columns ts53.c02, twxv.c09",
+  "eval_count": 25,
+  "seconds": 0.591,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M41-VAG": {
+  "tables": [
+   "ts53",
+   "twxv"
+  ],
+  "columns": [
+   "ts53.c01",
+   "twxv.c01",
+   "twxv.c09"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, twxv\n#columns ts53.c01, twxv.c01",
+  "eval_count": 25,
+  "seconds": 0.583,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M54-CAS": {
+  "tables": [
+   "ts53",
+   "trhn",
+   "t89v"
+  ],
+  "columns": [
+   "ts53.c02",
+   "t89v.c07",
+   "trhn.c02",
+   "ts53.c01",
+   "trhn.c01",
+   "trhn.c03",
+   "t89v.c01",
+   "t89v.c06"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, t89v, trhn\n#columns ts53.c02, t89v.c07, trhn.c02",
+  "eval_count": 36,
+  "seconds": 0.8,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M54-SCH": {
+  "tables": [
+   "ts53",
+   "t89v"
+  ],
+  "columns": [
+   "t89v.c02",
+   "ts53.c01",
+   "t89v.c01",
+   "t89v.c07",
+   "t89v.c06"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables t89v, ts53\n#columns t89v.c02, COUNT(t89v.c02)",
+  "eval_count": 30,
+  "seconds": 0.682,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M54-BIZ": {
+  "tables": [
+   "ts53",
+   "t89v"
+  ],
+  "columns": [
+   "ts53.c02",
+   "t89v.c07",
+   "ts53.c01",
+   "t89v.c01",
+   "t89v.c06"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, t89v\n#columns ts53.c02, t89v.c07",
+  "eval_count": 27,
+  "seconds": 0.624,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M54-VAG": {
+  "tables": [
+   "ts53",
+   "t89v"
+  ],
+  "columns": [
+   "ts53.c02",
+   "t89v.c07",
+   "ts53.c01",
+   "t89v.c01",
+   "t89v.c06"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, t89v\n#columns ts53.c02, t89v.c07",
+  "eval_count": 27,
+  "seconds": 0.629,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M56-CAS": {
+  "tables": [
+   "t89v",
+   "t3v5"
+  ],
+  "columns": [
+   "t89v.c05",
+   "t3v5.c08",
+   "t89v.c01",
+   "t3v5.c01",
+   "t3v5.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables t89v, t3v5\n#columns t89v.c05, t3v5.c08",
+  "eval_count": 29,
+  "seconds": 0.662,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M56-SCH": {
+  "tables": [
+   "trhn",
+   "t89v",
+   "t3v5"
+  ],
+  "columns": [
+   "t89v.c08",
+   "trhn.c01",
+   "t89v.c01",
+   "t3v5.c01",
+   "t3v5.c04",
+   "t3v5.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables t89v, trhn\n#columns t89v.c08, strftime('%Y-%m', t89v.c08)",
+  "eval_count": 34,
+  "seconds": 0.761,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M56-BIZ": {
+  "tables": [
+   "t89v",
+   "t3v5"
+  ],
+  "columns": [
+   "t89v.c12",
+   "t3v5.c10",
+   "t89v.c01",
+   "t3v5.c01",
+   "t3v5.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables t89v, t3v5\n#columns t89v.c12, t3v5.c10",
+  "eval_count": 29,
+  "seconds": 0.663,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M56-VAG": {
+  "tables": [
+   "ts53",
+   "trhn",
+   "t89v"
+  ],
+  "columns": [
+   "ts53.c01",
+   "t89v.c01",
+   "trhn.c01",
+   "trhn.c03",
+   "t89v.c07",
+   "t89v.c06"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, t89v, trhn\n#columns ts53.c01, t89v.c01, trhn.c01",
+  "eval_count": 36,
+  "seconds": 0.804,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M59-CAS": {
+  "tables": [
+   "th77",
+   "t89v",
+   "tajj"
+  ],
+  "columns": [
+   "tajj.c13",
+   "th77.c17",
+   "th77.c01",
+   "t89v.c01",
+   "t89v.c03",
+   "tajj.c01",
+   "tajj.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tajj, th77\n#columns tajj.c13, th77.c17",
+  "eval_count": 25,
+  "seconds": 0.582,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M59-SCH": {
+  "tables": [
+   "t89v",
+   "tajj"
+  ],
+  "columns": [
+   "tajj.c13",
+   "t89v.c10",
+   "t89v.c01",
+   "tajj.c01",
+   "tajj.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tajj, t89v\n#columns tajj.c13, t89v.c10",
+  "eval_count": 27,
+  "seconds": 0.622,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M59-BIZ": {
+  "tables": [
+   "th77",
+   "t89v",
+   "tajj"
+  ],
+  "columns": [
+   "t89v.c15",
+   "th77.c17",
+   "tajj.c11",
+   "th77.c01",
+   "t89v.c01",
+   "t89v.c03",
+   "tajj.c01",
+   "tajj.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables t89v, th77, tajj\n#columns t89v.c15, th77.c17, tajj.c11",
+  "eval_count": 38,
+  "seconds": 0.838,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M59-VAG": {
+  "tables": [
+   "t89v",
+   "tajj"
+  ],
+  "columns": [
+   "tajj.c13",
+   "t89v.c12",
+   "t89v.c01",
+   "tajj.c01",
+   "tajj.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tajj, t89v\n#columns tajj.c13, t89v.c12",
+  "eval_count": 27,
+  "seconds": 0.622,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M62-CAS": {
+  "tables": [
+   "t95g"
+  ],
+  "columns": [
+   "t95g.c01"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tw95g, t95g.c05, t95g.c07, t95g.c14\n#columns tw95g.c05, tw95g.c07, COUNT(tw95g.c07)",
+  "eval_count": 59,
+  "seconds": 1.254,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M62-SCH": {
+  "tables": [
+   "trhn",
+   "t95g",
+   "t3v5"
+  ],
+  "columns": [
+   "t95g.c07",
+   "t95g.c14",
+   "trhn.c01",
+   "t95g.c01",
+   "t95g.c04",
+   "t3v5.c01",
+   "t3v5.c04"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables t95g, t3v5\n#columns t95g.c07, COUNT(*), CASE WHEN t95g.c14 = 1 THEN COUNT(*) ELSE 0 END",
+  "eval_count": 44,
+  "seconds": 0.958,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M62-BIZ": {
+  "tables": [
+   "tm8a"
+  ],
+  "columns": [
+   "tm8a.c01"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts95g, tm8a\n#columns tm8a.rootcause",
+  "eval_count": 18,
+  "seconds": 0.446,
+  "error": null,
+  "recall": {
+   "tables_found": 0.0,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.0,
+   "tables_kept": 1
+  }
+ },
+ "M62-VAG": {
+  "tables": [
+   "t89v",
+   "t3v5",
+   "t3z7"
+  ],
+  "columns": [
+   "t3v5.c05",
+   "t3z7.c05",
+   "t89v.c01",
+   "t3v5.c01",
+   "t3v5.c03",
+   "t3z7.c01",
+   "t3z7.c02"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tw95g, t3v5, t3z7\n#columns tw95g.c05, t3v5.c05, t3z7.c05",
+  "eval_count": 42,
+  "seconds": 0.921,
+  "error": null,
+  "recall": {
+   "tables_found": 0.0,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.0,
+   "tables_kept": 3
+  }
+ },
+ "M72-CAS": {
+  "tables": [
+   "twxv",
+   "t6sc",
+   "tpsn"
+  ],
+  "columns": [
+   "twxv.c02",
+   "t6sc.c02",
+   "tpsn.c10",
+   "twxv.c01",
+   "t6sc.c01",
+   "t6sc.c06",
+   "tpsn.c01",
+   "tpsn.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables twxv, t6sc, tpsn\n#columns twxv.c02, t6sc.c02, tpsn.c10",
+  "eval_count": 36,
+  "seconds": 0.804,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.7142857142857143,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M72-SCH": {
+  "tables": [
+   "twxv",
+   "t6sc",
+   "tpsn"
+  ],
+  "columns": [
+   "tpsn.c04",
+   "t6sc.c04",
+   "tpsn.c10",
+   "twxv.c01",
+   "t6sc.c01",
+   "t6sc.c06",
+   "tpsn.c01",
+   "tpsn.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tpsn, t6sc, twxv\n#columns tpsn.c04, t6sc.c04, SUM(tpsn.c10)",
+  "eval_count": 38,
+  "seconds": 0.84,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.7142857142857143,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M72-BIZ": {
+  "tables": [
+   "twxv",
+   "t6sc",
+   "tpsn"
+  ],
+  "columns": [
+   "twxv.c02",
+   "t6sc.c10",
+   "tpsn.c10",
+   "twxv.c01",
+   "t6sc.c01",
+   "t6sc.c06",
+   "tpsn.c01",
+   "tpsn.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables twxv, t6sc, tpsn\n#columns twxv.c02, t6sc.c10, tpsn.c10",
+  "eval_count": 36,
+  "seconds": 0.801,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.7142857142857143,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M72-VAG": {
+  "tables": [
+   "ts53",
+   "twxv",
+   "tu5q",
+   "t6sc",
+   "tcse",
+   "t875",
+   "t89v",
+   "tg6t",
+   "tajj",
+   "t8tg",
+   "t95g",
+   "tm8a",
+   "t3v5",
+   "t3z7"
+  ],
+  "columns": [
+   "twxv.c02",
+   "tu5q.c02",
+   "t6sc.c02",
+   "tcse.c02",
+   "t875.c02",
+   "t89v.c02",
+   "tg6t.c02",
+   "tajj.c02",
+   "t8tg.c02",
+   "t95g.c02",
+   "tm8a.c02",
+   "t3v5.c02",
+   "t3z7.c02",
+   "ts53.c01",
+   "twxv.c01",
+   "twxv.c09",
+   "tu5q.c01",
+   "tu5q.c06",
+   "tu5q.c05",
+   "t6sc.c01",
+   "t6sc.c07",
+   "t6sc.c06",
+   "tcse.c01",
+   "tcse.c04",
+   "tcse.c03",
+   "t875.c01",
+   "t875.c04",
+   "t89v.c01",
+   "t89v.c07",
+   "t89v.c06",
+   "tg6t.c01",
+   "tajj.c01",
+   "tajj.c03",
+   "t8tg.c01",
+   "t8tg.c03",
+   "t95g.c01",
+   "t95g.c03",
+   "tm8a.c01",
+   "tm8a.c03",
+   "t3v5.c01",
+   "t3v5.c03",
+   "t3z7.c01",
+   "t3z7.c04"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables twxv, tu5q, t6sc, tcse, t875, t89v, tg6t, tajj, t8tg, t95g, tm8a, t3v5, t3z7\n#columns twxv.c02, tu5q.c02, t6sc.c02, tcse.c02, t875.c02, t89v.c02, tg6t.c02, tajj.c02, t8tg.c02, t95g.c02, tm8a.c02, t3v5.c02, t3z7.c02",
+  "eval_count": 154,
+  "seconds": 3.13,
+  "error": null,
+  "recall": {
+   "tables_found": 0.6666666666666666,
+   "all_tables_found": false,
+   "columns_listed": 0.42857142857142855,
+   "columns_in_schema": 0.5714285714285714,
+   "tables_kept": 14
+  }
+ },
+ "M74-CAS": {
+  "tables": [
+   "tx7n",
+   "t89v",
+   "tajj",
+   "t3z7"
+  ],
+  "columns": [
+   "tx7n.c08",
+   "tajj.c12",
+   "tx7n.c01",
+   "t89v.c01",
+   "tajj.c01",
+   "tajj.c03",
+   "t3z7.c01",
+   "t3z7.c03",
+   "t3z7.c02"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tx7n, tajj\n#columns tx7n.c08, tajj.c12",
+  "eval_count": 25,
+  "seconds": 0.582,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "M74-SCH": {
+  "tables": [
+   "ts53",
+   "th77",
+   "tx7n",
+   "t89v"
+  ],
+  "columns": [
+   "tx7n.c07",
+   "ts53.c01",
+   "th77.c01",
+   "tx7n.c01",
+   "tx7n.c06",
+   "tx7n.c05",
+   "t89v.c01",
+   "t89v.c07",
+   "t89v.c06",
+   "t89v.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tx7n, ts53, th77\n#columns tx7n.c07, strftime('%Y-%m', tx7n.c07)",
+  "eval_count": 36,
+  "seconds": 0.801,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "M74-BIZ": {
+  "tables": [
+   "tajj"
+  ],
+  "columns": [
+   "tajj.c15",
+   "tajj.c01"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts7n, tajj\n#columns t7n.c08, tajj.c15",
+  "eval_count": 25,
+  "seconds": 0.583,
+  "error": null,
+  "recall": {
+   "tables_found": 0.0,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.0,
+   "tables_kept": 1
+  }
+ },
+ "M74-VAG": {
+  "tables": [
+   "ts53",
+   "twxv",
+   "tx7n",
+   "t89v",
+   "tajj"
+  ],
+  "columns": [
+   "twxv.c02",
+   "tx7n.c09",
+   "tajj.c12",
+   "ts53.c01",
+   "twxv.c01",
+   "twxv.c09",
+   "tx7n.c01",
+   "tx7n.c06",
+   "tx7n.c05",
+   "t89v.c01",
+   "t89v.c07",
+   "t89v.c06",
+   "tajj.c01",
+   "tajj.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables twxv, tx7n, tajj\n#columns twxv.c02, tx7n.c09, tajj.c12",
+  "eval_count": 36,
+  "seconds": 0.805,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "M77-CAS": {
+  "tables": [
+   "ts53",
+   "th77",
+   "t89v"
+  ],
+  "columns": [
+   "ts53.c01",
+   "t89v.c08",
+   "th77.c05",
+   "th77.c01",
+   "t89v.c01",
+   "t89v.c07",
+   "t89v.c06",
+   "t89v.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, t89v, th77\n#columns ts53.c01, t89v.c08, th77.c05",
+  "eval_count": 38,
+  "seconds": 0.845,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M77-SCH": {
+  "tables": [
+   "ts53",
+   "t89v"
+  ],
+  "columns": [
+   "t89v.c02",
+   "t89v.c09",
+   "t89v.c08",
+   "ts53.c02",
+   "ts53.c01",
+   "t89v.c01",
+   "t89v.c07",
+   "t89v.c06"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables t89v, ts53\n#columns t89v.c02, CAST(AVG(JULIANDAY(t89v.c09) - JULIANDAY(t89v.c08)) AS REAL) AS avg_delay, ts53.c02",
+  "eval_count": 63,
+  "seconds": 1.338,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8333333333333334,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M77-BIZ": {
+  "tables": [
+   "ts53",
+   "th77",
+   "t89v",
+   "t3v5",
+   "t3z7"
+  ],
+  "columns": [
+   "ts53.c01",
+   "th77.c02",
+   "t89v.c07",
+   "t3v5.c06",
+   "t3z7.c03",
+   "th77.c01",
+   "t89v.c01",
+   "t89v.c06",
+   "t89v.c03",
+   "t3v5.c01",
+   "t3v5.c03",
+   "t3z7.c01",
+   "t3z7.c04",
+   "t3z7.c02"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, th77, t89v, t3v5, t3z7\n#columns ts53.c01, th77.c02, t89v.c07, t3v5.c06, t3z7.c03",
+  "eval_count": 64,
+  "seconds": 1.356,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "M77-VAG": {
+  "tables": [
+   "ts53",
+   "tx7n",
+   "t89v",
+   "t95g",
+   "t3v5",
+   "t3z7"
+  ],
+  "columns": [
+   "ts53.c01",
+   "tx7n.c01",
+   "t89v.c01",
+   "t95g.c01",
+   "t3v5.c01",
+   "t3z7.c01",
+   "tx7n.c06",
+   "tx7n.c05",
+   "t89v.c07",
+   "t89v.c06",
+   "t95g.c03",
+   "t3v5.c03",
+   "t3z7.c04",
+   "t3z7.c03",
+   "t3z7.c02"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, tx7n, t89v, t95g, t3v5, t3z7\n#columns ts53.c01, tx7n.c01, t89v.c01, t95g.c01, t3v5.c01, t3z7.c01",
+  "eval_count": 77,
+  "seconds": 1.62,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 1.0,
+   "tables_kept": 6
+  }
+ },
+ "H01-CAS": {
+  "tables": [
+   "ts53",
+   "twxv",
+   "tu5q",
+   "tx7n",
+   "tcse",
+   "t89v",
+   "tg6t",
+   "tajj",
+   "t8tg",
+   "t95g",
+   "tm8a",
+   "t3v5",
+   "t3z7"
+  ],
+  "columns": [
+   "twxv.c01",
+   "tu5q.c01",
+   "tx7n.c01",
+   "tcse.c01",
+   "t89v.c01",
+   "tg6t.c01",
+   "tajj.c01",
+   "t8tg.c01",
+   "tm8a.c01",
+   "t3v5.c01",
+   "t3z7.c01",
+   "ts53.c01",
+   "twxv.c09",
+   "tu5q.c06",
+   "tu5q.c05",
+   "tx7n.c06",
+   "tx7n.c05",
+   "tx7n.c04",
+   "tcse.c04",
+   "tcse.c03",
+   "t89v.c07",
+   "t89v.c06",
+   "tg6t.c03",
+   "tg6t.c02",
+   "tajj.c03",
+   "t8tg.c03",
+   "t95g.c01",
+   "t95g.c03",
+   "t95g.c02",
+   "tm8a.c03",
+   "t3v5.c03",
+   "t3z7.c04",
+   "t3z7.c03",
+   "t3z7.c02"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables twxv, tu5q, tx7n, tcse, t89v, tg6t, tajj, t8tg, tm8a, t3v5, t3z7\n#columns twxv.c01, tu5q.c01, tx7n.c01, tcse.c01, t89v.c01, tg6t.c01, tajj.c01, t8tg.c01, tm8a.c01, t3v5.c01, t3z7.c01",
+  "eval_count": 128,
+  "seconds": 2.621,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5714285714285714,
+   "columns_in_schema": 1.0,
+   "tables_kept": 13
+  }
+ },
+ "H01-SCH": {
+  "tables": [
+   "ts53",
+   "tx7n"
+  ],
+  "columns": [
+   "ts53.c02",
+   "tx7n.c01",
+   "ts53.c01",
+   "tx7n.c06",
+   "tx7n.c05"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, tx7n\n#columns ts53.c02, COUNT(tx7n.c01)",
+  "eval_count": 27,
+  "seconds": 0.625,
+  "error": null,
+  "recall": {
+   "tables_found": 0.3333333333333333,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.2857142857142857,
+   "tables_kept": 2
+  }
+ },
+ "H01-BIZ": {
+  "tables": [
+   "twxv",
+   "tu5q",
+   "tcse"
+  ],
+  "columns": [
+   "twxv.c01",
+   "tu5q.c01",
+   "tcse.c01",
+   "tu5q.c05",
+   "tcse.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables twxv, tu5q, tcse\n#columns twxv.c01, tu5q.c01, tcse.c01",
+  "eval_count": 34,
+  "seconds": 0.763,
+  "error": null,
+  "recall": {
+   "tables_found": 0.6666666666666666,
+   "all_tables_found": false,
+   "columns_listed": 0.42857142857142855,
+   "columns_in_schema": 0.7142857142857143,
+   "tables_kept": 3
+  }
+ },
+ "H01-VAG": {
+  "tables": [
+   "ts53",
+   "twxv",
+   "tumf",
+   "tu5q",
+   "t6sc",
+   "tx7n",
+   "tcse",
+   "t875",
+   "t89v",
+   "tg6t",
+   "tajj",
+   "t8tg",
+   "t95g",
+   "tm8a",
+   "t3v5",
+   "t3z7"
+  ],
+  "columns": [
+   "twxv.c01",
+   "tumf.c01",
+   "tu5q.c01",
+   "tx7n.c01",
+   "tcse.c01",
+   "t875.c01",
+   "t89v.c01",
+   "tg6t.c01",
+   "tajj.c01",
+   "t8tg.c01",
+   "t95g.c01",
+   "tm8a.c01",
+   "t3v5.c01",
+   "t3z7.c01",
+   "ts53.c01",
+   "twxv.c09",
+   "tu5q.c06",
+   "tu5q.c05",
+   "tu5q.c04",
+   "t6sc.c01",
+   "t6sc.c09",
+   "t6sc.c07",
+   "t6sc.c06",
+   "tx7n.c06",
+   "tx7n.c05",
+   "tx7n.c04",
+   "tcse.c04",
+   "tcse.c03",
+   "t875.c04",
+   "t875.c03",
+   "t89v.c07",
+   "t89v.c06",
+   "tg6t.c03",
+   "tg6t.c02",
+   "tajj.c03",
+   "t8tg.c03",
+   "t95g.c03",
+   "t95g.c02",
+   "tm8a.c03",
+   "t3v5.c03",
+   "t3z7.c04",
+   "t3z7.c03",
+   "t3z7.c02"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables twxv, tumf, tu5q, tx7n, tcse, t875, t89v, tg6t, tajj, t8tg, t95g, tm8a, t3v5, t3z7\n#columns twxv.c01, tumf.c01, tu5q.c01, tx7n.c01, tcse.c01, t875.c01, t89v.c01, tg6t.c01, tajj.c01, t8tg.c01, t95g.c01, tm8a.c01, t3v5.c01, t3z7.c01",
+  "eval_count": 163,
+  "seconds": 3.316,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5714285714285714,
+   "columns_in_schema": 1.0,
+   "tables_kept": 16
+  }
+ },
+ "H04-CAS": {
+  "tables": [
+   "t89v"
+  ],
+  "columns": [
+   "t89v.c09",
+   "t89v.c01"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts7n, t89v\n#columns ts7n.c07, t89v.c09",
+  "eval_count": 27,
+  "seconds": 0.624,
+  "error": null,
+  "recall": {
+   "tables_found": 0.0,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.0,
+   "tables_kept": 1
+  }
+ },
+ "H04-SCH": {
+  "tables": [
+   "ts53",
+   "tcse",
+   "t89v",
+   "t3z7"
+  ],
+  "columns": [
+   "ts53.c01",
+   "tcse.c09",
+   "t89v.c09",
+   "t3z7.c09",
+   "tcse.c01",
+   "tcse.c04",
+   "t89v.c01",
+   "t89v.c07",
+   "t89v.c06",
+   "t3z7.c01",
+   "t3z7.c04",
+   "t3z7.c02"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts7n, ts53, tcse, t89v, t3z7\n#columns ts7n.c09, ts53.c01, tcse.c09, t89v.c09, t3z7.c09",
+  "eval_count": 60,
+  "seconds": 1.281,
+  "error": null,
+  "recall": {
+   "tables_found": 0.0,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.0,
+   "tables_kept": 4
+  }
+ },
+ "H04-BIZ": {
+  "tables": [
+   "ts53",
+   "tx7n"
+  ],
+  "columns": [
+   "ts53.c01",
+   "tx7n.c04",
+   "tx7n.c05",
+   "tx7n.c01",
+   "tx7n.c06"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, tx7n\n#columns ts53.c01, tx7n.c04, tx7n.c05",
+  "eval_count": 32,
+  "seconds": 0.728,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H04-VAG": {
+  "tables": [
+   "ts53",
+   "tx7n"
+  ],
+  "columns": [
+   "ts53.c01",
+   "tx7n.c05",
+   "tx7n.c01",
+   "tx7n.c06"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, tx7n\n#columns ts53.c01, tx7n.c05",
+  "eval_count": 25,
+  "seconds": 0.583,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H07-CAS": {
+  "tables": [
+   "ts53",
+   "twxv",
+   "tu5q",
+   "t89v",
+   "t95g",
+   "tm8a",
+   "t3v5",
+   "t3z7"
+  ],
+  "columns": [
+   "ts53.c02",
+   "twxv.c02",
+   "tu5q.c05",
+   "t89v.c15",
+   "t95g.c03",
+   "tm8a.c02",
+   "t3v5.c03",
+   "t3z7.c03",
+   "ts53.c01",
+   "twxv.c01",
+   "twxv.c09",
+   "tu5q.c01",
+   "tu5q.c06",
+   "t89v.c01",
+   "t89v.c07",
+   "t89v.c06",
+   "t95g.c01",
+   "tm8a.c01",
+   "tm8a.c03",
+   "t3v5.c01",
+   "t3z7.c01",
+   "t3z7.c04",
+   "t3z7.c02"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, twxv, tu5q, t89v, t95g, tm8a, t3v5, t3z7\n#columns ts53.c02, twxv.c02, tu5q.c05, t89v.c15, t95g.c03, tm8a.c02, t3v5.c03, t3z7.c03",
+  "eval_count": 99,
+  "seconds": 2.051,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 0.4444444444444444,
+   "tables_kept": 8
+  }
+ },
+ "H07-SCH": {
+  "tables": [
+   "ts53",
+   "trhn",
+   "tx7n",
+   "tg6t"
+  ],
+  "columns": [
+   "tx7n.c01",
+   "tg6t.c02",
+   "tg6t.c12",
+   "ts53.c01",
+   "trhn.c01",
+   "trhn.c03",
+   "tx7n.c06",
+   "tx7n.c05",
+   "tg6t.c01",
+   "tg6t.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tx7n, tg6t, ts53, trhn\n#columns tx7n.c01, tg6t.c02, tg6t.c12, ts53.c01, trhn.c01",
+  "eval_count": 52,
+  "seconds": 1.119,
+  "error": null,
+  "recall": {
+   "tables_found": 0.75,
+   "all_tables_found": false,
+   "columns_listed": 0.6666666666666666,
+   "columns_in_schema": 0.7777777777777778,
+   "tables_kept": 4
+  }
+ },
+ "H07-BIZ": {
+  "tables": [
+   "ts53",
+   "t89v",
+   "t3z7"
+  ],
+  "columns": [
+   "ts53.c02",
+   "t89v.c13",
+   "t3z7.c02",
+   "ts53.c01",
+   "t89v.c01",
+   "t89v.c07",
+   "t89v.c06",
+   "t3z7.c01",
+   "t3z7.c04"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, t89v, t3z7\n#columns ts53.c02, t89v.c13, t3z7.c02",
+  "eval_count": 40,
+  "seconds": 0.879,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.4444444444444444,
+   "columns_in_schema": 0.4444444444444444,
+   "tables_kept": 3
+  }
+ },
+ "H07-VAG": {
+  "tables": [
+   "ts53",
+   "t89v",
+   "t3v5"
+  ],
+  "columns": [
+   "ts53.c02",
+   "t3v5.c06",
+   "ts53.c01",
+   "t89v.c01",
+   "t89v.c07",
+   "t89v.c06",
+   "t3v5.c01",
+   "t3v5.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, t3v5\n#columns ts53.c02, t3v5.c06",
+  "eval_count": 27,
+  "seconds": 0.624,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 0.4444444444444444,
+   "tables_kept": 3
+  }
+ },
+ "H09-CAS": {
+  "tables": [
+   "ts53",
+   "tu5q",
+   "tcse",
+   "t89v",
+   "t95g",
+   "t3v5",
+   "t3z7"
+  ],
+  "columns": [
+   "ts53.c01",
+   "tu5q.c01",
+   "tcse.c01",
+   "t89v.c01",
+   "t95g.c01",
+   "t3v5.c01",
+   "t3z7.c01",
+   "tu5q.c06",
+   "tcse.c04",
+   "tcse.c03",
+   "t89v.c07",
+   "t89v.c06",
+   "t95g.c03",
+   "t3v5.c03",
+   "t3z7.c04",
+   "t3z7.c02"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, tu5q, tcse, t89v, t95g, t3v5, t3z7\n#columns ts53.c01, tu5q.c01, tcse.c01, t89v.c01, t95g.c01, t3v5.c01, t3z7.c01",
+  "eval_count": 86,
+  "seconds": 1.795,
+  "error": null,
+  "recall": {
+   "tables_found": 0.6666666666666666,
+   "all_tables_found": false,
+   "columns_listed": 0.2857142857142857,
+   "columns_in_schema": 0.5714285714285714,
+   "tables_kept": 7
+  }
+ },
+ "H09-SCH": {
+  "tables": [
+   "ts53",
+   "tx7n"
+  ],
+  "columns": [
+   "ts53.c02",
+   "tx7n.c06",
+   "ts53.c01",
+   "tx7n.c01",
+   "tx7n.c05"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, tx7n\n#columns ts53.c02, tx7n.c06",
+  "eval_count": 25,
+  "seconds": 0.584,
+  "error": null,
+  "recall": {
+   "tables_found": 0.6666666666666666,
+   "all_tables_found": false,
+   "columns_listed": 0.2857142857142857,
+   "columns_in_schema": 0.7142857142857143,
+   "tables_kept": 2
+  }
+ },
+ "H09-BIZ": {
+  "tables": [
+   "ts53",
+   "tu5q",
+   "t6sc",
+   "tpsn"
+  ],
+  "columns": [
+   "ts53.c01",
+   "tu5q.c01",
+   "tpsn.c02",
+   "tu5q.c06",
+   "t6sc.c01",
+   "t6sc.c07",
+   "tpsn.c01",
+   "tpsn.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, tu5q, tpsn\n#columns ts53.c01, tu5q.c01, tpsn.c02",
+  "eval_count": 36,
+  "seconds": 0.806,
+  "error": null,
+  "recall": {
+   "tables_found": 0.6666666666666666,
+   "all_tables_found": false,
+   "columns_listed": 0.2857142857142857,
+   "columns_in_schema": 0.5714285714285714,
+   "tables_kept": 4
+  }
+ },
+ "H09-VAG": {
+  "tables": [
+   "ts53",
+   "tu5q",
+   "tcse",
+   "t875",
+   "t89v",
+   "t95g",
+   "tm8a",
+   "t3v5",
+   "t3z7"
+  ],
+  "columns": [
+   "ts53.c01",
+   "tu5q.c01",
+   "tcse.c01",
+   "t875.c01",
+   "t89v.c01",
+   "t95g.c01",
+   "tm8a.c01",
+   "t3v5.c01",
+   "t3z7.c01",
+   "tu5q.c06",
+   "tcse.c04",
+   "tcse.c03",
+   "t875.c04",
+   "t89v.c07",
+   "t89v.c06",
+   "t95g.c03",
+   "tm8a.c03",
+   "t3v5.c03",
+   "t3z7.c04",
+   "t3z7.c02"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, tu5q, tcse, t875, t89v, t95g, tm8a, t3v5, t3z7\n#columns ts53.c01, tu5q.c01, tcse.c01, t875.c01, t89v.c01, t95g.c01, tm8a.c01, t3v5.c01, t3z7.c01",
+  "eval_count": 110,
+  "seconds": 2.271,
+  "error": null,
+  "recall": {
+   "tables_found": 0.6666666666666666,
+   "all_tables_found": false,
+   "columns_listed": 0.2857142857142857,
+   "columns_in_schema": 0.5714285714285714,
+   "tables_kept": 9
+  }
+ },
+ "H15-CAS": {
+  "tables": [
+   "th77",
+   "t89v",
+   "tajj"
+  ],
+  "columns": [
+   "th77.c17",
+   "tajj.c12",
+   "th77.c01",
+   "t89v.c01",
+   "t89v.c03",
+   "tajj.c01",
+   "tajj.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables th77, tajj\n#columns th77.c17, tajj.c12",
+  "eval_count": 25,
+  "seconds": 0.583,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8571428571428571,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H15-SCH": {
+  "tables": [
+   "trhn",
+   "t89v",
+   "tajj",
+   "t3v5"
+  ],
+  "columns": [
+   "tajj.c13",
+   "t89v.c12",
+   "t89v.c13",
+   "trhn.c01",
+   "t89v.c01",
+   "tajj.c01",
+   "tajj.c03",
+   "t3v5.c01",
+   "t3v5.c04",
+   "t3v5.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tajj, t89v, trhn\n#columns tajj.c13, t89v.c12, t89v.c13",
+  "eval_count": 38,
+  "seconds": 0.845,
+  "error": null,
+  "recall": {
+   "tables_found": 0.6666666666666666,
+   "all_tables_found": false,
+   "columns_listed": 0.42857142857142855,
+   "columns_in_schema": 0.7142857142857143,
+   "tables_kept": 4
+  }
+ },
+ "H15-BIZ": {
+  "tables": [
+   "ts53",
+   "th77",
+   "t875",
+   "t89v",
+   "tajj",
+   "t8tg",
+   "tm8a",
+   "t3v5",
+   "t3z7"
+  ],
+  "columns": [
+   "th77.c17",
+   "t875.c12",
+   "t89v.c16",
+   "tajj.c12",
+   "t8tg.c10",
+   "tm8a.c10",
+   "t3v5.c10",
+   "t3z7.c10",
+   "ts53.c01",
+   "th77.c01",
+   "t875.c01",
+   "t875.c04",
+   "t89v.c01",
+   "t89v.c07",
+   "t89v.c06",
+   "t89v.c03",
+   "tajj.c01",
+   "tajj.c03",
+   "t8tg.c01",
+   "t8tg.c04",
+   "t8tg.c03",
+   "tm8a.c01",
+   "tm8a.c04",
+   "t3v5.c01",
+   "t3v5.c03",
+   "t3z7.c01",
+   "t3z7.c04",
+   "t3z7.c02"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables th77, t875, t89v, tajj, t8tg, tm8a, t3v5, t3z7\n#columns th77.c17, t875.c12, t89v.c16, tajj.c12, t8tg.c10, tm8a.c10, t3v5.c10, t3z7.c10",
+  "eval_count": 99,
+  "seconds": 2.056,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8571428571428571,
+   "columns_in_schema": 1.0,
+   "tables_kept": 9
+  }
+ },
+ "H15-VAG": {
+  "tables": [
+   "ts53",
+   "th77",
+   "t875",
+   "t89v",
+   "tajj",
+   "t8tg",
+   "tm8a",
+   "t3v5",
+   "t3z7"
+  ],
+  "columns": [
+   "th77.c15",
+   "t875.c15",
+   "t89v.c15",
+   "tajj.c15",
+   "tm8a.c15",
+   "t3v5.c15",
+   "ts53.c01",
+   "th77.c01",
+   "t875.c01",
+   "t875.c04",
+   "t89v.c01",
+   "t89v.c07",
+   "t89v.c06",
+   "t89v.c03",
+   "tajj.c01",
+   "tajj.c03",
+   "t8tg.c01",
+   "t8tg.c04",
+   "t8tg.c03",
+   "tm8a.c01",
+   "tm8a.c04",
+   "t3v5.c01",
+   "t3v5.c03",
+   "t3z7.c01",
+   "t3z7.c04",
+   "t3z7.c02"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables th77, t875, t89v, tajj, t8tg, tm8a, t3v5, t3z7\n#columns th77.c15, t875.c15, t89v.c15, tajj.c15, t8tg.c15, tm8a.c15, t3v5.c15, t3z7.c15",
+  "eval_count": 99,
+  "seconds": 2.054,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5714285714285714,
+   "columns_in_schema": 1.0,
+   "tables_kept": 9
+  }
+ },
+ "H21-CAS": {
+  "tables": [
+   "ts53",
+   "tx7n"
+  ],
+  "columns": [
+   "ts53.c01",
+   "tx7n.c05",
+   "tx7n.c01",
+   "tx7n.c06"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, tx7n\n#columns ts53.c01, tx7n.c05",
+  "eval_count": 25,
+  "seconds": 0.585,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.4,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H21-SCH": {
+  "tables": [
+   "ts53",
+   "tx7n"
+  ],
+  "columns": [
+   "ts53.c02",
+   "tx7n.c09",
+   "ts53.c01",
+   "tx7n.c01",
+   "tx7n.c06",
+   "tx7n.c05"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, tx7n\n#columns ts53.c02, tx7n.c09",
+  "eval_count": 25,
+  "seconds": 0.591,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H21-BIZ": {
+  "tables": [
+   "ts53",
+   "tx7n",
+   "tpsn"
+  ],
+  "columns": [
+   "ts53.c01",
+   "tx7n.c01",
+   "tpsn.c01",
+   "tx7n.c06",
+   "tx7n.c05",
+   "tpsn.c02"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, tx7n, tpsn\n#columns ts53.c01, tx7n.c01, tpsn.c01",
+  "eval_count": 36,
+  "seconds": 0.802,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.4,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H21-VAG": {
+  "tables": [
+   "ts53",
+   "tcse"
+  ],
+  "columns": [
+   "ts53.c01",
+   "ts53.c04",
+   "tcse.c01",
+   "tcse.c04"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, tcse\n#columns ts53.c01, ts53.c04",
+  "eval_count": 24,
+  "seconds": 0.564,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.2,
+   "columns_in_schema": 0.4,
+   "tables_kept": 2
+  }
+ },
+ "H26-CAS": {
+  "tables": [
+   "t6sc",
+   "tpsn"
+  ],
+  "columns": [
+   "t6sc.c01",
+   "tpsn.c08",
+   "tpsn.c01",
+   "tpsn.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts5q, t6sc, tpsn\n#columns ts5q.c01, t6sc.c01, tpsn.c08",
+  "eval_count": 36,
+  "seconds": 0.804,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H26-SCH": {
+  "tables": [
+   "ts53",
+   "t6sc",
+   "tpsn"
+  ],
+  "columns": [
+   "tpsn.c08",
+   "t6sc.c02",
+   "ts53.c01",
+   "t6sc.c01",
+   "t6sc.c07",
+   "tpsn.c01",
+   "tpsn.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tpsn, t6sc, ts53\n#columns tpsn.c08 / 60 AS avg_hours, t6sc.c02 AS airport_code",
+  "eval_count": 39,
+  "seconds": 0.868,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6666666666666666,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H26-BIZ": {
+  "tables": [
+   "t6sc",
+   "tpsn"
+  ],
+  "columns": [
+   "t6sc.c01",
+   "tpsn.c08",
+   "tpsn.c01",
+   "tpsn.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts5q, t6sc, tpsn\n#columns ts5q.c01, t6sc.c01, tpsn.c08",
+  "eval_count": 36,
+  "seconds": 0.8,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H26-VAG": {
+  "tables": [
+   "ts53",
+   "tu5q",
+   "tx7n"
+  ],
+  "columns": [
+   "ts53.c01",
+   "tu5q.c01",
+   "tx7n.c01",
+   "tu5q.c06",
+   "tx7n.c06",
+   "tx7n.c05",
+   "tx7n.c04"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, tu5q, tx7n\n#columns ts53.c01, tu5q.c01, tx7n.c01",
+  "eval_count": 36,
+  "seconds": 0.801,
+  "error": null,
+  "recall": {
+   "tables_found": 0.0,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.0,
+   "tables_kept": 3
+  }
+ },
+ "H38-CAS": {
+  "tables": [
+   "ts53",
+   "trhn",
+   "t89v"
+  ],
+  "columns": [
+   "ts53.c04",
+   "t89v.c12",
+   "trhn.c04",
+   "ts53.c01",
+   "trhn.c01",
+   "trhn.c03",
+   "t89v.c01",
+   "t89v.c07",
+   "t89v.c06"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, t89v, trhn\n#columns ts53.c04, t89v.c12, trhn.c04",
+  "eval_count": 36,
+  "seconds": 0.801,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H38-SCH": {
+  "tables": [
+   "t89v",
+   "tajj"
+  ],
+  "columns": [
+   "t89v.c11",
+   "t89v.c16",
+   "t89v.c01",
+   "tajj.c01",
+   "tajj.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables t89v, tajj\n#columns t89v.c11, sum(t89v.c16) OVER (PARTITION BY t89v.c11 ORDER BY t89v.c16 DESC)",
+  "eval_count": 53,
+  "seconds": 1.142,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6666666666666666,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H38-BIZ": {
+  "tables": [
+   "trhn",
+   "t89v",
+   "t3v5"
+  ],
+  "columns": [
+   "t89v.c12",
+   "trhn.c02",
+   "trhn.c01",
+   "t89v.c01",
+   "t3v5.c01",
+   "t3v5.c04",
+   "t3v5.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables t89v, trhn\n#columns t89v.c12, trhn.c02",
+  "eval_count": 25,
+  "seconds": 0.585,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H38-VAG": {
+  "tables": [
+   "ts53",
+   "t89v"
+  ],
+  "columns": [
+   "ts53.c04",
+   "t89v.c13",
+   "ts53.c01",
+   "t89v.c01",
+   "t89v.c07",
+   "t89v.c06"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, t89v\n#columns ts53.c04, t89v.c13",
+  "eval_count": 27,
+  "seconds": 0.624,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H44-CAS": {
+  "tables": [
+   "twxv",
+   "t6sc"
+  ],
+  "columns": [
+   "twxv.c01",
+   "t6sc.c01",
+   "t6sc.c06"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables twxv, t6sc\n#columns twxv.c01, t6sc.c01",
+  "eval_count": 25,
+  "seconds": 0.585,
+  "error": null,
+  "recall": {
+   "tables_found": 0.6666666666666666,
+   "all_tables_found": false,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 0.5555555555555556,
+   "tables_kept": 2
+  }
+ },
+ "H44-SCH": {
+  "tables": [
+   "t6sc",
+   "tpsn"
+  ],
+  "columns": [
+   "tpsn.c04",
+   "t6sc.c02",
+   "tpsn.c10",
+   "t6sc.c01",
+   "tpsn.c01",
+   "tpsn.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tpsn, t6sc\n#columns tpsn.c04, t6sc.c02, ROUND(SUM(tpsn.c10) / 60, 1)",
+  "eval_count": 44,
+  "seconds": 0.964,
+  "error": null,
+  "recall": {
+   "tables_found": 0.6666666666666666,
+   "all_tables_found": false,
+   "columns_listed": 0.4444444444444444,
+   "columns_in_schema": 0.7777777777777778,
+   "tables_kept": 2
+  }
+ },
+ "H44-BIZ": {
+  "tables": [
+   "twxv",
+   "t6sc",
+   "tpsn"
+  ],
+  "columns": [
+   "twxv.c02",
+   "t6sc.c02",
+   "tpsn.c04",
+   "twxv.c01",
+   "t6sc.c01",
+   "t6sc.c06",
+   "tpsn.c01",
+   "tpsn.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables twxv, t6sc, tpsn\n#columns twxv.c02, t6sc.c02, tpsn.c04",
+  "eval_count": 36,
+  "seconds": 0.803,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6666666666666666,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H44-VAG": {
+  "tables": [
+   "twxv",
+   "t6sc"
+  ],
+  "columns": [
+   "twxv.c01",
+   "t6sc.c02",
+   "t6sc.c01",
+   "t6sc.c06"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables twxv, t6sc\n#columns twxv.c01, t6sc.c02",
+  "eval_count": 25,
+  "seconds": 0.585,
+  "error": null,
+  "recall": {
+   "tables_found": 0.6666666666666666,
+   "all_tables_found": false,
+   "columns_listed": 0.4444444444444444,
+   "columns_in_schema": 0.5555555555555556,
+   "tables_kept": 2
+  }
+ },
+ "H56-CAS": {
+  "tables": [
+   "ts53",
+   "twxv",
+   "tu5q",
+   "tx7n",
+   "t89v",
+   "t3v5",
+   "t3z7"
+  ],
+  "columns": [
+   "twxv.c02",
+   "tu5q.c02",
+   "tx7n.c02",
+   "t89v.c02",
+   "t3v5.c02",
+   "t3z7.c02",
+   "ts53.c01",
+   "twxv.c01",
+   "twxv.c09",
+   "tu5q.c01",
+   "tu5q.c06",
+   "tu5q.c05",
+   "tx7n.c01",
+   "tx7n.c06",
+   "tx7n.c05",
+   "tx7n.c04",
+   "t89v.c01",
+   "t89v.c07",
+   "t89v.c06",
+   "t3v5.c01",
+   "t3v5.c03",
+   "t3z7.c01",
+   "t3z7.c04",
+   "t3z7.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables twxv, tu5q, tx7n, t89v, t3v5, t3z7\n#columns twxv.c02, tu5q.c02, tx7n.c02, t89v.c02, t3v5.c02, t3z7.c02",
+  "eval_count": 75,
+  "seconds": 1.578,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.7,
+   "columns_in_schema": 1.0,
+   "tables_kept": 7
+  }
+ },
+ "H56-SCH": {
+  "tables": [
+   "ts53",
+   "tx7n"
+  ],
+  "columns": [
+   "ts53.c05",
+   "ts53.c06",
+   "tx7n.c01",
+   "ts53.c01",
+   "tx7n.c06",
+   "tx7n.c05"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, tx7n\n#columns ts53.c05, ts53.c06, COUNT(tx7n.c01) AS completed_tx7n",
+  "eval_count": 39,
+  "seconds": 0.861,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.3,
+   "columns_in_schema": 0.6,
+   "tables_kept": 2
+  }
+ },
+ "H56-BIZ": {
+  "tables": [
+   "ts53",
+   "twxv",
+   "tx7n",
+   "tpsn"
+  ],
+  "columns": [
+   "twxv.c02",
+   "tx7n.c05",
+   "tpsn.c03",
+   "ts53.c01",
+   "twxv.c01",
+   "twxv.c09",
+   "tx7n.c01",
+   "tx7n.c06",
+   "tpsn.c01",
+   "tpsn.c02"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables twxv, tx7n, tpsn\n#columns twxv.c02, tx7n.c05, tpsn.c03",
+  "eval_count": 36,
+  "seconds": 0.802,
+  "error": null,
+  "recall": {
+   "tables_found": 0.75,
+   "all_tables_found": false,
+   "columns_listed": 0.4,
+   "columns_in_schema": 0.8,
+   "tables_kept": 4
+  }
+ },
+ "H56-VAG": {
+  "tables": [
+   "ts53",
+   "twxv",
+   "tu5q",
+   "tx7n",
+   "t89v",
+   "t95g",
+   "tm8a",
+   "t3v5",
+   "t3z7"
+  ],
+  "columns": [
+   "twxv.c02",
+   "tu5q.c02",
+   "tx7n.c02",
+   "t89v.c02",
+   "t95g.c02",
+   "tm8a.c02",
+   "t3v5.c02",
+   "t3z7.c02",
+   "ts53.c01",
+   "twxv.c01",
+   "twxv.c09",
+   "tu5q.c01",
+   "tu5q.c06",
+   "tu5q.c05",
+   "tx7n.c01",
+   "tx7n.c06",
+   "tx7n.c05",
+   "tx7n.c04",
+   "t89v.c01",
+   "t89v.c07",
+   "t89v.c06",
+   "t95g.c01",
+   "t95g.c03",
+   "tm8a.c01",
+   "tm8a.c03",
+   "t3v5.c01",
+   "t3v5.c03",
+   "t3z7.c01",
+   "t3z7.c04",
+   "t3z7.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables twxv, tu5q, tx7n, t89v, t95g, tm8a, t3v5, t3z7\n#columns twxv.c02, tu5q.c02, tx7n.c02, t89v.c02, t95g.c02, tm8a.c02, t3v5.c02, t3z7.c02",
+  "eval_count": 99,
+  "seconds": 2.048,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.7,
+   "columns_in_schema": 1.0,
+   "tables_kept": 9
+  }
+ },
+ "H63-CAS": {
+  "tables": [
+   "t6sc"
+  ],
+  "columns": [
+   "t6sc.c03",
+   "t6sc.c01"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts5q, t6sc\n#columns ts5q.c03, t6sc.c03",
+  "eval_count": 25,
+  "seconds": 0.583,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.16666666666666666,
+   "columns_in_schema": 0.3333333333333333,
+   "tables_kept": 1
+  }
+ },
+ "H63-SCH": {
+  "tables": [
+   "t6sc",
+   "tpsn"
+  ],
+  "columns": [
+   "tpsn.c02",
+   "t6sc.c02",
+   "t6sc.c01",
+   "tpsn.c01",
+   "tpsn.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tpsn, t6sc\n#columns tpsn.c02, t6sc.c02",
+  "eval_count": 25,
+  "seconds": 0.585,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6666666666666666,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H63-BIZ": {
+  "tables": [
+   "tpsn"
+  ],
+  "columns": [
+   "tpsn.c03",
+   "tpsn.c01"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tw6sc, tpsn\n#columns tw6sc.c03, tpsn.c03",
+  "eval_count": 25,
+  "seconds": 0.586,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.16666666666666666,
+   "columns_in_schema": 0.6666666666666666,
+   "tables_kept": 1
+  }
+ },
+ "H63-VAG": {
+  "tables": [
+   "twxv",
+   "t6sc"
+  ],
+  "columns": [
+   "twxv.c01",
+   "t6sc.c01",
+   "t6sc.c06"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables twxv, t6sc\n#columns twxv.c01, t6sc.c01",
+  "eval_count": 25,
+  "seconds": 0.586,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.16666666666666666,
+   "columns_in_schema": 0.3333333333333333,
+   "tables_kept": 2
+  }
+ },
+ "H65-CAS": {
+  "tables": [
+   "tu5q",
+   "tx7n",
+   "tpsn"
+  ],
+  "columns": [
+   "tu5q.c13",
+   "tpsn.c10",
+   "tu5q.c01",
+   "tx7n.c01",
+   "tx7n.c04",
+   "tpsn.c01",
+   "tpsn.c02"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tu5q, tpsn\n#columns tu5q.c13, tpsn.c10",
+  "eval_count": 25,
+  "seconds": 0.585,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H65-SCH": {
+  "tables": [
+   "ts53",
+   "t6sc",
+   "tpsn"
+  ],
+  "columns": [
+   "ts53.c01",
+   "tpsn.c10",
+   "t6sc.c01",
+   "t6sc.c07",
+   "tpsn.c01",
+   "tpsn.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, tpsn\n#columns ts53.c01, tpsn.c10",
+  "eval_count": 25,
+  "seconds": 0.584,
+  "error": null,
+  "recall": {
+   "tables_found": 0.0,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.0,
+   "tables_kept": 3
+  }
+ },
+ "H65-BIZ": {
+  "tables": [
+   "tpsn"
+  ],
+  "columns": [
+   "tpsn.c02",
+   "tpsn.c01"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts5q, tpsn\n#columns ts5q.c01, tpsn.c02",
+  "eval_count": 25,
+  "seconds": 0.585,
+  "error": null,
+  "recall": {
+   "tables_found": 0.0,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.0,
+   "tables_kept": 1
+  }
+ },
+ "H65-VAG": {
+  "tables": [
+   "ts53",
+   "tumf",
+   "tu5q",
+   "t6sc",
+   "tcse",
+   "t875",
+   "t89v",
+   "tg6t",
+   "tajj",
+   "t8tg",
+   "t95g",
+   "tm8a",
+   "t3v5",
+   "t3z7"
+  ],
+  "columns": [
+   "ts53.c02",
+   "tumf.c02",
+   "tu5q.c02",
+   "tcse.c02",
+   "t875.c02",
+   "t89v.c02",
+   "tg6t.c02",
+   "tajj.c02",
+   "t8tg.c02",
+   "t95g.c02",
+   "tm8a.c02",
+   "t3v5.c02",
+   "t3z7.c02",
+   "ts53.c01",
+   "tumf.c01",
+   "tu5q.c01",
+   "tu5q.c06",
+   "tu5q.c04",
+   "t6sc.c01",
+   "t6sc.c09",
+   "t6sc.c07",
+   "tcse.c01",
+   "tcse.c04",
+   "tcse.c03",
+   "t875.c01",
+   "t875.c04",
+   "t89v.c01",
+   "t89v.c07",
+   "t89v.c06",
+   "tg6t.c01",
+   "tajj.c01",
+   "tajj.c03",
+   "t8tg.c01",
+   "t8tg.c03",
+   "t95g.c01",
+   "t95g.c03",
+   "tm8a.c01",
+   "tm8a.c03",
+   "t3v5.c01",
+   "t3v5.c03",
+   "t3z7.c01",
+   "t3z7.c04"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, tumf, tu5q, tcse, t875, t89v, tg6t, tajj, t8tg, t95g, tm8a, t3v5, t3z7\n#columns ts53.c02, tumf.c02, tu5q.c02, tcse.c02, t875.c02, t89v.c02, tg6t.c02, tajj.c02, t8tg.c02, t95g.c02, tm8a.c02, t3v5.c02, t3z7.c02",
+  "eval_count": 152,
+  "seconds": 3.095,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 0.3333333333333333,
+   "tables_kept": 14
+  }
+ },
+ "H66-CAS": {
+  "tables": [
+   "t89v",
+   "t3v5",
+   "t3z7"
+  ],
+  "columns": [
+   "t89v.c01",
+   "t3v5.c01",
+   "t3v5.c03",
+   "t3z7.c01",
+   "t3z7.c02"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables t3v5, t3z7\n#columns t3v5.country, t3z7.time_customs_clearance, t3z7.time_import_clearance",
+  "eval_count": 38,
+  "seconds": 0.84,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.2,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H66-SCH": {
+  "tables": [
+   "t89v",
+   "t3v5",
+   "t3z7"
+  ],
+  "columns": [
+   "t3v5.c03",
+   "t3v5.c17",
+   "t89v.c01",
+   "t3v5.c01",
+   "t3z7.c01",
+   "t3z7.c02"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables t3v5, t3z7\n#columns t3v5.c03, t3v5.c17, t3z7.c17",
+  "eval_count": 37,
+  "seconds": 0.822,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.4,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H66-BIZ": {
+  "tables": [
+   "trhn",
+   "t3v5"
+  ],
+  "columns": [
+   "t3v5.c01",
+   "t3v5.c06",
+   "trhn.c06",
+   "trhn.c01",
+   "t3v5.c04"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts3v, t3v5, trhn\n#columns t3v5.c01, t3v5.c06, trhn.c06",
+  "eval_count": 37,
+  "seconds": 0.822,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.2,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H66-VAG": {
+  "tables": [
+   "ts4p",
+   "ts53",
+   "th77",
+   "trhn",
+   "t6sc",
+   "tx7n",
+   "tpsn",
+   "tcse",
+   "t875",
+   "t89v",
+   "tg6t",
+   "tajj",
+   "t8tg",
+   "t95g",
+   "tm8a",
+   "t3v5",
+   "t3z7"
+  ],
+  "columns": [
+   "ts53.c06",
+   "th77.c06",
+   "trhn.c06",
+   "t6sc.c06",
+   "tx7n.c06",
+   "tpsn.c06",
+   "tcse.c06",
+   "t875.c06",
+   "t89v.c06",
+   "tg6t.c06",
+   "tajj.c06",
+   "t8tg.c06",
+   "t95g.c06",
+   "tm8a.c06",
+   "t3v5.c06",
+   "t3z7.c06",
+   "ts4p.c01",
+   "ts53.c01",
+   "th77.c01",
+   "trhn.c01",
+   "trhn.c03",
+   "t6sc.c01",
+   "t6sc.c07",
+   "tx7n.c01",
+   "tx7n.c05",
+   "tpsn.c01",
+   "tpsn.c03",
+   "tpsn.c02",
+   "tcse.c01",
+   "tcse.c04",
+   "t875.c01",
+   "t875.c04",
+   "t875.c03",
+   "t89v.c01",
+   "t89v.c07",
+   "t89v.c03",
+   "tg6t.c01",
+   "tg6t.c03",
+   "tg6t.c02",
+   "tajj.c01",
+   "tajj.c03",
+   "t8tg.c01",
+   "t8tg.c04",
+   "t8tg.c03",
+   "t95g.c01",
+   "t95g.c04",
+   "t95g.c03",
+   "t95g.c02",
+   "tm8a.c01",
+   "tm8a.c04",
+   "tm8a.c03",
+   "t3v5.c01",
+   "t3v5.c04",
+   "t3v5.c03",
+   "t3z7.c01",
+   "t3z7.c05",
+   "t3z7.c04",
+   "t3z7.c03",
+   "t3z7.c02"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts4p, ts53, th77, trhn, t6sc, tx7n, tpsn, tcse, t875, t89v, tg6t, tajj, t8tg, t95g, tm8a, t3v5, t3z7\n#columns ts4p.c06, ts53.c06, th77.c06, trhn.c06, t6sc.c06, tx7n.c06, tpsn.c06, tcse.c06, t875.c06, t89v.c06, tg6t.c06, tajj.c06, t8tg.c06, t95g.c06, tm8a.c06, t3v5.c06, t3z7.c06",
+  "eval_count": 196,
+  "seconds": 3.972,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.4,
+   "columns_in_schema": 1.0,
+   "tables_kept": 17
+  }
+ },
+ "H68-CAS": {
+  "tables": [
+   "t89v",
+   "t3v5",
+   "t3z7"
+  ],
+  "columns": [
+   "t3v5.c06",
+   "t3z7.c07",
+   "t89v.c01",
+   "t3v5.c01",
+   "t3v5.c03",
+   "t3z7.c01",
+   "t3z7.c02"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables twm8a, t3v5, t3z7\n#columns twm8a.c01, t3v5.c06, t3z7.c07",
+  "eval_count": 42,
+  "seconds": 0.921,
+  "error": null,
+  "recall": {
+   "tables_found": 0.0,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.0,
+   "tables_kept": 3
+  }
+ },
+ "H68-SCH": {
+  "tables": [
+   "t95g",
+   "tm8a"
+  ],
+  "columns": [
+   "tm8a.c06",
+   "tm8a.c08",
+   "tm8a.c09",
+   "t95g.c12",
+   "t95g.c01",
+   "tm8a.c01",
+   "tm8a.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tm8a, t95g\n#columns tm8a.c06, COUNT(*) AS count, ROUND(AVG(tm8a.c08 - tm8a.c09), 1) AS avg_days, CAST(SUM(CASE WHEN t95g.c12 = 'paid' THEN 1 ELSE 0 END) * 100.0 / COUNT(*) AS DECIMAL(5, 1)) AS paid_percentage",
+  "eval_count": 96,
+  "seconds": 1.99,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6666666666666666,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H68-BIZ": {
+  "tables": [
+   "trhn",
+   "t95g",
+   "tm8a",
+   "t3v5"
+  ],
+  "columns": [
+   "trhn.c01",
+   "t95g.c01",
+   "t95g.c04",
+   "tm8a.c01",
+   "tm8a.c03",
+   "t3v5.c01",
+   "t3v5.c04"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables tm8a, t3v5\n#columns tm8a.claim_id, tm8a.deductible, tm8a.amount_claimed, t3v5.declaration_date",
+  "eval_count": 41,
+  "seconds": 0.903,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "H68-VAG": {
+  "tables": [
+   "ts4p",
+   "twxv",
+   "tumf",
+   "tu5q",
+   "th77",
+   "trhn",
+   "t6sc",
+   "tx7n",
+   "tpsn",
+   "tcse",
+   "t875",
+   "t89v",
+   "tg6t",
+   "tajj",
+   "t8tg",
+   "t95g",
+   "tm8a",
+   "t3v5",
+   "t3z7"
+  ],
+  "columns": [
+   "ts4p.c01",
+   "twxv.c01",
+   "tumf.c01",
+   "tu5q.c01",
+   "th77.c01",
+   "trhn.c01",
+   "t6sc.c01",
+   "tx7n.c01",
+   "tpsn.c01",
+   "tcse.c01",
+   "t875.c01",
+   "t89v.c01",
+   "tg6t.c01",
+   "tajj.c01",
+   "t8tg.c01",
+   "t95g.c01",
+   "tm8a.c01",
+   "t3v5.c01",
+   "t3z7.c01",
+   "tu5q.c05",
+   "tu5q.c04",
+   "t6sc.c09",
+   "t6sc.c06",
+   "tx7n.c04",
+   "tpsn.c03",
+   "tpsn.c02",
+   "tcse.c03",
+   "t875.c03",
+   "t89v.c03",
+   "tg6t.c03",
+   "tg6t.c02",
+   "tajj.c03",
+   "t8tg.c04",
+   "t8tg.c03",
+   "t95g.c04",
+   "t95g.c02",
+   "tm8a.c04",
+   "tm8a.c03",
+   "t3v5.c04",
+   "t3v5.c03",
+   "t3z7.c05",
+   "t3z7.c03",
+   "t3z7.c02"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts4p, twxv, tumf, tu5q, th77, trhn, t6sc, tx7n, tpsn, tcse, t875, t89v, tg6t, tajj, t8tg, t95g, tm8a, t3v5, t3z7\n#columns ts4p.c01, twxv.c01, tumf.c01, tu5q.c01, th77.c01, trhn.c01, t6sc.c01, tx7n.c01, tpsn.c01, tcse.c01, t875.c01, t89v.c01, tg6t.c01, tajj.c01, t8tg.c01, t95g.c01, tm8a.c01, t3v5.c01, t3z7.c01",
+  "eval_count": 216,
+  "seconds": 4.37,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 1.0,
+   "tables_kept": 19
+  }
+ },
+ "H69-CAS": {
+  "tables": [
+   "th77",
+   "t89v"
+  ],
+  "columns": [
+   "th77.c03",
+   "t89v.c01",
+   "th77.c01",
+   "t89v.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables th77, t89v\n#columns th77.c03, t89v.c01",
+  "eval_count": 27,
+  "seconds": 0.624,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H69-SCH": {
+  "tables": [
+   "ts4p",
+   "th77",
+   "trhn",
+   "tcse",
+   "t875",
+   "t89v",
+   "tg6t",
+   "tajj",
+   "t8tg",
+   "t95g",
+   "tm8a",
+   "t3v5",
+   "t3z7"
+  ],
+  "columns": [
+   "th77.c03",
+   "t89v.c01",
+   "trhn.c03",
+   "tcse.c03",
+   "t875.c01",
+   "tg6t.c01",
+   "tajj.c01",
+   "t8tg.c01",
+   "t95g.c01",
+   "tm8a.c01",
+   "t3v5.c01",
+   "t3z7.c01",
+   "ts4p.c01",
+   "th77.c01",
+   "trhn.c01",
+   "tcse.c01",
+   "t89v.c03",
+   "tg6t.c02",
+   "tajj.c03",
+   "t8tg.c04",
+   "t8tg.c03",
+   "t95g.c04",
+   "t95g.c02",
+   "tm8a.c04",
+   "tm8a.c03",
+   "t3v5.c04",
+   "t3v5.c03",
+   "t3z7.c05",
+   "t3z7.c02"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts4p, th77, t89v, trhn, tcse, t875, t89v, tg6t, tajj, t8tg, t95g, tm8a, t3v5, t3z7\n#columns ts4p.c07, th77.c03, t89v.c01, trhn.c03, tcse.c03, t875.c01, t89v.c01, tg6t.c01, tajj.c01, t8tg.c01, t95g.c01, tm8a.c01, t3v5.c01, t3z7.c01",
+  "eval_count": 165,
+  "seconds": 3.354,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6,
+   "columns_in_schema": 1.0,
+   "tables_kept": 13
+  }
+ },
+ "H69-BIZ": {
+  "tables": [
+   "th77",
+   "t89v"
+  ],
+  "columns": [
+   "th77.c02",
+   "t89v.c01",
+   "th77.c01",
+   "t89v.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables th77, t89v\n#columns th77.c02, t89v.c01",
+  "eval_count": 27,
+  "seconds": 0.628,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.4,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H69-VAG": {
+  "tables": [
+   "ts4p",
+   "th77",
+   "t89v"
+  ],
+  "columns": [
+   "th77.c05",
+   "t89v.c03",
+   "ts4p.c01",
+   "th77.c01",
+   "t89v.c01"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts4p, th77, t89v\n#columns ts4p.c05, th77.c05, t89v.c03",
+  "eval_count": 38,
+  "seconds": 0.843,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.4,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H75-CAS": {
+  "tables": [
+   "ts53",
+   "tu5q",
+   "t6sc",
+   "tpsn"
+  ],
+  "columns": [
+   "ts53.c01",
+   "tu5q.c01",
+   "tpsn.c02",
+   "tu5q.c06",
+   "t6sc.c01",
+   "t6sc.c07",
+   "tpsn.c01",
+   "tpsn.c03"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, tu5q, tpsn\n#columns ts53.c01, tu5q.c01, tpsn.c02",
+  "eval_count": 36,
+  "seconds": 0.803,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.2,
+   "columns_in_schema": 0.4,
+   "tables_kept": 4
+  }
+ },
+ "H75-SCH": {
+  "tables": [
+   "ts53",
+   "tx7n"
+  ],
+  "columns": [
+   "ts53.c01",
+   "tx7n.c09",
+   "tx7n.c01",
+   "tx7n.c06",
+   "tx7n.c05"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, tx7n\n#columns ts53.c01, tx7n.c09",
+  "eval_count": 25,
+  "seconds": 0.586,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.2,
+   "columns_in_schema": 0.6,
+   "tables_kept": 2
+  }
+ },
+ "H75-BIZ": {
+  "tables": [
+   "tpsn"
+  ],
+  "columns": [
+   "tpsn.c02",
+   "tpsn.c01"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts5q, tpsn\n#columns ts5q.c10, tpsn.c02",
+  "eval_count": 25,
+  "seconds": 0.591,
+  "error": null,
+  "recall": {
+   "tables_found": 0.0,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.0,
+   "tables_kept": 1
+  }
+ },
+ "H75-VAG": {
+  "tables": [
+   "ts53",
+   "tx7n",
+   "tpsn"
+  ],
+  "columns": [
+   "ts53.c01",
+   "tx7n.c01",
+   "tpsn.c01",
+   "tx7n.c06",
+   "tx7n.c05",
+   "tpsn.c02"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables ts53, tx7n, tpsn\n#columns ts53.c01, tx7n.c01, tpsn.c01",
+  "eval_count": 36,
+  "seconds": 0.802,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.6,
+   "tables_kept": 3
+  }
+ }
+}

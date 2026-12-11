@@ -1,0 +1,4996 @@
+{
+ "E11-CAS": {
+  "tables": [
+   "crew_members"
+  ],
+  "columns": [
+   "crew_members.crew_rank",
+   "crew_members.is_active",
+   "crew_members.crew_member_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables crew_members\n#columns crew_members.crew_rank, crew_members.is_active",
+  "eval_count": 17,
+  "seconds": 6.257,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E11-SCH": {
+  "tables": [
+   "crew_members"
+  ],
+  "columns": [
+   "crew_members.crew_rank",
+   "crew_members.is_active",
+   "crew_members.crew_member_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables crew_members\n#columns crew_members.crew_rank, crew_members.is_active",
+  "eval_count": 17,
+  "seconds": 0.916,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E11-BIZ": {
+  "tables": [
+   "crew_members"
+  ],
+  "columns": [
+   "crew_members.crew_rank",
+   "crew_members.is_active",
+   "crew_members.crew_member_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables crew_members\n#columns crew_members.crew_rank, crew_members.is_active",
+  "eval_count": 17,
+  "seconds": 0.921,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E11-VAG": {
+  "tables": [
+   "crew_members"
+  ],
+  "columns": [
+   "crew_members.crew_rank",
+   "crew_members.crew_member_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables crew_members\n#columns crew_members.crew_rank",
+  "eval_count": 12,
+  "seconds": 0.702,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E22-CAS": {
+  "tables": [
+   "fuel_uplifts"
+  ],
+  "columns": [
+   "fuel_uplifts.fuel_type",
+   "fuel_uplifts.quantity_litres",
+   "fuel_uplifts.fuel_uplift_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables fuel_uplifts\n#columns fuel_uplifts.fuel_type, fuel_uplifts.quantity_litres",
+  "eval_count": 24,
+  "seconds": 1.223,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E22-SCH": {
+  "tables": [
+   "fuel_uplifts"
+  ],
+  "columns": [
+   "fuel_uplifts.fuel_type",
+   "fuel_uplifts.quantity_litres",
+   "fuel_uplifts.fuel_uplift_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables fuel_uplifts\n#columns fuel_uplifts.fuel_type, fuel_uplifts.quantity_litres",
+  "eval_count": 24,
+  "seconds": 1.224,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E22-BIZ": {
+  "tables": [
+   "fuel_uplifts"
+  ],
+  "columns": [
+   "fuel_uplifts.fuel_type",
+   "fuel_uplifts.quantity_litres",
+   "fuel_uplifts.fuel_uplift_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables fuel_uplifts\n#columns fuel_uplifts.fuel_type, fuel_uplifts.quantity_litres",
+  "eval_count": 24,
+  "seconds": 1.215,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E22-VAG": {
+  "tables": [
+   "fuel_uplifts"
+  ],
+  "columns": [
+   "fuel_uplifts.fuel_type",
+   "fuel_uplifts.fuel_uplift_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables fuel_uplifts\n#columns fuel_uplifts.fuel_type",
+  "eval_count": 16,
+  "seconds": 0.873,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E26-CAS": {
+  "tables": [
+   "shipments"
+  ],
+  "columns": [
+   "shipments.declared_value_usd",
+   "shipments.commodity_category",
+   "shipments.shipment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables shipments\n#columns shipments.declared_value_usd, shipments.commodity_category",
+  "eval_count": 17,
+  "seconds": 0.919,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E26-SCH": {
+  "tables": [
+   "shipments"
+  ],
+  "columns": [
+   "shipments.commodity_category",
+   "shipments.declared_value_usd",
+   "shipments.shipment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables shipments\n#columns shipments.commodity_category, shipments.declared_value_usd",
+  "eval_count": 17,
+  "seconds": 0.916,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E26-BIZ": {
+  "tables": [
+   "shipments"
+  ],
+  "columns": [
+   "shipments.declared_value_usd",
+   "shipments.commodity_category",
+   "shipments.total_weight_kg",
+   "shipments.shipment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables shipments\n#columns shipments.declared_value_usd, shipments.commodity_category, shipments.total_weight_kg",
+  "eval_count": 23,
+  "seconds": 1.178,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E26-VAG": {
+  "tables": [
+   "shipments"
+  ],
+  "columns": [
+   "shipments.commodity_category",
+   "shipments.declared_value_usd",
+   "shipments.is_dangerous_goods",
+   "shipments.pieces",
+   "shipments.shipment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables shipments\n#columns shipments.commodity_category, shipments.declared_value_usd, shipments.is_dangerous_goods, shipments.pieces, shipments.shipment_id",
+  "eval_count": 33,
+  "seconds": 1.615,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E28-CAS": {
+  "tables": [
+   "flight_cargo"
+  ],
+  "columns": [
+   "flight_cargo.uld_type",
+   "flight_cargo.flight_cargo_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flight_cargo\n#columns flight_cargo.uld_type",
+  "eval_count": 14,
+  "seconds": 0.784,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E28-SCH": {
+  "tables": [
+   "flight_cargo"
+  ],
+  "columns": [
+   "flight_cargo.uld_type",
+   "flight_cargo.flight_cargo_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flight_cargo\n#columns flight_cargo.uld_type",
+  "eval_count": 14,
+  "seconds": 0.787,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E28-BIZ": {
+  "tables": [
+   "flight_cargo"
+  ],
+  "columns": [
+   "flight_cargo.uld_type",
+   "flight_cargo.flight_cargo_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flight_cargo\n#columns flight_cargo.uld_type",
+  "eval_count": 14,
+  "seconds": 0.785,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E28-VAG": {
+  "tables": [
+   "shipments"
+  ],
+  "columns": [
+   "shipments.shipment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables shipments\n#columns shipments.uld_type",
+  "eval_count": 10,
+  "seconds": 0.612,
+  "error": null,
+  "recall": {
+   "tables_found": 0.0,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.0,
+   "tables_kept": 1
+  }
+ },
+ "E31-CAS": {
+  "tables": [
+   "payments"
+  ],
+  "columns": [
+   "payments.method",
+   "payments.payment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables payments\n#columns payments.method",
+  "eval_count": 8,
+  "seconds": 0.523,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E31-SCH": {
+  "tables": [
+   "payments"
+  ],
+  "columns": [
+   "payments.method",
+   "payments.payment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables payments\n#columns payments.method",
+  "eval_count": 8,
+  "seconds": 0.531,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E31-BIZ": {
+  "tables": [
+   "payments"
+  ],
+  "columns": [
+   "payments.method",
+   "payments.payment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables payments\n#columns payments.method",
+  "eval_count": 8,
+  "seconds": 0.525,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E31-VAG": {
+  "tables": [
+   "payments"
+  ],
+  "columns": [
+   "payments.amount_usd",
+   "payments.method",
+   "payments.payment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables payments\n#columns payments.amount_usd, payments.method",
+  "eval_count": 13,
+  "seconds": 0.743,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E32-CAS": {
+  "tables": [
+   "payments"
+  ],
+  "columns": [
+   "payments.original_currency",
+   "payments.amount_usd",
+   "payments.payment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables payments\n#columns payments.original_currency, payments.amount_usd",
+  "eval_count": 14,
+  "seconds": 0.791,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E32-SCH": {
+  "tables": [
+   "payments"
+  ],
+  "columns": [
+   "payments.original_amount",
+   "payments.original_currency",
+   "payments.payment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables payments\n#columns payments.original_amount, payments.original_currency",
+  "eval_count": 13,
+  "seconds": 0.746,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E32-BIZ": {
+  "tables": [
+   "payments"
+  ],
+  "columns": [
+   "payments.amount_usd",
+   "payments.original_currency",
+   "payments.payment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables payments\n#columns payments.amount_usd, payments.original_currency",
+  "eval_count": 14,
+  "seconds": 0.785,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E32-VAG": {
+  "tables": [
+   "payments"
+  ],
+  "columns": [
+   "payments.amount_usd",
+   "payments.method",
+   "payments.payment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables payments\n#columns payments.amount_usd, payments.method",
+  "eval_count": 13,
+  "seconds": 0.742,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E35-CAS": {
+  "tables": [
+   "insurance_claims"
+  ],
+  "columns": [
+   "insurance_claims.claim_number",
+   "insurance_claims.status",
+   "insurance_claims.claim_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables insurance_claims\n#columns insurance_claims.claim_number, insurance_claims.status",
+  "eval_count": 19,
+  "seconds": 1.0,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E35-SCH": {
+  "tables": [
+   "insurance_claims"
+  ],
+  "columns": [
+   "insurance_claims.claim_number",
+   "insurance_claims.status",
+   "insurance_claims.claim_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables insurance_claims\n#columns insurance_claims.claim_number, insurance_claims.status",
+  "eval_count": 19,
+  "seconds": 1.003,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E35-BIZ": {
+  "tables": [
+   "insurance_claims"
+  ],
+  "columns": [
+   "insurance_claims.claim_number",
+   "insurance_claims.status",
+   "insurance_claims.claim_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables insurance_claims\n#columns insurance_claims.claim_number, insurance_claims.status",
+  "eval_count": 19,
+  "seconds": 1.033,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E35-VAG": {
+  "tables": [
+   "insurance_claims"
+  ],
+  "columns": [
+   "insurance_claims.claim_number",
+   "insurance_claims.status",
+   "insurance_claims.claim_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables insurance_claims\n#columns insurance_claims.claim_number, insurance_claims.status",
+  "eval_count": 19,
+  "seconds": 1.011,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E37-CAS": {
+  "tables": [
+   "customs_declarations"
+  ],
+  "columns": [
+   "customs_declarations.declaration_type",
+   "customs_declarations.status",
+   "customs_declarations.declaration_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables customs_declarations\n#columns customs_declarations.declaration_type, customs_declarations.status",
+  "eval_count": 19,
+  "seconds": 1.01,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E37-SCH": {
+  "tables": [
+   "customs_declarations"
+  ],
+  "columns": [
+   "customs_declarations.declaration_type",
+   "customs_declarations.status",
+   "customs_declarations.declaration_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables customs_declarations\n#columns customs_declarations.declaration_type, customs_declarations.status",
+  "eval_count": 19,
+  "seconds": 1.013,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E37-BIZ": {
+  "tables": [
+   "customs_declarations"
+  ],
+  "columns": [
+   "customs_declarations.status",
+   "customs_declarations.declaration_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables customs_declarations\n#columns customs_declarations.status",
+  "eval_count": 12,
+  "seconds": 0.704,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E37-VAG": {
+  "tables": [
+   "customs_declarations"
+  ],
+  "columns": [
+   "customs_declarations.customs_country",
+   "customs_declarations.declaration_type",
+   "customs_declarations.shipment_id",
+   "customs_declarations.declaration_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables customs_declarations\n#columns customs_declarations.customs_country, customs_declarations.declaration_type, customs_declarations.shipment_id",
+  "eval_count": 28,
+  "seconds": 1.403,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E45-CAS": {
+  "tables": [
+   "airlines"
+  ],
+  "columns": [
+   "airlines.is_cargo_only",
+   "airlines.airline_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airlines\n#columns airlines.is_cargo_only",
+  "eval_count": 11,
+  "seconds": 0.658,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E45-SCH": {
+  "tables": [
+   "airlines"
+  ],
+  "columns": [
+   "airlines.is_cargo_only",
+   "airlines.name",
+   "airlines.airline_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airlines\n#columns airlines.is_cargo_only, airlines.name",
+  "eval_count": 14,
+  "seconds": 0.792,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E45-BIZ": {
+  "tables": [
+   "airlines",
+   "aircraft_types",
+   "aircraft"
+  ],
+  "columns": [
+   "airlines.airline_id",
+   "airlines.name",
+   "aircraft.aircraft_id",
+   "aircraft.airline_id",
+   "aircraft.type_id",
+   "aircraft_types.type_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airlines, aircraft_types, aircraft\n#columns airlines.airline_id, airlines.name, aircraft.aircraft_id, aircraft.airline_id, aircraft.type_id",
+  "eval_count": 32,
+  "seconds": 1.608,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "E45-VAG": {
+  "tables": [
+   "airlines"
+  ],
+  "columns": [
+   "airlines.is_cargo_only",
+   "airlines.airline_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airlines\n#columns airlines.is_cargo_only",
+  "eval_count": 11,
+  "seconds": 0.669,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E55-CAS": {
+  "tables": [
+   "warehouses"
+  ],
+  "columns": [
+   "warehouses.is_bonded",
+   "warehouses.warehouse_code",
+   "warehouses.warehouse_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables warehouses\n#columns warehouses.is_bonded, warehouses.is_operates_24h, warehouses.warehouse_code",
+  "eval_count": 25,
+  "seconds": 1.3,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E55-SCH": {
+  "tables": [
+   "warehouses"
+  ],
+  "columns": [
+   "warehouses.operates_24h",
+   "warehouses.warehouse_code",
+   "warehouses.warehouse_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables warehouses\n#columns warehouses.operates_24h, warehouses.warehouse_code",
+  "eval_count": 18,
+  "seconds": 0.98,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E55-BIZ": {
+  "tables": [
+   "warehouses"
+  ],
+  "columns": [
+   "warehouses.is_bonded",
+   "warehouses.operates_24h",
+   "warehouses.warehouse_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables warehouses\n#columns warehouses.is_bonded, warehouses.operates_24h",
+  "eval_count": 19,
+  "seconds": 1.023,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E55-VAG": {
+  "tables": [
+   "warehouses"
+  ],
+  "columns": [
+   "warehouses.is_bonded",
+   "warehouses.warehouse_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables warehouses\n#columns warehouses.is_bonded",
+  "eval_count": 11,
+  "seconds": 0.668,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E56-CAS": {
+  "tables": [
+   "warehouses"
+  ],
+  "columns": [
+   "warehouses.monthly_rent_usd",
+   "warehouses.warehouse_code",
+   "warehouses.warehouse_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables warehouses\n#columns warehouses.monthly_rent_usd, warehouses.warehouse_code",
+  "eval_count": 17,
+  "seconds": 0.935,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E56-SCH": {
+  "tables": [
+   "warehouses"
+  ],
+  "columns": [
+   "warehouses.monthly_rent_usd",
+   "warehouses.warehouse_code",
+   "warehouses.warehouse_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables warehouses\n#columns warehouses.monthly_rent_usd, warehouses.warehouse_code",
+  "eval_count": 17,
+  "seconds": 0.934,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E56-BIZ": {
+  "tables": [
+   "warehouses"
+  ],
+  "columns": [
+   "warehouses.monthly_rent_usd",
+   "warehouses.warehouse_code",
+   "warehouses.warehouse_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables warehouses\n#columns warehouses.monthly_rent_usd, warehouses.warehouse_code",
+  "eval_count": 17,
+  "seconds": 0.936,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E56-VAG": {
+  "tables": [
+   "warehouses"
+  ],
+  "columns": [
+   "warehouses.capacity_tonnes",
+   "warehouses.warehouse_type",
+   "warehouses.warehouse_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables warehouses\n#columns warehouses.amount_usd, warehouses.capacity_tonnes, warehouses.warehouse_type",
+  "eval_count": 21,
+  "seconds": 1.113,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E63-CAS": {
+  "tables": [
+   "flights"
+  ],
+  "columns": [
+   "flights.distance_km",
+   "flights.flight_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flights\n#columns flights.distance_km",
+  "eval_count": 9,
+  "seconds": 0.583,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E63-SCH": {
+  "tables": [
+   "flights"
+  ],
+  "columns": [
+   "flights.distance_km",
+   "flights.status",
+   "flights.flight_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flights\n#columns flights.distance_km, flights.status",
+  "eval_count": 12,
+  "seconds": 0.707,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E63-BIZ": {
+  "tables": [
+   "airports",
+   "flights"
+  ],
+  "columns": [
+   "airports.airport_id",
+   "airports.iata_code",
+   "flights.actual_arrival",
+   "flights.actual_departure",
+   "flights.origin_airport_id",
+   "flights.status",
+   "flights.flight_id",
+   "flights.destination_airport_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airports, flights\n#columns airports.airport_id, airports.iata_code, flights.actual_arrival, flights.actual_departure, flights.origin_airport_id, flights.status",
+  "eval_count": 36,
+  "seconds": 1.779,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E63-VAG": {
+  "tables": [
+   "flights"
+  ],
+  "columns": [
+   "flights.distance_km",
+   "flights.flight_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flights\n#columns flights.distance_km",
+  "eval_count": 9,
+  "seconds": 0.58,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E64-CAS": {
+  "tables": [
+   "flights"
+  ],
+  "columns": [
+   "flights.delay_code",
+   "flights.flight_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flights\n#columns flights.delay_code",
+  "eval_count": 9,
+  "seconds": 0.579,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E64-SCH": {
+  "tables": [
+   "flights"
+  ],
+  "columns": [
+   "flights.delay_code",
+   "flights.flight_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flights\n#columns flights.delay_code",
+  "eval_count": 9,
+  "seconds": 0.579,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E64-BIZ": {
+  "tables": [
+   "flights"
+  ],
+  "columns": [
+   "flights.actual_departure",
+   "flights.scheduled_departure",
+   "flights.status",
+   "flights.weather_at_departure",
+   "flights.flight_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flights\n#columns flights.actual_departure, flights.scheduled_departure, flights.status, flights.weather_at_departure",
+  "eval_count": 25,
+  "seconds": 1.29,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E64-VAG": {
+  "tables": [
+   "flights"
+  ],
+  "columns": [
+   "flights.actual_departure",
+   "flights.scheduled_departure",
+   "flights.status",
+   "flights.flight_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flights\n#columns flights.actual_departure, flights.scheduled_departure, flights.status",
+  "eval_count": 19,
+  "seconds": 1.024,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E66-CAS": {
+  "tables": [
+   "crew_assignments"
+  ],
+  "columns": [
+   "crew_assignments.duty_role",
+   "crew_assignments.per_diem_usd",
+   "crew_assignments.assignment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables crew_assignments\n#columns crew_assignments.duty_role, crew_assignments.per_diem_usd",
+  "eval_count": 23,
+  "seconds": 1.203,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E66-SCH": {
+  "tables": [
+   "crew_assignments"
+  ],
+  "columns": [
+   "crew_assignments.duty_role",
+   "crew_assignments.per_diem_usd",
+   "crew_assignments.assignment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables crew_assignments\n#columns crew_assignments.duty_role, crew_assignments.per_diem_usd",
+  "eval_count": 23,
+  "seconds": 1.195,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E66-BIZ": {
+  "tables": [
+   "crew_assignments"
+  ],
+  "columns": [
+   "crew_assignments.duty_role",
+   "crew_assignments.per_diem_usd",
+   "crew_assignments.assignment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables crew_assignments\n#columns crew_assignments.duty_role, crew_assignments.per_diem_usd",
+  "eval_count": 23,
+  "seconds": 1.229,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E66-VAG": {
+  "tables": [
+   "crew_assignments"
+  ],
+  "columns": [
+   "crew_assignments.duty_role",
+   "crew_assignments.per_diem_usd",
+   "crew_assignments.assignment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables crew_assignments\n#columns crew_assignments.duty_role, crew_assignments.per_diem_usd",
+  "eval_count": 23,
+  "seconds": 1.231,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E69-CAS": {
+  "tables": [
+   "maintenance_records"
+  ],
+  "columns": [
+   "maintenance_records.mro_provider",
+   "maintenance_records.maintenance_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables maintenance_records\n#columns maintenance_records.mro_provider",
+  "eval_count": 12,
+  "seconds": 0.744,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E69-SCH": {
+  "tables": [
+   "maintenance_records"
+  ],
+  "columns": [
+   "maintenance_records.mro_provider",
+   "maintenance_records.maintenance_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables maintenance_records\n#columns maintenance_records.mro_provider",
+  "eval_count": 12,
+  "seconds": 0.743,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E69-BIZ": {
+  "tables": [
+   "maintenance_records"
+  ],
+  "columns": [
+   "maintenance_records.mro_provider",
+   "maintenance_records.maintenance_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables maintenance_records\n#columns maintenance_records.mro_provider",
+  "eval_count": 12,
+  "seconds": 0.742,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E69-VAG": {
+  "tables": [
+   "airlines",
+   "aircraft",
+   "maintenance_records"
+  ],
+  "columns": [
+   "airlines.airline_id",
+   "airlines.name",
+   "aircraft.aircraft_id",
+   "aircraft.airline_id",
+   "maintenance_records.aircraft_id",
+   "maintenance_records.status",
+   "maintenance_records.maintenance_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airlines, aircraft, maintenance_records\n#columns airlines.airline_id, airlines.name, aircraft.aircraft_id, aircraft.airline_id, maintenance_records.aircraft_id, maintenance_records.status",
+  "eval_count": 38,
+  "seconds": 1.9,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "E71-CAS": {
+  "tables": [
+   "maintenance_records"
+  ],
+  "columns": [
+   "maintenance_records.check_type",
+   "maintenance_records.status",
+   "maintenance_records.maintenance_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables maintenance_records\n#columns maintenance_records.check_type, maintenance_records.status",
+  "eval_count": 15,
+  "seconds": 0.844,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E71-SCH": {
+  "tables": [
+   "maintenance_records"
+  ],
+  "columns": [
+   "maintenance_records.status",
+   "maintenance_records.work_order_number",
+   "maintenance_records.maintenance_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables maintenance_records\n#columns maintenance_records.status, maintenance_records.work_order_number",
+  "eval_count": 16,
+  "seconds": 0.9,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E71-BIZ": {
+  "tables": [
+   "maintenance_records"
+  ],
+  "columns": [
+   "maintenance_records.check_type",
+   "maintenance_records.status",
+   "maintenance_records.maintenance_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables maintenance_records\n#columns maintenance_records.check_type, maintenance_records.status",
+  "eval_count": 15,
+  "seconds": 0.842,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E71-VAG": {
+  "tables": [
+   "maintenance_records"
+  ],
+  "columns": [
+   "maintenance_records.status",
+   "maintenance_records.maintenance_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables maintenance_records\n#columns maintenance_records.status",
+  "eval_count": 10,
+  "seconds": 0.625,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M01-CAS": {
+  "tables": [
+   "airlines",
+   "aircraft"
+  ],
+  "columns": [
+   "airlines.airline_id",
+   "airlines.name",
+   "aircraft.airline_id",
+   "aircraft.aircraft_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airlines, aircraft\n#columns airlines.airline_id, airlines.name, aircraft.airline_id",
+  "eval_count": 20,
+  "seconds": 1.063,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M01-SCH": {
+  "tables": [
+   "airlines",
+   "aircraft"
+  ],
+  "columns": [
+   "airlines.airline_id",
+   "airlines.name",
+   "aircraft.airline_id",
+   "aircraft.aircraft_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airlines, aircraft\n#columns airlines.airline_id, airlines.name, aircraft.airline_id",
+  "eval_count": 20,
+  "seconds": 1.062,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M01-BIZ": {
+  "tables": [
+   "airlines",
+   "aircraft"
+  ],
+  "columns": [
+   "airlines.airline_id",
+   "airlines.name",
+   "aircraft.airline_id",
+   "aircraft.tail_number",
+   "aircraft.aircraft_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airlines, aircraft\n#columns airlines.airline_id, airlines.name, aircraft.airline_id, aircraft.tail_number",
+  "eval_count": 24,
+  "seconds": 1.242,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M01-VAG": {
+  "tables": [
+   "airlines",
+   "aircraft"
+  ],
+  "columns": [
+   "airlines.airline_id",
+   "airlines.name",
+   "aircraft.airline_id",
+   "aircraft.tail_number",
+   "aircraft.aircraft_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airlines, aircraft\n#columns airlines.airline_id, airlines.name, aircraft.airline_id, aircraft.tail_number",
+  "eval_count": 24,
+  "seconds": 1.24,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M14-CAS": {
+  "tables": [
+   "maintenance_records"
+  ],
+  "columns": [
+   "maintenance_records.check_type",
+   "maintenance_records.labor_cost_usd",
+   "maintenance_records.parts_cost_usd",
+   "maintenance_records.status",
+   "maintenance_records.maintenance_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables maintenance_records\n#columns maintenance_records.check_type, maintenance_records.labor_cost_usd, maintenance_records.parts_cost_usd, maintenance_records.status",
+  "eval_count": 30,
+  "seconds": 1.512,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M14-SCH": {
+  "tables": [
+   "maintenance_records"
+  ],
+  "columns": [
+   "maintenance_records.check_type",
+   "maintenance_records.parts_cost_usd",
+   "maintenance_records.labor_cost_usd",
+   "maintenance_records.status",
+   "maintenance_records.maintenance_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables maintenance_records\n#columns maintenance_records.check_type, maintenance_records.parts_cost_usd, maintenance_records.labor_cost_usd, maintenance_records.status",
+  "eval_count": 30,
+  "seconds": 1.509,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M14-BIZ": {
+  "tables": [
+   "maintenance_records"
+  ],
+  "columns": [
+   "maintenance_records.check_type",
+   "maintenance_records.labor_cost_usd",
+   "maintenance_records.parts_cost_usd",
+   "maintenance_records.status",
+   "maintenance_records.maintenance_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables maintenance_records\n#columns maintenance_records.check_type, maintenance_records.labor_cost_usd, maintenance_records.parts_cost_usd, maintenance_records.status",
+  "eval_count": 30,
+  "seconds": 1.511,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M14-VAG": {
+  "tables": [
+   "maintenance_records"
+  ],
+  "columns": [
+   "maintenance_records.check_type",
+   "maintenance_records.labor_cost_usd",
+   "maintenance_records.parts_cost_usd",
+   "maintenance_records.status",
+   "maintenance_records.maintenance_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables maintenance_records\n#columns maintenance_records.check_type, maintenance_records.labor_cost_usd, maintenance_records.parts_cost_usd, maintenance_records.status",
+  "eval_count": 30,
+  "seconds": 1.517,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M17-CAS": {
+  "tables": [
+   "shipments"
+  ],
+  "columns": [
+   "shipments.chargeable_weight_kg",
+   "shipments.commodity_category",
+   "shipments.shipment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables shipments\n#columns shipments.chargeable_weight_kg, shipments.commodity_category",
+  "eval_count": 18,
+  "seconds": 0.98,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6666666666666666,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M17-SCH": {
+  "tables": [
+   "shipments"
+  ],
+  "columns": [
+   "shipments.chargeable_weight_kg",
+   "shipments.commodity_category",
+   "shipments.status",
+   "shipments.shipment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables shipments\n#columns shipments.chargeable_weight_kg, shipments.commodity_category, shipments.status",
+  "eval_count": 21,
+  "seconds": 1.111,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M17-BIZ": {
+  "tables": [
+   "shipments"
+  ],
+  "columns": [
+   "shipments.awb_number",
+   "shipments.chargeable_weight_kg",
+   "shipments.commodity_category",
+   "shipments.status",
+   "shipments.shipment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables shipments\n#columns shipments.awb_number, shipments.chargeable_weight_kg, shipments.commodity_category, shipments.status",
+  "eval_count": 26,
+  "seconds": 1.332,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M17-VAG": {
+  "tables": [
+   "shipments"
+  ],
+  "columns": [
+   "shipments.commodity_category",
+   "shipments.total_weight_kg",
+   "shipments.shipment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables shipments\n#columns shipments.commodity_category, shipments.total_weight_kg",
+  "eval_count": 16,
+  "seconds": 0.9,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M18-CAS": {
+  "tables": [
+   "customers",
+   "shipments",
+   "invoices"
+  ],
+  "columns": [
+   "customers.customer_id",
+   "customers.sales_region",
+   "shipments.customer_id",
+   "shipments.shipment_id",
+   "invoices.amount_usd",
+   "invoices.shipment_id",
+   "invoices.invoice_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables customers, shipments, invoices\n#columns customers.customer_id, customers.sales_region, shipments.customer_id, shipments.shipment_id, invoices.amount_usd, invoices.shipment_id",
+  "eval_count": 36,
+  "seconds": 2.873,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M18-SCH": {
+  "tables": [
+   "customers",
+   "shipments",
+   "invoices"
+  ],
+  "columns": [
+   "customers.customer_id",
+   "customers.sales_region",
+   "shipments.customer_id",
+   "shipments.shipment_id",
+   "invoices.amount_usd",
+   "invoices.shipment_id",
+   "invoices.invoice_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables customers, shipments, invoices\n#columns customers.customer_id, customers.sales_region, shipments.customer_id, shipments.shipment_id, invoices.amount_usd, invoices.shipment_id",
+  "eval_count": 36,
+  "seconds": 1.769,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M18-BIZ": {
+  "tables": [
+   "customers",
+   "shipments",
+   "invoices"
+  ],
+  "columns": [
+   "customers.customer_id",
+   "customers.sales_region",
+   "shipments.customer_id",
+   "shipments.shipment_id",
+   "invoices.amount_usd",
+   "invoices.shipment_id",
+   "invoices.invoice_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables customers, shipments, invoices\n#columns customers.customer_id, customers.sales_region, shipments.customer_id, shipments.shipment_id, invoices.amount_usd, invoices.shipment_id",
+  "eval_count": 36,
+  "seconds": 1.762,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M18-VAG": {
+  "tables": [
+   "customers",
+   "shipments",
+   "invoices"
+  ],
+  "columns": [
+   "customers.customer_id",
+   "customers.sales_region",
+   "shipments.customer_id",
+   "shipments.shipment_id",
+   "invoices.amount_usd",
+   "invoices.shipment_id",
+   "invoices.invoice_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables customers, shipments, invoices\n#columns customers.customer_id, customers.sales_region, shipments.customer_id, shipments.shipment_id, invoices.amount_usd, invoices.shipment_id",
+  "eval_count": 36,
+  "seconds": 1.741,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M33-CAS": {
+  "tables": [
+   "aircraft",
+   "flights"
+  ],
+  "columns": [
+   "aircraft.aircraft_id",
+   "aircraft.tail_number",
+   "flights.actual_arrival",
+   "flights.actual_departure",
+   "flights.aircraft_id",
+   "flights.status",
+   "flights.flight_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables aircraft, flights\n#columns aircraft.aircraft_id, aircraft.tail_number, flights.actual_arrival, flights.actual_departure, flights.aircraft_id, flights.status",
+  "eval_count": 34,
+  "seconds": 1.665,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M33-SCH": {
+  "tables": [
+   "aircraft",
+   "flights"
+  ],
+  "columns": [
+   "aircraft.aircraft_id",
+   "aircraft.tail_number",
+   "flights.actual_departure",
+   "flights.aircraft_id",
+   "flights.status",
+   "flights.flight_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables aircraft, flights\n#columns aircraft.aircraft_id, aircraft.tail_number, flights.actual_departure, flights.aircraft_id, flights.status",
+  "eval_count": 29,
+  "seconds": 1.473,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M33-BIZ": {
+  "tables": [
+   "aircraft",
+   "flights"
+  ],
+  "columns": [
+   "aircraft.aircraft_id",
+   "aircraft.tail_number",
+   "flights.actual_arrival",
+   "flights.actual_departure",
+   "flights.aircraft_id",
+   "flights.status",
+   "flights.flight_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables aircraft, flights\n#columns aircraft.aircraft_id, aircraft.tail_number, flights.actual_arrival, flights.actual_departure, flights.aircraft_id, flights.status",
+  "eval_count": 34,
+  "seconds": 1.695,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M33-VAG": {
+  "tables": [
+   "aircraft",
+   "flights"
+  ],
+  "columns": [
+   "aircraft.aircraft_id",
+   "aircraft.tail_number",
+   "flights.actual_arrival",
+   "flights.actual_departure",
+   "flights.aircraft_id",
+   "flights.status",
+   "flights.flight_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables aircraft, flights\n#columns aircraft.aircraft_id, aircraft.tail_number, flights.actual_arrival, flights.actual_departure, flights.aircraft_id, flights.status",
+  "eval_count": 34,
+  "seconds": 1.666,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M38-CAS": {
+  "tables": [
+   "crew_members"
+  ],
+  "columns": [
+   "crew_members.crew_rank",
+   "crew_members.employee_number",
+   "crew_members.type_rating_id",
+   "crew_members.crew_member_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables crew_members\n#columns crew_members.crew_rank, crew_members.employee_number, crew_members.type_rating_id",
+  "eval_count": 23,
+  "seconds": 1.183,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.4,
+   "columns_in_schema": 0.6,
+   "tables_kept": 1
+  }
+ },
+ "M38-SCH": {
+  "tables": [
+   "aircraft_types",
+   "aircraft",
+   "crew_members"
+  ],
+  "columns": [
+   "aircraft_types.model",
+   "aircraft_types.type_id",
+   "aircraft.status",
+   "aircraft.type_id",
+   "crew_members.crew_rank",
+   "crew_members.type_rating_id",
+   "aircraft.aircraft_id",
+   "crew_members.crew_member_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables aircraft_types, aircraft, crew_members\n#columns aircraft_types.model, aircraft_types.type_id, aircraft.status, aircraft.type_id, crew_members.crew_rank, crew_members.type_rating_id",
+  "eval_count": 39,
+  "seconds": 1.931,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M38-BIZ": {
+  "tables": [
+   "crew_members"
+  ],
+  "columns": [
+   "crew_members.crew_rank",
+   "crew_members.employee_number",
+   "crew_members.first_name",
+   "crew_members.last_name",
+   "crew_members.crew_member_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables crew_members\n#columns crew_members.crew_rank, crew_members.employee_number, crew_members.first_name, crew_members.last_name",
+  "eval_count": 27,
+  "seconds": 1.393,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.2,
+   "columns_in_schema": 0.6,
+   "tables_kept": 1
+  }
+ },
+ "M38-VAG": {
+  "tables": [
+   "airlines",
+   "aircraft_types",
+   "aircraft"
+  ],
+  "columns": [
+   "airlines.airline_id",
+   "airlines.name",
+   "aircraft.aircraft_id",
+   "aircraft.airline_id",
+   "aircraft_types.model",
+   "aircraft_types.type_id",
+   "aircraft_types.max_payload_kg",
+   "aircraft.type_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airlines, aircraft_types, aircraft\n#columns airlines.airline_id, airlines.name, aircraft.aircraft_id, aircraft.airline_id, aircraft.max_payload_kg, aircraft_types.model, aircraft_types.type_id, aircraft_types.max_payload_kg",
+  "eval_count": 50,
+  "seconds": 2.401,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.4,
+   "columns_in_schema": 0.4,
+   "tables_kept": 3
+  }
+ },
+ "M39-CAS": {
+  "tables": [
+   "airports",
+   "warehouses"
+  ],
+  "columns": [
+   "airports.airport_id",
+   "airports.iata_code",
+   "warehouses.airport_id",
+   "warehouses.warehouse_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airports, warehouses\n#columns airports.airport_id, airports.iata_code, warehouses.airport_id",
+  "eval_count": 22,
+  "seconds": 1.143,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M39-SCH": {
+  "tables": [
+   "airports",
+   "warehouses"
+  ],
+  "columns": [
+   "airports.airport_id",
+   "airports.iata_code",
+   "warehouses.airport_id",
+   "warehouses.warehouse_type",
+   "warehouses.warehouse_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airports, warehouses\n#columns airports.airport_id, airports.iata_code, warehouses.airport_id, warehouses.warehouse_type",
+  "eval_count": 27,
+  "seconds": 1.35,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M39-BIZ": {
+  "tables": [
+   "warehouses"
+  ],
+  "columns": [
+   "warehouses.cold_room_count",
+   "warehouses.warehouse_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables warehouses\n#columns warehouses.cold_room_count",
+  "eval_count": 11,
+  "seconds": 0.656,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.5,
+   "tables_kept": 1
+  }
+ },
+ "M39-VAG": {
+  "tables": [
+   "airports",
+   "warehouses"
+  ],
+  "columns": [
+   "airports.airport_id",
+   "airports.iata_code",
+   "warehouses.airport_id",
+   "warehouses.warehouse_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airports, warehouses\n#columns airports.airport_id, airports.iata_code, warehouses.airport_id",
+  "eval_count": 22,
+  "seconds": 1.153,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M40-CAS": {
+  "tables": [
+   "fuel_uplifts"
+  ],
+  "columns": [
+   "fuel_uplifts.quantity_litres",
+   "fuel_uplifts.supplier_name",
+   "fuel_uplifts.fuel_uplift_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables fuel_uplifts\n#columns fuel_uplifts.quantity_litres, fuel_uplifts.supplier_name",
+  "eval_count": 24,
+  "seconds": 1.234,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M40-SCH": {
+  "tables": [
+   "fuel_uplifts"
+  ],
+  "columns": [
+   "fuel_uplifts.quantity_litres",
+   "fuel_uplifts.supplier_name",
+   "fuel_uplifts.fuel_uplift_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables fuel_uplifts\n#columns fuel_uplifts.quantity_litres, fuel_uplifts.supplier_name",
+  "eval_count": 24,
+  "seconds": 1.229,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M40-BIZ": {
+  "tables": [
+   "fuel_uplifts"
+  ],
+  "columns": [
+   "fuel_uplifts.supplier_name",
+   "fuel_uplifts.total_cost_usd",
+   "fuel_uplifts.quantity_litres",
+   "fuel_uplifts.fuel_uplift_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables fuel_uplifts\n#columns fuel_uplifts.supplier_name, fuel_uplifts.total_cost_usd, fuel_uplifts.quantity_litres",
+  "eval_count": 33,
+  "seconds": 1.646,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M40-VAG": {
+  "tables": [
+   "fuel_uplifts"
+  ],
+  "columns": [
+   "fuel_uplifts.supplier_name",
+   "fuel_uplifts.fuel_uplift_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables fuel_uplifts\n#columns fuel_uplifts.supplier_name",
+  "eval_count": 16,
+  "seconds": 0.886,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M41-CAS": {
+  "tables": [
+   "airports",
+   "airlines"
+  ],
+  "columns": [
+   "airlines.airline_id",
+   "airlines.home_hub_airport_id",
+   "airports.airport_id",
+   "airports.iata_code"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airlines, airports, airlines.home_hub_airport_id\n#columns airlines.airline_id, airlines.home_hub_airport_id, airports.airport_id, airports.iata_code",
+  "eval_count": 36,
+  "seconds": 1.78,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M41-SCH": {
+  "tables": [
+   "airports",
+   "airlines"
+  ],
+  "columns": [
+   "airlines.home_hub_airport_id",
+   "airlines.name",
+   "airports.airport_id",
+   "airports.iata_code",
+   "airlines.airline_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airlines, airports\n#columns airlines.home_hub_airport_id, airlines.name, airports.airport_id, airports.iata_code",
+  "eval_count": 27,
+  "seconds": 1.375,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M41-BIZ": {
+  "tables": [
+   "airports",
+   "airlines"
+  ],
+  "columns": [
+   "airlines.airline_id",
+   "airlines.home_hub_airport_id",
+   "airports.airport_id",
+   "airports.iata_code"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airlines, airports, airlines.home_hub_airport_id\n#columns airlines.airline_id, airlines.home_hub_airport_id, airports.airport_id, airports.iata_code",
+  "eval_count": 36,
+  "seconds": 1.777,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M41-VAG": {
+  "tables": [
+   "airports",
+   "airlines",
+   "aircraft",
+   "flights"
+  ],
+  "columns": [
+   "airports.airport_id",
+   "airports.iata_code",
+   "airlines.home_hub_airport_id",
+   "airlines.is_cargo_only",
+   "airlines.name",
+   "aircraft.aircraft_id",
+   "aircraft.home_airport_id",
+   "flights.actual_arrival",
+   "flights.actual_departure",
+   "flights.aircraft_id",
+   "flights.status",
+   "airlines.airline_id",
+   "aircraft.airline_id",
+   "flights.flight_id",
+   "flights.destination_airport_id",
+   "flights.origin_airport_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airports, airlines, aircraft, flights\n#columns airports.airport_id, airports.iata_code, airlines.home_hub_airport_id, airlines.is_cargo_only, airlines.name, aircraft.aircraft_id, aircraft.home_airport_id, flights.actual_arrival, flights.actual_departure, flights.aircraft_id, flights.status",
+  "eval_count": 66,
+  "seconds": 3.088,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "M54-CAS": {
+  "tables": [
+   "airports",
+   "shipments",
+   "tracking_events"
+  ],
+  "columns": [
+   "airports.airport_id",
+   "airports.iata_code",
+   "shipments.destination_airport_id",
+   "shipments.status",
+   "tracking_events.event_code",
+   "tracking_events.shipment_id",
+   "shipments.shipment_id",
+   "shipments.origin_airport_id",
+   "tracking_events.event_id",
+   "tracking_events.airport_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airports, shipments, tracking_events\n#columns airports.airport_id, airports.iata_code, shipments.destination_airport_id, shipments.status, tracking_events.event_code, tracking_events.shipment_id",
+  "eval_count": 40,
+  "seconds": 1.955,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M54-SCH": {
+  "tables": [
+   "airports",
+   "shipments"
+  ],
+  "columns": [
+   "airports.airport_id",
+   "airports.iata_code",
+   "shipments.destination_airport_id",
+   "shipments.status",
+   "shipments.shipment_id",
+   "shipments.origin_airport_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airports, shipments\n#columns airports.airport_id, airports.iata_code, shipments.destination_airport_id, shipments.status",
+  "eval_count": 26,
+  "seconds": 1.362,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M54-BIZ": {
+  "tables": [
+   "airports",
+   "shipments",
+   "tracking_events"
+  ],
+  "columns": [
+   "airports.airport_id",
+   "airports.iata_code",
+   "shipments.destination_airport_id",
+   "shipments.status",
+   "tracking_events.event_code",
+   "tracking_events.shipment_id",
+   "shipments.shipment_id",
+   "shipments.origin_airport_id",
+   "tracking_events.event_id",
+   "tracking_events.airport_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airports, shipments, tracking_events\n#columns airports.airport_id, airports.iata_code, shipments.destination_airport_id, shipments.status, tracking_events.event_code, tracking_events.shipment_id",
+  "eval_count": 40,
+  "seconds": 1.966,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M54-VAG": {
+  "tables": [
+   "airports",
+   "shipments"
+  ],
+  "columns": [
+   "airports.airport_id",
+   "airports.iata_code",
+   "shipments.destination_airport_id",
+   "shipments.shipment_id",
+   "shipments.origin_airport_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airports, shipments\n#columns airports.airport_id, airports.iata_code, shipments.destination_airport_id",
+  "eval_count": 23,
+  "seconds": 1.187,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M56-CAS": {
+  "tables": [
+   "shipments"
+  ],
+  "columns": [
+   "shipments.is_temperature_controlled",
+   "shipments.booking_date",
+   "shipments.shipment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables shipments\n#columns shipments.is_temperature_controlled, shipments.booking_date",
+  "eval_count": 15,
+  "seconds": 0.848,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M56-SCH": {
+  "tables": [
+   "shipments"
+  ],
+  "columns": [
+   "shipments.booking_date",
+   "shipments.is_temperature_controlled",
+   "shipments.shipment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables shipments\n#columns shipments.booking_date, shipments.is_temperature_controlled",
+  "eval_count": 15,
+  "seconds": 0.843,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M56-BIZ": {
+  "tables": [
+   "shipments"
+  ],
+  "columns": [
+   "shipments.booking_date",
+   "shipments.is_temperature_controlled",
+   "shipments.shipment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables shipments\n#columns shipments.booking_date, shipments.is_temperature_controlled",
+  "eval_count": 15,
+  "seconds": 0.836,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M56-VAG": {
+  "tables": [
+   "shipments"
+  ],
+  "columns": [
+   "shipments.is_temperature_controlled",
+   "shipments.status",
+   "shipments.shipment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables shipments\n#columns shipments.is_temperature_controlled, shipments.status, shipments.submitted_at",
+  "eval_count": 19,
+  "seconds": 1.007,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M59-CAS": {
+  "tables": [
+   "shipments",
+   "invoices"
+  ],
+  "columns": [
+   "shipments.service_level",
+   "shipments.shipment_id",
+   "invoices.amount_usd",
+   "invoices.shipment_id",
+   "invoices.invoice_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables shipments, invoices\n#columns shipments.service_level, shipments.shipment_id, invoices.amount_usd, invoices.shipment_id",
+  "eval_count": 26,
+  "seconds": 1.309,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M59-SCH": {
+  "tables": [
+   "shipments",
+   "invoices"
+  ],
+  "columns": [
+   "shipments.booking_date",
+   "shipments.customer_id",
+   "shipments.service_level",
+   "shipments.shipment_id",
+   "invoices.amount_usd",
+   "invoices.shipment_id",
+   "invoices.invoice_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables shipments, invoices\n#columns shipments.booking_date, shipments.customer_id, shipments.service_level, shipments.shipment_id, invoices.amount_usd, invoices.shipment_id",
+  "eval_count": 34,
+  "seconds": 1.655,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M59-BIZ": {
+  "tables": [
+   "shipments",
+   "invoices"
+  ],
+  "columns": [
+   "shipments.commodity_category",
+   "shipments.shipment_id",
+   "invoices.amount_usd",
+   "invoices.shipment_id",
+   "invoices.invoice_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables shipments, invoices\n#columns shipments.commodity_category, shipments.shipment_id, invoices.amount_usd, invoices.shipment_id",
+  "eval_count": 27,
+  "seconds": 1.363,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M59-VAG": {
+  "tables": [
+   "shipments",
+   "invoices"
+  ],
+  "columns": [
+   "shipments.shipment_id",
+   "shipments.service_level",
+   "invoices.amount_usd",
+   "invoices.shipment_id",
+   "invoices.invoice_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables shipments, invoices\n#columns shipments.shipment_id, shipments.service_level, invoices.amount_usd, invoices.shipment_id",
+  "eval_count": 26,
+  "seconds": 1.322,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M62-CAS": {
+  "tables": [
+   "incidents"
+  ],
+  "columns": [
+   "incidents.root_cause",
+   "incidents.resolved",
+   "incidents.incident_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables incidents\n#columns incidents.root_cause, incidents.resolved",
+  "eval_count": 14,
+  "seconds": 0.788,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M62-SCH": {
+  "tables": [
+   "incidents"
+  ],
+  "columns": [
+   "incidents.root_cause",
+   "incidents.resolved",
+   "incidents.incident_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables incidents\n#columns incidents.root_cause, incidents.resolved",
+  "eval_count": 14,
+  "seconds": 0.786,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M62-BIZ": {
+  "tables": [
+   "incidents"
+  ],
+  "columns": [
+   "incidents.root_cause",
+   "incidents.incident_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables incidents\n#columns incidents.root_cause",
+  "eval_count": 10,
+  "seconds": 0.619,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M62-VAG": {
+  "tables": [
+   "incidents"
+  ],
+  "columns": [
+   "incidents.root_cause",
+   "incidents.incident_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables incidents\n#columns incidents.root_cause",
+  "eval_count": 10,
+  "seconds": 0.614,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M72-CAS": {
+  "tables": [
+   "airlines",
+   "crew_members",
+   "crew_assignments"
+  ],
+  "columns": [
+   "airlines.airline_id",
+   "airlines.name",
+   "crew_assignments.assignment_status",
+   "crew_assignments.crew_member_id",
+   "crew_assignments.per_diem_usd",
+   "crew_assignments.report_time",
+   "crew_members.crew_member_id",
+   "crew_members.is_active",
+   "crew_members.airline_id",
+   "crew_assignments.assignment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airlines, crew_members, crew_assignments\n#columns airlines.airline_id, airlines.name, crew_assignments.assignment_status, crew_assignments.crew_member_id, crew_assignments.per_diem_usd, crew_assignments.report_time, crew_members.crew_member_id, crew_members.is_active",
+  "eval_count": 61,
+  "seconds": 2.84,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M72-SCH": {
+  "tables": [
+   "airlines",
+   "crew_members",
+   "crew_assignments"
+  ],
+  "columns": [
+   "airlines.airline_id",
+   "airlines.name",
+   "crew_members.crew_member_id",
+   "crew_members.email",
+   "crew_members.is_active",
+   "crew_members.last_name",
+   "crew_members.total_flight_hours",
+   "crew_assignments.assignment_status",
+   "crew_assignments.crew_member_id",
+   "crew_assignments.per_diem_usd",
+   "crew_members.airline_id",
+   "crew_assignments.assignment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airlines, crew_members, crew_assignments\n#columns airlines.airline_id, airlines.name, crew_members.crew_member_id, crew_members.email, crew_members.is_active, crew_members.last_name, crew_members.total_flight_hours, crew_assignments.assignment_status, crew_assignments.crew_member_id, crew_assignments.per_diem_usd",
+  "eval_count": 70,
+  "seconds": 3.24,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M72-BIZ": {
+  "tables": [
+   "airlines",
+   "crew_members",
+   "crew_assignments"
+  ],
+  "columns": [
+   "airlines.airline_id",
+   "airlines.name",
+   "crew_members.crew_member_id",
+   "crew_members.employee_number",
+   "crew_members.is_active",
+   "crew_assignments.assignment_status",
+   "crew_assignments.crew_member_id",
+   "crew_assignments.per_diem_usd",
+   "crew_members.airline_id",
+   "crew_assignments.assignment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airlines, crew_members, crew_assignments\n#columns airlines.airline_id, airlines.name, crew_members.crew_member_id, crew_members.employee_number, crew_members.is_active, crew_assignments.assignment_status, crew_assignments.crew_member_id, crew_assignments.per_diem_usd",
+  "eval_count": 60,
+  "seconds": 2.793,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M72-VAG": {
+  "tables": [
+   "airlines",
+   "crew_members",
+   "crew_assignments"
+  ],
+  "columns": [
+   "airlines.airline_id",
+   "airlines.name",
+   "crew_members.crew_member_id",
+   "crew_members.employee_number",
+   "crew_assignments.assignment_status",
+   "crew_assignments.crew_member_id",
+   "crew_assignments.per_diem_usd",
+   "crew_assignments.duty_role",
+   "crew_members.airline_id",
+   "crew_assignments.assignment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airlines, crew_members, crew_assignments\n#columns airlines.airline_id, airlines.name, crew_members.crew_member_id, crew_members.employee_number, crew_assignments.assignment_status, crew_assignments.crew_member_id, crew_assignments.per_diem_usd, crew_assignments.duty_role",
+  "eval_count": 62,
+  "seconds": 2.877,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M74-CAS": {
+  "tables": [
+   "flights"
+  ],
+  "columns": [
+   "flights.cancellation_reason",
+   "flights.status",
+   "flights.flight_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flights\n#columns flights.cancellation_reason, flights.status",
+  "eval_count": 13,
+  "seconds": 0.748,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M74-SCH": {
+  "tables": [
+   "flights"
+  ],
+  "columns": [
+   "flights.scheduled_departure",
+   "flights.status",
+   "flights.flight_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flights\n#columns flights.scheduled_departure, flights.status",
+  "eval_count": 14,
+  "seconds": 0.792,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M74-BIZ": {
+  "tables": [
+   "flights"
+  ],
+  "columns": [
+   "flights.cancellation_reason",
+   "flights.status",
+   "flights.flight_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flights\n#columns flights.cancellation_reason, flights.status",
+  "eval_count": 13,
+  "seconds": 0.771,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M74-VAG": {
+  "tables": [
+   "shipments"
+  ],
+  "columns": [
+   "shipments.booking_date",
+   "shipments.status",
+   "shipments.shipment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables shipments\n#columns shipments.booking_date, shipments.status",
+  "eval_count": 12,
+  "seconds": 0.727,
+  "error": null,
+  "recall": {
+   "tables_found": 0.0,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.0,
+   "tables_kept": 1
+  }
+ },
+ "M77-CAS": {
+  "tables": [
+   "airports",
+   "shipments"
+  ],
+  "columns": [
+   "airports.airport_id",
+   "airports.iata_code",
+   "shipments.origin_airport_id",
+   "shipments.requested_delivery_date",
+   "shipments.shipment_id",
+   "shipments.status",
+   "shipments.destination_airport_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airports, shipments\n#columns airports.airport_id, airports.iata_code, shipments.origin_airport_id, shipments.requested_delivery_date, shipments.shipment_id, shipments.status",
+  "eval_count": 37,
+  "seconds": 1.802,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6666666666666666,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M77-SCH": {
+  "tables": [
+   "airports",
+   "shipments"
+  ],
+  "columns": [
+   "airports.airport_id",
+   "airports.iata_code",
+   "shipments.origin_airport_id",
+   "shipments.requested_delivery_date",
+   "shipments.service_level",
+   "shipments.shipment_id",
+   "shipments.status",
+   "shipments.booking_date",
+   "shipments.destination_airport_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airports, shipments\n#columns airports.airport_id, airports.iata_code, shipments.origin_airport_id, shipments.requested_delivery_date, shipments.service_level, shipments.shipment_id, shipments.status, shipments.booking_date",
+  "eval_count": 45,
+  "seconds": 2.163,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M77-BIZ": {
+  "tables": [
+   "airports",
+   "shipments",
+   "tracking_events"
+  ],
+  "columns": [
+   "airports.airport_id",
+   "airports.iata_code",
+   "shipments.booking_date",
+   "shipments.origin_airport_id",
+   "shipments.service_level",
+   "shipments.status",
+   "tracking_events.event_code",
+   "tracking_events.event_time",
+   "tracking_events.shipment_id",
+   "shipments.shipment_id",
+   "shipments.destination_airport_id",
+   "tracking_events.event_id",
+   "tracking_events.airport_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airports, shipments, tracking_events\n#columns airports.airport_id, airports.iata_code, shipments.booking_date, shipments.origin_airport_id, shipments.service_level, shipments.status, tracking_events.event_code, tracking_events.event_time, tracking_events.shipment_id",
+  "eval_count": 53,
+  "seconds": 2.515,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8333333333333334,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M77-VAG": {
+  "tables": [
+   "airports",
+   "flights",
+   "shipments",
+   "tracking_events"
+  ],
+  "columns": [
+   "airports.airport_id",
+   "airports.iata_code",
+   "flights.actual_arrival",
+   "flights.actual_departure",
+   "flights.destination_airport_id",
+   "flights.flight_id",
+   "flights.status",
+   "shipments.booking_date",
+   "shipments.customer_id",
+   "shipments.shipment_id",
+   "shipments.service_level",
+   "tracking_events.event_code",
+   "tracking_events.event_time",
+   "tracking_events.shipment_id",
+   "flights.origin_airport_id",
+   "shipments.destination_airport_id",
+   "shipments.origin_airport_id",
+   "tracking_events.event_id",
+   "tracking_events.airport_id",
+   "tracking_events.flight_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airports, flights, shipments, tracking_events\n#columns airports.airport_id, airports.iata_code, flights.actual_arrival, flights.actual_departure, flights.destination_airport_id, flights.flight_id, flights.status, shipments.booking_date, shipments.customer_id, shipments.shipment_id, shipments.service_level, tracking_events.event_code, tracking_events.event_time, tracking_events.shipment_id",
+  "eval_count": 79,
+  "seconds": 3.756,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8333333333333334,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "H01-CAS": {
+  "tables": [
+   "airlines",
+   "aircraft",
+   "flights"
+  ],
+  "columns": [
+   "airlines.airline_id",
+   "airlines.name",
+   "aircraft.aircraft_id",
+   "aircraft.airline_id",
+   "flights.actual_arrival",
+   "flights.actual_departure",
+   "flights.aircraft_id",
+   "flights.status",
+   "flights.flight_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airlines, aircraft, flights\n#columns airlines.airline_id, airlines.name, aircraft.aircraft_id, aircraft.airline_id, flights.actual_arrival, flights.actual_departure, flights.aircraft_id, flights.status",
+  "eval_count": 45,
+  "seconds": 2.145,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8571428571428571,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H01-SCH": {
+  "tables": [
+   "aircraft",
+   "flights"
+  ],
+  "columns": [
+   "aircraft.aircraft_id",
+   "aircraft.tail_number",
+   "flights.aircraft_id",
+   "flights.status",
+   "flights.flight_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables aircraft, flights\n#columns aircraft.aircraft_id, aircraft.tail_number, flights.aircraft_id, flights.status",
+  "eval_count": 24,
+  "seconds": 1.26,
+  "error": null,
+  "recall": {
+   "tables_found": 0.6666666666666666,
+   "all_tables_found": false,
+   "columns_listed": 0.5714285714285714,
+   "columns_in_schema": 0.7142857142857143,
+   "tables_kept": 2
+  }
+ },
+ "H01-BIZ": {
+  "tables": [
+   "airlines",
+   "aircraft",
+   "flights"
+  ],
+  "columns": [
+   "airlines.airline_id",
+   "airlines.name",
+   "aircraft.aircraft_id",
+   "aircraft.airline_id",
+   "flights.actual_arrival",
+   "flights.actual_departure",
+   "flights.aircraft_id",
+   "flights.status",
+   "flights.flight_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airlines, aircraft, flights\n#columns airlines.airline_id, airlines.name, aircraft.aircraft_id, aircraft.airline_id, flights.actual_arrival, flights.actual_departure, flights.aircraft_id, flights.status",
+  "eval_count": 45,
+  "seconds": 2.2,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8571428571428571,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H01-VAG": {
+  "tables": [
+   "airlines",
+   "aircraft",
+   "flights"
+  ],
+  "columns": [
+   "airlines.airline_id",
+   "airlines.name",
+   "aircraft.aircraft_id",
+   "aircraft.airline_id",
+   "aircraft.tail_number",
+   "flights.actual_arrival",
+   "flights.actual_departure",
+   "flights.aircraft_id",
+   "flights.status",
+   "flights.flight_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airlines, aircraft, flights\n#columns airlines.airline_id, airlines.name, aircraft.aircraft_id, aircraft.airline_id, aircraft.tail_number, flights.actual_arrival, flights.actual_departure, flights.aircraft_id, flights.status",
+  "eval_count": 49,
+  "seconds": 2.401,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H04-CAS": {
+  "tables": [
+   "flights"
+  ],
+  "columns": [
+   "flights.actual_arrival",
+   "flights.actual_departure",
+   "flights.status",
+   "flights.flight_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flights\n#columns flights.actual_arrival, flights.actual_departure, flights.status",
+  "eval_count": 18,
+  "seconds": 0.971,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "H04-SCH": {
+  "tables": [
+   "flights"
+  ],
+  "columns": [
+   "flights.actual_departure",
+   "flights.status",
+   "flights.flight_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flights\n#columns flights.actual_departure, flights.status",
+  "eval_count": 13,
+  "seconds": 0.748,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "H04-BIZ": {
+  "tables": [
+   "flights"
+  ],
+  "columns": [
+   "flights.actual_departure",
+   "flights.status",
+   "flights.flight_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flights\n#columns flights.actual_departure, flights.status",
+  "eval_count": 13,
+  "seconds": 0.757,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "H04-VAG": {
+  "tables": [
+   "flights"
+  ],
+  "columns": [
+   "flights.actual_arrival",
+   "flights.actual_departure",
+   "flights.status",
+   "flights.flight_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flights\n#columns flights.actual_arrival, flights.actual_departure, flights.status",
+  "eval_count": 18,
+  "seconds": 0.975,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "H07-CAS": {
+  "tables": [
+   "airports",
+   "shipments"
+  ],
+  "columns": [
+   "airports.airport_id",
+   "airports.iata_code",
+   "shipments.origin_airport_id",
+   "shipments.total_weight_kg",
+   "shipments.shipment_id",
+   "shipments.destination_airport_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airports, shipments\n#columns airports.airport_id, airports.iata_code, shipments.origin_airport_id, shipments.total_weight_kg",
+  "eval_count": 29,
+  "seconds": 1.449,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.4444444444444444,
+   "columns_in_schema": 0.4444444444444444,
+   "tables_kept": 2
+  }
+ },
+ "H07-SCH": {
+  "tables": [
+   "airports",
+   "flights",
+   "flight_cargo"
+  ],
+  "columns": [
+   "airports.airport_id",
+   "airports.iata_code",
+   "flights.actual_arrival",
+   "flights.actual_departure",
+   "flights.origin_airport_id",
+   "flights.status",
+   "flights.flight_id",
+   "flights.destination_airport_id",
+   "flight_cargo.flight_cargo_id",
+   "flight_cargo.flight_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airports, flights, flight_cargo\n#columns airports.airport_id, airports.iata_code, flights.actual_arrival, flights.actual_departure, flights.origin_airport_id, flights.status, flights.total_flight_hours, flights.total_cycles, flights.year_manufactured, flights.weekday, flights.weekend, flights.weekday_or_weekend, flights.weekday_or_weekend_or_holiday, flights.weekday_or_weekend_or_holiday_or_saturday, flights.weekday_or_weekend_or_holiday_or_sunday, flights.weekday_or_weekend_or_holiday_or_thursday, flights.weekday_or_weekend_or_holiday_or_tuesday, flights.weekday_or_weekend_or_holiday_or_wednesday, flights.weekday_or_weekend_or_holiday_or_yesterday, flights.weekday_or_weekend_or_holiday_or_today, flights.weekday_or_weekend_or_holiday_or_wu, flights.weekday_or_weekend_or_holiday_or_xmas, flights.weekday_or_weekend_or_holiday_or_yom, flights.weekday_or_weekend_or_holiday_or_zak, flights.weekday_or_weekend_or_holiday_or_zam, flights.weekday_or_weekend_or_holiday_or_zan, flights.weekday_or_weekend_or_holiday_or_zap, flights.weekday_or_weekend_or_holiday_or_zaw, flights.weekday_or_weekend_or_holiday_or_zaz, flights.weekday_or_weekend_or_holiday_or_z",
+  "eval_count": 300,
+  "seconds": 13.514,
+  "error": null,
+  "recall": {
+   "tables_found": 0.75,
+   "all_tables_found": false,
+   "columns_listed": 0.5555555555555556,
+   "columns_in_schema": 0.7777777777777778,
+   "tables_kept": 3
+  }
+ },
+ "H07-BIZ": {
+  "tables": [
+   "airports",
+   "shipments"
+  ],
+  "columns": [
+   "airports.airport_id",
+   "airports.iata_code",
+   "shipments.origin_airport_id",
+   "shipments.total_weight_kg",
+   "shipments.shipment_id",
+   "shipments.destination_airport_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airports, shipments\n#columns airports.airport_id, airports.iata_code, shipments.origin_airport_id, shipments.total_weight_kg",
+  "eval_count": 29,
+  "seconds": 1.438,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.4444444444444444,
+   "columns_in_schema": 0.4444444444444444,
+   "tables_kept": 2
+  }
+ },
+ "H07-VAG": {
+  "tables": [
+   "airports",
+   "shipments",
+   "customs_declarations"
+  ],
+  "columns": [
+   "airports.airport_id",
+   "airports.iata_code",
+   "airports.name",
+   "shipments.customer_id",
+   "shipments.destination_airport_id",
+   "shipments.service_level",
+   "shipments.shipment_id",
+   "customs_declarations.declaration_type",
+   "customs_declarations.shipment_id",
+   "customs_declarations.status",
+   "shipments.origin_airport_id",
+   "customs_declarations.declaration_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airports, shipments, customs_declarations\n#columns airports.airport_id, airports.iata_code, airports.name, shipments.customer_id, shipments.destination_airport_id, shipments.service_level, shipments.shipment_id, customs_declarations.declaration_type, customs_declarations.shipment_id, customs_declarations.status",
+  "eval_count": 62,
+  "seconds": 2.854,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 0.4444444444444444,
+   "tables_kept": 3
+  }
+ },
+ "H09-CAS": {
+  "tables": [
+   "airports",
+   "aircraft",
+   "flights"
+  ],
+  "columns": [
+   "airports.airport_id",
+   "airports.iata_code",
+   "aircraft.aircraft_id",
+   "aircraft.home_airport_id",
+   "flights.actual_arrival",
+   "flights.aircraft_id",
+   "flights.status",
+   "flights.flight_id",
+   "flights.destination_airport_id",
+   "flights.origin_airport_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airports, aircraft, flights\n#columns airports.airport_id, airports.iata_code, aircraft.aircraft_id, aircraft.home_airport_id, flights.actual_arrival, flights.aircraft_id, flights.status",
+  "eval_count": 43,
+  "seconds": 2.052,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.7142857142857143,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H09-SCH": {
+  "tables": [
+   "airports",
+   "aircraft",
+   "flights"
+  ],
+  "columns": [
+   "airports.airport_id",
+   "airports.is_cargo_hub",
+   "aircraft.aircraft_id",
+   "aircraft.home_airport_id",
+   "flights.actual_arrival",
+   "flights.aircraft_id",
+   "flights.destination_airport_id",
+   "flights.status",
+   "flights.flight_id",
+   "flights.origin_airport_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airports, aircraft, flights\n#columns airports.airport_id, airports.is_cargo_hub, aircraft.aircraft_id, aircraft.home_airport_id, flights.actual_arrival, flights.aircraft_id, flights.destination_airport_id, flights.status",
+  "eval_count": 50,
+  "seconds": 2.417,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8571428571428571,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H09-BIZ": {
+  "tables": [
+   "airports",
+   "airlines",
+   "aircraft",
+   "flights"
+  ],
+  "columns": [
+   "airports.airport_id",
+   "airports.iata_code",
+   "airlines.airline_id",
+   "airlines.home_hub_airport_id",
+   "aircraft.aircraft_id",
+   "aircraft.home_airport_id",
+   "flights.actual_arrival",
+   "flights.actual_departure",
+   "flights.aircraft_id",
+   "flights.status",
+   "aircraft.airline_id",
+   "flights.flight_id",
+   "flights.destination_airport_id",
+   "flights.origin_airport_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airports, airlines, aircraft, flights\n#columns airports.airport_id, airports.iata_code, airlines.airline_id, airlines.home_hub_airport_id, aircraft.aircraft_id, aircraft.home_airport_id, flights.actual_arrival, flights.actual_departure, flights.aircraft_id, flights.status",
+  "eval_count": 62,
+  "seconds": 2.896,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.7142857142857143,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "H09-VAG": {
+  "tables": [
+   "aircraft",
+   "flights"
+  ],
+  "columns": [
+   "aircraft.aircraft_id",
+   "aircraft.tail_number",
+   "flights.actual_arrival",
+   "flights.actual_departure",
+   "flights.aircraft_id",
+   "flights.status",
+   "flights.flight_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables aircraft, flights\n#columns aircraft.aircraft_id, aircraft.tail_number, flights.actual_arrival, flights.actual_departure, flights.aircraft_id, flights.status",
+  "eval_count": 34,
+  "seconds": 1.67,
+  "error": null,
+  "recall": {
+   "tables_found": 0.6666666666666666,
+   "all_tables_found": false,
+   "columns_listed": 0.5714285714285714,
+   "columns_in_schema": 0.7142857142857143,
+   "tables_kept": 2
+  }
+ },
+ "H15-CAS": {
+  "tables": [
+   "customers",
+   "invoices",
+   "payments"
+  ],
+  "columns": [
+   "customers.customer_id",
+   "customers.loyalty_tier",
+   "invoices.amount_usd",
+   "invoices.discount_usd",
+   "invoices.shipment_id",
+   "invoices.invoice_id",
+   "payments.payment_id",
+   "payments.customer_id",
+   "payments.invoice_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables customers, invoices\n#columns customers.customer_id, customers.loyalty_tier, invoices.amount_usd, invoices.discount_usd, invoices.shipment_id",
+  "eval_count": 33,
+  "seconds": 1.642,
+  "error": null,
+  "recall": {
+   "tables_found": 0.6666666666666666,
+   "all_tables_found": false,
+   "columns_listed": 0.7142857142857143,
+   "columns_in_schema": 0.7142857142857143,
+   "tables_kept": 3
+  }
+ },
+ "H15-SCH": {
+  "tables": [
+   "customers",
+   "invoices",
+   "payments"
+  ],
+  "columns": [
+   "customers.customer_id",
+   "customers.loyalty_tier",
+   "invoices.amount_usd",
+   "invoices.discount_usd",
+   "invoices.shipment_id",
+   "invoices.invoice_id",
+   "payments.payment_id",
+   "payments.customer_id",
+   "payments.invoice_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables customers, invoices\n#columns customers.customer_id, customers.loyalty_tier, invoices.amount_usd, invoices.discount_usd, invoices.shipment_id",
+  "eval_count": 33,
+  "seconds": 1.628,
+  "error": null,
+  "recall": {
+   "tables_found": 0.6666666666666666,
+   "all_tables_found": false,
+   "columns_listed": 0.7142857142857143,
+   "columns_in_schema": 0.7142857142857143,
+   "tables_kept": 3
+  }
+ },
+ "H15-BIZ": {
+  "tables": [
+   "customers",
+   "invoices",
+   "payments"
+  ],
+  "columns": [
+   "customers.customer_id",
+   "customers.loyalty_tier",
+   "invoices.discount_usd",
+   "invoices.shipment_id",
+   "invoices.invoice_id",
+   "payments.payment_id",
+   "payments.customer_id",
+   "payments.invoice_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables customers, invoices\n#columns customers.customer_id, customers.loyalty_tier, invoices.discount_usd, invoices.shipment_id",
+  "eval_count": 28,
+  "seconds": 1.413,
+  "error": null,
+  "recall": {
+   "tables_found": 0.6666666666666666,
+   "all_tables_found": false,
+   "columns_listed": 0.5714285714285714,
+   "columns_in_schema": 0.7142857142857143,
+   "tables_kept": 3
+  }
+ },
+ "H15-VAG": {
+  "tables": [
+   "customers",
+   "shipments",
+   "invoices"
+  ],
+  "columns": [
+   "customers.customer_id",
+   "customers.loyalty_tier",
+   "shipments.customer_id",
+   "shipments.shipment_id",
+   "invoices.discount_usd",
+   "invoices.shipment_id",
+   "invoices.invoice_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables customers, shipments, invoices\n#columns customers.customer_id, customers.loyalty_tier, shipments.customer_id, shipments.shipment_id, invoices.discount_usd, invoices.shipment_id",
+  "eval_count": 39,
+  "seconds": 1.914,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8571428571428571,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H21-CAS": {
+  "tables": [
+   "airports",
+   "flights"
+  ],
+  "columns": [
+   "airports.airport_id",
+   "airports.iata_code",
+   "flights.actual_departure",
+   "flights.origin_airport_id",
+   "flights.status",
+   "flights.flight_id",
+   "flights.destination_airport_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airports, flights\n#columns airports.airport_id, airports.iata_code, flights.actual_departure, flights.origin_airport_id, flights.status",
+  "eval_count": 31,
+  "seconds": 1.533,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H21-SCH": {
+  "tables": [
+   "airports",
+   "flights"
+  ],
+  "columns": [
+   "airports.airport_id",
+   "airports.iata_code",
+   "flights.actual_departure",
+   "flights.origin_airport_id",
+   "flights.status",
+   "flights.flight_id",
+   "flights.destination_airport_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airports, flights\n#columns airports.airport_id, airports.iata_code, flights.actual_departure, flights.origin_airport_id, flights.status",
+  "eval_count": 31,
+  "seconds": 1.579,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H21-BIZ": {
+  "tables": [
+   "airports",
+   "flights"
+  ],
+  "columns": [
+   "airports.airport_id",
+   "airports.iata_code",
+   "flights.actual_arrival",
+   "flights.actual_departure",
+   "flights.destination_airport_id",
+   "flights.status",
+   "flights.flight_id",
+   "flights.origin_airport_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airports, flights\n#columns airports.airport_id, airports.iata_code, flights.actual_arrival, flights.actual_departure, flights.destination_airport_id, flights.status",
+  "eval_count": 36,
+  "seconds": 1.78,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H21-VAG": {
+  "tables": [
+   "airports",
+   "shipments"
+  ],
+  "columns": [
+   "airports.airport_id",
+   "airports.iata_code",
+   "shipments.origin_airport_id",
+   "shipments.shipment_id",
+   "shipments.destination_airport_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airports, shipments\n#columns airports.airport_id, airports.iata_code, shipments.origin_airport_id",
+  "eval_count": 23,
+  "seconds": 1.205,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.4,
+   "columns_in_schema": 0.4,
+   "tables_kept": 2
+  }
+ },
+ "H26-CAS": {
+  "tables": [
+   "crew_members",
+   "crew_assignments"
+  ],
+  "columns": [
+   "crew_members.crew_member_id",
+   "crew_members.employee_number",
+   "crew_assignments.assignment_status",
+   "crew_assignments.block_minutes_credited",
+   "crew_assignments.crew_member_id",
+   "crew_assignments.assignment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables crew_members, crew_assignments\n#columns crew_members.crew_member_id, crew_members.employee_number, crew_assignments.assignment_status, crew_assignments.block_minutes_credited, crew_assignments.crew_member_id",
+  "eval_count": 44,
+  "seconds": 2.137,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8333333333333334,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H26-SCH": {
+  "tables": [
+   "crew_assignments"
+  ],
+  "columns": [
+   "crew_assignments.assignment_status",
+   "crew_assignments.block_minutes_credited",
+   "crew_assignments.report_time",
+   "crew_assignments.assignment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables crew_assignments\n#columns crew_assignments.assignment_status, crew_assignments.block_minutes_credited, crew_assignments.employee_number, crew_assignments.report_time",
+  "eval_count": 33,
+  "seconds": 1.636,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.5,
+   "columns_in_schema": 0.6666666666666666,
+   "tables_kept": 1
+  }
+ },
+ "H26-BIZ": {
+  "tables": [
+   "crew_assignments"
+  ],
+  "columns": [
+   "crew_assignments.block_minutes_credited",
+   "crew_assignments.crew_member_id",
+   "crew_assignments.duty_role",
+   "crew_assignments.report_time",
+   "crew_assignments.assignment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables crew_assignments\n#columns crew_assignments.block_minutes_credited, crew_assignments.crew_member_id, crew_assignments.duty_role, crew_assignments.report_time",
+  "eval_count": 36,
+  "seconds": 1.775,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.5,
+   "columns_in_schema": 0.6666666666666666,
+   "tables_kept": 1
+  }
+ },
+ "H26-VAG": {
+  "tables": [
+   "airlines",
+   "aircraft",
+   "flights"
+  ],
+  "columns": [
+   "airlines.airline_id",
+   "airlines.name",
+   "aircraft.aircraft_id",
+   "aircraft.airline_id",
+   "flights.actual_arrival",
+   "flights.actual_departure",
+   "flights.aircraft_id",
+   "flights.status",
+   "flights.flight_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airlines, aircraft, flights\n#columns airlines.airline_id, airlines.name, aircraft.aircraft_id, aircraft.airline_id, flights.actual_arrival, flights.actual_departure, flights.aircraft_id, flights.status",
+  "eval_count": 45,
+  "seconds": 2.187,
+  "error": null,
+  "recall": {
+   "tables_found": 0.0,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.0,
+   "tables_kept": 3
+  }
+ },
+ "H38-CAS": {
+  "tables": [
+   "shipments"
+  ],
+  "columns": [
+   "shipments.declared_value_usd",
+   "shipments.commodity_category",
+   "shipments.shipment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables shipments\n#columns shipments.declared_value_usd, shipments.commodity_category",
+  "eval_count": 17,
+  "seconds": 0.954,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6666666666666666,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "H38-SCH": {
+  "tables": [
+   "shipments"
+  ],
+  "columns": [
+   "shipments.declared_value_usd",
+   "shipments.commodity_category",
+   "shipments.status",
+   "shipments.shipment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables shipments\n#columns shipments.declared_value_usd, shipments.commodity_category, shipments.status",
+  "eval_count": 20,
+  "seconds": 1.06,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "H38-BIZ": {
+  "tables": [
+   "shipments"
+  ],
+  "columns": [
+   "shipments.declared_value_usd",
+   "shipments.commodity_category",
+   "shipments.shipment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables shipments\n#columns shipments.declared_value_usd, shipments.commodity_category",
+  "eval_count": 17,
+  "seconds": 0.935,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6666666666666666,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "H38-VAG": {
+  "tables": [
+   "shipments"
+  ],
+  "columns": [
+   "shipments.declared_value_usd",
+   "shipments.shipment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables shipments\n#columns shipments.declared_value_usd, shipments.goods_description",
+  "eval_count": 16,
+  "seconds": 0.892,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "H44-CAS": {
+  "tables": [
+   "airlines",
+   "crew_members",
+   "crew_assignments"
+  ],
+  "columns": [
+   "airlines.airline_id",
+   "airlines.name",
+   "crew_members.crew_member_id",
+   "crew_members.employee_number",
+   "crew_members.is_active",
+   "crew_assignments.assignment_status",
+   "crew_assignments.crew_member_id",
+   "crew_assignments.duty_role",
+   "crew_assignments.is_pilot_flying",
+   "crew_assignments.report_time",
+   "crew_assignments.rest_minutes_before",
+   "crew_members.airline_id",
+   "crew_assignments.assignment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airlines, crew_members, crew_assignments\n#columns airlines.airline_id, airlines.name, crew_members.crew_member_id, crew_members.employee_number, crew_members.is_active, crew_members.is_captain, crew_members.is_loadmaster, crew_assignments.assignment_status, crew_assignments.crew_member_id, crew_assignments.duty_role, crew_assignments.is_pilot_flying, crew_assignments.report_time, crew_assignments.rest_minutes_before, crew_assignments.total_flight_hours",
+  "eval_count": 100,
+  "seconds": 4.621,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8888888888888888,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H44-SCH": {
+  "tables": [
+   "airlines",
+   "crew_members",
+   "crew_assignments"
+  ],
+  "columns": [
+   "airlines.airline_id",
+   "airlines.name",
+   "crew_members.crew_member_id",
+   "crew_members.employee_number",
+   "crew_members.is_active",
+   "crew_assignments.assignment_status",
+   "crew_assignments.duty_role",
+   "crew_assignments.block_minutes_credited",
+   "crew_members.airline_id",
+   "crew_assignments.assignment_id",
+   "crew_assignments.crew_member_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airlines, crew_members, crew_assignments\n#columns airlines.airline_id, airlines.name, crew_members.crew_member_id, crew_members.employee_number, crew_members.is_active, crew_assignments.assignment_status, crew_assignments.duty_role, crew_assignments.employee_number, crew_assignments.block_minutes_credited",
+  "eval_count": 64,
+  "seconds": 3.029,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H44-BIZ": {
+  "tables": [
+   "airlines",
+   "aircraft",
+   "crew_members",
+   "crew_assignments"
+  ],
+  "columns": [
+   "airlines.airline_id",
+   "airlines.name",
+   "aircraft.aircraft_id",
+   "aircraft.airline_id",
+   "crew_assignments.assignment_status",
+   "crew_assignments.crew_member_id",
+   "crew_assignments.duty_role",
+   "crew_assignments.is_pilot_flying",
+   "crew_assignments.report_time",
+   "crew_members.crew_member_id",
+   "crew_members.employee_number",
+   "crew_members.total_flight_hours",
+   "crew_members.airline_id",
+   "crew_assignments.assignment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airlines, aircraft, crew_members, crew_assignments\n#columns airlines.airline_id, airlines.name, aircraft.aircraft_id, aircraft.airline_id, crew_assignments.assignment_status, crew_assignments.crew_member_id, crew_assignments.duty_role, crew_assignments.is_pilot_flying, crew_assignments.report_time, crew_members.crew_member_id, crew_members.employee_number, crew_members.total_flight_hours",
+  "eval_count": 86,
+  "seconds": 3.994,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8888888888888888,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "H44-VAG": {
+  "tables": [
+   "airlines",
+   "aircraft",
+   "crew_members",
+   "crew_assignments"
+  ],
+  "columns": [
+   "airlines.airline_id",
+   "airlines.name",
+   "aircraft.aircraft_id",
+   "aircraft.airline_id",
+   "crew_assignments.assignment_status",
+   "crew_assignments.crew_member_id",
+   "crew_assignments.duty_role",
+   "crew_assignments.is_pilot_flying",
+   "crew_members.crew_member_id",
+   "crew_members.crew_rank",
+   "crew_members.airline_id",
+   "crew_assignments.assignment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airlines, aircraft, crew_members, crew_assignments\n#columns airlines.airline_id, airlines.name, aircraft.aircraft_id, aircraft.airline_id, crew_assignments.assignment_status, crew_assignments.crew_member_id, crew_assignments.duty_role, crew_assignments.is_pilot_flying, crew_members.crew_member_id, crew_members.crew_rank",
+  "eval_count": 75,
+  "seconds": 3.492,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.7777777777777778,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "H56-CAS": {
+  "tables": [
+   "airlines",
+   "aircraft",
+   "flights"
+  ],
+  "columns": [
+   "airlines.airline_id",
+   "airlines.name",
+   "aircraft.aircraft_id",
+   "aircraft.airline_id",
+   "flights.actual_arrival",
+   "flights.actual_departure",
+   "flights.aircraft_id",
+   "flights.status",
+   "flights.flight_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airlines, aircraft, flights\n#columns airlines.airline_id, airlines.name, aircraft.aircraft_id, aircraft.airline_id, flights.actual_arrival, flights.actual_departure, flights.aircraft_id, flights.status",
+  "eval_count": 45,
+  "seconds": 2.17,
+  "error": null,
+  "recall": {
+   "tables_found": 0.75,
+   "all_tables_found": false,
+   "columns_listed": 0.6,
+   "columns_in_schema": 0.8,
+   "tables_kept": 3
+  }
+ },
+ "H56-SCH": {
+  "tables": [
+   "airports",
+   "flights"
+  ],
+  "columns": [
+   "airports.airport_id",
+   "airports.iata_code",
+   "flights.actual_arrival",
+   "flights.actual_departure",
+   "flights.origin_airport_id",
+   "flights.status",
+   "flights.destination_airport_id",
+   "flights.flight_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airports, flights\n#columns airports.airport_id, airports.iata_code, flights.actual_arrival, flights.actual_departure, flights.origin_airport_id, flights.status, flights.destination_airport_id",
+  "eval_count": 42,
+  "seconds": 2.056,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.5,
+   "columns_in_schema": 0.6,
+   "tables_kept": 2
+  }
+ },
+ "H56-BIZ": {
+  "tables": [
+   "airlines",
+   "aircraft",
+   "flights"
+  ],
+  "columns": [
+   "airlines.airline_id",
+   "airlines.name",
+   "aircraft.aircraft_id",
+   "aircraft.airline_id",
+   "flights.actual_arrival",
+   "flights.actual_departure",
+   "flights.aircraft_id",
+   "flights.status",
+   "flights.flight_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airlines, aircraft, flights\n#columns airlines.airline_id, airlines.name, aircraft.aircraft_id, aircraft.airline_id, flights.actual_arrival, flights.actual_departure, flights.aircraft_id, flights.status",
+  "eval_count": 45,
+  "seconds": 2.182,
+  "error": null,
+  "recall": {
+   "tables_found": 0.75,
+   "all_tables_found": false,
+   "columns_listed": 0.6,
+   "columns_in_schema": 0.8,
+   "tables_kept": 3
+  }
+ },
+ "H56-VAG": {
+  "tables": [
+   "airlines",
+   "aircraft",
+   "flights"
+  ],
+  "columns": [
+   "airlines.airline_id",
+   "airlines.name",
+   "aircraft.aircraft_id",
+   "aircraft.airline_id",
+   "flights.actual_arrival",
+   "flights.actual_departure",
+   "flights.aircraft_id",
+   "flights.status",
+   "flights.flight_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airlines, aircraft, flights\n#columns airlines.airline_id, airlines.name, aircraft.aircraft_id, aircraft.airline_id, flights.actual_arrival, flights.actual_departure, flights.aircraft_id, flights.status",
+  "eval_count": 45,
+  "seconds": 2.183,
+  "error": null,
+  "recall": {
+   "tables_found": 0.75,
+   "all_tables_found": false,
+   "columns_listed": 0.6,
+   "columns_in_schema": 0.8,
+   "tables_kept": 3
+  }
+ },
+ "H63-CAS": {
+  "tables": [
+   "crew_members",
+   "crew_assignments"
+  ],
+  "columns": [
+   "crew_members.crew_member_id",
+   "crew_members.employee_number",
+   "crew_members.first_name",
+   "crew_members.last_name",
+   "crew_assignments.assignment_status",
+   "crew_assignments.crew_member_id",
+   "crew_assignments.duty_role",
+   "crew_assignments.is_pilot_flying",
+   "crew_assignments.assignment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables crew_members, crew_assignments\n#columns crew_members.crew_member_id, crew_members.employee_number, crew_members.first_name, crew_members.last_name, crew_assignments.assignment_status, crew_assignments.crew_member_id, crew_assignments.duty_role, crew_assignments.is_pilot_flying",
+  "eval_count": 62,
+  "seconds": 2.934,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8333333333333334,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H63-SCH": {
+  "tables": [
+   "crew_members",
+   "crew_assignments"
+  ],
+  "columns": [
+   "crew_members.crew_member_id",
+   "crew_members.employee_number",
+   "crew_assignments.assignment_status",
+   "crew_assignments.crew_member_id",
+   "crew_assignments.duty_role",
+   "crew_assignments.is_pilot_flying",
+   "crew_assignments.assignment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables crew_members, crew_assignments\n#columns crew_members.crew_member_id, crew_members.employee_number, crew_assignments.assignment_status, crew_assignments.crew_member_id, crew_assignments.duty_role, crew_assignments.is_pilot_flying, crew_assignments.status",
+  "eval_count": 57,
+  "seconds": 2.719,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8333333333333334,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H63-BIZ": {
+  "tables": [
+   "crew_members",
+   "crew_assignments"
+  ],
+  "columns": [
+   "crew_members.crew_member_id",
+   "crew_members.employee_number",
+   "crew_members.first_name",
+   "crew_members.last_name",
+   "crew_assignments.assignment_status",
+   "crew_assignments.crew_member_id",
+   "crew_assignments.duty_role",
+   "crew_assignments.assignment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables crew_members, crew_assignments\n#columns crew_members.crew_member_id, crew_members.employee_number, crew_members.first_name, crew_members.last_name, crew_assignments.assignment_status, crew_assignments.crew_member_id, crew_assignments.duty_role",
+  "eval_count": 53,
+  "seconds": 2.545,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8333333333333334,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H63-VAG": {
+  "tables": [
+   "crew_members",
+   "crew_assignments"
+  ],
+  "columns": [
+   "crew_members.crew_member_id",
+   "crew_members.employee_number",
+   "crew_members.is_active",
+   "crew_assignments.assignment_status",
+   "crew_assignments.crew_member_id",
+   "crew_assignments.duty_role",
+   "crew_assignments.assignment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables crew_members, crew_assignments\n#columns crew_members.crew_member_id, crew_members.employee_number, crew_members.is_active, crew_assignments.assignment_status, crew_assignments.crew_member_id, crew_assignments.duty_role",
+  "eval_count": 48,
+  "seconds": 2.315,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8333333333333334,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H65-CAS": {
+  "tables": [
+   "aircraft",
+   "flights"
+  ],
+  "columns": [
+   "aircraft.aircraft_id",
+   "aircraft.tail_number",
+   "flights.actual_departure",
+   "flights.aircraft_id",
+   "flights.status",
+   "flights.flight_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables aircraft, flights\n#columns aircraft.aircraft_id, aircraft.tail_number, flights.actual_departure, flights.aircraft_id, flights.status",
+  "eval_count": 29,
+  "seconds": 1.468,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8333333333333334,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H65-SCH": {
+  "tables": [
+   "aircraft",
+   "flights"
+  ],
+  "columns": [
+   "aircraft.aircraft_id",
+   "aircraft.tail_number",
+   "flights.actual_arrival",
+   "flights.actual_departure",
+   "flights.aircraft_id",
+   "flights.status",
+   "flights.flight_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables aircraft, flights\n#columns aircraft.aircraft_id, aircraft.tail_number, flights.actual_arrival, flights.actual_departure, flights.aircraft_id, flights.status",
+  "eval_count": 34,
+  "seconds": 1.697,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H65-BIZ": {
+  "tables": [
+   "aircraft",
+   "flights"
+  ],
+  "columns": [
+   "aircraft.aircraft_id",
+   "aircraft.tail_number",
+   "flights.actual_arrival",
+   "flights.actual_departure",
+   "flights.aircraft_id",
+   "flights.status",
+   "flights.flight_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables aircraft, flights\n#columns aircraft.aircraft_id, aircraft.tail_number, flights.actual_arrival, flights.actual_departure, flights.aircraft_id, flights.status",
+  "eval_count": 34,
+  "seconds": 1.691,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H65-VAG": {
+  "tables": [
+   "aircraft",
+   "flights",
+   "flight_cargo"
+  ],
+  "columns": [
+   "aircraft.aircraft_id",
+   "aircraft.tail_number",
+   "flights.aircraft_id",
+   "flights.flight_id",
+   "flight_cargo.flight_id",
+   "flight_cargo.shipment_id",
+   "flight_cargo.flight_cargo_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables aircraft, flights, flight_cargo\n#columns aircraft.aircraft_id, aircraft.tail_number, flights.aircraft_id, flights.flight_id, flight_cargo.flight_id, flight_cargo.shipment_id",
+  "eval_count": 44,
+  "seconds": 2.141,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H66-CAS": {
+  "tables": [
+   "customs_declarations"
+  ],
+  "columns": [
+   "customs_declarations.cleared_at",
+   "customs_declarations.customs_country",
+   "customs_declarations.declaration_type",
+   "customs_declarations.submitted_at",
+   "customs_declarations.declaration_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables customs_declarations\n#columns customs_declarations.cleared_at, customs_declarations.customs_country, customs_declarations.declaration_type, customs_declarations.submitted_at",
+  "eval_count": 35,
+  "seconds": 1.737,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "H66-SCH": {
+  "tables": [
+   "customs_declarations"
+  ],
+  "columns": [
+   "customs_declarations.cleared_at",
+   "customs_declarations.customs_country",
+   "customs_declarations.declaration_type",
+   "customs_declarations.shipment_id",
+   "customs_declarations.submitted_at",
+   "customs_declarations.declaration_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables customs_declarations\n#columns customs_declarations.cleared_at, customs_declarations.customs_country, customs_declarations.declaration_type, customs_declarations.shipment_id, customs_declarations.submitted_at",
+  "eval_count": 42,
+  "seconds": 2.028,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "H66-BIZ": {
+  "tables": [
+   "airports",
+   "shipments",
+   "customs_declarations"
+  ],
+  "columns": [
+   "airports.airport_id",
+   "airports.iata_code",
+   "customs_declarations.customs_country",
+   "customs_declarations.declaration_type",
+   "customs_declarations.cleared_at",
+   "customs_declarations.shipment_id",
+   "customs_declarations.status",
+   "shipments.shipment_id",
+   "shipments.destination_airport_id",
+   "shipments.origin_airport_id",
+   "customs_declarations.declaration_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airports, customs_declarations\n#columns airports.airport_id, airports.iata_code, customs_declarations.customs_country, customs_declarations.declaration_type, customs_declarations.cleared_at, customs_declarations.shipment_id, customs_declarations.status",
+  "eval_count": 52,
+  "seconds": 2.502,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H66-VAG": {
+  "tables": [
+   "customs_declarations"
+  ],
+  "columns": [
+   "customs_declarations.customs_country",
+   "customs_declarations.declaration_type",
+   "customs_declarations.status",
+   "customs_declarations.declaration_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables customs_declarations\n#columns customs_declarations.customs_country, customs_declarations.declaration_type, customs_declarations.status",
+  "eval_count": 26,
+  "seconds": 1.343,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "H68-CAS": {
+  "tables": [
+   "insurance_claims"
+  ],
+  "columns": [
+   "insurance_claims.claim_number",
+   "insurance_claims.filed_date",
+   "insurance_claims.insurer_name",
+   "insurance_claims.status",
+   "insurance_claims.settlement_date",
+   "insurance_claims.claim_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables insurance_claims\n#columns insurance_claims.claim_number, insurance_claims.filed_date, insurance_claims.insurer_name, insurance_claims.status, insurance_claims.settlement_date",
+  "eval_count": 40,
+  "seconds": 1.97,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.5,
+   "columns_in_schema": 0.6666666666666666,
+   "tables_kept": 1
+  }
+ },
+ "H68-SCH": {
+  "tables": [
+   "incidents",
+   "insurance_claims"
+  ],
+  "columns": [
+   "insurance_claims.approved_amount_usd",
+   "insurance_claims.claim_number",
+   "insurance_claims.filed_date",
+   "insurance_claims.insurer_name",
+   "insurance_claims.status",
+   "incidents.incident_type",
+   "incidents.reported_at",
+   "incidents.resolved",
+   "incidents.incident_id",
+   "insurance_claims.claim_id",
+   "insurance_claims.incident_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables insurance_claims, incidents\n#columns insurance_claims.approved_amount_usd, insurance_claims.claim_number, insurance_claims.filed_date, insurance_claims.insurer_name, insurance_claims.status, incidents.incident_type, incidents.reported_at, incidents.resolved",
+  "eval_count": 59,
+  "seconds": 2.812,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H68-BIZ": {
+  "tables": [
+   "insurance_claims"
+  ],
+  "columns": [
+   "insurance_claims.approved_amount_usd",
+   "insurance_claims.claim_number",
+   "insurance_claims.insurer_name",
+   "insurance_claims.filed_date",
+   "insurance_claims.status",
+   "insurance_claims.claim_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables insurance_claims\n#columns insurance_claims.approved_amount_usd, insurance_claims.claim_number, insurance_claims.insurer_name, insurance_claims.filed_date, insurance_claims.status",
+  "eval_count": 43,
+  "seconds": 2.096,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.5,
+   "columns_in_schema": 0.6666666666666666,
+   "tables_kept": 1
+  }
+ },
+ "H68-VAG": {
+  "tables": [
+   "insurance_claims"
+  ],
+  "columns": [
+   "insurance_claims.approved_amount_usd",
+   "insurance_claims.insurer_name",
+   "insurance_claims.status",
+   "insurance_claims.claim_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables insurance_claims\n#columns insurance_claims.approved_amount_usd, insurance_claims.insurer_name, insurance_claims.status",
+  "eval_count": 29,
+  "seconds": 1.459,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 0.6666666666666666,
+   "tables_kept": 1
+  }
+ },
+ "H69-CAS": {
+  "tables": [
+   "customers",
+   "shipments"
+  ],
+  "columns": [
+   "customers.customer_id",
+   "customers.name",
+   "customers.sales_region",
+   "shipments.customer_id",
+   "shipments.status",
+   "shipments.shipment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables customers, shipments\n#columns customers.customer_id, customers.name, customers.sales_region, shipments.customer_id, shipments.status",
+  "eval_count": 25,
+  "seconds": 1.286,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H69-SCH": {
+  "tables": [
+   "customers",
+   "shipments"
+  ],
+  "columns": [
+   "customers.customer_id",
+   "customers.name",
+   "customers.sales_region",
+   "shipments.customer_id",
+   "shipments.status",
+   "shipments.shipment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables customers, shipments\n#columns customers.customer_id, customers.name, customers.sales_region, shipments.customer_id, shipments.status",
+  "eval_count": 25,
+  "seconds": 1.29,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H69-BIZ": {
+  "tables": [
+   "customers",
+   "shipments"
+  ],
+  "columns": [
+   "customers.customer_id",
+   "customers.name",
+   "customers.sales_region",
+   "shipments.customer_id",
+   "shipments.shipment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables customers, shipments\n#columns customers.customer_id, customers.name, customers.sales_region, shipments.customer_id",
+  "eval_count": 22,
+  "seconds": 1.165,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H69-VAG": {
+  "tables": [
+   "customers",
+   "shipments"
+  ],
+  "columns": [
+   "customers.customer_id",
+   "customers.name",
+   "customers.sales_region",
+   "shipments.customer_id",
+   "shipments.status",
+   "shipments.shipment_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables customers, shipments\n#columns customers.customer_id, customers.name, customers.sales_region, shipments.customer_id, shipments.status",
+  "eval_count": 25,
+  "seconds": 1.286,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H75-CAS": {
+  "tables": [
+   "aircraft",
+   "flights"
+  ],
+  "columns": [
+   "aircraft.aircraft_id",
+   "aircraft.tail_number",
+   "flights.actual_arrival",
+   "flights.actual_departure",
+   "flights.aircraft_id",
+   "flights.status",
+   "flights.flight_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables aircraft, flights\n#columns aircraft.aircraft_id, aircraft.tail_number, flights.actual_arrival, flights.actual_departure, flights.aircraft_id, flights.status",
+  "eval_count": 34,
+  "seconds": 1.694,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H75-SCH": {
+  "tables": [
+   "aircraft",
+   "flights"
+  ],
+  "columns": [
+   "aircraft.aircraft_id",
+   "aircraft.tail_number",
+   "flights.actual_departure",
+   "flights.aircraft_id",
+   "flights.status",
+   "flights.flight_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables aircraft, flights\n#columns aircraft.aircraft_id, aircraft.tail_number, flights.actual_departure, flights.aircraft_id, flights.status",
+  "eval_count": 29,
+  "seconds": 1.473,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H75-BIZ": {
+  "tables": [
+   "aircraft",
+   "flights"
+  ],
+  "columns": [
+   "aircraft.aircraft_id",
+   "aircraft.tail_number",
+   "flights.actual_arrival",
+   "flights.aircraft_id",
+   "flights.status",
+   "flights.flight_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables aircraft, flights\n#columns aircraft.aircraft_id, aircraft.tail_number, flights.actual_arrival, flights.aircraft_id, flights.status",
+  "eval_count": 29,
+  "seconds": 1.472,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H75-VAG": {
+  "tables": [
+   "airlines",
+   "aircraft",
+   "flights"
+  ],
+  "columns": [
+   "airlines.airline_id",
+   "airlines.name",
+   "aircraft.aircraft_id",
+   "aircraft.airline_id",
+   "flights.actual_arrival",
+   "flights.actual_departure",
+   "flights.aircraft_id",
+   "flights.status",
+   "flights.flight_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables airlines, aircraft, flights\n#columns airlines.airline_id, airlines.name, aircraft.aircraft_id, aircraft.airline_id, flights.actual_arrival, flights.actual_departure, flights.aircraft_id, flights.status",
+  "eval_count": 45,
+  "seconds": 2.179,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ }
+}

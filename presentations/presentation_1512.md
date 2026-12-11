@@ -60,6 +60,49 @@ Training used 2,052 examples (684 questions × 3 schemas) with the data dictiona
 * **Hard questions are still unsolved** (0 to 2%).
 * **BM25 is now the limit:** it finds all needed tables in 85% to 88% of the test questions. In the others, pass 2 cannot be right.
 
+## Two pass, plan 2: trained table finder + trained SQL writer
+
+* **Pass 1** is a 1.5B model trained to find the tables and columns (from the gold tables and columns of the training questions).
+* **Pass 2** is a second 1.5B model trained to write the SQL from the question and the tables pass 1 found.
+* **Training data for pass 2:** the correct tables plus 0 to 2 extra tables, so the model learns to ignore tables it does not need.
+* **Training:** 1 epoch each, about 19 minutes (table finder) and 11 minutes (SQL writer). Same 192 test questions per schema.
+
+**Baseline vs plan 2 (EX %).** Baseline is the untrained model, one pass, SQL only.
+
+| Schema | Difficulty | Baseline | Plan 2 | Difference |
+|---|---|---:|---:|---:|
+| **Normal** | easy | 53.1 | 62.5 | +9.4 |
+| | moderate | 17.2 | 53.1 | +35.9 |
+| | hard | 0.0 | 3.1 | +3.1 |
+| | **total** | 23.4 | **39.6** | **+16.2** |
+| **Mixed** | easy | 53.1 | 56.2 | +3.1 |
+| | moderate | 14.1 | 40.6 | +26.5 |
+| | hard | 0.0 | 1.6 | +1.6 |
+| | **total** | 22.4 | **32.8** | **+10.4** |
+| **Cryptic** | easy | 32.8 | 60.9 | +28.1 |
+| | moderate | 3.1 | 45.3 | +42.2 |
+| | hard | 0.0 | 0.0 | 0.0 |
+| | **total** | 12.0 | **35.4** | **+23.4** |
+
+* **Plan 2 is much better than the baseline on every schema:** +16.2 points on normal, +10.4 on mixed and +23.4 on cryptic.
+* **Moderate questions gain the most** (+26 to +42 points).
+* **Hard questions are still unsolved** (0 to 3%).
+* **Fewest SQL errors so far:** 90% to 95% of the queries run.
+* **The trained table finder** finds all needed tables in 81% to 89% of the test questions, about as often as BM25, but it keeps far fewer tables (1.7 on average, BM25 keeps about 5).
+
+## Plan 2 compared with plan 1 and A
+
+| | Normal | Mixed | Cryptic |
+|---|---:|---:|---:|
+| A (one pass, trained) | 39.6 | 34.9 | 34.9 |
+| **Plan 1** (BM25 + trained SQL writer) | **41.1** | **35.9** | **38.0** |
+| Plan 2 (two trained models) | 39.6 | 32.8 | 35.4 |
+
+* **Plan 2 is a little worse than plan 1** and about the same as A.
+* **It loses on easy questions:** 62.5 instead of 70.3 on normal and 60.9 instead of 68.8 on cryptic. On moderate questions it is as good as plan 1.
+* **Likely reason:** the table finder keeps very few tables. When it misses a table or column, the SQL writer cannot see it. BM25 gives more tables than needed, and the trained SQL writer learned to ignore the extra ones.
+* **The differences are small** (1 to 3 points, a few questions out of 192). A larger test, like the holdout set, is needed for a sure ranking. For now, **plan 1 is the best**.
+
 ## Next steps
 
 1. Train again with 1 epoch and try a smaller learning rate.
