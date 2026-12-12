@@ -1,0 +1,94 @@
+{
+ "E11-CAS": {
+  "tables": [
+   "t6sc"
+  ],
+  "columns": [
+   "t6sc.c01"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "<schema>t6sc (crew members)</schema>\n<think>\n- Goal: count the number of active captains.\n- Output columns: count(*) as num_active_captains.\n- Interpretation: we need to select all rows from the t6sc table where the rank is 'captain' and the current status is 'active'.\n</think>\n<trace>\n1. Source: t6sc.\n2. Joins: none.\n3. Filters: c08 = 'captain' AND c16 = 'active'.\n4. Grouping/aggregation: count(*).\n5. Ordering/limits: none.\n6. Traps: none.\n</trace>",
+  "hint_text": "<schema>t6sc (crew members)</schema>\n<think>\n- Goal: count the number of active captains.\n- Output columns: count(*) as num_active_captains.\n- Interpretation: we need to select all rows from the t6sc table where the rank is 'captain' and the current status is 'active'.\n</think>\n<trace>\n1. Source: t6sc.\n2. Joins: none.\n3. Filters: c08 = 'captain' AND c16 = 'active'.\n4. Grouping/aggregation: count(*).\n5. Ordering/limits: none.\n6. Traps: none.\n</trace>",
+  "eval_count": 138,
+  "hit_max_tokens": false,
+  "seconds": 11.392,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E11-SCH": {
+  "tables": [
+   "t6sc"
+  ],
+  "columns": [
+   "t6sc.c01"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "<schema>t6sc (crew members), ts53 (airports)</schema>\n<think>\n- Goal: count the number of captains working at airports.\n- Output columns: count of captains.\n- Interpretation: we need to count the number of rows in t6sc where the rank is 'captain' and the home base airport is in the list of airports in the ts53 table.\n</think>\n<trace>\n1. Source: t6sc (crew members).\n2. Joins: t6sc.c07 = ts53.c01 (home base airport).\n3. Filters: t6sc.c08 = 'captain'.\n4. Grouping/aggregation: COUNT(*) as captain_count.\n5. Ordering/limits: ORDER BY captain_count DESC LIMIT 10.\n6. Traps: make sure the ts53 table contains all the airports mentioned in t6sc.\n</trace>",
+  "hint_text": "<schema>t6sc (crew members), ts53 (airports)</schema>\n<think>\n- Goal: count the number of captains working at airports.\n- Output columns: count of captains.\n- Interpretation: we need to count the number of rows in t6sc where the rank is 'captain' and the home base airport is in the list of airports in the ts53 table.\n</think>\n<trace>\n1. Source: t6sc (crew members).\n2. Joins: t6sc.c07 = ts53.c01 (home base airport).\n3. Filters: t6sc.c08 = 'captain'.\n4. Grouping/aggregation: COUNT(*) as captain_count.\n5. Ordering/limits: ORDER BY captain_count DESC LIMIT 10.\n6. Traps: make sure the ts53 table contains all the airports mentioned in t6sc.\n</trace>",
+  "eval_count": 192,
+  "hit_max_tokens": false,
+  "seconds": 8.934,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E11-BIZ": {
+  "tables": [
+   "t6sc"
+  ],
+  "columns": [
+   "t6sc.c01"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "<schema>t6sc (crew members)</schema>\n<think>\n- Goal: count the number of active captains.\n- Output columns: count of active captains.\n- Interpretation: we need to filter out non-captains, then group by captain and count the number of rows.\n</think>\n<trace>\n1. Source: t6sc (crew members).\n2. Joins: none.\n3. Filters: t6sc.c08 = 'captain'.\n4. Grouping/aggregation: COUNT(*) over (GROUP BY t6sc.c02).\n5. Ordering/limits: none.\n6. Traps: make sure to use DISTINCT to avoid counting the same captain multiple times.\n</trace>",
+  "hint_text": "<schema>t6sc (crew members)</schema>\n<think>\n- Goal: count the number of active captains.\n- Output columns: count of active captains.\n- Interpretation: we need to filter out non-captains, then group by captain and count the number of rows.\n</think>\n<trace>\n1. Source: t6sc (crew members).\n2. Joins: none.\n3. Filters: t6sc.c08 = 'captain'.\n4. Grouping/aggregation: COUNT(*) over (GROUP BY t6sc.c02).\n5. Ordering/limits: none.\n6. Traps: make sure to use DISTINCT to avoid counting the same captain multiple times.\n</trace>",
+  "eval_count": 147,
+  "hit_max_tokens": false,
+  "seconds": 6.823,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E11-VAG": {
+  "tables": [
+   "t6sc"
+  ],
+  "columns": [
+   "t6sc.c01"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "<schema>t6sc (crew members)</schema>\n<think>\n- Goal: count the number of captains\n- Output column: count of rows\n- Interpretation: each captain is represented by a single row in the table\n</think>\n<trace>\n1. Source: t6sc (crew members)\n2. Joins: none\n3. Filters: t6sc.c08 = 'captain'\n4. Grouping/aggregation: COUNT(*)\n5. Ordering/limits: none\n6. Traps: none\n</trace>",
+  "hint_text": "<schema>t6sc (crew members)</schema>\n<think>\n- Goal: count the number of captains\n- Output column: count of rows\n- Interpretation: each captain is represented by a single row in the table\n</think>\n<trace>\n1. Source: t6sc (crew members)\n2. Joins: none\n3. Filters: t6sc.c08 = 'captain'\n4. Grouping/aggregation: COUNT(*)\n5. Ordering/limits: none\n6. Traps: none\n</trace>",
+  "eval_count": 114,
+  "hit_max_tokens": false,
+  "seconds": 5.318,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ }
+}

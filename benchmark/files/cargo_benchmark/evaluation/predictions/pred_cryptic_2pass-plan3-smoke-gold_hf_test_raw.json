@@ -1,0 +1,117 @@
+{
+ "_run": {
+  "variant": "cryptic",
+  "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "pipeline": "two_pass",
+  "linker": "hint-gold",
+  "plan": "plan3",
+  "link_adapter": null,
+  "sql_adapter": "finetune/runs/smoke-plan3/P2/adapter",
+  "adapter": "finetune/runs/smoke-plan3/P2/adapter",
+  "schema": "compact-pruned",
+  "dictionary": true,
+  "evidence": false,
+  "with_spec": false,
+  "reasoning": "none",
+  "split": "test",
+  "retries": 1,
+  "backend": "transformers",
+  "greedy": true
+ },
+ "E11-CAS": {
+  "raw": "SELECT COUNT(*) AS \"captains\" FROM t6sc AS T1 INNER JOIN ts53 AS T2 ON T1.c09 = T2.c01 WHERE T1.c08 = 'captain' AND T1.c16 = 1",
+  "error": null,
+  "latency_s": 7.143,
+  "pass1_s": 0.0,
+  "pass2_s": 7.143,
+  "attempts": [
+   {
+    "raw": "SELECT COUNT(*) AS \"captains\" FROM t6sc AS T1 INNER JOIN ts53 AS T2 ON T1.c09 = T2.c01 WHERE T1.c08 = 'captain' AND T1.c16 = 1",
+    "sql": "SELECT COUNT(*) AS \"captains\" FROM t6sc AS T1 INNER JOIN ts53 AS T2 ON T1.c09 = T2.c01 WHERE T1.c08 = 'captain' AND T1.c16 = 1",
+    "model_error": null,
+    "exec": "ok",
+    "exec_error": null,
+    "latency_s": 7.143,
+    "eval_count": 55,
+    "eval_duration_s": 7.143,
+    "prompt_eval_count": 6063
+   }
+  ],
+  "retried": false,
+  "eval_count": 55,
+  "eval_duration_s": 7.143,
+  "prompt_eval_count": 6063
+ },
+ "E11-SCH": {
+  "raw": "SELECT COUNT(*) FROM t6sc AS T1 INNER JOIN ts53 AS T2 ON T1.c09 = T2.c01 WHERE T1.c08 = 'captain' AND T1.c16 = 1",
+  "error": null,
+  "latency_s": 2.32,
+  "pass1_s": 0.0,
+  "pass2_s": 2.32,
+  "attempts": [
+   {
+    "raw": "SELECT COUNT(*) FROM t6sc AS T1 INNER JOIN ts53 AS T2 ON T1.c09 = T2.c01 WHERE T1.c08 = 'captain' AND T1.c16 = 1",
+    "sql": "SELECT COUNT(*) FROM t6sc AS T1 INNER JOIN ts53 AS T2 ON T1.c09 = T2.c01 WHERE T1.c08 = 'captain' AND T1.c16 = 1",
+    "model_error": null,
+    "exec": "ok",
+    "exec_error": null,
+    "latency_s": 2.32,
+    "eval_count": 50,
+    "eval_duration_s": 2.32,
+    "prompt_eval_count": 6065
+   }
+  ],
+  "retried": false,
+  "eval_count": 50,
+  "eval_duration_s": 2.32,
+  "prompt_eval_count": 6065
+ },
+ "E11-BIZ": {
+  "raw": "SELECT COUNT(*) AS \"captain_headcount\" FROM t6sc AS t6sc WHERE t6sc.c08 = 'captain' AND t6sc.c16 = 1",
+  "error": null,
+  "latency_s": 1.894,
+  "pass1_s": 0.0,
+  "pass2_s": 1.894,
+  "attempts": [
+   {
+    "raw": "SELECT COUNT(*) AS \"captain_headcount\" FROM t6sc AS t6sc WHERE t6sc.c08 = 'captain' AND t6sc.c16 = 1",
+    "sql": "SELECT COUNT(*) AS \"captain_headcount\" FROM t6sc AS t6sc WHERE t6sc.c08 = 'captain' AND t6sc.c16 = 1",
+    "model_error": null,
+    "exec": "ok",
+    "exec_error": null,
+    "latency_s": 1.894,
+    "eval_count": 40,
+    "eval_duration_s": 1.894,
+    "prompt_eval_count": 6064
+   }
+  ],
+  "retried": false,
+  "eval_count": 40,
+  "eval_duration_s": 1.894,
+  "prompt_eval_count": 6064
+ },
+ "E11-VAG": {
+  "raw": "SELECT COUNT(*) AS captain_count FROM t6sc WHERE c08 = 'captain' AND c16 = 1",
+  "error": null,
+  "latency_s": 1.291,
+  "pass1_s": 0.0,
+  "pass2_s": 1.291,
+  "attempts": [
+   {
+    "raw": "SELECT COUNT(*) AS captain_count FROM t6sc WHERE c08 = 'captain' AND c16 = 1",
+    "sql": "SELECT COUNT(*) AS captain_count FROM t6sc WHERE c08 = 'captain' AND c16 = 1",
+    "model_error": null,
+    "exec": "ok",
+    "exec_error": null,
+    "latency_s": 1.291,
+    "eval_count": 26,
+    "eval_duration_s": 1.291,
+    "prompt_eval_count": 6069
+   }
+  ],
+  "retried": false,
+  "eval_count": 26,
+  "eval_duration_s": 1.291,
+  "prompt_eval_count": 6069
+ }
+}

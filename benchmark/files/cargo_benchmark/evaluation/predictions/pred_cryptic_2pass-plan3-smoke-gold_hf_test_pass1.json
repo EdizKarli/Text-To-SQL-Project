@@ -1,0 +1,102 @@
+{
+ "E11-CAS": {
+  "tables": [
+   "t6sc"
+  ],
+  "columns": [
+   "t6sc.c08",
+   "t6sc.c16",
+   "t6sc.c01"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "<schema>t6sc (crew_members): c08 (crew_rank), c16 (is_active)</schema>\n<think>\n- Goal: one number, a count of crew members.\n- Output columns: the count only.\n- Interpretation: 'captains working for us / active' = c08 = 'captain' AND c16 = 1.\n</think>\n<trace>\n1. Source: t6sc, one row per crew member.\n2. Joins: none needed, every value is in this one table.\n3. Filters: c08 = 'captain' AND c16 = 1.\n4. Grouping/aggregation: COUNT(*).\n5. Ordering/limits: none.\n6. Traps: both conditions are needed, inactive captains do not count.\n</trace>",
+  "hint_text": "<schema>t6sc (crew_members): c08 (crew_rank), c16 (is_active)</schema>\n<think>\n- Goal: one number, a count of crew members.\n- Output columns: the count only.\n- Interpretation: 'captains working for us / active' = c08 = 'captain' AND c16 = 1.\n</think>\n<trace>\n1. Source: t6sc, one row per crew member.\n2. Joins: none needed, every value is in this one table.\n3. Filters: c08 = 'captain' AND c16 = 1.\n4. Grouping/aggregation: COUNT(*).\n5. Ordering/limits: none.\n6. Traps: both conditions are needed, inactive captains do not count.\n</trace>",
+  "eval_count": null,
+  "hit_max_tokens": null,
+  "seconds": 0.0,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E11-SCH": {
+  "tables": [
+   "t6sc"
+  ],
+  "columns": [
+   "t6sc.c08",
+   "t6sc.c16",
+   "t6sc.c01"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "<schema>t6sc (crew_members): c08 (crew_rank), c16 (is_active)</schema>\n<think>\n- Goal: one number, a count of crew members.\n- Output columns: the count only.\n- Interpretation: none needed, the question names the tables and columns directly.\n</think>\n<trace>\n1. Source: t6sc, one row per crew member.\n2. Joins: none needed, every value is in this one table.\n3. Filters: c08 = 'captain' AND c16 = 1.\n4. Grouping/aggregation: COUNT(*).\n5. Ordering/limits: none.\n6. Traps: both conditions are needed, inactive captains do not count.\n</trace>",
+  "hint_text": "<schema>t6sc (crew_members): c08 (crew_rank), c16 (is_active)</schema>\n<think>\n- Goal: one number, a count of crew members.\n- Output columns: the count only.\n- Interpretation: none needed, the question names the tables and columns directly.\n</think>\n<trace>\n1. Source: t6sc, one row per crew member.\n2. Joins: none needed, every value is in this one table.\n3. Filters: c08 = 'captain' AND c16 = 1.\n4. Grouping/aggregation: COUNT(*).\n5. Ordering/limits: none.\n6. Traps: both conditions are needed, inactive captains do not count.\n</trace>",
+  "eval_count": null,
+  "hit_max_tokens": null,
+  "seconds": 0.0,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E11-BIZ": {
+  "tables": [
+   "t6sc"
+  ],
+  "columns": [
+   "t6sc.c08",
+   "t6sc.c16",
+   "t6sc.c01"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "<schema>t6sc (crew_members): c08 (crew_rank), c16 (is_active)</schema>\n<think>\n- Goal: one number, a count of crew members.\n- Output columns: the count only.\n- Interpretation: 'captains working for us / active' = c08 = 'captain' AND c16 = 1.\n</think>\n<trace>\n1. Source: t6sc, one row per crew member.\n2. Joins: none needed, every value is in this one table.\n3. Filters: c08 = 'captain' AND c16 = 1.\n4. Grouping/aggregation: COUNT(*).\n5. Ordering/limits: none.\n6. Traps: both conditions are needed, inactive captains do not count.\n</trace>",
+  "hint_text": "<schema>t6sc (crew_members): c08 (crew_rank), c16 (is_active)</schema>\n<think>\n- Goal: one number, a count of crew members.\n- Output columns: the count only.\n- Interpretation: 'captains working for us / active' = c08 = 'captain' AND c16 = 1.\n</think>\n<trace>\n1. Source: t6sc, one row per crew member.\n2. Joins: none needed, every value is in this one table.\n3. Filters: c08 = 'captain' AND c16 = 1.\n4. Grouping/aggregation: COUNT(*).\n5. Ordering/limits: none.\n6. Traps: both conditions are needed, inactive captains do not count.\n</trace>",
+  "eval_count": null,
+  "hit_max_tokens": null,
+  "seconds": 0.0,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E11-VAG": {
+  "tables": [
+   "t6sc"
+  ],
+  "columns": [
+   "t6sc.c08",
+   "t6sc.c16",
+   "t6sc.c01"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "<schema>t6sc (crew_members): c08 (crew_rank), c16 (is_active)</schema>\n<think>\n- Goal: one number, a count of crew members.\n- Output columns: the count only.\n- Interpretation: from the answer spec, 'captains working for us / active' = c08 = 'captain' AND c16 = 1.\n</think>\n<trace>\n1. Source: t6sc, one row per crew member.\n2. Joins: none needed, every value is in this one table.\n3. Filters: c08 = 'captain' AND c16 = 1.\n4. Grouping/aggregation: COUNT(*).\n5. Ordering/limits: none.\n6. Traps: both conditions are needed, inactive captains do not count.\n</trace>",
+  "hint_text": "<schema>t6sc (crew_members): c08 (crew_rank), c16 (is_active)</schema>\n<think>\n- Goal: one number, a count of crew members.\n- Output columns: the count only.\n- Interpretation: from the answer spec, 'captains working for us / active' = c08 = 'captain' AND c16 = 1.\n</think>\n<trace>\n1. Source: t6sc, one row per crew member.\n2. Joins: none needed, every value is in this one table.\n3. Filters: c08 = 'captain' AND c16 = 1.\n4. Grouping/aggregation: COUNT(*).\n5. Ordering/limits: none.\n6. Traps: both conditions are needed, inactive captains do not count.\n</trace>",
+  "eval_count": null,
+  "hit_max_tokens": null,
+  "seconds": 0.0,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ }
+}

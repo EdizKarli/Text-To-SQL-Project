@@ -1,0 +1,128 @@
+{
+ "_run": {
+  "variant": "cryptic",
+  "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "pipeline": "two_pass",
+  "linker": "hint-base",
+  "plan": "plan3",
+  "link_adapter": null,
+  "sql_adapter": null,
+  "adapter": null,
+  "schema": "compact-pruned",
+  "dictionary": true,
+  "evidence": false,
+  "with_spec": false,
+  "reasoning": "none",
+  "split": "test",
+  "retries": 1,
+  "backend": "transformers",
+  "greedy": true
+ },
+ "E11-CAS": {
+  "raw": "```sql\nSELECT COUNT(DISTINCT T2.c01) FROM ts53 AS T1 INNER JOIN t6sc AS T2 ON T1.c01 = T2.c09 WHERE T2.c16 = 1\n```",
+  "error": null,
+  "latency_s": 15.94,
+  "pass1_s": 14.82,
+  "pass2_s": 1.12,
+  "attempts": [
+   {
+    "raw": "```sql\nSELECT COUNT(DISTINCT T2.c01) FROM ts53 AS T1 INNER JOIN t6sc AS T2 ON T1.c01 = T2.c09 WHERE T2.c16 = 1\n```",
+    "sql": "SELECT COUNT(DISTINCT T2.c01) FROM ts53 AS T1 INNER JOIN t6sc AS T2 ON T1.c01 = T2.c09 WHERE T2.c16 = 1",
+    "model_error": null,
+    "exec": "ok",
+    "exec_error": null,
+    "latency_s": 1.12,
+    "eval_count": 52,
+    "eval_duration_s": 1.12,
+    "prompt_eval_count": 6263
+   }
+  ],
+  "retried": false,
+  "eval_count": 423,
+  "eval_duration_s": 1.12,
+  "prompt_eval_count": 6263
+ },
+ "E11-SCH": {
+  "raw": "```sql\nSELECT COUNT(T2.c01) FROM ts53 AS T1 INNER JOIN t6sc AS T2 ON T1.c01 = T2.c09 WHERE T2.c08 = 'captain' AND T2.c16 = 1 GROUP BY T1.c01;\n```",
+  "error": null,
+  "latency_s": 9.449,
+  "pass1_s": 8.034,
+  "pass2_s": 1.415,
+  "attempts": [
+   {
+    "raw": "```sql\nSELECT COUNT(T2.c01) FROM ts53 AS T1 INNER JOIN t6sc AS T2 ON T1.c01 = T2.c09 WHERE T2.c08 = 'captain' AND T2.c16 = 1 GROUP BY T1.c01;\n```",
+    "sql": "SELECT COUNT(T2.c01) FROM ts53 AS T1 INNER JOIN t6sc AS T2 ON T1.c01 = T2.c09 WHERE T2.c08 = 'captain' AND T2.c16 = 1 GROUP BY T1.c01",
+    "model_error": null,
+    "exec": "ok",
+    "exec_error": null,
+    "latency_s": 1.415,
+    "eval_count": 67,
+    "eval_duration_s": 1.415,
+    "prompt_eval_count": 6308
+   }
+  ],
+  "retried": false,
+  "eval_count": 467,
+  "eval_duration_s": 1.415,
+  "prompt_eval_count": 6308
+ },
+ "E11-BIZ": {
+  "raw": "SELECT COUNT(DISTINCT T2.employee_number) AS active_captains FROM ts53 AS T1 INNER JOIN t6sc AS T2 ON T1.c01 = T2.c09 WHERE T2.rank = 'captain'",
+  "error": null,
+  "latency_s": 11.355,
+  "pass1_s": 9.074,
+  "pass2_s": 2.281,
+  "attempts": [
+   {
+    "raw": "```sql\nSELECT COUNT(DISTINCT T2.employee_number) AS active_captains FROM ts53 AS T1 INNER JOIN t6sc AS T2 ON T1.c01 = T2.c09 WHERE T2.rank = 'captain';\n```",
+    "sql": "SELECT COUNT(DISTINCT T2.employee_number) AS active_captains FROM ts53 AS T1 INNER JOIN t6sc AS T2 ON T1.c01 = T2.c09 WHERE T2.rank = 'captain'",
+    "model_error": null,
+    "exec": "error",
+    "exec_error": "no such column: T2.employee_number",
+    "latency_s": 1.181,
+    "eval_count": 55,
+    "eval_duration_s": 1.181,
+    "prompt_eval_count": 6345
+   },
+   {
+    "raw": "SELECT COUNT(DISTINCT T2.employee_number) AS active_captains FROM ts53 AS T1 INNER JOIN t6sc AS T2 ON T1.c01 = T2.c09 WHERE T2.rank = 'captain'",
+    "sql": "SELECT COUNT(DISTINCT T2.employee_number) AS active_captains FROM ts53 AS T1 INNER JOIN t6sc AS T2 ON T1.c01 = T2.c09 WHERE T2.rank = 'captain'",
+    "model_error": null,
+    "exec": "error",
+    "exec_error": "no such column: T2.employee_number",
+    "latency_s": 1.1,
+    "eval_count": 51,
+    "eval_duration_s": 1.1,
+    "prompt_eval_count": 6418
+   }
+  ],
+  "retried": true,
+  "eval_count": 558,
+  "eval_duration_s": 2.281,
+  "prompt_eval_count": 6345
+ },
+ "E11-VAG": {
+  "raw": "```sql\nSELECT COUNT(T2.c02) AS captain_count FROM ts53 AS T1 INNER JOIN t6sc AS T2 ON T1.c01 = T2.c07 WHERE T2.c08 = 'captain';\n```",
+  "error": null,
+  "latency_s": 5.999,
+  "pass1_s": 4.862,
+  "pass2_s": 1.137,
+  "attempts": [
+   {
+    "raw": "```sql\nSELECT COUNT(T2.c02) AS captain_count FROM ts53 AS T1 INNER JOIN t6sc AS T2 ON T1.c01 = T2.c07 WHERE T2.c08 = 'captain';\n```",
+    "sql": "SELECT COUNT(T2.c02) AS captain_count FROM ts53 AS T1 INNER JOIN t6sc AS T2 ON T1.c01 = T2.c07 WHERE T2.c08 = 'captain'",
+    "model_error": null,
+    "exec": "ok",
+    "exec_error": null,
+    "latency_s": 1.137,
+    "eval_count": 53,
+    "eval_duration_s": 1.137,
+    "prompt_eval_count": 6133
+   }
+  ],
+  "retried": false,
+  "eval_count": 293,
+  "eval_duration_s": 1.137,
+  "prompt_eval_count": 6133
+ }
+}

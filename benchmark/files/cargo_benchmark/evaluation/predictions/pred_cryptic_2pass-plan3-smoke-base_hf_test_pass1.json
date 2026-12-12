@@ -1,0 +1,94 @@
+{
+ "E11-CAS": {
+  "tables": [
+   "ts53"
+  ],
+  "columns": [
+   "ts53.c01"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "<schema>\nts53 (for home base airport of the crew member)\nt6sc (for crew member)\n</schema>\n\n<think>\nTo find the number of currently active captains, we need to join the `ts53` table with the `t6sc` table based on the `home_base_airport` column, filter the results to include only active crew members (where `c16` is 1), and then count the number of unique `c01` values in the resulting set.\n</think>\n\n<trace>\n1. Source: \n   - `ts53`: Contains information about airports, including their home base airports.\n   - `t6sc`: Contains information about crew members, including their home base airports and whether they are currently active.\n\n2. Joins:\n   - We join `ts53` (T1) with `t6sc` (T2) on the condition that `T1.c01 = T2.c09`, which represents the relationship between the home base airport of the crew member and the aircraft they operate.\n\n3. Filters:\n   - We add a WHERE clause to filter the results to include only rows where `T2.c16` is 1, indicating that the crew member is currently active.\n\n4. Grouping/aggregation:\n   - Since we want to count the number of active captains, we do not need to perform any grouping or aggregation.\n\n5. Ordering/limits:\n   - There are no ordering or limits specified in the question, so we can proceed without them.\n\n6. Traps:\n   - Ensure that the `ts53` and `t6sc` tables have the correct relationships and that the `c01` and `c09` columns exist in both tables.\n</trace>",
+  "hint_text": "<schema>\nts53 (for home base airport of the crew member)\nt6sc (for crew member)\n</schema>\n\n<think>\nTo find the number of currently active captains, we need to join the `ts53` table with the `t6sc` table based on the `home_base_airport` column, filter the results to include only active crew members (where `c16` is 1), and then count the number of unique `c01` values in the resulting set.\n</think>\n\n<trace>\n1. Source: \n   - `ts53`: Contains information about airports, including their home base airports.\n   - `t6sc`: Contains information about crew members, including their home base airports and whether they are currently active.\n\n2. Joins:\n   - We join `ts53` (T1) with `t6sc` (T2) on the condition that `T1.c01 = T2.c09`, which represents the relationship between the home base airport of the crew member and the aircraft they operate.\n\n3. Filters:\n   - We add a WHERE clause to filter the results to include only rows where `T2.c16` is 1, indicating that the crew member is currently active.\n\n4. Grouping/aggregation:\n   - Since we want to count the number of active captains, we do not need to perform any grouping or aggregation.\n\n5. Ordering/limits:\n   - There are no ordering or limits specified in the question, so we can proceed without them.\n\n6. Traps:\n   - Ensure that the `ts53` and `t6sc` tables have the correct relationships and that the `c01` and `c09` columns exist in both tables.\n</trace>",
+  "eval_count": 371,
+  "hit_max_tokens": false,
+  "seconds": 14.82,
+  "error": null,
+  "recall": {
+   "tables_found": 0.0,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.0,
+   "tables_kept": 1
+  }
+ },
+ "E11-SCH": {
+  "tables": [
+   "ts53"
+  ],
+  "columns": [
+   "ts53.c01"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "<schema>\nts53 (home_base airport), t6sc (crew member)\n</schema>\n\n<think>\nTo count the number of crew members who are captains and have been active (currently flying), we need to join the `ts53` table with the `t6sc` table based on the common column `c01`, which represents the airline id. Then, we filter the results to include only those rows where the crew member's rank is 'captain' (`c08 = 'captain'`) and they are currently active (`c16 = 1`). Finally, we group the results by the home base airport (`ts53.c01`) to get the count of active captains for each airport.\n</think>\n\n<trace>\n1. Source: \n   - `ts53`: Contains information about the home base airport of each crew member.\n   - `t6sc`: Contains information about the crew members, including their rank and active status.\n2. Joins: \n   - We join `ts53` (aliased as T1) with `t6sc` (aliased as T2) on the condition that `T1.c01 = T2.c09`.\n3. Filters: \n   - We add two filters to the query: `T2.c08 = 'captain'` and `T2.c16 = 1`.\n4. Grouping/aggregation: \n   - We use the `GROUP BY` clause to group the results by the home base airport (`T1.c01`).\n5. Ordering/limits: \n   - The query does not specify any ordering or limits, so all active captains will be returned.\n6. Traps: \n   - There are no traps in this query, but it assumes that the `ts53` and `t6sc` tables are properly indexed to optimize the join operation.\n</trace>",
+  "hint_text": "<schema>\nts53 (home_base airport), t6sc (crew member)\n</schema>\n\n<think>\nTo count the number of crew members who are captains and have been active (currently flying), we need to join the `ts53` table with the `t6sc` table based on the common column `c01`, which represents the airline id. Then, we filter the results to include only those rows where the crew member's rank is 'captain' (`c08 = 'captain'`) and they are currently active (`c16 = 1`). Finally, we group the results by the home base airport (`ts53.c01`) to get the count of active captains for each airport.\n</think>\n\n<trace>\n1. Source: \n   - `ts53`: Contains information about the home base airport of each crew member.\n   - `t6sc`: Contains information about the crew members, including their rank and active status.\n2. Joins: \n   - We join `ts53` (aliased as T1) with `t6sc` (aliased as T2) on the condition that `T1.c01 = T2.c09`.\n3. Filters: \n   - We add two filters to the query: `T2.c08 = 'captain'` and `T2.c16 = 1`.\n4. Grouping/aggregation: \n   - We use the `GROUP BY` clause to group the results by the home base airport (`T1.c01`).\n5. Ordering/limits: \n   - The query does not specify any ordering or limits, so all active captains will be returned.\n6. Traps: \n   - There are no traps in this query, but it assumes that the `ts53` and `t6sc` tables are properly indexed to optimize the join operation.\n</trace>",
+  "eval_count": 400,
+  "hit_max_tokens": false,
+  "seconds": 8.034,
+  "error": null,
+  "recall": {
+   "tables_found": 0.0,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.0,
+   "tables_kept": 1
+  }
+ },
+ "E11-BIZ": {
+  "tables": [
+   "ts53"
+  ],
+  "columns": [
+   "ts53.c01"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "<schema>\nts53 (for airport information), t6sc (for crew information)\n</schema>\n\n<think>\nTo find the active captain headcount, we need to:\n1. Identify the crew members who are captains.\n2. Count the number of unique captains.\n\nStep-by-step approach:\n1. **Identify the crew members who are captains**: We need to join the `ts53` table (which contains airport information) with the `t6sc` table (which contains crew information) based on the `home_base_airport` column, which is common to both tables. The `t6sc` table contains the `rank` column, which indicates whether the crew member is a captain ('captain').\n\n2. **Count the number of unique captains**: After identifying the captains, we need to count the number of unique `employee_number` values in the `t6sc` table. This will give us the number of active captains.\n\n**Interpretation**: The output will be the number of active captains in the database.\n\n**Trace**:\n1. **Source**: We start by selecting data from the `ts53` table (`SELECT c01 FROM ts53`) to get the airport information.\n2. **Joins**: We then join the `ts53` table with the `t6sc` table using the `home_base_airport` column (`JOIN t6sc ON ts53.c01 = t6sc.c09`) to link each airport with its corresponding crew members.\n3. **Filters**: We filter the results to only include rows where the `rank` column in the `t6sc` table is 'captain' (`WHERE t6sc.c08 = 'captain'`).\n4. **Grouping/aggregation**: Since we want to count the number of unique captains, we use the `COUNT(DISTINCT t6sc.c02)` function to count the number of unique `employee_number` values.\n5. **Ordering/limits**: There are no additional ordering or limiting steps needed as we are simply counting the number of active captains.\n6. **Traps**: No traps were identified during this process.",
+  "hint_text": "<schema>\nts53 (for airport information), t6sc (for crew information)\n</schema>\n\n<think>\nTo find the active captain headcount, we need to:\n1. Identify the crew members who are captains.\n2. Count the number of unique captains.\n\nStep-by-step approach:\n1. **Identify the crew members who are captains**: We need to join the `ts53` table (which contains airport information) with the `t6sc` table (which contains crew information) based on the `home_base_airport` column, which is common to both tables. The `t6sc` table contains the `rank` column, which indicates whether the crew member is a captain ('captain').\n\n2. **Count the number of unique captains**: After identifying the captains, we need to count the number of unique `employee_number` values in the `t6sc` table. This will give us the number of active captains.\n\n**Interpretation**: The output will be the number of active captains in the database.\n\n**Trace**:\n1. **Source**: We start by selecting data from the `ts53` table (`SELECT c01 FROM ts53`) to get the airport information.\n2. **Joins**: We then join the `ts53` table with the `t6sc` table using the `home_base_airport` column (`JOIN t6sc ON ts53.c01 = t6sc.c09`) to link each airport with its corresponding crew members.\n3. **Filters**: We filter the results to only include rows where the `rank` column in the `t6sc` table is 'captain' (`WHERE t6sc.c08 = 'captain'`).\n4. **Grouping/aggregation**: Since we want to count the number of unique captains, we use the `COUNT(DISTINCT t6sc.c02)` function to count the number of unique `employee_number` values.\n5. **Ordering/limits**: There are no additional ordering or limiting steps needed as we are simply counting the number of active captains.\n6. **Traps**: No traps were identified during this process.",
+  "eval_count": 452,
+  "hit_max_tokens": false,
+  "seconds": 9.074,
+  "error": null,
+  "recall": {
+   "tables_found": 0.0,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.0,
+   "tables_kept": 1
+  }
+ },
+ "E11-VAG": {
+  "tables": [
+   "ts53"
+  ],
+  "columns": [
+   "ts53.c01"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "<schema>\nts53 (for home base airport of the crew member)\nt6sc (for crew member)\n</schema>\n\n<think>\n- Goal: Count the number of captains working for us.\n- Output columns: count(*) as captain_count\n- Interpretation: This will give us the total number of crew members who are captains.\n</think>\n\n<trace>\n1. Source: \n   - ts53: To get the home base airport of each crew member.\n   - t6sc: To filter out only the crew members who are captains.\n2. Joins: \n   - We need to join these two tables based on the home base airport column.\n3. Filters: \n   - We need to filter out the rows where the crew member is not a captain.\n4. Grouping/aggregation: \n   - Since we want to count the number of captains, we can use the COUNT(*) function.\n5. Ordering/limits: \n   - There are no specific ordering or limits mentioned in the question.\n6. Traps: \n   - Ensure that the home base airport and crew member columns exist in both tables and are correctly referenced.\n</trace>",
+  "hint_text": "<schema>\nts53 (for home base airport of the crew member)\nt6sc (for crew member)\n</schema>\n\n<think>\n- Goal: Count the number of captains working for us.\n- Output columns: count(*) as captain_count\n- Interpretation: This will give us the total number of crew members who are captains.\n</think>\n\n<trace>\n1. Source: \n   - ts53: To get the home base airport of each crew member.\n   - t6sc: To filter out only the crew members who are captains.\n2. Joins: \n   - We need to join these two tables based on the home base airport column.\n3. Filters: \n   - We need to filter out the rows where the crew member is not a captain.\n4. Grouping/aggregation: \n   - Since we want to count the number of captains, we can use the COUNT(*) function.\n5. Ordering/limits: \n   - There are no specific ordering or limits mentioned in the question.\n6. Traps: \n   - Ensure that the home base airport and crew member columns exist in both tables and are correctly referenced.\n</trace>",
+  "eval_count": 240,
+  "hit_max_tokens": false,
+  "seconds": 4.862,
+  "error": null,
+  "recall": {
+   "tables_found": 0.0,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.0,
+   "tables_kept": 1
+  }
+ }
+}
