@@ -1,0 +1,718 @@
+plan=plan3 tag=trained split=test variants=normal mixed cryptic --sql-adapter finetune/runs/plan3-P2-1.5b/adapter --link-adapter finetune/runs/plan3-P1-1.5b/adapter host=cn18
+`torch_dtype` is deprecated! Use `dtype` instead!
+/cta/users/text2sql_ENS_G3/text2sql/cargo_benchmark/finetune/.venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+plan3 normal test: 192 questions; pass 1 = hint-trained; pass 2 = trained adapter
+[1/192] E11-CAS tables 1 gold found True  ok    SELECT COUNT(*) AS active_captains FROM crew_members WHERE crew_rank = 'captain'
+[2/192] E11-SCH tables 1 gold found True  ok    SELECT COUNT(*) AS captain_crew FROM crew_members WHERE crew_rank = 'captain' AN
+[3/192] E11-BIZ tables 1 gold found True  ok    SELECT COUNT(*) AS active_captains FROM crew_members WHERE crew_rank = 'captain'
+[4/192] E11-VAG tables 1 gold found True  ok    SELECT COUNT(*) AS captain_count FROM crew_members WHERE crew_rank = 'captain'
+[5/192] E22-CAS tables 1 gold found True  ok    SELECT ROUND(SUM(quantity_litres), 1) AS jet_a_total_litres FROM fuel_uplifts WH
+[6/192] E22-SCH tables 1 gold found True  ok    SELECT ROUND(SUM(quantity_litres), 1) AS jet_a_litres FROM fuel_uplifts WHERE fu
+[7/192] E22-BIZ tables 1 gold found True  ok    SELECT ROUND(SUM(quantity_litres), 1) AS jet_a_uplifted_litres FROM fuel_uplifts
+[8/192] E22-VAG tables 1 gold found True  ok    SELECT ROUND(SUM(quantity_litres), 1) AS jet_a_litres FROM fuel_uplifts WHERE fu
+[9/192] E26-CAS tables 2 gold found True  error SELECT ROUND(AVG(s.declared_value_usd), 2) AS avg_declared_electronics_usd FROM 
+[10/192] E26-SCH tables 1 gold found True  ok    SELECT ROUND(AVG(declared_value_usd), 2) AS avg_declared_electronics_usd FROM sh
+[11/192] E26-BIZ tables 1 gold found True  ok    SELECT ROUND(AVG(s.declared_value_usd), 2) AS avg_declared_electronics_usd FROM 
+[12/192] E26-VAG tables 1 gold found True  ok    SELECT ROUND(AVG(declared_value_usd), 2) AS avg_declared_value_usd FROM shipment
+[13/192] E28-CAS tables 1 gold found True  ok    SELECT COUNT(*) AS loose_legs FROM flight_cargo WHERE uld_type = 'BULK'
+[14/192] E28-SCH tables 1 gold found True  ok    SELECT COUNT(*) AS bulk_legs FROM flight_cargo WHERE uld_type = 'BULK'
+[15/192] E28-BIZ tables 1 gold found True  ok    SELECT COUNT(*) AS bulk_legs FROM flight_cargo WHERE uld_type = 'BULK'
+[16/192] E28-VAG tables 2 gold found True  ok    SELECT ROUND(SUM(s.total_weight_kg), 1) AS bulk_kg FROM flight_cargo l JOIN ship
+[17/192] E31-CAS tables 1 gold found True  ok    SELECT COUNT(*) AS credit_card_payments FROM payments WHERE method = 'credit_car
+[18/192] E31-SCH tables 1 gold found True  ok    SELECT COUNT(*) AS credit_card_payments FROM payments WHERE method = 'credit_car
+[19/192] E31-BIZ tables 1 gold found True  ok    SELECT COUNT(*) AS credit_card_payments FROM payments WHERE method = 'credit_car
+[20/192] E31-VAG tables 1 gold found True  ok    SELECT COUNT(*) AS card_payments FROM payments WHERE method = 'credit_card'
+[21/192] E32-CAS tables 1 gold found True  ok    SELECT ROUND(SUM(amount_usd), 2) AS euros_received FROM payments WHERE original_
+[22/192] E32-SCH tables 1 gold found True  ok    SELECT ROUND(SUM(original_amount), 2) AS euros_received FROM payments WHERE orig
+[23/192] E32-BIZ tables 1 gold found True  ok    SELECT ROUND(SUM(amount_usd), 2) AS collected_eur FROM payments WHERE original_c
+[24/192] E32-VAG tables 1 gold found True  ok    SELECT COUNT(*) AS euro_payments FROM payments WHERE original_currency = 'EUR'
+[25/192] E35-CAS tables 1 gold found True  ok    SELECT claim_number FROM insurance_claims WHERE status = 'rejected' ORDER BY cla
+[26/192] E35-SCH tables 1 gold found True  ok    SELECT claim_number FROM insurance_claims WHERE status = 'rejected' ORDER BY cla
+[27/192] E35-BIZ tables 1 gold found True  ok    SELECT claim_number FROM insurance_claims WHERE status = 'rejected' ORDER BY cla
+[28/192] E35-VAG tables 1 gold found True  ok    SELECT COUNT(*) AS rejected_claims FROM insurance_claims WHERE status = 'rejecte
+[29/192] E37-CAS tables 1 gold found True  ok    SELECT COUNT(*) AS held_imports FROM customs_declarations WHERE declaration_type
+[30/192] E37-SCH tables 1 gold found True  ok    SELECT COUNT(*) AS held_imports FROM customs_declarations WHERE declaration_type
+[31/192] E37-BIZ tables 1 gold found True  ok    SELECT COUNT(*) AS held_declarations FROM customs_declarations WHERE status = 'h
+[32/192] E37-VAG tables 1 gold found True  ok    SELECT COUNT(*) AS held_declarations FROM customs_declarations WHERE status = 'h
+[33/192] E45-CAS tables 1 gold found True  error SELECT name, alliance FROM airlines WHERE alliance IS NULL AND status <> 'owned'
+[34/192] E45-SCH tables 1 gold found True  ok    SELECT name FROM airlines WHERE is_cargo_only = 0 ORDER BY name
+[35/192] E45-BIZ tables 1 gold found True  ok    SELECT name, COUNT(*) AS non_freighter_models FROM airlines WHERE is_cargo_only 
+[36/192] E45-VAG tables 1 gold found True  ok    SELECT name FROM airlines WHERE is_cargo_only = 0 ORDER BY name
+[37/192] E55-CAS tables 1 gold found True  ok    SELECT warehouse_code FROM warehouses WHERE is_bonded = 0 ORDER BY warehouse_cod
+[38/192] E55-SCH tables 1 gold found True  ok    SELECT warehouse_code FROM warehouses WHERE operates_24h = 0 ORDER BY warehouse_
+[39/192] E55-BIZ tables 1 gold found True  ok    SELECT warehouse_code FROM warehouses WHERE operates_24h = 0 ORDER BY warehouse_
+[40/192] E55-VAG tables 1 gold found True  ok    SELECT warehouse_code FROM warehouses WHERE is_bonded = 0 ORDER BY warehouse_cod
+[41/192] E56-CAS tables 1 gold found True  ok    SELECT warehouse_code, ROUND(monthly_rent_usd, 2) AS monthly_rent_usd FROM wareh
+[42/192] E56-SCH tables 1 gold found True  ok    SELECT warehouse_code, monthly_rent_usd FROM warehouses ORDER BY monthly_rent_us
+[43/192] E56-BIZ tables 1 gold found True  ok    SELECT operator_name, ROUND(monthly_rent_usd, 2) AS monthly_rent_usd FROM wareho
+[44/192] E56-VAG tables 1 gold found True  error SELECT name, ROUND(MAX(monthly_rent_usd), 2) AS monthly_rent_usd FROM warehouses
+[45/192] E63-CAS tables 1 gold found True  ok    SELECT ROUND(AVG(distance_km), 1) AS avg_completed_distance_km FROM flights WHER
+[46/192] E63-SCH tables 1 gold found True  ok    SELECT ROUND(AVG(distance_km), 1) AS avg_completed_distance_km FROM flights WHER
+[47/192] E63-BIZ tables 1 gold found True  ok    SELECT AVG(l1.distance_km) AS avg_sector_distance_km FROM flights l1 JOIN flight
+[48/192] E63-VAG tables 1 gold found True  ok    SELECT ROUND(AVG(distance_km), 1) AS avg_distance_km FROM flights
+[49/192] E64-CAS tables 1 gold found True  ok    SELECT COUNT(*) AS delayed_flights FROM flights WHERE delay_code = '93'
+[50/192] E64-SCH tables 1 gold found True  ok    SELECT COUNT(*) AS delayed_flights FROM flights WHERE delay_code = '93'
+[51/192] E64-BIZ tables 1 gold found True  ok    SELECT COUNT(*) AS slow_connections FROM flights WHERE delay_code = '93'
+[52/192] E64-VAG tables 1 gold found False ok    SELECT COUNT(*) AS delay_incidents FROM incidents WHERE incident_type = 'delay' 
+[53/192] E66-CAS tables 1 gold found True  ok    SELECT ROUND(SUM(per_diem_usd), 2) AS per_diem_loadmasters_usd FROM crew_assignm
+[54/192] E66-SCH tables 1 gold found True  ok    SELECT ROUND(SUM(per_diem_usd), 2) AS avg_loadmaster_per_diem_usd FROM crew_assi
+[55/192] E66-BIZ tables 1 gold found True  ok    SELECT ROUND(SUM(per_diem_usd), 2) AS avg_per_diem_loadmaster_usd FROM crew_assi
+[56/192] E66-VAG tables 1 gold found True  ok    SELECT duty_role, ROUND(AVG(per_diem_usd), 2) AS avg_per_diem_usd FROM crew_assi
+[57/192] E69-CAS tables 1 gold found True  ok    SELECT mro_provider FROM maintenance_records GROUP BY mro_provider ORDER BY COUN
+[58/192] E69-SCH tables 1 gold found True  ok    SELECT DISTINCT mro_provider FROM maintenance_records
+[59/192] E69-BIZ tables 1 gold found True  ok    SELECT mro_provider FROM maintenance_records GROUP BY mro_provider ORDER BY COUN
+[60/192] E69-VAG tables 1 gold found True  ok    SELECT mro_provider, COUNT(*) AS completed_work FROM maintenance_records WHERE s
+[61/192] E71-CAS tables 1 gold found True  ok    SELECT work_order_number, status FROM maintenance_records WHERE status <> 'compl
+[62/192] E71-SCH tables 1 gold found True  ok    SELECT work_order_number, status FROM maintenance_records WHERE status <> 'compl
+[63/192] E71-BIZ tables 1 gold found True  ok    SELECT status FROM maintenance_records WHERE status IN ('planned', 'in_progress'
+[64/192] E71-VAG tables 1 gold found True  ok    SELECT COUNT(*) AS open_work_orders FROM maintenance_records WHERE status <> 'co
+[65/192] M01-CAS tables 2 gold found True  ok    SELECT al.name AS airline_name, COUNT(*) AS aircraft FROM aircraft a JOIN airlin
+[66/192] M01-SCH tables 2 gold found True  ok    SELECT al.name AS airline_name, COUNT(*) AS aircraft FROM airlines al JOIN aircr
+[67/192] M01-BIZ tables 2 gold found True  ok    SELECT al.name AS airline_name, COUNT(*) AS aircraft FROM aircraft a JOIN airlin
+[68/192] M01-VAG tables 2 gold found True  ok    SELECT al.name AS airline_name, COUNT(*) AS aircraft FROM aircraft a JOIN airlin
+[69/192] M14-CAS tables 1 gold found True  ok    SELECT check_type, COUNT(*) AS jobs, ROUND(SUM(labor_cost_usd + parts_cost_usd),
+[70/192] M14-SCH tables 1 gold found True  ok    SELECT maintenance_records.check_type, COUNT(*) AS records, ROUND(SUM(maintenanc
+[71/192] M14-BIZ tables 1 gold found True  ok    SELECT check_type, COUNT(*) AS work_orders, ROUND(AVG(labor_cost_usd + parts_cos
+[72/192] M14-VAG tables 1 gold found True  ok    SELECT check_type, COUNT(*) AS checks, ROUND(SUM(labor_cost_usd + parts_cost_usd
+[73/192] M17-CAS tables 1 gold found True  ok    SELECT commodity_category, ROUND(AVG(chargeable_weight_kg), 1) AS avg_chargeable
+[74/192] M17-SCH tables 1 gold found True  ok    SELECT commodity_category, ROUND(AVG(chargeable_weight_kg), 1) AS avg_chargeable
+[75/192] M17-BIZ tables 1 gold found True  ok    SELECT commodity_category, ROUND(AVG(total_weight_kg), 1) AS avg_delivered_kg FR
+[76/192] M17-VAG tables 1 gold found True  ok    SELECT commodity_category, ROUND(AVG(total_weight_kg), 1) AS avg_shipment_kg FRO
+[77/192] M18-CAS tables 1 gold found False error SELECT sales_region, ROUND(SUM(amount_usd), 2) AS invoiced_usd FROM invoices GRO
+[78/192] M18-SCH tables 3 gold found True  ok    SELECT c.sales_region, ROUND(SUM(i.amount_usd), 2) AS invoiced_usd FROM invoices
+[79/192] M18-BIZ tables 2 gold found False error SELECT s.service_region, ROUND(SUM(i.amount_usd), 2) AS invoiced_usd FROM invoic
+[80/192] M18-VAG tables 2 gold found False ok    SELECT s.service_level, ROUND(SUM(i.amount_usd), 2) AS invoiced_usd FROM invoice
+[81/192] M33-CAS tables 2 gold found True  ok    SELECT a.tail_number, COUNT(*) AS dec_2025_departures FROM flights f JOIN aircra
+[82/192] M33-SCH tables 2 gold found True  ok    SELECT a.tail_number, COUNT(*) AS dec_2025_flights FROM flights f JOIN aircraft 
+[83/192] M33-BIZ tables 2 gold found True  ok    SELECT a.tail_number, SUBSTRING(f.scheduled_departure, 1, 7) AS month, COUNT(*) 
+[84/192] M33-VAG tables 3 gold found True  error WITH c AS (SELECT f.tail_number, al.name AS airline_name, COUNT(*) AS flights FR
+[85/192] M38-CAS tables 4 gold found True  error SELECT COUNT(*) AS captain_first_officers FROM crew_assignments ca JOIN aircraft
+[86/192] M38-SCH tables 3 gold found True  error SELECT mc.crew_rank, COUNT(*) AS active_crew FROM crew_members m JOIN aircraft a
+[87/192] M38-BIZ tables 3 gold found True  error SELECT mc.crew_rank, COUNT(*) AS pilots FROM crew_members mc JOIN aircraft_types
+[88/192] M38-VAG tables 2 gold found False ok    SELECT a.tail_number, t.model FROM aircraft a JOIN aircraft_types t ON t.type_id
+[89/192] M39-CAS tables 2 gold found True  ok    SELECT ap.iata_code FROM warehouses w JOIN airports ap ON ap.airport_id = w.airp
+[90/192] M39-SCH tables 1 gold found False ok    SELECT iata_code FROM airports WHERE NOT EXISTS(SELECT 1 FROM warehouses WHERE w
+[91/192] M39-BIZ tables 1 gold found False ok    SELECT operator_name, warehouse_type FROM warehouses WHERE warehouse_type <> 'co
+[92/192] M39-VAG tables 1 gold found False error SELECT w.iata_code FROM warehouses w WHERE w.warehouse_type <> 'cold_chain' ORDE
+[93/192] M40-CAS tables 1 gold found True  ok    SELECT supplier_name, SUM(quantity_litres) AS litres FROM fuel_uplifts GROUP BY 
+[94/192] M40-SCH tables 1 gold found True  ok    SELECT supplier_name, SUM(quantity_litres) AS litres FROM fuel_uplifts GROUP BY 
+[95/192] M40-BIZ tables 1 gold found True  ok    SELECT supplier_name, SUM(quantity_litres) AS litres FROM fuel_uplifts GROUP BY 
+[96/192] M40-VAG tables 1 gold found True  ok    SELECT supplier_name FROM fuel_uplifts GROUP BY supplier_name ORDER BY COUNT(*) 
+[97/192] M41-CAS tables 2 gold found True  ok    SELECT al.name AS airline_name, ap.iata_code AS iata_code FROM airlines al JOIN 
+[98/192] M41-SCH tables 2 gold found True  ok    SELECT al.name AS name, ap.iata_code AS iata_code FROM airlines al JOIN airports
+[99/192] M41-BIZ tables 3 gold found True  ok    SELECT al.name AS airline_name, ap.iata_code AS home_hub_iata_code FROM airlines
+[100/192] M41-VAG tables 4 gold found True  error SELECT al.name AS airline_name, STRING_AGG(a.iata_code, ', ') AS iata_codes FROM
+[101/192] M54-CAS tables 2 gold found False error SELECT ap.iata_code, COUNT(*) AS dlv_shipments FROM tracking_events te JOIN ship
+[102/192] M54-SCH tables 2 gold found True  ok    SELECT ap.iata_code, COUNT(*) AS delivered FROM shipments s JOIN airports ap ON 
+[103/192] M54-BIZ tables 2 gold found True  ok    SELECT ap.iata_code, COUNT(*) AS delivered FROM shipments s JOIN airports ap ON 
+[104/192] M54-VAG tables 1 gold found False error SELECT s.destination_airport_id AS destination_airport_id, COUNT(*) AS shipments
+[105/192] M56-CAS tables 1 gold found True  ok    SELECT SUBSTRING(booking_date, 1, 7) AS month, 100.0 * COUNT(*) / (SELECT COUNT(
+[106/192] M56-SCH tables 1 gold found True  ok    SELECT SUBSTRING(booking_date, 1, 7) AS month, COUNT(*) AS temp_controlled_shipm
+[107/192] M56-BIZ tables 1 gold found True  ok    SELECT substr(booking_date, 1, 7) AS month, COUNT(*) AS bookings FROM shipments 
+[108/192] M56-VAG tables 2 gold found True  ok    SELECT ap.region, COUNT(*) AS cold_shipments FROM shipments s JOIN airports ap O
+[109/192] M59-CAS tables 1 gold found False error SELECT service_level, ROUND(AVG(amount_usd), 2) AS avg_invoice_usd FROM invoices
+[110/192] M59-SCH tables 2 gold found True  ok    SELECT s.service_level, ROUND(AVG(i.amount_usd), 2) AS avg_invoice_usd FROM invo
+[111/192] M59-BIZ tables 2 gold found True  ok    SELECT s.commodity_category, ROUND(AVG(i.amount_usd), 2) AS avg_invoiced_usd FRO
+[112/192] M59-VAG tables 2 gold found True  ok    SELECT s.service_level, ROUND(SUM(i.amount_usd), 2) AS invoiced_usd FROM invoice
+[113/192] M62-CAS tables 1 gold found True  ok    SELECT root_cause, COUNT(*) AS incidents, SUM(resolved) AS resolved FROM inciden
+[114/192] M62-SCH tables 1 gold found True  ok    SELECT root_cause, COUNT(*) AS incidents, SUM(resolved) AS resolved FROM inciden
+[115/192] M62-BIZ tables 1 gold found True  ok    SELECT root_cause, COUNT(*) AS incidents, SUM(CASE WHEN resolved THEN 1 ELSE 0 E
+[116/192] M62-VAG tables 1 gold found True  ok    SELECT root_cause, COUNT(*) AS incidents FROM incidents GROUP BY root_cause ORDE
+[117/192] M72-CAS tables 2 gold found False ok    SELECT m.employee_number, ROUND(AVG(ca.per_diem_usd), 2) AS avg_per_diem_usd FRO
+[118/192] M72-SCH tables 3 gold found True  ok    SELECT m.employee_number, ROUND(SUM(ca.per_diem_usd), 2) AS per_diems_usd, al.na
+[119/192] M72-BIZ tables 2 gold found False ok    SELECT m.employee_number, ROUND(AVG(ca.per_diem_usd), 2) AS avg_per_diem_usd FRO
+[120/192] M72-VAG tables 3 gold found True  ok    SELECT al.name AS airline_name, ROUND(AVG(ca.per_diem_usd), 2) AS avg_per_diem_u
+[121/192] M74-CAS tables 1 gold found True  ok    SELECT strftime('%Y-%m', scheduled_departure) AS month, COUNT(*) AS cancelled_fl
+[122/192] M74-SCH tables 1 gold found True  ok    SELECT SUBSTRING(f.scheduled_departure, 1, 7) AS month, COUNT(*) AS cancelled_fl
+[123/192] M74-BIZ tables 1 gold found True  ok    SELECT SUBSTRING(f.scheduled_departure, 1, 7) AS month, COUNT(*) AS cancellation
+[124/192] M74-VAG tables 1 gold found False ok    SELECT SUBSTRING(due_date, 1, 7) AS month, COUNT(*) AS cancelled_invoices FROM i
+[125/192] M77-CAS tables 2 gold found True  ok    SELECT ap.iata_code, ROUND(AVG(JULIANDAY(s.requested_delivery_date) - JULIANDAY(
+[126/192] M77-SCH tables 1 gold found False ok    SELECT ap.iata_code, ROUND(AVG(JULIANDAY(s.requested_delivery_date) - JULIANDAY(
+[127/192] M77-BIZ tables 2 gold found True  error SELECT ap.iata_code, ROUND(AVG(JULIANDAY(s.delivered) - JULIANDAY(s.booking_date
+[128/192] M77-VAG tables 4 gold found True  error WITH c AS ( SELECT fc.flight_id, (JULIANDAY(fc.actual_departure) - JULIANDAY(fc.
+[129/192] H01-CAS tables 3 gold found True  error WITH c AS (SELECT a.aircraft_id, a.type_id, SUM(fc.block_minutes_credited) AS bl
+[130/192] H01-SCH tables 3 gold found True  ok    WITH c AS (SELECT f.aircraft_id, a.airline_id FROM flights f JOIN aircraft a ON 
+[131/192] H01-BIZ tables 4 gold found False error WITH p AS ( SELECT fc.flight_id, a.type_id, MAX(a.max_payload_kg) AS max_payload
+[132/192] H01-VAG tables 5 gold found False error WITH c AS ( SELECT a.airline_id, a.tail_number, SUM(f.distance_km) AS blocks FRO
+[133/192] H04-CAS tables 1 gold found True  ok    SELECT strftime('%Y-%m', scheduled_departure) AS month, COUNT(*) AS completed_fl
+[134/192] H04-SCH tables 1 gold found True  ok    WITH c AS ( SELECT SUBSTRING(f.actual_departure, 1, 7) AS month, COUNT(*) AS fli
+[135/192] H04-BIZ tables 1 gold found True  ok    WITH m AS ( SELECT substr(f.scheduled_departure, 1, 7) AS month, COUNT(*) AS com
+[136/192] H04-VAG tables 1 gold found True  error WITH m AS ( SELECT substr(f.scheduled_departure, 1, 7) AS month, COUNT(*) AS com
+[137/192] H07-CAS tables 3 gold found False ok    SELECT ap.iata_code, SUM(s.total_weight_kg) AS tonnes_flown FROM flight_cargo fc
+[138/192] H07-SCH tables 2 gold found False error WITH c AS (SELECT fc.origin_airport_id AS airport_id, SUM(s.total_weight_kg) AS 
+[139/192] H07-BIZ tables 3 gold found False error WITH c AS ( SELECT fc.flight_id, SUM(s.total_weight_kg) AS weight_kg FROM flight
+[140/192] H07-VAG tables 3 gold found False error WITH exported AS (SELECT s.shipment_id FROM customs_declarations d JOIN shipment
+[141/192] H09-CAS tables 4 gold found True  ok    SELECT ap.iata_code FROM flights f JOIN aircraft a ON a.aircraft_id = f.aircraft
+[142/192] H09-SCH tables 2 gold found False ok    SELECT ap.iata_code, COUNT(*) AS completed_flights_to_hubs FROM flights f JOIN a
+[143/192] H09-BIZ tables 2 gold found False error SELECT ap.iata_code AS iata_code, COUNT(*) AS completed_flights, SUM(CASE WHEN C
+[144/192] H09-VAG tables 3 gold found False error SELECT t.model, COUNT(*) AS circular_flights FROM flights r JOIN flights s ON s.
+[145/192] H15-CAS tables 3 gold found True  error WITH y AS ( SELECT i.invoice_id, s.shipment_id, c.loyalty_tier, SUM(i.amount_usd
+[146/192] H15-SCH tables 3 gold found True  ok    WITH r AS ( SELECT s.customer_id, SUM(i.discount_usd) AS discount_usd FROM invoi
+[147/192] H15-BIZ tables 2 gold found False error WITH y AS ( SELECT s.customer_id, SUM(i.discount_usd) AS discount_usd FROM invoi
+[148/192] H15-VAG tables 1 gold found False error SELECT loyalty_tier, ROUND(AVG(discount_usd), 2) AS avg_discount_usd FROM custom
+[149/192] H21-CAS tables 2 gold found True  error WITH q AS (SELECT SUBSTRING(f.scheduled_departure, 1, 7) AS month, a.iata_code, 
+[150/192] H21-SCH tables 2 gold found True  ok    SELECT ap.iata_code, COUNT(*) AS completed_flights, ROUND(AVG((JULIANDAY('2025-1
+[151/192] H21-BIZ tables 2 gold found True  ok    WITH q AS (SELECT substr(f.scheduled_departure, 1, 7) AS month, a.iata_code AS i
+[152/192] H21-VAG tables 1 gold found False error SELECT iata_code, region, COUNT(*) AS new_arrivals_2025 FROM airports WHERE meta
+[153/192] H26-CAS tables 2 gold found True  ok    SELECT m.employee_number, ROUND(SUM(CASE WHEN ca.block_minutes_credited > 40 THE
+[154/192] H26-SCH tables 2 gold found True  error SELECT m.employee_number, ROUND(SUM(ca.block_minutes_credited) / 60, 1) AS block
+[155/192] H26-BIZ tables 2 gold found True  ok    SELECT m.employee_number, ROUND(SUM(ca.block_minutes_credited), 1) AS block_hour
+[156/192] H26-VAG tables 3 gold found False error WITH c AS ( SELECT ca.crew_member_id, SUM(f.total_flight_hours) AS blocks FROM f
+[157/192] H38-CAS tables 1 gold found True  ok    SELECT commodity_category, ROUND(SUM(declared_value_usd) / (SELECT SUM(declared_
+[158/192] H38-SCH tables 1 gold found True  ok    WITH v AS ( SELECT commodity_category, SUM(declared_value_usd) AS declared_value
+[159/192] H38-BIZ tables 1 gold found True  ok    SELECT commodity_category, ROUND(SUM(declared_value_usd), 2) AS declared_value_u
+[160/192] H38-VAG tables 1 gold found True  ok    SELECT shipment_id, ROUND(declared_value_usd, 2) AS declared_value_usd FROM ship
+[161/192] H44-CAS tables 4 gold found True  error SELECT al.name AS airline_name, m.employee_number AS captain, ROUND(MAX(ca.block
+[162/192] H44-SCH tables 2 gold found False ok    SELECT m.employee_number, ROUND(SUM(CASE WHEN ca.assignment_status = 'completed'
+[163/192] H44-BIZ tables 2 gold found False error SELECT mc.duty_role, m.employee_number, ROUND(MAX(ca.block_minutes_credited), 1)
+[164/192] H44-VAG tables 2 gold found False error SELECT al.name AS airline_name, mc.employee_number AS captain_employee_number, C
+[165/192] H56-CAS tables 3 gold found False error WITH l AS ( SELECT fc.flight_id, s.destination_airport_id FROM flight_cargo fc J
+[166/192] H56-SCH tables 1 gold found False ok    SELECT ap.iata_code AS origin_iata, bp.iata_code AS dest_iata, COUNT(*) AS compl
+[167/192] H56-BIZ tables 3 gold found False error WITH c AS ( SELECT fc.flight_id, a.iata_code, SUM(fc.leg_number) AS blocks FROM 
+[168/192] H56-VAG tables 3 gold found False error WITH c AS ( SELECT fc.flight_id, a.iata_code, SUM(fc.block_minutes_credited) AS 
+[169/192] H63-CAS tables 2 gold found True  ok    SELECT m.employee_number FROM crew_assignments ca JOIN crew_members m ON m.crew_
+[170/192] H63-SCH tables 2 gold found True  ok    SELECT mc.employee_number AS captain, COUNT(*) AS first_officers, SUM(CASE WHEN 
+[171/192] H63-BIZ tables 2 gold found True  error SELECT mc.employee_number AS captain, mf.employee_number AS first_officer FROM c
+[172/192] H63-VAG tables 2 gold found True  ok    SELECT m.employee_number, COUNT(*) AS multi_flight_captains FROM crew_assignment
+[173/192] H65-CAS tables 2 gold found True  ok    WITH h AS (SELECT a.tail_number, SUM((JULIANDAY(f.scheduled_arrival) - JULIANDAY
+[174/192] H65-SCH tables 2 gold found True  error WITH h AS (SELECT f.aircraft_id, AVG((JULIANDAY(f.actual_arrival) - JULIANDAY(f.
+[175/192] H65-BIZ tables 5 gold found False error WITH c AS ( SELECT s.customer_id, SUM(b.blocks) AS blocks FROM flight_cargo fc J
+[176/192] H65-VAG tables 4 gold found True  error WITH c AS ( SELECT fc.flight_id, SUM(CASE WHEN l.leg = 1 THEN 1 ELSE 0 END) + SU
+[177/192] H66-CAS tables 1 gold found True  error SELECT d.customs_country, ROUND(AVG((JULIANDAY(d.cleared_at) - JULIANDAY(e.clear
+[178/192] H66-SCH tables 3 gold found True  error WITH c AS (SELECT s.shipment_id, d.cleared_at FROM customs_declarations d JOIN s
+[179/192] H66-BIZ tables 1 gold found True  ok    SELECT customs_country, ROUND(AVG(JULIANDAY(cleared_at) - JULIANDAY(submitted_at
+[180/192] H66-VAG tables 1 gold found True  ok    SELECT customs_country, CASE WHEN declaration_type = 'export' THEN 'Export' ELSE
+[181/192] H68-CAS tables 1 gold found False error SELECT ic.insurer_name, ROUND(AVG(JULIANDAY(ic.filed_date) - JULIANDAY(i.decisio
+[182/192] H68-SCH tables 2 gold found True  error SELECT ic.insurer_name AS insurer_name, ROUND(AVG((JULIANDAY('NOW') - JULIANDAY(
+[183/192] H68-BIZ tables 1 gold found False ok    SELECT insurer_name, ROUND(AVG(JULIANDAY(settlement_date) - JULIANDAY(filed_date
+[184/192] H68-VAG tables 1 gold found False error SELECT insurer_name, COUNT(*) AS claims, ROUND(SUM(approved_amount_usd + paid_am
+[185/192] H69-CAS tables 1 gold found False ok    SELECT sales_region, name, COUNT(*) AS shipments FROM customers GROUP BY sales_r
+[186/192] H69-SCH tables 1 gold found False error SELECT sales_region, name, COUNT(*) AS shipments, DENSE_RANK() OVER (PARTITION B
+[187/192] H69-BIZ tables 1 gold found False ok    SELECT sales_region, name, COUNT(*) AS shipments FROM customers GROUP BY sales_r
+[188/192] H69-VAG tables 2 gold found True  ok    SELECT c.sales_region, COUNT(*) AS shipments FROM customers c JOIN shipments s O
+[189/192] H75-CAS tables 3 gold found True  ok    WITH s AS ( SELECT flight_id, aircraft_id, actual_departure, ROW_NUMBER() OVER (
+[190/192] H75-SCH tables 2 gold found True  error WITH c AS (SELECT a.tail_number, f.aircraft_id, f.scheduled_departure, f.actual_
+[191/192] H75-BIZ tables 4 gold found True  error WITH s AS ( SELECT fc.flight_id, a.type_id FROM flight_cargo fc JOIN flights f O
+[192/192] H75-VAG tables 4 gold found True  ok    WITH s AS ( SELECT ca.flight_id, ca.crew_member_id, COUNT(*) AS sequence FROM cr
+Variant: normal   database: databases/cargo_normal.db   questions: 192   model stats: pred_normal_2pass-plan3-trained_hf_test_raw.json
+Run: variant=normal, model=Qwen/Qwen2.5-Coder-1.5B-Instruct, pipeline=two_pass, linker=hint-trained, plan=plan3, link_adapter=finetune/runs/plan3-P1-1.5b/adapter, sql_adapter=finetune/runs/plan3-P2-1.5b/adapter, adapter=finetune/runs/plan3-P2-1.5b/adapter, schema=compact-pruned, dictionary=True, evidence=False, with_spec=False, reasoning=none, split=test, retries=1, backend=transformers, greedy=True
+
+Overall
+                          n    EX%  strict%   VER%   lat s   p95 s    tok   tok/s
+  all                   192   37.5     30.7   74.0  12.714  25.613  274.3   61.26
+
+By difficulty
+                          n    EX%  strict%   VER%   lat s   p95 s    tok   tok/s
+  easy                   64   67.2     62.5   95.3   8.251  11.636  174.5  132.31
+  moderate               64   45.3     29.7   79.7  11.623  18.959  250.6   71.89
+  hard                   64    0.0      0.0   46.9  18.268    30.0  397.9   46.11
+
+By style
+                          n    EX%  strict%   VER%   lat s   p95 s    tok   tok/s
+  casual                 48   43.8     33.3   72.9  12.843  27.327  275.0   61.94
+  schema_aware           48   58.3     45.8   83.3  11.922  24.191  257.7   64.56
+  business_executive     48   33.3     31.2   75.0  12.569  24.131  271.8   61.54
+  vague                  48   14.6     12.5   64.6  13.523    30.0  292.8   57.82
+
+EX % by difficulty x style
+                          casual        schema_aware  business_executive               vague
+  easy                      75.0                93.8                68.8                31.2
+  moderate                  56.2                81.2                31.2                12.5
+  hard                       0.0                 0.0                 0.0                 0.0
+
+Outcomes: {'correct': 72, 'wrong_result': 70, 'execution_error': 50}
+Prompt tokens per question (mean): 5851.2
+
+Results -> /cta/users/text2sql_ENS_G3/text2sql/cargo_benchmark/evaluation/predictions/pred_normal_2pass-plan3-trained_hf_test_results.json
+
+Pass 1 (schema linking) against the Gold query:
+                    n  all gold tables kept  gold columns listed  gold columns in schema  tables kept
+  all            192                 78.1%                72.3%                   89.8%          1.7
+  easy            64                 98.4%                79.7%                   98.4%          1.0
+  moderate        64                 78.1%                75.2%                   89.3%          1.7
+  hard            64                 57.8%                62.1%                   81.8%          2.2
+  pass 1 time per question: mean 8.24s, max 13.75s
+
+Pass 2: valid SQL on the first attempt 72.9%, after retries 74.0%; retried 52 of 192 questions; 0 attempts timed out
+  time per attempt: mean 3.52s, median 2.64s, max 11.29s;  end-to-end per question: mean 12.71s
+
+Predictions -> evaluation/predictions/pred_normal_2pass-plan3-trained_hf_test.json
+`torch_dtype` is deprecated! Use `dtype` instead!
+/cta/users/text2sql_ENS_G3/text2sql/cargo_benchmark/finetune/.venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+plan3 mixed test: 192 questions; pass 1 = hint-trained; pass 2 = trained adapter
+[1/192] E11-CAS tables 1 gold found True  ok    SELECT COUNT(*) AS active_captains FROM bes_mitgl AS bes_mitgl WHERE bes_mitgl.d
+[2/192] E11-SCH tables 1 gold found True  ok    SELECT COUNT(*) AS captain_crew FROM bes_mitgl AS bes_mitgl WHERE bes_mitgl.dien
+[3/192] E11-BIZ tables 1 gold found True  ok    SELECT COUNT(*) AS active_captains FROM bes_mitgl AS bes_mitgl WHERE bes_mitgl.d
+[4/192] E11-VAG tables 1 gold found True  ok    SELECT COUNT(*) AS captain_count FROM bes_mitgl AS bes_mitgl WHERE bes_mitgl.die
+[5/192] E22-CAS tables 1 gold found True  ok    SELECT ROUND(SUM(betankg.menge_l), 1) AS jet_a_total_litres FROM betankg AS beta
+[6/192] E22-SCH tables 1 gold found True  ok    SELECT ROUND(SUM(betankg.menge_l), 1) AS jet_a_fuel_litres FROM betankg AS betan
+[7/192] E22-BIZ tables 1 gold found True  ok    SELECT ROUND(SUM(betankg.menge_l), 1) AS jet_a_volume_l FROM betankg AS betankg 
+[8/192] E22-VAG tables 1 gold found True  ok    SELECT ROUND(SUM(betankg.menge_kg), 1) AS jet_a_litres FROM betankg AS betankg W
+[9/192] E26-CAS tables 1 gold found True  ok    SELECT ROUND(AVG(sndg.dekl_wert_usd), 2) AS avg_declared_electronics_usd FROM sn
+[10/192] E26-SCH tables 1 gold found True  ok    SELECT ROUND(AVG(sndg.dekl_wert_usd), 2) AS avg_declared_electronics_usd FROM sn
+[11/192] E26-BIZ tables 1 gold found True  ok    SELECT ROUND(AVG(sndg.dekl_wert_usd), 2) AS avg_declared_electronics_usd FROM sn
+[12/192] E26-VAG tables 1 gold found True  ok    SELECT ROUND(AVG(sndg.ges_gew_kg), 2) AS avg_electronics_kg FROM sndg AS sndg WH
+[13/192] E28-CAS tables 1 gold found True  ok    SELECT COUNT(*) AS loose_legs FROM flug_ladg AS flug_ladg WHERE flug_ladg.abschn
+[14/192] E28-SCH tables 1 gold found True  ok    SELECT COUNT(*) AS bulk_legs FROM flug_ladg AS flug_ladg WHERE flug_ladg.uld_typ
+[15/192] E28-BIZ tables 1 gold found True  ok    SELECT COUNT(*) AS bulk_legs FROM flug_ladg AS flug_ladg WHERE flug_ladg.uld_typ
+[16/192] E28-VAG tables 1 gold found False ok    SELECT ROUND(SUM(sndg.ges_vol_m3), 1) AS non_express_volume_m3 FROM sndg AS sndg
+[17/192] E31-CAS tables 1 gold found True  ok    SELECT COUNT(*) AS credit_card_payments FROM zahlg AS zahlg WHERE zahlg.zahl_art
+[18/192] E31-SCH tables 1 gold found True  ok    SELECT COUNT(*) AS credit_card_payments FROM zahlg AS zahlg WHERE zahlg.zahl_art
+[19/192] E31-BIZ tables 1 gold found True  ok    SELECT COUNT(*) AS credit_card_payments FROM zahlg AS zahlg WHERE zahlg.zahl_art
+[20/192] E31-VAG tables 1 gold found True  ok    SELECT COUNT(*) AS credit_card_payments FROM zahlg AS zahlg WHERE zahlg.zahl_art
+[21/192] E32-CAS tables 1 gold found True  ok    SELECT ROUND(SUM(zahlg.betr_usd), 2) AS euros_received FROM zahlg AS zahlg
+[22/192] E32-SCH tables 1 gold found True  ok    SELECT ROUND(SUM(zahlg.orig_betr), 2) AS euros_received FROM zahlg AS zahlg WHER
+[23/192] E32-BIZ tables 1 gold found True  ok    SELECT ROUND(SUM(zahlg.betr_usd), 2) AS collected_euros FROM zahlg AS zahlg WHER
+[24/192] E32-VAG tables 1 gold found True  ok    SELECT COUNT(*) AS euro_payments FROM zahlg AS zahlg WHERE zahlg.orig_waehr = 'E
+[25/192] E35-CAS tables 1 gold found True  ok    SELECT vers_schad.schad_nr AS schad_nr FROM vers_schad AS vers_schad WHERE vers_
+[26/192] E35-SCH tables 1 gold found True  ok    SELECT vers_schad.schad_nr AS schad_nr FROM vers_schad AS vers_schad WHERE vers_
+[27/192] E35-BIZ tables 1 gold found True  ok    SELECT vers_schad.ablehn_grund AS ablehn_grund FROM vers_schad AS vers_schad WHE
+[28/192] E35-VAG tables 1 gold found True  ok    SELECT vers_schad.schad_nr AS schad_nr, vers_schad.meld_dat AS meld_dat, vers_sc
+[29/192] E37-CAS tables 1 gold found True  ok    SELECT COUNT(*) AS held_customs_declarations FROM zoll_anm AS zoll_anm WHERE zol
+[30/192] E37-SCH tables 1 gold found True  ok    SELECT COUNT(*) AS held_imports FROM zoll_anm AS zoll_anm WHERE zoll_anm.anm_art
+[31/192] E37-BIZ tables 1 gold found True  ok    SELECT COUNT(*) AS held_customs FROM zoll_anm AS zoll_anm WHERE zoll_anm.stat = 
+[32/192] E37-VAG tables 3 gold found False ok    SELECT c.name1 AS name1, COUNT(*) AS held_shipments FROM sdg_verfolg AS te JOIN 
+[33/192] E45-CAS tables 1 gold found True  ok    SELECT al.bez AS bez FROM flges AS al JOIN lfz AS a ON a.flges_nr = al.flges_nr 
+[34/192] E45-SCH tables 1 gold found True  ok    SELECT flges.bez AS bez FROM flges AS flges WHERE flges.nur_fracht_kz = 0 ORDER 
+[35/192] E45-BIZ tables 2 gold found False error SELECT al.bez AS airline_name, COUNT(*) AS mixed_aircraft FROM lfz AS a JOIN lfz
+[36/192] E45-VAG tables 1 gold found False ok    SELECT knd_stamm.name1 AS name1, knd_stamm.knd_typ AS knd_typ, knd_stamm.treue_s
+[37/192] E55-CAS tables 1 gold found True  ok    SELECT lgr.lgr_cd AS lgr_cd FROM lgr AS lgr WHERE lgr.betr_24h_kz = 0 ORDER BY l
+[38/192] E55-SCH tables 1 gold found True  ok    SELECT lgr.lgr_cd AS lgr_cd FROM lgr AS lgr WHERE lgr.betr_24h_kz = 0 ORDER BY l
+[39/192] E55-BIZ tables 1 gold found True  ok    SELECT lgr.lgr_cd AS lgr_cd FROM lgr AS lgr WHERE lgr.betr_24h_kz = 0 ORDER BY l
+[40/192] E55-VAG tables 1 gold found True  ok    SELECT lgr.lgr_cd AS lgr_cd FROM lgr AS lgr WHERE lgr.zolllager_kz = 0 ORDER BY 
+[41/192] E56-CAS tables 1 gold found True  ok    SELECT lgr.lgr_cd AS lgr_cd, lgr.miete_mon_usd AS miete_mon_usd FROM lgr AS lgr 
+[42/192] E56-SCH tables 1 gold found True  ok    SELECT lgr.lgr_cd AS lgr_cd, lgr.miete_mon_usd / 12 AS miete_mon_usd FROM lgr AS
+[43/192] E56-BIZ tables 3 gold found False ok    WITH c AS (SELECT mro_dienstl AS mro_dienstl, AVG(lohn_kost_usd / arb_std) AS av
+[44/192] E56-VAG tables 1 gold found True  ok    SELECT lgr.lgr_cd AS lgr_cd, lgr.kap_t AS kap_t FROM lgr AS lgr ORDER BY kap_t D
+[45/192] E63-CAS tables 1 gold found True  ok    SELECT ROUND(AVG(flug.entf_km), 1) AS avg_completed_distance_km FROM flug AS flu
+[46/192] E63-SCH tables 1 gold found True  ok    SELECT ROUND(AVG(entf_km), 1) AS avg_distance_km FROM flug WHERE stat = 'complet
+[47/192] E63-BIZ tables 2 gold found False error SELECT ROUND(SUM(CASE WHEN NOT sdg_verfolg.ereig_cd = 'CAN' THEN s.entrt_km END)
+[48/192] E63-VAG tables 1 gold found True  ok    SELECT ROUND(AVG(flug.entf_km), 1) AS avg_distance_km FROM flug AS flug
+[49/192] E64-CAS tables 1 gold found True  ok    SELECT COUNT(*) AS delayed_93 FROM flug AS flug WHERE flug.versp_cd = '93'
+[50/192] E64-SCH tables 1 gold found True  ok    SELECT COUNT(*) AS scheduled_delays FROM flug AS flug WHERE flug.versp_cd = '93'
+[51/192] E64-BIZ tables 1 gold found True  ok    SELECT COUNT(*) AS delayed_93 FROM flug AS flug WHERE flug.versp_cd = '93'
+[52/192] E64-VAG tables 1 gold found False ok    SELECT COUNT(*) AS delayed_incidents FROM vorf AS vorf JOIN flug_ladg AS fc ON f
+[53/192] E66-CAS tables 1 gold found True  ok    SELECT ROUND(SUM(bes_eins.spesen_usd), 2) AS loadmaster_allowances_usd FROM bes_
+[54/192] E66-SCH tables 1 gold found True  ok    SELECT ROUND(SUM(bes_eins.spesen_usd), 2) AS loadmaster_allowance_usd FROM bes_e
+[55/192] E66-BIZ tables 1 gold found True  ok    SELECT ROUND(SUM(bes_eins.spesen_usd), 2) AS per_diem_spent_usd FROM bes_eins AS
+[56/192] E66-VAG tables 1 gold found True  ok    SELECT ROUND(SUM(bes_eins.spesen_usd), 2) AS loadmaster_allowances_usd FROM bes_
+[57/192] E69-CAS tables 1 gold found True  ok    SELECT wartg.mro_dienstl AS mro_dienstl FROM wartg AS wartg GROUP BY wartg.mro_d
+[58/192] E69-SCH tables 1 gold found True  ok    SELECT DISTINCT wartg.mro_dienstl AS mro_dienstl FROM wartg AS wartg ORDER BY mr
+[59/192] E69-BIZ tables 1 gold found True  ok    SELECT wartg.mro_dienstl AS mro_dienstl FROM wartg AS wartg GROUP BY wartg.mro_d
+[60/192] E69-VAG tables 1 gold found True  ok    SELECT wartg.mro_dienstl AS mro_dienstl FROM wartg AS wartg GROUP BY wartg.mro_d
+[61/192] E71-CAS tables 1 gold found True  ok    SELECT wartg.auftr_nr AS auftr_nr, wartg.stat AS stat FROM wartg AS wartg WHERE 
+[62/192] E71-SCH tables 1 gold found True  ok    SELECT wartg.auftr_nr AS auftr_nr, wartg.stat AS stat FROM wartg AS wartg WHERE 
+[63/192] E71-BIZ tables 1 gold found True  ok    SELECT wartg.stat AS stat FROM wartg AS wartg WHERE wartg.stat IN ('planned', 'i
+[64/192] E71-VAG tables 1 gold found True  ok    SELECT wartg.auftr_nr AS auftr_nr, wartg.stat AS stat FROM wartg AS wartg WHERE 
+[65/192] M01-CAS tables 2 gold found True  ok    SELECT al.bez AS airline_name, COUNT(*) AS aircraft FROM lfz AS a JOIN flges AS 
+[66/192] M01-SCH tables 2 gold found True  ok    SELECT al.bez AS airline_name, COUNT(*) AS aircraft FROM lfz AS a JOIN flges AS 
+[67/192] M01-BIZ tables 2 gold found True  ok    SELECT al.bez AS airline_name, COUNT(*) AS aircraft FROM lfz AS a JOIN flges AS 
+[68/192] M01-VAG tables 2 gold found True  ok    SELECT al.bez AS airline_name, COUNT(*) AS aircraft FROM lfz AS a JOIN flges AS 
+[69/192] M14-CAS tables 1 gold found True  ok    SELECT wartg.chk_art AS chk_art, COUNT(*) AS work_orders, ROUND(SUM(wartg.teile_
+[70/192] M14-SCH tables 1 gold found True  ok    SELECT wartg.chk_art AS chk_art, COUNT(*) AS work_orders, ROUND(SUM(wartg.teile_
+[71/192] M14-BIZ tables 1 gold found True  ok    SELECT wartg.chk_art AS chk_art, COUNT(*) AS work_orders, ROUND(AVG(wartg.teile_
+[72/192] M14-VAG tables 1 gold found True  ok    SELECT wartg.chk_art AS chk_art, ROUND(SUM(wartg.teile_kost_usd + wartg.lohn_kos
+[73/192] M17-CAS tables 1 gold found True  ok    SELECT sndg.waren_kat AS waren_kat, ROUND(AVG(sndg.ges_gew_kg), 2) AS avg_charge
+[74/192] M17-SCH tables 1 gold found True  ok    SELECT sndg.waren_kat AS waren_kat, ROUND(AVG(sndg.fracht_gew_kg), 1) AS avg_shi
+[75/192] M17-BIZ tables 2 gold found True  ok    WITH c AS (SELECT s.waren_kat AS waren_kat, i.brutto_usd AS amount_usd, s.sndg_n
+[76/192] M17-VAG tables 1 gold found True  ok    SELECT sndg.waren_kat AS waren_kat, ROUND(AVG(sndg.ges_gew_kg), 1) AS avg_shipme
+[77/192] M18-CAS tables 1 gold found False ok    SELECT rech_kopf.versand_weg AS versand_weg, ROUND(SUM(rech_kopf.brutto_usd), 2)
+[78/192] M18-SCH tables 3 gold found True  ok    SELECT c.vertr_reg AS vertr_reg, ROUND(SUM(i.brutto_usd), 2) AS invoiced_usd FRO
+[79/192] M18-BIZ tables 3 gold found True  ok    SELECT c.vertr_reg AS vertr_reg, ROUND(SUM(i.brutto_usd), 2) AS invoiced_usd FRO
+[80/192] M18-VAG tables 3 gold found True  ok    SELECT c.vertr_reg AS vertr_reg, ROUND(SUM(i.brutto_usd), 2) AS invoiced_usd FRO
+[81/192] M33-CAS tables 1 gold found False ok    SELECT a.kennz AS aircraft_kennz, COUNT(*) AS completed_departures FROM flug AS 
+[82/192] M33-SCH tables 2 gold found True  error SELECT a.mdl AS mdl, COUNT(*) AS completed_departures FROM flug AS f JOIN lfz AS
+[83/192] M33-BIZ tables 2 gold found True  ok    SELECT a.kennz AS kennz, COUNT(*) AS completed_departures FROM flug AS f JOIN lf
+[84/192] M33-VAG tables 3 gold found True  ok    SELECT t.mdl AS mdl, COUNT(*) AS completed_flights FROM flug AS f JOIN lfz AS a 
+[85/192] M38-CAS tables 3 gold found True  ok    SELECT COUNT(*) AS flying_747_8F FROM bes_mitgl AS m JOIN lfz_typ AS t ON t.typ_
+[86/192] M38-SCH tables 3 gold found True  error SELECT mc.dienstgrad AS dienstgrad, COUNT(*) AS active_747_8F FROM bes_mitgl AS 
+[87/192] M38-BIZ tables 1 gold found False ok    SELECT bes_mitgl.dienstgrad AS dienstgrad, COUNT(*) AS pilots FROM bes_mitgl AS 
+[88/192] M38-VAG tables 2 gold found False error SELECT t.mdl AS mdl, ROUND(MAX(at.max_nutzl_kg), 0) AS max_payload_kg FROM lfz A
+[89/192] M39-CAS tables 2 gold found True  ok    SELECT ap.iata_cd AS iata_cd FROM flghf AS ap WHERE NOT EXISTS(SELECT 1 AS "1" F
+[90/192] M39-SCH tables 1 gold found False ok    SELECT ap.iata_cd AS iata_cd FROM flghf AS ap WHERE NOT EXISTS(SELECT 1 AS "1" F
+[91/192] M39-BIZ tables 2 gold found True  ok    SELECT w.lgr_cd AS lgr_cd FROM lgr AS w WHERE NOT EXISTS(SELECT 1 AS "1" FROM fl
+[92/192] M39-VAG tables 4 gold found True  error SELECT c.ort AS ort FROM knd_stamm AS c LEFT JOIN lgr AS w ON w.fh_nr = c.heimat
+[93/192] M40-CAS tables 1 gold found True  ok    SELECT betankg.lieferant AS lieferant, SUM(betankg.menge_l) AS litres FROM betan
+[94/192] M40-SCH tables 1 gold found True  ok    SELECT betankg.lieferant AS lieferant, SUM(betankg.menge_l) AS litres FROM betan
+[95/192] M40-BIZ tables 1 gold found True  ok    SELECT betankg.lieferant AS lieferant, SUM(betankg.menge_l) AS litres FROM betan
+[96/192] M40-VAG tables 1 gold found True  ok    SELECT betankg.lieferant AS lieferant FROM betankg AS betankg GROUP BY betankg.l
+[97/192] M41-CAS tables 3 gold found True  ok    SELECT al.bez AS airline_name, ap.iata_cd AS iata_cd FROM lfz AS a JOIN flghf AS
+[98/192] M41-SCH tables 2 gold found True  ok    SELECT al.bez AS bez, ap.iata_cd AS iata_cd FROM flges AS al JOIN flghf AS ap ON
+[99/192] M41-BIZ tables 2 gold found True  error SELECT al.bez AS airline_name, ap.iata_cd AS iata_cd FROM flghf AS ap JOIN flges
+[100/192] M41-VAG tables 1 gold found False ok    SELECT flghf.iata_cd AS iata_cd, flghf.hub_kz AS hub_kz FROM flghf AS flghf WHER
+[101/192] M54-CAS tables 2 gold found True  ok    SELECT ap.iata_cd AS iata_cd, COUNT(*) AS delivered_shipments FROM sndg AS s JOI
+[102/192] M54-SCH tables 2 gold found True  ok    SELECT ap.iata_cd AS iata_cd, COUNT(*) AS delivered_shipments FROM sndg AS s JOI
+[103/192] M54-BIZ tables 2 gold found True  ok    SELECT ap.iata_cd AS iata_cd, COUNT(*) AS delivered FROM sndg AS s JOIN flghf AS
+[104/192] M54-VAG tables 2 gold found True  ok    SELECT ap.iata_cd AS iata_cd, COUNT(*) AS delivered_shipments FROM sndg AS s JOI
+[105/192] M56-CAS tables 1 gold found True  ok    SELECT SUBSTRING(sndg.wunsch_lief_dat, 1, 7) AS month, COUNT(*) AS temp_controll
+[106/192] M56-SCH tables 1 gold found True  ok    SELECT SUBSTRING(sndg.buch_dat, 1, 7) AS month, COUNT(*) AS temp_controlled_ship
+[107/192] M56-BIZ tables 1 gold found True  ok    SELECT SUBSTRING(sndg.buch_dat, 1, 7) AS month, COUNT(*) AS bookings FROM sndg A
+[108/192] M56-VAG tables 1 gold found True  ok    SELECT SUBSTRING(sndg.wunsch_lief_dat, 1, 7) AS month, COUNT(*) AS cold_shipment
+[109/192] M59-CAS tables 1 gold found False error SELECT rech_kopf.serv_lvl AS serv_lvl, COUNT(*) AS invoices, ROUND(AVG(rech_kopf
+[110/192] M59-SCH tables 2 gold found True  ok    SELECT s.serv_lvl AS serv_lvl, ROUND(AVG(i.brutto_usd), 2) AS avg_invoice_usd FR
+[111/192] M59-BIZ tables 1 gold found False error WITH c AS (SELECT sndg.waren_kat AS waren_kat, AVG(sndg.brutto_usd) AS avg_invoi
+[112/192] M59-VAG tables 1 gold found False error SELECT serv_lvl, ROUND(SUM(brutto_usd), 2) AS invoiced_usd FROM rech_kopf AS rec
+[113/192] M62-CAS tables 1 gold found True  ok    SELECT vorf.ursache AS ursache, COUNT(*) AS incidents, SUM(vorf.erledigt_kz) AS 
+[114/192] M62-SCH tables 1 gold found True  ok    SELECT vorf.ursache AS ursache, COUNT(*) AS incidents, SUM(CASE WHEN vorf.erledi
+[115/192] M62-BIZ tables 1 gold found True  ok    SELECT vorf.ursache AS ursache, COUNT(*) AS incidents, SUM(CASE WHEN vorf.erledi
+[116/192] M62-VAG tables 1 gold found True  ok    SELECT vorf.ursache AS ursache, COUNT(*) AS incidents FROM vorf AS vorf GROUP BY
+[117/192] M72-CAS tables 2 gold found False ok    SELECT m.ma_nr AS ma_nr, ROUND(AVG(ca.spesen_usd), 2) AS avg_allowance_usd FROM 
+[118/192] M72-SCH tables 3 gold found True  ok    SELECT m.dienstgrad AS dienstgrad, ROUND(AVG(ca.spesen_usd), 2) AS avg_allowance
+[119/192] M72-BIZ tables 2 gold found False ok    SELECT m.ma_nr AS ma_nr, ROUND(MIN(ca.ruhe_min_vor), 0) AS rest_min, COUNT(*) AS
+[120/192] M72-VAG tables 3 gold found True  error SELECT al.bez AS airline_name, ROUND(AVG((ca.ges_flugstd / 30) * 100), 2) AS avg
+[121/192] M74-CAS tables 1 gold found True  ok    SELECT SUBSTRING(f.abfl_ist, 1, 7) AS month, COUNT(*) AS cancellations FROM flug
+[122/192] M74-SCH tables 1 gold found True  ok    SELECT SUBSTRING(f.abfl_plan, 1, 7) AS month, COUNT(*) AS cancelled FROM flug AS
+[123/192] M74-BIZ tables 1 gold found True  ok    SELECT SUBSTRING(f.abfl_ist, 1, 7) AS month, COUNT(*) AS completed_flights, SUM(
+[124/192] M74-VAG tables 1 gold found True  ok    SELECT SUBSTRING(f.abfl_ist, 1, 7) AS month, COUNT(*) AS cancelled FROM flug AS 
+[125/192] M77-CAS tables 2 gold found True  ok    SELECT ap.iata_cd AS iata_cd, ROUND(AVG(JULIANDAY(s.wunsch_lief_dat) - JULIANDAY
+[126/192] M77-SCH tables 2 gold found True  ok    SELECT ap.iata_cd AS iata_cd, ROUND(AVG(JULIANDAY(s.wunsch_lief_dat) - JULIANDAY
+[127/192] M77-BIZ tables 2 gold found True  ok    SELECT ap.iata_cd AS iata_cd, ROUND(AVG(JULIANDAY(s.wunsch_lief_dat) - JULIANDAY
+[128/192] M77-VAG tables 1 gold found False ok    SELECT sndg.serv_lvl AS serv_lvl, ROUND(AVG(JULIANDAY(sndg.wunsch_lief_dat) - JU
+[129/192] H01-CAS tables 3 gold found False error SELECT al.bez AS airline_name, at.mdl AS mdl, COUNT(*) AS completed_flights FROM
+[130/192] H01-SCH tables 2 gold found False ok    SELECT al.bez AS airline_bez, a.kennz AS kennz, f.abfl_ist AS abfl_ist FROM lfz 
+[131/192] H01-BIZ tables 2 gold found False ok    SELECT al.bez AS airline_name, a.kennz AS kennz, COUNT(*) AS completed_flights F
+[132/192] H01-VAG tables 2 gold found False error WITH c AS (SELECT a.lfz_nr AS lfz_nr, t.typ_nr AS typ_nr, COUNT(*) AS blocks FRO
+[133/192] H04-CAS tables 1 gold found True  ok    SELECT SUBSTRING(f.abfl_ist, 1, 7) AS month, COUNT(*) AS completed_flights, JULI
+[134/192] H04-SCH tables 1 gold found True  ok    WITH c AS (SELECT SUBSTRING(f.abfl_ist, 1, 7) AS month, COUNT(*) AS completed FR
+[135/192] H04-BIZ tables 1 gold found True  ok    WITH c AS (SELECT SUBSTRING(f.abfl_ist, 1, 7) AS month, COUNT(*) AS completed FR
+[136/192] H04-VAG tables 1 gold found True  ok    SELECT strftime('%Y-%m', flug.abfl_ist) AS month, COUNT(*) AS completed_flights,
+[137/192] H07-CAS tables 7 gold found True  error WITH c AS (SELECT fc.flug_id AS flug_id, a.fh_nr AS fh_nr, SUM(s.ges_gew_kg) AS 
+[138/192] H07-SCH tables 4 gold found True  error WITH c AS (SELECT fc.flug_id AS flug_id, AVG(s.ges_gew_kg) AS weight FROM flug_l
+[139/192] H07-BIZ tables 2 gold found False ok    WITH s AS (SELECT sndg.urspr_fh AS urspr_fh, AVG(sndg.ges_gew_kg) AS avg_weight_
+[140/192] H07-VAG tables 3 gold found False ok    SELECT ap.iata_cd AS iata_cd, COUNT(*) AS exported_shipments, ROUND(100.0 * SUM(
+[141/192] H09-CAS tables 5 gold found True  error WITH p AS (SELECT f.flug_id AS flug_id, MAX(s.ges_gew_kg) AS payload FROM flug A
+[142/192] H09-SCH tables 3 gold found False error SELECT al.bez AS airline_name FROM lfz AS a JOIN flges AS al ON al.flges_nr = a.
+[143/192] H09-BIZ tables 2 gold found False ok    SELECT a.kennz AS kennz, COUNT(DISTINCT f.abfl_fh) AS hubs_covered FROM lfz AS a
+[144/192] H09-VAG tables 1 gold found False error SELECT f.lfz_nr AS lfz_nr, ROUND(AVG(JULIANDAY(MAX(f.abfl_ist)) - JULIANDAY(MIN(
+[145/192] H15-CAS tables 3 gold found True  ok    WITH y AS (SELECT s.kunnr AS kunnr, SUM(i.brutto_usd - i.rabatt_usd) AS discount
+[146/192] H15-SCH tables 3 gold found True  ok    SELECT c.treue_stufe AS treue_stufe, ROUND(100.0 * SUM(CASE WHEN i.rabatt_usd > 
+[147/192] H15-BIZ tables 1 gold found False error SELECT knd_stamm.treue_stufe AS treue_stufe, ROUND(AVG((knd_stamm.rabatt_usd / (
+[148/192] H15-VAG tables 1 gold found False ok    SELECT knd_stamm.treue_stufe AS treue_stufe, COUNT(*) AS customers FROM knd_stam
+[149/192] H21-CAS tables 2 gold found True  ok    WITH q4 AS (SELECT f.abfl_fh AS ap, COUNT(*) AS q4_departures FROM flug AS f WHE
+[150/192] H21-SCH tables 1 gold found False ok    SELECT ap.iata_cd AS iata_cd, COUNT(*) AS completed_flights, ROUND(AVG((JULIANDA
+[151/192] H21-BIZ tables 2 gold found True  error WITH q AS (SELECT substr(f.abfl_ist, 1, 7) AS month, COUNT(*) AS flights FROM fl
+[152/192] H21-VAG tables 3 gold found False ok    SELECT ap.iata_cd AS iata_cd, COUNT(*) AS dlv_events FROM sdg_verfolg AS te JOIN
+[153/192] H26-CAS tables 2 gold found True  ok    SELECT m.ma_nr AS ma_nr, ROUND(SUM(ca.block_min) / 60.0, 1) AS block_hours FROM 
+[154/192] H26-SCH tables 2 gold found True  ok    SELECT mc.ma_nr AS ma_nr, ROUND(SUM(ca.block_min) / 60, 1) AS block_hours FROM b
+[155/192] H26-BIZ tables 1 gold found False ok    SELECT mc.ma_nr AS ma_nr, ROUND(SUM(ca.block_min), 1) AS block_hours FROM bes_ei
+[156/192] H26-VAG tables 4 gold found False ok    SELECT al.bez AS airline_name, COUNT(*) AS completed_flights, ROUND(AVG(ca.block
+[157/192] H38-CAS tables 1 gold found True  ok    WITH v AS (SELECT sndg.waren_kat AS waren_kat, SUM(sndg.dekl_wert_usd) AS declar
+[158/192] H38-SCH tables 1 gold found True  ok    WITH v AS (SELECT sndg.waren_kat AS waren_kat, sndg.dekl_wert_usd AS dekl_wert_u
+[159/192] H38-BIZ tables 1 gold found True  ok    WITH v AS (SELECT sndg.waren_kat AS waren_kat, SUM(sndg.dekl_wert_usd) AS declar
+[160/192] H38-VAG tables 1 gold found True  ok    SELECT sndg.waren_kat AS waren_kat, ROUND(AVG(sndg.dekl_wert_usd), 2) AS avg_dec
+[161/192] H44-CAS tables 4 gold found True  ok    SELECT al.bez AS airline_name, mc.ma_nr AS captain, ROUND(SUM(ca.block_min), 1) 
+[162/192] H44-SCH tables 4 gold found True  error WITH c AS (SELECT ca.pers_nr AS pers_nr, SUM(ca.block_min) / 60 AS block_hours F
+[163/192] H44-BIZ tables 2 gold found False ok    SELECT mc.ma_nr AS ma_nr, ROUND(SUM(ca.block_min), 1) AS block_minutes FROM bes_
+[164/192] H44-VAG tables 5 gold found True  error SELECT al.bez AS airline_name, mc.name AS captain_name, SUM(ca.block_min) AS blo
+[165/192] H56-CAS tables 5 gold found False error WITH c AS (SELECT s.ziel_fh AS apid, cu.kunnr AS kunnr FROM sndg AS s JOIN flug_
+[166/192] H56-SCH tables 2 gold found False ok    SELECT ap.iata_cd AS origin_iata_cd, a.iata_cd AS dest_iata_cd, COUNT(*) AS comp
+[167/192] H56-BIZ tables 7 gold found True  error WITH c AS (SELECT fc.flug_id AS flug_id, s.kunnr AS kunnr FROM flug_ladg AS fc J
+[168/192] H56-VAG tables 5 gold found False error WITH c AS (SELECT s.kunnr AS kunnr, a.iata_cd AS iata_cd, COUNT(*) AS blocks FRO
+[169/192] H63-CAS tables 4 gold found False error SELECT ca.pers_nr AS pers_nr, m.name1 || ' ' || m.name2 AS captain_name FROM bes
+[170/192] H63-SCH tables 5 gold found True  ok    WITH c AS (SELECT ca.flug_id AS flug_id, mc.ma_nr AS ma_nr, COUNT(DISTINCT mc.pe
+[171/192] H63-BIZ tables 2 gold found True  ok    SELECT mc.ma_nr AS ma_nr, COUNT(DISTINCT ca.funktion) AS first_officers, ca.eins
+[172/192] H63-VAG tables 2 gold found True  ok    SELECT mc.ma_nr AS ma_nr, COUNT(*) AS multi_flight_assignments FROM bes_eins AS 
+[173/192] H65-CAS tables 4 gold found False ok    SELECT mc.ma_nr AS ma_nr, SUM(ca.block_min) AS blocks_flown FROM bes_eins AS ca 
+[174/192] H65-SCH tables 4 gold found True  ok    SELECT a.kennz AS kennz, ROUND(AVG(ca.block_min), 2) AS avg_block_hours FROM bes
+[175/192] H65-BIZ tables 4 gold found True  error SELECT t.mdl AS kennz, ROUND(AVG((JULIANDAY(e.ende) - JULIANDAY(e.merged)) * 24)
+[176/192] H65-VAG tables 2 gold found True  ok    WITH c AS (SELECT a.kennz AS kennz, AVG((JULIANDAY(f.ank_ist) - JULIANDAY(f.abfl
+[177/192] H66-CAS tables 1 gold found True  error SELECT d.zoll_land AS zoll_land, ROUND(AVG((JULIANDAY(c2.freigabe) - JULIANDAY(c
+[178/192] H66-SCH tables 2 gold found True  error SELECT c.zoll_land AS zoll_land, COUNT(*) AS imports, ROUND(AVG(JULIANDAY(e.frei
+[179/192] H66-BIZ tables 1 gold found True  ok    SELECT zoll_anm.zoll_land AS zoll_land, ROUND(AVG(JULIANDAY(zoll_anm.freigabe) -
+[180/192] H66-VAG tables 1 gold found True  ok    SELECT zoll_anm.zoll_land AS zoll_land, COUNT(*) AS declarations FROM zoll_anm A
+[181/192] H68-CAS tables 1 gold found False ok    SELECT vers_schad.versicherer AS versicherer, ROUND(AVG(JULIANDAY(vers_schad.reg
+[182/192] H68-SCH tables 2 gold found True  error SELECT ic.versicherer AS versicherer, COUNT(*) AS incidents, ROUND(AVG((JULIANDA
+[183/192] H68-BIZ tables 1 gold found False ok    SELECT vers_schad.versicherer AS insurer_name, ROUND(AVG(JULIANDAY(vers_schad.re
+[184/192] H68-VAG tables 1 gold found False ok    SELECT vers_schad.versicherer AS insurer_name, COUNT(*) AS approved_claims, ROUN
+[185/192] H69-CAS tables 2 gold found True  ok    SELECT c.vertr_reg AS vertr_reg, c.name1 AS name1, COUNT(*) AS shipments FROM kn
+[186/192] H69-SCH tables 2 gold found True  ok    SELECT c.vertr_reg AS vertr_reg, c.name1 AS name1, COUNT(*) AS customers, DENSE_
+[187/192] H69-BIZ tables 2 gold found True  ok    SELECT c.vertr_reg AS vertr_reg, c.name1 AS name1, COUNT(*) AS shipments FROM kn
+[188/192] H69-VAG tables 2 gold found True  ok    SELECT c.vertr_reg AS vertr_reg, COUNT(*) AS shipments FROM knd_stamm AS c JOIN 
+[189/192] H75-CAS tables 3 gold found True  error WITH s AS (SELECT flug.lfz_nr AS lfz_nr, flug.abfl_ist AS abfl_ist, LAG(flug.abf
+[190/192] H75-SCH tables 2 gold found True  error WITH g AS (SELECT flug.lfz_nr AS lfz_nr, JULIANDAY(flug.abfl_ist) * 24 AS gap, R
+[191/192] H75-BIZ tables 1 gold found False error WITH s AS (SELECT lfz.kennz AS kennz, lfz.ges_flugstd AS ges_flugstd, LAG(lfz.ge
+[192/192] H75-VAG tables 4 gold found True  ok    WITH s AS (SELECT ca.flug_id AS flug_id, ca.pers_nr AS pers_nr, CASE WHEN NOT LA
+Variant: mixed   database: databases/cargo_mixed.db   questions: 192   model stats: pred_mixed_2pass-plan3-trained_hf_test_raw.json
+Run: variant=mixed, model=Qwen/Qwen2.5-Coder-1.5B-Instruct, pipeline=two_pass, linker=hint-trained, plan=plan3, link_adapter=finetune/runs/plan3-P1-1.5b/adapter, sql_adapter=finetune/runs/plan3-P2-1.5b/adapter, adapter=finetune/runs/plan3-P2-1.5b/adapter, schema=compact-pruned, dictionary=True, evidence=False, with_spec=False, reasoning=none, split=test, retries=1, backend=transformers, greedy=True
+
+Overall
+                          n    EX%  strict%   VER%   lat s   p95 s    tok   tok/s
+  all                   192   32.8     28.6   82.8   14.58  28.129  317.4   63.98
+
+By difficulty
+                          n    EX%  strict%   VER%   lat s   p95 s    tok   tok/s
+  easy                   64   59.4     54.7   96.9   9.802  15.946  209.5    98.8
+  moderate               64   39.1     31.2   85.9   13.18  19.498  286.6   76.43
+  hard                   64    0.0      0.0   65.6  20.757  37.862  456.1   50.61
+
+By style
+                          n    EX%  strict%   VER%   lat s   p95 s    tok   tok/s
+  casual                 48   39.6     35.4   83.3  15.169  34.329  328.9   62.73
+  schema_aware           48   54.2     47.9   83.3  14.565  28.129  317.8   61.06
+  business_executive     48   25.0     20.8   81.2  14.528  25.914  316.3    63.7
+  vague                  48   12.5     10.4   83.3  14.056   25.28  306.6   69.19
+
+EX % by difficulty x style
+                          casual        schema_aware  business_executive               vague
+  easy                      81.2                87.5                43.8                25.0
+  moderate                  37.5                75.0                31.2                12.5
+  hard                       0.0                 0.0                 0.0                 0.0
+
+Outcomes: {'correct': 63, 'wrong_result': 96, 'execution_error': 33}
+Prompt tokens per question (mean): 6189.6
+
+Results -> /cta/users/text2sql_ENS_G3/text2sql/cargo_benchmark/evaluation/predictions/pred_mixed_2pass-plan3-trained_hf_test_results.json
+
+Pass 1 (schema linking) against the Gold query:
+                    n  all gold tables kept  gold columns listed  gold columns in schema  tables kept
+  all            192                 77.1%                69.4%                   87.8%          1.7
+  easy            64                 89.1%                65.6%                   89.1%          1.1
+  moderate        64                 81.2%                75.6%                   91.3%          1.7
+  hard            64                 60.9%                67.1%                   82.9%          2.5
+  pass 1 time per question: mean 9.62s, max 17.29s
+
+Pass 2: valid SQL on the first attempt 80.7%, after retries 82.8%; retried 37 of 192 questions; 0 attempts timed out
+  time per attempt: mean 4.16s, median 3.29s, max 17.96s;  end-to-end per question: mean 14.58s
+
+Predictions -> evaluation/predictions/pred_mixed_2pass-plan3-trained_hf_test.json
+`torch_dtype` is deprecated! Use `dtype` instead!
+/cta/users/text2sql_ENS_G3/text2sql/cargo_benchmark/finetune/.venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+plan3 cryptic test: 192 questions; pass 1 = hint-trained; pass 2 = trained adapter
+[1/192] E11-CAS tables 1 gold found True  ok    SELECT COUNT(*) AS active_captains FROM t6sc AS t6sc WHERE t6sc.c08 = 'captain' 
+[2/192] E11-SCH tables 1 gold found True  ok    SELECT COUNT(*) AS active_captains FROM t6sc AS t6sc WHERE t6sc.c08 = 'captain' 
+[3/192] E11-BIZ tables 1 gold found True  ok    SELECT COUNT(*) AS active_captains FROM t6sc AS t6sc WHERE t6sc.c08 = 'captain' 
+[4/192] E11-VAG tables 1 gold found True  ok    SELECT COUNT(*) AS captain_count FROM t6sc AS t6sc WHERE t6sc.c08 = 'captain'
+[5/192] E22-CAS tables 1 gold found True  ok    SELECT ROUND(SUM(t875.c10), 1) AS jet_a_litres FROM t875 AS t875 WHERE t875.c06 
+[6/192] E22-SCH tables 1 gold found True  ok    SELECT ROUND(SUM(t875.c10), 1) AS jet_a_fuel_litres FROM t875 AS t875 WHERE t875
+[7/192] E22-BIZ tables 1 gold found True  ok    SELECT ROUND(SUM(t875.c10), 1) AS jet_a_volume_litre FROM t875 AS t875 WHERE t87
+[8/192] E22-VAG tables 1 gold found True  ok    SELECT ROUND(SUM(t875.c10), 1) AS jet_a_litres FROM t875 AS t875 WHERE t875.c06 
+[9/192] E26-CAS tables 1 gold found True  ok    SELECT ROUND(AVG(t89v.c16), 2) AS avg_declared_value_usd FROM t89v AS t89v WHERE
+[10/192] E26-SCH tables 1 gold found True  ok    SELECT ROUND(AVG(t89v.c16), 2) AS avg_declared_usd FROM t89v AS t89v WHERE t89v.
+[11/192] E26-BIZ tables 1 gold found True  ok    SELECT ROUND(AVG(t89v.c16), 2) AS avg_declared_value_usd FROM t89v AS t89v WHERE
+[12/192] E26-VAG tables 1 gold found True  ok    SELECT ROUND(AVG(t89v.c16), 2) AS avg_declared_value_usd FROM t89v AS t89v WHERE
+[13/192] E28-CAS tables 1 gold found True  ok    SELECT COUNT(*) AS bulk_legs FROM tg6t AS tg6t WHERE tg6t.c05 = 'BULK'
+[14/192] E28-SCH tables 1 gold found True  ok    SELECT COUNT(*) AS bulk_legs FROM tg6t AS tg6t WHERE tg6t.c05 = 'BULK'
+[15/192] E28-BIZ tables 1 gold found True  ok    SELECT COUNT(*) AS bulk_legs FROM tg6t AS tg6t WHERE tg6t.c05 <> 'PAG'
+[16/192] E28-VAG tables 1 gold found False ok    SELECT ROUND(SUM(t89v.c15 + t89v.c14 * 167), 1) AS bulk_kg FROM t89v AS t89v
+[17/192] E31-CAS tables 1 gold found True  ok    SELECT COUNT(*) AS credit_card_payments FROM t8tg AS t8tg WHERE t8tg.c10 = 'cred
+[18/192] E31-SCH tables 1 gold found True  ok    SELECT COUNT(*) AS credit_card_payments FROM t8tg AS t8tg WHERE t8tg.c10 = 'cred
+[19/192] E31-BIZ tables 1 gold found True  ok    SELECT COUNT(*) AS credit_card_payments FROM t8tg AS t8tg WHERE t8tg.c10 = 'cred
+[20/192] E31-VAG tables 1 gold found True  ok    SELECT ROUND(SUM(t8tg.c06), 2) AS card_payments_usd FROM t8tg AS t8tg WHERE t8tg
+[21/192] E32-CAS tables 1 gold found True  ok    SELECT COUNT(*) AS payments_in_usd, SUM(CASE WHEN t8tg.c07 = 'EUR' THEN t8tg.c06
+[22/192] E32-SCH tables 1 gold found True  ok    SELECT ROUND(SUM(t8tg.c08), 2) AS euros_received FROM t8tg AS t8tg WHERE t8tg.c0
+[23/192] E32-BIZ tables 1 gold found True  ok    SELECT ROUND(SUM(t8tg.c06), 2) AS collected_euros FROM t8tg AS t8tg WHERE t8tg.c
+[24/192] E32-VAG tables 1 gold found True  ok    SELECT ROUND(SUM(t8tg.c06), 2) AS eur_payments FROM t8tg AS t8tg WHERE t8tg.c07 
+[25/192] E35-CAS tables 1 gold found True  ok    SELECT tm8a.c02 AS c02 FROM tm8a AS tm8a WHERE tm8a.c12 = 'rejected' ORDER BY c0
+[26/192] E35-SCH tables 1 gold found True  ok    SELECT tm8a.c02 AS c02 FROM tm8a AS tm8a WHERE tm8a.c12 = 'rejected' ORDER BY c0
+[27/192] E35-BIZ tables 1 gold found True  ok    SELECT tm8a.c02 AS c02 FROM tm8a AS tm8a WHERE tm8a.c12 = 'rejected' ORDER BY c0
+[28/192] E35-VAG tables 1 gold found True  ok    SELECT COUNT(*) AS rejected_claims FROM tm8a AS tm8a WHERE tm8a.c12 = 'rejected'
+[29/192] E37-CAS tables 1 gold found True  ok    SELECT COUNT(*) AS held_customs_declarations FROM t3v5 AS t3v5 WHERE t3v5.c18 = 
+[30/192] E37-SCH tables 1 gold found True  ok    SELECT COUNT(*) AS held_imports FROM t3v5 AS t3v5 WHERE t3v5.c05 = 'import' AND 
+[31/192] E37-BIZ tables 1 gold found True  ok    SELECT COUNT(*) AS held_customs_entries FROM t3v5 AS t3v5 WHERE t3v5.c18 = 'held
+[32/192] E37-VAG tables 1 gold found True  ok    SELECT COUNT(*) AS held_declarations FROM t3v5 AS t3v5 WHERE t3v5.c18 = 'held'
+[33/192] E45-CAS tables 1 gold found True  ok    SELECT twxv.c04 AS c04 FROM twxv AS twxv WHERE twxv.c11 = 0 ORDER BY c04
+[34/192] E45-SCH tables 1 gold found True  ok    SELECT twxv.c04 AS c04 FROM twxv AS twxv WHERE twxv.c11 = 0 ORDER BY c04
+[35/192] E45-BIZ tables 20 gold found True  error SELECT tuxv.c04 AS c04 FROM tuxv AS tuxv WHERE 100.0 * (1 - SUM(CASE WHEN tuxv.c
+[36/192] E45-VAG tables 1 gold found True  error SELECT al.c04 AS c04, COUNT(*) AS non_freighter_flights FROM twxv AS al JOIN tx7
+[37/192] E55-CAS tables 1 gold found True  ok    SELECT trhn.c02 AS c02 FROM trhn AS trhn WHERE trhn.c14 = 0 ORDER BY c02
+[38/192] E55-SCH tables 1 gold found True  ok    SELECT trhn.c02 AS c02 FROM trhn AS trhn WHERE trhn.c14 = 0 ORDER BY c02
+[39/192] E55-BIZ tables 1 gold found True  ok    SELECT trhn.c02 AS c02 FROM trhn AS trhn WHERE trhn.c14 = 0 ORDER BY c02
+[40/192] E55-VAG tables 1 gold found True  ok    SELECT trhn.c02 AS c02 FROM trhn AS trhn WHERE trhn.c14 = 0 ORDER BY c02
+[41/192] E56-CAS tables 1 gold found True  ok    SELECT trhn.c02 AS c02, ROUND(MAX(trhn.c16), 2) AS monthly_rent_usd FROM trhn AS
+[42/192] E56-SCH tables 1 gold found True  ok    SELECT trhn.c02 AS c02, trhn.c16 AS c16 FROM trhn AS trhn ORDER BY c16 DESC LIMI
+[43/192] E56-BIZ tables 3 gold found False ok    WITH c AS (SELECT s.c03 AS c03, SUM(i.c13) AS invoiced_usd FROM t89v AS s JOIN t
+[44/192] E56-VAG tables 1 gold found True  ok    SELECT w.c03 AS c03, ROUND(SUM(w.c07), 1) AS c07_tonnes, w.c14 AS c14 FROM trhn 
+[45/192] E63-CAS tables 1 gold found True  ok    SELECT ROUND(AVG(tx7n.c13), 1) AS avg_distance_km FROM tx7n AS tx7n WHERE tx7n.c
+[46/192] E63-SCH tables 1 gold found True  ok    SELECT ROUND(AVG(tx7n.c13), 1) AS avg_distance_km FROM tx7n AS tx7n WHERE tx7n.c
+[47/192] E63-BIZ tables 1 gold found True  ok    SELECT ROUND(AVG(tx7n.c13), 1) AS avg_distance_km FROM tx7n AS tx7n WHERE tx7n.c
+[48/192] E63-VAG tables 1 gold found True  ok    SELECT ROUND(AVG(tx7n.c13), 1) AS avg_distance_km FROM tx7n AS tx7n
+[49/192] E64-CAS tables 1 gold found True  ok    SELECT COUNT(*) AS delayed_flights FROM tx7n AS f WHERE f.c17 = '93'
+[50/192] E64-SCH tables 1 gold found True  ok    SELECT COUNT(*) AS clear_skies_flights FROM tx7n AS tx7n WHERE tx7n.c17 = '93'
+[51/192] E64-BIZ tables 1 gold found True  ok    SELECT COUNT(*) AS delayed_flights FROM tx7n AS f WHERE f.c17 = '93'
+[52/192] E64-VAG tables 1 gold found False ok    SELECT COUNT(*) AS delayed_93 FROM t95g AS t95g WHERE t95g.c05 = 'delay' AND t95
+[53/192] E66-CAS tables 1 gold found False ok    SELECT ROUND(SUM(t8tg.c06), 2) AS usd_payments FROM t8tg AS t8tg WHERE t8tg.c08 
+[54/192] E66-SCH tables 1 gold found True  ok    SELECT ROUND(SUM(tpsn.c08), 2) AS block_minutes FROM tpsn AS tpsn WHERE tpsn.c04
+[55/192] E66-BIZ tables 1 gold found False ok    SELECT ROUND(SUM(t8tg.c06), 2) AS usd_per_diem FROM t8tg AS t8tg WHERE t8tg.c08 
+[56/192] E66-VAG tables 1 gold found True  ok    SELECT ROUND(SUM(tpsn.c10), 2) AS loadmaster_allowance_usd FROM tpsn AS tpsn WHE
+[57/192] E69-CAS tables 1 gold found True  ok    SELECT m.c07 AS c07 FROM tcse AS m JOIN tu5q AS a ON a.c01 = m.c03 WHERE a.c01 I
+[58/192] E69-SCH tables 1 gold found True  ok    SELECT tcse.c07 AS c07 FROM tcse AS tcse GROUP BY tcse.c07 ORDER BY c07
+[59/192] E69-BIZ tables 1 gold found True  ok    SELECT tcse.c07 AS c07 FROM tcse AS tcse GROUP BY tcse.c07 ORDER BY c07
+[60/192] E69-VAG tables 1 gold found True  ok    SELECT tcse.c07 AS c07 FROM tcse AS tcse WHERE tcse.c16 = 'completed' GROUP BY t
+[61/192] E71-CAS tables 1 gold found True  ok    SELECT tcse.c02 AS c02, tcse.c16 AS c16 FROM tcse AS tcse WHERE tcse.c16 <> 'com
+[62/192] E71-SCH tables 1 gold found True  ok    SELECT tcse.c02 AS c02 FROM tcse AS tcse WHERE tcse.c16 <> 'completed' ORDER BY 
+[63/192] E71-BIZ tables 1 gold found True  ok    SELECT tcse.c16 AS c16 FROM tcse AS tcse WHERE tcse.c16 IN ('planned', 'in_progr
+[64/192] E71-VAG tables 1 gold found True  ok    SELECT COUNT(*) AS open_maintenance_orders FROM tcse AS tcse WHERE tcse.c16 <> '
+[65/192] M01-CAS tables 2 gold found True  ok    SELECT al.c04 AS airline_name, COUNT(*) AS aircraft_count FROM tu5q AS a JOIN tw
+[66/192] M01-SCH tables 1 gold found False error SELECT al.c04 AS c04, COUNT(*) AS aircraft FROM tuxv AS al JOIN tu5q AS a ON a.c
+[67/192] M01-BIZ tables 1 gold found False error SELECT a.c04 AS airline_name, COUNT(*) AS aircraft_count FROM tu5q AS a GROUP BY
+[68/192] M01-VAG tables 2 gold found True  ok    SELECT al.c04 AS airline_name, COUNT(*) AS aircraft FROM tu5q AS a JOIN twxv AS 
+[69/192] M14-CAS tables 1 gold found True  ok    SELECT tcse.c05 AS c05, COUNT(*) AS records, ROUND(SUM(tcse.c12), 2) AS labor_co
+[70/192] M14-SCH tables 1 gold found True  ok    SELECT tcse.c05 AS c05, COUNT(*) AS repairs, ROUND(SUM(tcse.c11 + tcse.c12), 2) 
+[71/192] M14-BIZ tables 1 gold found True  ok    SELECT tcse.c05 AS c05, COUNT(*) AS completed_orders, ROUND(AVG(tcse.c12), 2) AS
+[72/192] M14-VAG tables 1 gold found True  ok    SELECT tcse.c05 AS c05, COUNT(*) AS records, ROUND(SUM(tcse.c12), 2) AS avg_labo
+[73/192] M17-CAS tables 1 gold found True  ok    SELECT t89v.c11 AS c11, ROUND(AVG(t89v.c15), 2) AS avg_charged_kg FROM t89v AS t
+[74/192] M17-SCH tables 1 gold found True  ok    SELECT ROUND(AVG(t89v.c15), 1) AS avg_shipment_kg FROM t89v AS t89v WHERE t89v.c
+[75/192] M17-BIZ tables 2 gold found True  ok    SELECT s.c11 AS commodity, ROUND(AVG(i.c13), 2) AS avg_invoiced_usd FROM t89v AS
+[76/192] M17-VAG tables 1 gold found True  ok    SELECT t89v.c11 AS c11, ROUND(AVG(t89v.c13), 1) AS avg_shipment_kg FROM t89v AS 
+[77/192] M18-CAS tables 1 gold found False ok    SELECT tajj.c14 AS c14, COUNT(*) AS invoices, ROUND(SUM(tajj.c13), 2) AS invoice
+[78/192] M18-SCH tables 3 gold found True  ok    SELECT c.c03 AS billing_area, ROUND(SUM(i.c13), 2) AS invoiced_usd FROM tajj AS 
+[79/192] M18-BIZ tables 1 gold found False ok    SELECT tajj.c14 AS c14, ROUND(SUM(tajj.c13), 2) AS invoiced_revenue_usd FROM taj
+[80/192] M18-VAG tables 3 gold found True  ok    SELECT c.c13 AS c13, ROUND(SUM(i.c13), 2) AS invoiced_usd FROM tajj AS i JOIN t8
+[81/192] M33-CAS tables 3 gold found True  ok    SELECT t.c02 AS c02, COUNT(*) AS scheduled_flights FROM tx7n AS f JOIN tu5q AS a
+[82/192] M33-SCH tables 3 gold found True  ok    SELECT t.c02 AS c02, COUNT(*) AS late_flights FROM tx7n AS f JOIN tu5q AS a ON a
+[83/192] M33-BIZ tables 2 gold found True  ok    SELECT a.c02 AS c02, COUNT(*) AS completed_flights FROM tx7n AS f JOIN tu5q AS a
+[84/192] M33-VAG tables 3 gold found True  ok    SELECT t.c02 AS c02, COUNT(*) AS completed_flights FROM tx7n AS f JOIN tu5q AS a
+[85/192] M38-CAS tables 3 gold found True  ok    SELECT COUNT(*) AS boeing_747_8fs FROM t6sc AS m JOIN tumf AS t ON t.c01 = m.c09
+[86/192] M38-SCH tables 2 gold found True  error SELECT COUNT(*) AS 747_8F_crew FROM t6sc AS m JOIN tumf AS a ON a.c01 = m.c09 WH
+[87/192] M38-BIZ tables 3 gold found True  ok    SELECT m.c08 AS c08, COUNT(*) AS pilots FROM t6sc AS m JOIN tumf AS a ON a.c01 =
+[88/192] M38-VAG tables 6 gold found True  ok    SELECT al.c04 AS airline_name FROM t89v AS s JOIN th77 AS ap ON ap.c01 = s.c03 J
+[89/192] M39-CAS tables 2 gold found True  ok    SELECT ap.c02 AS c02 FROM ts53 AS ap WHERE NOT EXISTS(SELECT 1 AS "1" FROM trhn 
+[90/192] M39-SCH tables 2 gold found True  ok    SELECT ap.c02 AS c02 FROM ts53 AS ap WHERE NOT EXISTS(SELECT 1 AS "1" FROM trhn 
+[91/192] M39-BIZ tables 1 gold found False ok    SELECT w.c03 AS c03, COUNT(*) AS missing_warehouses FROM trhn AS w WHERE w.c05 <
+[92/192] M39-VAG tables 2 gold found True  ok    SELECT ap.c02 AS c02 FROM trhn AS w JOIN ts53 AS ap ON ap.c01 = w.c03 WHERE w.c0
+[93/192] M40-CAS tables 1 gold found True  ok    SELECT t875.c05 AS c05, SUM(t875.c10) AS litres_delivered FROM t875 AS t875 GROU
+[94/192] M40-SCH tables 1 gold found False ok    SELECT t3z7.c05 AS c05, COUNT(*) AS dlv_scans FROM t3z7 AS t3z7 WHERE t3z7.c06 =
+[95/192] M40-BIZ tables 1 gold found True  ok    SELECT t875.c05 AS c05, SUM(t875.c10) AS litres FROM t875 AS t875 GROUP BY t875.
+[96/192] M40-VAG tables 1 gold found True  ok    SELECT t875.c05 AS c05 FROM t875 AS t875 GROUP BY t875.c05 ORDER BY COUNT(*) DES
+[97/192] M41-CAS tables 2 gold found True  ok    SELECT al.c05 AS c05, ap.c03 AS c03 FROM twxv AS al JOIN ts53 AS ap ON ap.c01 = 
+[98/192] M41-SCH tables 2 gold found True  ok    SELECT al.c04 AS c04, ap.c02 AS c02 FROM twxv AS al JOIN ts53 AS ap ON ap.c01 = 
+[99/192] M41-BIZ tables 3 gold found True  ok    SELECT al.c04 AS airline_name, ap.c02 AS home_airport FROM tu5q AS a JOIN ts53 A
+[100/192] M41-VAG tables 3 gold found True  ok    SELECT al.c04 AS airline_name, COUNT(*) AS hubs FROM ts53 AS ap JOIN tu5q AS a O
+[101/192] M54-CAS tables 4 gold found False error SELECT ap.c02 AS c02, COUNT(*) AS dlv_shipments FROM t3z7 AS te JOIN tg6t AS fc 
+[102/192] M54-SCH tables 2 gold found True  ok    SELECT ap.c02 AS c02, COUNT(*) AS deliveries FROM t89v AS s JOIN ts53 AS ap ON a
+[103/192] M54-BIZ tables 2 gold found True  ok    SELECT ap.c02 AS c02, COUNT(*) AS delivered_shipments FROM t89v AS s JOIN ts53 A
+[104/192] M54-VAG tables 1 gold found False ok    SELECT ap.c02 AS c02, COUNT(*) AS intermodal_flights FROM t89v AS s JOIN tg6t AS
+[105/192] M56-CAS tables 1 gold found True  ok    SELECT SUBSTRING(t89v.c08, 1, 7) AS month, 100.0 * COUNT(*) / NULLIF(COUNT(*), 0
+[106/192] M56-SCH tables 1 gold found True  ok    SELECT SUBSTRING(t89v.c08, 1, 7) AS month, COUNT(*) AS temp_controlled_shipments
+[107/192] M56-BIZ tables 1 gold found True  ok    SELECT SUBSTRING(t89v.c08, 1, 7) AS month, COUNT(*) AS bookings FROM t89v AS t89
+[108/192] M56-VAG tables 1 gold found True  ok    SELECT SUBSTRING(t89v.c08, 1, 7) AS month, COUNT(*) AS temp_controlled_shipments
+[109/192] M59-CAS tables 1 gold found False ok    SELECT tajj.c14 AS c14, ROUND(AVG(tajj.c13), 2) AS avg_invoice_usd FROM tajj AS 
+[110/192] M59-SCH tables 2 gold found True  ok    SELECT s.c10 AS c10, ROUND(AVG(i.c13), 2) AS avg_invoice_usd FROM tajj AS i JOIN
+[111/192] M59-BIZ tables 2 gold found True  ok    SELECT s.c11 AS c11, ROUND(AVG(i.c13), 2) AS avg_invoice_usd FROM tajj AS i JOIN
+[112/192] M59-VAG tables 1 gold found False ok    SELECT tajj.c14 AS invoicing_service, COUNT(*) AS invoices, ROUND(SUM(tajj.c13),
+[113/192] M62-CAS tables 1 gold found True  ok    SELECT t95g.c07 AS c07, COUNT(*) AS incidents, SUM(CASE WHEN t95g.c14 THEN 1 ELS
+[114/192] M62-SCH tables 1 gold found True  ok    SELECT t95g.c07 AS c07, COUNT(*) AS incidents, SUM(CASE WHEN t95g.c14 THEN 1 ELS
+[115/192] M62-BIZ tables 1 gold found True  ok    SELECT t95g.c07 AS c07, COUNT(*) AS incidents, SUM(CASE WHEN t95g.c14 = 0 THEN 1
+[116/192] M62-VAG tables 1 gold found True  ok    SELECT t95g.c07 AS c07, COUNT(*) AS incidents FROM t95g AS t95g GROUP BY t95g.c0
+[117/192] M72-CAS tables 4 gold found False ok    SELECT c.c03 AS c03, ROUND(SUM(i.c06), 2) AS paid_per_diem_usd FROM t8tg AS p JO
+[118/192] M72-SCH tables 4 gold found True  ok    SELECT m.c08 AS c08, ROUND(AVG(ca.c10), 2) AS avg_daily_allowance_usd FROM tpsn 
+[119/192] M72-BIZ tables 3 gold found False error WITH c AS (SELECT m.c08 AS c08, a.c01 AS c01, a.c05 AS c05 FROM t6sc AS m JOIN t
+[120/192] M72-VAG tables 2 gold found False ok    SELECT c.c03 AS airline_name, ROUND(AVG(p.c06), 2) AS avg_per_diem_usd FROM t8tg
+[121/192] M74-CAS tables 1 gold found True  ok    SELECT SUBSTRING(f.c09, 1, 7) AS month, COUNT(*) AS cancelled_flights FROM tx7n 
+[122/192] M74-SCH tables 1 gold found True  ok    SELECT SUBSTRING(f.c07, 1, 7) AS month, COUNT(*) AS cancelled FROM tx7n AS f WHE
+[123/192] M74-BIZ tables 1 gold found True  ok    SELECT SUBSTRING(f.c09, 1, 7) AS month, COUNT(*) AS completed_flights, SUM(CASE 
+[124/192] M74-VAG tables 1 gold found False ok    SELECT SUBSTRING(t3z7.c07, 1, 7) AS month, COUNT(*) AS cancellations FROM t3z7 A
+[125/192] M77-CAS tables 2 gold found True  ok    SELECT ap.c02 AS c02, ROUND(AVG(JULIANDAY(s.c09) - JULIANDAY(s.c08)) * 24, 2) AS
+[126/192] M77-SCH tables 2 gold found True  ok    SELECT ap.c02 AS c02, ROUND(AVG(JULIANDAY(s.c09) - JULIANDAY(s.c08)), 2) AS avg_
+[127/192] M77-BIZ tables 2 gold found True  ok    SELECT ap.c02 AS c02, ROUND(AVG(JULIANDAY(s.c09) - JULIANDAY(s.c08)), 2) AS avg_
+[128/192] M77-VAG tables 1 gold found False ok    SELECT t89v.c10 AS c10, ROUND(AVG(JULIANDAY(t89v.c09) - JULIANDAY(t89v.c08)), 1)
+[129/192] H01-CAS tables 4 gold found False error WITH f AS (SELECT a.c01 AS c01, t.c02 AS c02 FROM tu5q AS a JOIN tu5q AS m ON m.
+[130/192] H01-SCH tables 3 gold found False ok    SELECT t.c02 AS c02, COUNT(*) AS completed_flights FROM tx7n AS f JOIN tu5q AS a
+[131/192] H01-BIZ tables 3 gold found False ok    WITH c AS (SELECT a.c02 AS c02, a.c01 AS c01, m.c03 AS c03, m.c15 AS c15 FROM tu
+[132/192] H01-VAG tables 3 gold found True  error WITH c AS (SELECT f.c04 AS c04, COUNT(*) AS blocks FROM tx7n AS f WHERE f.c19 = 
+[133/192] H04-CAS tables 3 gold found True  ok    WITH m AS (SELECT SUBSTRING(f.c09, 1, 7) AS month, COUNT(*) AS completed FROM tx
+[134/192] H04-SCH tables 1 gold found True  ok    WITH m AS (SELECT SUBSTRING(f.c09, 1, 7) AS month, COUNT(*) AS flights FROM tx7n
+[135/192] H04-BIZ tables 1 gold found True  ok    WITH m AS (SELECT SUBSTRING(f.c09, 1, 7) AS month, COUNT(*) AS completed FROM tx
+[136/192] H04-VAG tables 1 gold found True  error WITH m AS (SELECT tx7n.c07 AS c07, COUNT(*) AS completed FROM tx7n AS tx7n GROUP
+[137/192] H07-CAS tables 2 gold found False ok    SELECT ap.c02 AS c02, SUM(s.c15) AS tonnes_flown FROM t89v AS s JOIN ts53 AS ap 
+[138/192] H07-SCH tables 4 gold found True  error WITH flown AS (SELECT fc.c03 AS c03, SUM(s.c15) AS kg FROM tg6t AS fc JOIN t89v 
+[139/192] H07-BIZ tables 2 gold found False ok    WITH s AS (SELECT t89v.c07 AS c07, SUM(t89v.c13) AS weight FROM t89v AS t89v WHE
+[140/192] H07-VAG tables 2 gold found False ok    SELECT w.c02 AS c02, COUNT(*) AS exported_shipments, ROUND(AVG(d.c10), 2) AS avg
+[141/192] H09-CAS tables 3 gold found False ok    SELECT al.c04 AS airline_name, COUNT(*) AS hub_flights FROM tx7n AS f JOIN tu5q 
+[142/192] H09-SCH tables 2 gold found False ok    SELECT ap.c02 AS c02 FROM tx7n AS f JOIN ts53 AS ap ON ap.c01 = f.c06 WHERE f.c1
+[143/192] H09-BIZ tables 2 gold found False error SELECT al.c04 AS c04 FROM tu5q AS a JOIN twxv AS al ON al.c01 = a.c05 WHERE a.c1
+[144/192] H09-VAG tables 3 gold found False ok    SELECT t.c02 AS c02, COUNT(*) AS round_trips FROM tx7n AS f JOIN tu5q AS a ON a.
+[145/192] H15-CAS tables 3 gold found True  ok    WITH y AS (SELECT s.c03 AS c03, SUM(i.c12) AS discount_usd FROM tajj AS i JOIN t
+[146/192] H15-SCH tables 3 gold found True  ok    SELECT c.c17 AS c17, ROUND(AVG(i.c13 - i.c12), 2) AS avg_discounted_invoice_usd 
+[147/192] H15-BIZ tables 1 gold found False error SELECT tajj.c17 AS c17, ROUND(AVG(tajj.c12), 2) AS avg_discount_usd FROM tajj AS
+[148/192] H15-VAG tables 1 gold found False ok    SELECT th77.c17 AS c17, COUNT(*) AS customers FROM th77 AS th77 GROUP BY th77.c1
+[149/192] H21-CAS tables 2 gold found False ok    SELECT ap.c02 AS c02, ROUND(SUM(fu.c15), 0) AS fuel_burned_kg, ROUND(100.0 * SUM
+[150/192] H21-SCH tables 2 gold found True  ok    SELECT ap.c02 AS c02, COUNT(*) AS completed_flights, ROUND(AVG((JULIANDAY(f.c09)
+[151/192] H21-BIZ tables 2 gold found False error WITH q AS (SELECT s.c07 AS ap, DATE('2025-12-01' + JULIANDAY(DATE) - 2 * MONTH) 
+[152/192] H21-VAG tables 1 gold found False error WITH d AS ( SELECT ap.c02 AS c02, SUM(CASE WHEN d.date = date('now','-1 day') TH
+[153/192] H26-CAS tables 2 gold found True  ok    SELECT m.c02 AS c02, ROUND(SUM(ca.c08), 1) AS block_hours FROM tpsn AS ca JOIN t
+[154/192] H26-SCH tables 4 gold found False ok    SELECT t.c02 AS c02, ROUND(AVG(ca.c08), 1) AS avg_block_minutes FROM tpsn AS ca 
+[155/192] H26-BIZ tables 2 gold found True  ok    SELECT m.c02 AS c02, ROUND(SUM(ca.c08), 1) AS block_minutes FROM tpsn AS ca JOIN
+[156/192] H26-VAG tables 3 gold found False error WITH s AS (SELECT f.c04 AS c04, (JULIANDAY(f.c09) - JULIANDAY(LAG(f.c09) OVER (P
+[157/192] H38-CAS tables 1 gold found True  ok    SELECT t89v.c11 AS c11, ROUND(SUM(t89v.c16), 2) AS declared_value_usd, ROUND(100
+[158/192] H38-SCH tables 1 gold found True  ok    WITH v AS (SELECT t89v.c11 AS c11, t89v.c16 AS c16, SUM(t89v.c16) OVER (PARTITIO
+[159/192] H38-BIZ tables 1 gold found True  ok    SELECT t89v.c11 AS c11, ROUND(SUM(t89v.c16), 2) AS declared_value_usd, COUNT(*) 
+[160/192] H38-VAG tables 1 gold found True  ok    SELECT t89v.c19 AS c19, COUNT(*) AS temperature_controlled_shipments, SUM(t89v.c
+[161/192] H44-CAS tables 2 gold found False ok    SELECT m.c07 AS airline, m.c02 AS c02, MAX(ca.c08) AS block_hours FROM tpsn AS c
+[162/192] H44-SCH tables 2 gold found False ok    SELECT m.c04 AS c04, m.c02 AS c02, ROUND(AVG(ca.c08), 1) AS avg_block_hours FROM
+[163/192] H44-BIZ tables 4 gold found False error WITH h AS (SELECT m.c02 AS c02, a.c05 AS c05, SUM(f.c09) AS hours FROM tpsn AS c
+[164/192] H44-VAG tables 4 gold found False error WITH c AS (SELECT m.c02 AS c02, m.c04 AS c04, a.c01 AS c01, al.c04 AS c04, COUNT
+[165/192] H56-CAS tables 3 gold found False ok    WITH h AS (SELECT f.c04 AS c04, a.c01 AS c01, ap.c02 AS c02, SUM(f.c19) AS block
+[166/192] H56-SCH tables 2 gold found False ok    SELECT ap.c02 AS c02, COUNT(*) AS completed_flights FROM tx7n AS f JOIN ts53 AS 
+[167/192] H56-BIZ tables 3 gold found False ok    WITH c AS (SELECT f.c04 AS c04, o.c02 AS code1, d.c02 AS code2 FROM tx7n AS f JO
+[168/192] H56-VAG tables 3 gold found False error WITH r AS (SELECT f.c04 AS aid, o.c02 AS c02, COUNT(*) AS flights FROM tx7n AS f
+[169/192] H63-CAS tables 2 gold found True  ok    SELECT m.c02 AS c02, COUNT(DISTINCT o.c04) AS first_officers FROM tpsn AS c JOIN
+[170/192] H63-SCH tables 4 gold found False ok    SELECT ca.c03 AS captain, COUNT(*) AS first_officers, ca.c12 AS completed FROM t
+[171/192] H63-BIZ tables 5 gold found True  ok    WITH f AS (SELECT ca.c03 AS c03, al.c04 AS airline_name, COUNT(*) AS first_offic
+[172/192] H63-VAG tables 5 gold found True  ok    SELECT m.c02 AS c02, COUNT(DISTINCT ca.c04) AS multi_role_flights FROM t6sc AS m
+[173/192] H65-CAS tables 3 gold found True  ok    WITH h AS (SELECT f.c04 AS c04, SUM(f.c13) AS blocks, SUM(f.c09) AS minutes FROM
+[174/192] H65-SCH tables 2 gold found False ok    SELECT ca.c03 AS c03, ca.c04 AS c04, ROUND(AVG(ca.c08), 2) AS avg_block_hours FR
+[175/192] H65-BIZ tables 3 gold found True  ok    WITH c AS (SELECT f.c04 AS c04, DATE(f.c09) AS day, COUNT(*) AS blocks FROM tx7n
+[176/192] H65-VAG tables 3 gold found True  ok    SELECT t.c02 AS c02, ROUND(SUM(f.c13), 0) AS blocks_flown FROM tx7n AS f JOIN tu
+[177/192] H66-CAS tables 1 gold found True  ok    SELECT t3v5.c06 AS c06, ROUND(AVG((JULIANDAY(t3v5.c17) - JULIANDAY(t3v5.c16)) * 
+[178/192] H66-SCH tables 1 gold found True  ok    WITH c AS (SELECT t3v5.c06 AS c06, COUNT(*) AS exported FROM t3v5 AS t3v5 WHERE 
+[179/192] H66-BIZ tables 1 gold found True  ok    SELECT t3v5.c06 AS c06, ROUND(AVG(JULIANDAY(t3v5.c17) - JULIANDAY(t3v5.c16)), 2)
+[180/192] H66-VAG tables 1 gold found True  ok    SELECT t3v5.c06 AS c06, COUNT(*) AS cleared_held FROM t3v5 AS t3v5 WHERE t3v5.c1
+[181/192] H68-CAS tables 2 gold found True  error SELECT ic.c07 AS c07, ROUND(AVG(JULIANDAY(ic.paid_date) - JULIANDAY(ic.decision_
+[182/192] H68-SCH tables 2 gold found True  error SELECT ic.c06 AS c06, COUNT(*) AS paid_claims, ROUND(AVG((JULIANDAY(i.c08) - JUL
+[183/192] H68-BIZ tables 3 gold found True  ok    SELECT ic.c06 AS c06, ROUND(AVG(JULIANDAY(ic.c13) - JULIANDAY(i.c03)) * 100.0, 2
+[184/192] H68-VAG tables 1 gold found False ok    SELECT tm8a.c06 AS c06, COUNT(*) AS claims, ROUND(SUM(tm8a.c11), 2) AS paid_out_
+[185/192] H69-CAS tables 2 gold found True  error SELECT c.c13 AS c13, cu.c03 AS customer_name, COUNT(*) AS shipments FROM th77 AS
+[186/192] H69-SCH tables 2 gold found True  ok    SELECT c.c13 AS c13, COUNT(*) AS customers, ROW_NUMBER() OVER (PARTITION BY c.c1
+[187/192] H69-BIZ tables 2 gold found True  ok    SELECT c.c03 AS c03, COUNT(*) AS customers, ROUND(AVG(s.c01), 2) AS avg_shipment
+[188/192] H69-VAG tables 1 gold found False ok    SELECT th77.c13 AS c13, COUNT(*) AS customers FROM th77 AS th77 GROUP BY th77.c1
+[189/192] H75-CAS tables 3 gold found True  ok    WITH b AS (SELECT SUBSTRING(f.c09, 1, 10) AS d, a.c05 AS c05, COUNT(*) AS blocks
+[190/192] H75-SCH tables 3 gold found True  error WITH g AS (SELECT f.c01 AS c01, f.c09 AS c09, LAG(f.c09) OVER (PARTITION BY a.c0
+[191/192] H75-BIZ tables 4 gold found True  error WITH m AS (SELECT a.c01 AS c01, SUM(fu.c15) AS hours FROM t875 AS fu JOIN tx7n A
+[192/192] H75-VAG tables 4 gold found True  ok    WITH s AS (SELECT f.c01 AS c01, f.c04 AS c04, u.c15 AS c15, LAG(u.c15) OVER (PAR
+Variant: cryptic   database: databases/cargo_cryptic.db   questions: 192   model stats: pred_cryptic_2pass-plan3-trained_hf_test_raw.json
+Run: variant=cryptic, model=Qwen/Qwen2.5-Coder-1.5B-Instruct, pipeline=two_pass, linker=hint-trained, plan=plan3, link_adapter=finetune/runs/plan3-P1-1.5b/adapter, sql_adapter=finetune/runs/plan3-P2-1.5b/adapter, adapter=finetune/runs/plan3-P2-1.5b/adapter, schema=compact-pruned, dictionary=True, evidence=False, with_spec=False, reasoning=none, split=test, retries=1, backend=transformers, greedy=True
+
+Overall
+                          n    EX%  strict%   VER%   lat s   p95 s    tok   tok/s
+  all                   192   30.7     27.6   87.5  14.571   29.63  314.6   66.17
+
+By difficulty
+                          n    EX%  strict%   VER%   lat s   p95 s    tok   tok/s
+  easy                   64   65.6     62.5   96.9   9.871  15.287  209.4   96.62
+  moderate               64   26.6     20.3   92.2  13.703  19.205  296.3   77.68
+  hard                   64    0.0      0.0   73.4  20.139  32.755  438.2    52.9
+
+By style
+                          n    EX%  strict%   VER%   lat s   p95 s    tok   tok/s
+  casual                 48   39.6     35.4   91.7  14.388   23.69  308.7   69.19
+  schema_aware           48   43.8     39.6   89.6  13.893  27.253  300.2   67.96
+  business_executive     48   22.9     22.9   83.3  14.743  27.737  319.0   65.79
+  vague                  48   16.7     12.5   85.4  15.262  30.126  330.6   62.47
+
+EX % by difficulty x style
+                          casual        schema_aware  business_executive               vague
+  easy                      87.5                81.2                62.5                31.2
+  moderate                  31.2                50.0                 6.2                18.8
+  hard                       0.0                 0.0                 0.0                 0.0
+
+Outcomes: {'correct': 59, 'wrong_result': 109, 'execution_error': 24}
+Prompt tokens per question (mean): 6114.2
+
+Results -> /cta/users/text2sql_ENS_G3/text2sql/cargo_benchmark/evaluation/predictions/pred_cryptic_2pass-plan3-trained_hf_test_results.json
+
+Pass 1 (schema linking) against the Gold query:
+                    n  all gold tables kept  gold columns listed  gold columns in schema  tables kept
+  all            192                 74.5%                62.9%                   85.6%          1.8
+  easy            64                 92.2%                67.2%                   92.2%          1.3
+  moderate        64                 76.6%                64.3%                   85.0%          1.8
+  hard            64                 54.7%                57.2%                   79.7%          2.4
+  pass 1 time per question: mean 9.82s, max 16.62s
+
+Pass 2: valid SQL on the first attempt 87.0%, after retries 87.5%; retried 25 of 192 questions; 0 attempts timed out
+  time per attempt: mean 4.21s, median 3.27s, max 13.47s;  end-to-end per question: mean 14.57s
+
+Predictions -> evaluation/predictions/pred_cryptic_2pass-plan3-trained_hf_test.json

@@ -1,0 +1,6 @@
+{
+ "E11-CAS": "SELECT COUNT(*) AS \"captains\" FROM t6sc AS T1 INNER JOIN ts53 AS T2 ON T1.c09 = T2.c01 WHERE T1.c08 = 'captain' AND T1.c16 = 1",
+ "E11-SCH": "SELECT COUNT(*) FROM t6sc AS T1 INNER JOIN ts53 AS T2 ON T1.c09 = T2.c01 WHERE T1.c08 = 'captain' AND T1.c16 = 1",
+ "E11-BIZ": "SELECT COUNT(*) AS \"captain_headcount\" FROM t6sc AS t6sc WHERE t6sc.c08 = 'captain' AND t6sc.c16 = 1",
+ "E11-VAG": "SELECT COUNT(*) AS captain_count FROM t6sc WHERE c08 = 'captain' AND c16 = 1"
+}

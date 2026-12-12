@@ -1,0 +1,6 @@
+{
+ "E11-CAS": "SELECT COUNT(*) AS num_active_captains FROM t6sc WHERE c08 = 'captain' AND c16 = 'active'",
+ "E11-SCH": "SELECT COUNT(T1.c01) AS captain_count FROM t6sc AS T1 INNER JOIN ts53 AS T2 ON T1.c07 = T2.c01 WHERE T1.c08 = 'captain' GROUP BY T1.c01 ORDER BY captain_count DESC LIMIT 10",
+ "E11-BIZ": "SELECT COUNT(DISTINCT T1.c02) AS \"count of active captains\" FROM t6sc AS T1 INNER JOIN twxv AS T2 ON T1.c01 = T2.c01 WHERE T1.c08 = 'captain' GROUP BY T1.c02",
+ "E11-VAG": "SELECT COUNT(*) AS \"count of rows\" FROM t6sc WHERE t6sc.c08 = 'captain'"
+}

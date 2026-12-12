@@ -103,9 +103,54 @@ Training used 2,052 examples (684 questions × 3 schemas) with the data dictiona
 * **Likely reason:** the table finder keeps very few tables. When it misses a table or column, the SQL writer cannot see it. BM25 gives more tables than needed, and the trained SQL writer learned to ignore the extra ones.
 * **The differences are small** (1 to 3 points, a few questions out of 192). A larger test, like the holdout set, is needed for a sure ranking. For now, **plan 1 is the best**.
 
-## Next steps
+## Two pass, plan 3: trained hint writer + trained SQL writer
 
-1. Train again with 1 epoch and try a smaller learning rate.
-2. Fine tune the 7B model the same way. (If possible, it might take more than 10 hours)
-3. Bring model A into Ollama and try it on the dashboard's Ask page.
-4. Find out why hard questions fail, for example with more hard examples in training. Or we can fix the hard questions, currently some of them requires 4-5 tables at the same time to solve it.
+* **Pass 1** is a 1.5B model trained to write a hint (the tables, a short plan and the steps of the query) from the schema and the question. It does not write SQL. It learned from the example hints we already have.
+* **Pass 2** is a second 1.5B model trained to write the SQL from the question and the correct hint.
+* **The two models are trained separately.** At test time pass 2 gets the hint that pass 1 wrote.
+* **Training:** 1 epoch each, about 20 minutes per model. Same 192 test questions per schema.
+
+**Baseline vs plan 3 (EX %).** Baseline is the untrained model, one pass, SQL only.
+
+| Schema | Difficulty | Baseline | Plan 3 | Difference |
+|---|---|---:|---:|---:|
+| **Normal** | easy | 53.1 | 67.2 | +14.1 |
+| | moderate | 17.2 | 45.3 | +28.1 |
+| | hard | 0.0 | 0.0 | 0.0 |
+| | **total** | 23.4 | **37.5** | **+14.1** |
+| **Mixed** | easy | 53.1 | 59.4 | +6.3 |
+| | moderate | 14.1 | 39.1 | +25.0 |
+| | hard | 0.0 | 0.0 | 0.0 |
+| | **total** | 22.4 | **32.8** | **+10.4** |
+| **Cryptic** | easy | 32.8 | 65.6 | +32.8 |
+| | moderate | 3.1 | 26.6 | +23.5 |
+| | hard | 0.0 | 0.0 | 0.0 |
+| | **total** | 12.0 | **30.7** | **+18.7** |
+
+* **Plan 3 is better than the baseline on every schema:** +14.1 points on normal, +10.4 on mixed and +18.7 on cryptic.
+* **Training is needed for the hint writer.** Without training (plan 3 with the untrained model) EX is only 10.9, 13.5 and 0.5. The untrained model often leaves the hint unfinished or writes SQL inside it.
+* **After training every hint has the right format**, and none is cut off.
+* **The hint finds all needed tables in 75% to 78% of the test questions.** This is lower than BM25 (85% to 88%) and the plan 2 table finder (81% to 89%).
+* **A missing table is the main problem.** When the hint has all needed tables, EX is 41% to 47%. When it misses one, EX is 0% to 2%.
+* **A wrong hint leads to wrong SQL.** 74% to 88% of the queries run, lower than plan 2 (90% to 95%).
+* **Hard questions are still unsolved** (0%).
+
+## Plan 3 compared with the other trained models
+
+| | Normal | Mixed | Cryptic | Average |
+|---|---:|---:|---:|---:|
+| A (one pass, trained) | 39.6 | 34.9 | 34.9 | 36.5 |
+| **Plan 1** (BM25 + trained SQL writer) | **41.1** | **35.9** | **38.0** | **38.3** |
+| Plan 2 (table finder + SQL writer) | 39.6 | 32.8 | 35.4 | 35.9 |
+| Plan 3 (hint writer + SQL writer) | 37.5 | 32.8 | 30.7 | 33.7 |
+
+* **Plan 3 is the lowest of the trained models**, mostly because of cryptic: 30.7 instead of 38.0 for plan 1. Cryptic moderate questions drop to 26.6 (plan 1: 45.3).
+* **The SQL writer itself is strong.** With the correct hints its error on the dev set (eval loss) is 0.10, while the plan 2 SQL writer has 0.22. So the hints written by pass 1 are the weak part, not the SQL writer.
+* **For now, plan 1 is still the best.**
+
+## Next steps for fine tuning
+
+1. Fine tune the 7B model the same way. (If possible, it might take more than 10 hours). We can even use a better model.
+2. Bring the trained models into Ollama and try it on the dashboard's Ask page.
+3. Find out why hard questions fail, for example with more hard examples in training. Or we can fix the hard questions, currently some of them requires 4-5 tables at the same time to solve it.
+4. Currently for Plan 2 the first model finds 1 or 2 tables at most, some questions require more than that. FOr example BM25 finds 5. We can fix this issue and train plan 2 again.

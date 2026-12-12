@@ -1,0 +1,207 @@
+{
+  "run": {
+    "variant": "cryptic",
+    "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "pipeline": "two_pass",
+    "linker": "hint-trained",
+    "plan": "plan3",
+    "link_adapter": "finetune/runs/smoke-plan3/P1/adapter",
+    "sql_adapter": "finetune/runs/smoke-plan3/P2/adapter",
+    "adapter": "finetune/runs/smoke-plan3/P2/adapter",
+    "schema": "compact-pruned",
+    "dictionary": true,
+    "evidence": false,
+    "with_spec": false,
+    "reasoning": "none",
+    "split": "test",
+    "retries": 1,
+    "backend": "transformers",
+    "greedy": true
+  },
+  "variant": "cryptic",
+  "predictions": "pred_cryptic_2pass-plan3-smoke_hf_test.json",
+  "summary": {
+    "overall": {
+      "questions": 4,
+      "model_failures": 0,
+      "EX_pct": 0.0,
+      "EX_strict_pct": 0.0,
+      "VER_pct": 100.0,
+      "latency_mean_s": 10.347,
+      "latency_median_s": 10.934,
+      "latency_p95_s": 12.91,
+      "latency_total_s": 41.4,
+      "tokens_mean": 193.5,
+      "tokens_total": 774,
+      "tokens_per_s": 86.77,
+      "sql_exec_ms_mean": 2.1,
+      "outcomes": {
+        "wrong_result": 4
+      }
+    },
+    "by_difficulty": {
+      "easy": {
+        "questions": 4,
+        "model_failures": 0,
+        "EX_pct": 0.0,
+        "EX_strict_pct": 0.0,
+        "VER_pct": 100.0,
+        "latency_mean_s": 10.347,
+        "latency_median_s": 10.934,
+        "latency_p95_s": 12.91,
+        "latency_total_s": 41.4,
+        "tokens_mean": 193.5,
+        "tokens_total": 774,
+        "tokens_per_s": 86.77,
+        "sql_exec_ms_mean": 2.1,
+        "outcomes": {
+          "wrong_result": 4
+        }
+      }
+    },
+    "by_style": {
+      "casual": {
+        "questions": 1,
+        "model_failures": 0,
+        "EX_pct": 0.0,
+        "EX_strict_pct": 0.0,
+        "VER_pct": 100.0,
+        "latency_mean_s": 12.91,
+        "latency_median_s": 12.91,
+        "latency_p95_s": 12.91,
+        "latency_total_s": 12.9,
+        "tokens_mean": 168,
+        "tokens_total": 168,
+        "tokens_per_s": 110.67,
+        "sql_exec_ms_mean": 1.9,
+        "outcomes": {
+          "wrong_result": 1
+        }
+      },
+      "schema_aware": {
+        "questions": 1,
+        "model_failures": 0,
+        "EX_pct": 0.0,
+        "EX_strict_pct": 0.0,
+        "VER_pct": 100.0,
+        "latency_mean_s": 12.033,
+        "latency_median_s": 12.033,
+        "latency_p95_s": 12.033,
+        "latency_total_s": 12.0,
+        "tokens_mean": 257,
+        "tokens_total": 257,
+        "tokens_per_s": 82.93,
+        "sql_exec_ms_mean": 2.2,
+        "outcomes": {
+          "wrong_result": 1
+        }
+      },
+      "business_executive": {
+        "questions": 1,
+        "model_failures": 0,
+        "EX_pct": 0.0,
+        "EX_strict_pct": 0.0,
+        "VER_pct": 100.0,
+        "latency_mean_s": 9.836,
+        "latency_median_s": 9.836,
+        "latency_p95_s": 9.836,
+        "latency_total_s": 9.8,
+        "tokens_mean": 210,
+        "tokens_total": 210,
+        "tokens_per_s": 69.7,
+        "sql_exec_ms_mean": 2.4,
+        "outcomes": {
+          "wrong_result": 1
+        }
+      },
+      "vague": {
+        "questions": 1,
+        "model_failures": 0,
+        "EX_pct": 0.0,
+        "EX_strict_pct": 0.0,
+        "VER_pct": 100.0,
+        "latency_mean_s": 6.608,
+        "latency_median_s": 6.608,
+        "latency_p95_s": 6.608,
+        "latency_total_s": 6.6,
+        "tokens_mean": 139,
+        "tokens_total": 139,
+        "tokens_per_s": 107.75,
+        "sql_exec_ms_mean": 1.8,
+        "outcomes": {
+          "wrong_result": 1
+        }
+      }
+    },
+    "ex_grid": {
+      "easy": {
+        "casual": 0.0,
+        "schema_aware": 0.0,
+        "business_executive": 0.0,
+        "vague": 0.0
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "E11-CAS",
+      "base_id": "E11",
+      "difficulty": "easy",
+      "style": "casual",
+      "variant": "cryptic",
+      "outcome": "wrong_result",
+      "strict_correct": false,
+      "sql_ms": 1.9,
+      "latency_s": 12.91,
+      "tokens": 168,
+      "gen_s": 1.518,
+      "prompt_tokens": 6030,
+      "model_error": null
+    },
+    {
+      "id": "E11-SCH",
+      "base_id": "E11",
+      "difficulty": "easy",
+      "style": "schema_aware",
+      "variant": "cryptic",
+      "outcome": "wrong_result",
+      "strict_correct": false,
+      "sql_ms": 2.2,
+      "latency_s": 12.033,
+      "tokens": 257,
+      "gen_s": 3.099,
+      "prompt_tokens": 6100,
+      "model_error": null
+    },
+    {
+      "id": "E11-BIZ",
+      "base_id": "E11",
+      "difficulty": "easy",
+      "style": "business_executive",
+      "variant": "cryptic",
+      "outcome": "wrong_result",
+      "strict_correct": false,
+      "sql_ms": 2.4,
+      "latency_s": 9.836,
+      "tokens": 210,
+      "gen_s": 3.013,
+      "prompt_tokens": 6040,
+      "model_error": null
+    },
+    {
+      "id": "E11-VAG",
+      "base_id": "E11",
+      "difficulty": "easy",
+      "style": "vague",
+      "variant": "cryptic",
+      "outcome": "wrong_result",
+      "strict_correct": false,
+      "sql_ms": 1.8,
+      "latency_s": 6.608,
+      "tokens": 139,
+      "gen_s": 1.29,
+      "prompt_tokens": 6007,
+      "model_error": null
+    }
+  ]
+}
