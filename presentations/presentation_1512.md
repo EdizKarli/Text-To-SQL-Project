@@ -6,9 +6,9 @@ We fine tuned **Qwen2.5 Coder 1.5B Instruct** with LoRA on the cluster (one NVID
 
 * **Base:** no training.
 * **A:** trained to write only the SQL.
-* **B:** trained to write a short reasoning first and then the SQL.
+* **B:** trained to write a short reasoning first (hints) and then the SQL.
 
-Training used 2,052 examples (684 questions × 3 schemas) with the data dictionary in every prompt. Each training took about **1 hour** for 3 epochs. All results below are on the **192 test questions** per schema, which the model never saw in training.
+Training used 2,052 examples (684 questions × 3 schemas) with the data dictionary in every prompt. All results below are on the **192 test questions** per schema, which the model never saw in training.
 
 ## Results (EX %)
 
@@ -25,16 +25,16 @@ Training used 2,052 examples (684 questions × 3 schemas) with the data dictiona
 
 * **Fine tuning works.** A beats the untrained model by 16 points on normal, 12.5 on mixed and 23 on cryptic.
 * **Cryptic gains the most.** After training, cryptic scores the same as mixed. The model learned what the coded names mean. Dictionary helped a lot.
-* **Teaching only the SQL is better than teaching the reasoning.** A beats B on every schema by about 10 points. B's longer answers lead to more SQL that does not run. Hints may be fixed. We should check on this.
+* **Teaching only the SQL is better than teaching the reasoning.** A beats B on every schema by about 10 points. B's longer answers lead to more SQL that does not run. Hints may be fixed. Currently the model doesn't know how to write hints.
 * **The best model came from the first epoch.** For both A and B the loss on the held out dev questions got worse after epoch 1. The model started to memorize, so our code kept epoch 1. Next time one epoch is enough, which also makes training three times faster.
-* **Hard questions are still unsolved:** at most 5%.
+* **Hard questions are still unsolved:** at most 5%. 
 * **A small trained model comes close to a big untrained one.** Without training, the 7B model with the dictionary scored about 38% to 42% (on a different set of questions, so not an exact comparison).
 
 ## Two pass, plan 1: BM25 + trained SQL writer
 
 * **Pass 1** finds the tables with BM25 (no model, no training).
 * **Pass 2** is the 1.5B model, trained to write the SQL from the question and only the tables BM25 found.
-* **Training data:** BM25's real output on the 2,052 training questions. When BM25 missed a needed table, we added it, so every example can be answered.
+* **Training data:** BM25's real output on the 2,052 training questions.
 * **Training:** 1 epoch, about 11 minutes. Tested on the same 192 test questions per schema.
 
 **Baseline vs plan 1 (EX %).** Baseline is the untrained model, one pass, SQL only.
@@ -55,17 +55,16 @@ Training used 2,052 examples (684 questions × 3 schemas) with the data dictiona
 | | **total** | 12.0 | **38.0** | **+26.0** |
 
 * **Plan 1 is much better on every schema:** +17.7 points on normal, +13.5 on mixed and +26.0 on cryptic.
-* **Moderate questions gain the most** (+28 to +42 points). These questions need joins, and the model now sees only a few tables.
+* **Moderate questions gain the most** (+28 to +42 points). These questions need joins and the model now sees only a few tables.
 * **Cryptic gains the most overall:** from 12.0% to 38.0%.
 * **Hard questions are still unsolved** (0 to 2%).
-* **BM25 is now the limit:** it finds all needed tables in 85% to 88% of the test questions. In the others, pass 2 cannot be right.
+* **BM25 is now the limit:** it finds all needed tables in 85% to 88% of the test questions.
 
 ## Two pass, plan 2: trained table finder + trained SQL writer
 
 * **Pass 1** is a 1.5B model trained to find the tables and columns (from the gold tables and columns of the training questions).
 * **Pass 2** is a second 1.5B model trained to write the SQL from the question and the tables pass 1 found.
 * **Training data for pass 2:** the correct tables plus 0 to 2 extra tables, so the model learns to ignore tables it does not need.
-* **Training:** 1 epoch each, about 19 minutes (table finder) and 11 minutes (SQL writer). Same 192 test questions per schema.
 
 **Baseline vs plan 2 (EX %).** Baseline is the untrained model, one pass, SQL only.
 
@@ -100,8 +99,8 @@ Training used 2,052 examples (684 questions × 3 schemas) with the data dictiona
 
 * **Plan 2 is a little worse than plan 1** and about the same as A.
 * **It loses on easy questions:** 62.5 instead of 70.3 on normal and 60.9 instead of 68.8 on cryptic. On moderate questions it is as good as plan 1.
-* **Likely reason:** the table finder keeps very few tables. When it misses a table or column, the SQL writer cannot see it. BM25 gives more tables than needed, and the trained SQL writer learned to ignore the extra ones.
-* **The differences are small** (1 to 3 points, a few questions out of 192). A larger test, like the holdout set, is needed for a sure ranking. For now, **plan 1 is the best**.
+* **Likely reason:** the table finder keeps very few tables. When it misses a table or column, the SQL writer cannot see it. BM25 gives more tables than needed and the trained SQL writer learned to ignore the extra ones.
+
 
 ## Two pass, plan 3: trained hint writer + trained SQL writer
 
@@ -129,7 +128,7 @@ Training used 2,052 examples (684 questions × 3 schemas) with the data dictiona
 
 * **Plan 3 is better than the baseline on every schema:** +14.1 points on normal, +10.4 on mixed and +18.7 on cryptic.
 * **Training is needed for the hint writer.** Without training (plan 3 with the untrained model) EX is only 10.9, 13.5 and 0.5. The untrained model often leaves the hint unfinished or writes SQL inside it.
-* **After training every hint has the right format**, and none is cut off.
+* **After training every hint has the right format** and none is cut off.
 * **The hint finds all needed tables in 75% to 78% of the test questions.** This is lower than BM25 (85% to 88%) and the plan 2 table finder (81% to 89%).
 * **A missing table is the main problem.** When the hint has all needed tables, EX is 41% to 47%. When it misses one, EX is 0% to 2%.
 * **A wrong hint leads to wrong SQL.** 74% to 88% of the queries run, lower than plan 2 (90% to 95%).
@@ -147,6 +146,10 @@ Training used 2,052 examples (684 questions × 3 schemas) with the data dictiona
 * **Plan 3 is the lowest of the trained models**, mostly because of cryptic: 30.7 instead of 38.0 for plan 1. Cryptic moderate questions drop to 26.6 (plan 1: 45.3).
 * **The SQL writer itself is strong.** With the correct hints its error on the dev set (eval loss) is 0.10, while the plan 2 SQL writer has 0.22. So the hints written by pass 1 are the weak part, not the SQL writer.
 * **For now, plan 1 is still the best.**
+
+## Holdout test set
+
+We also added a holdout set for future tests and doubled the questions: 80 new base questions, 960 questions per schema. These questions are never used in fine tuning. They will only be used to test models that are already trained.
 
 ## Next steps for fine tuning
 
