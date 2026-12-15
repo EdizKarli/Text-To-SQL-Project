@@ -110,10 +110,12 @@ def model_missing(e):
     return getattr(e, "code", None) == 404
 
 
-def ask(url, model, prompt, num_ctx, timeout, num_predict=None):
-    options = {"temperature": 0.0, "num_ctx": num_ctx}
+def ask(url, model, prompt, num_ctx, timeout, num_predict=None, temperature=0.0, seed=None):
+    options = {"temperature": temperature, "num_ctx": num_ctx}
     if num_predict:
         options["num_predict"] = num_predict
+    if seed is not None:
+        options["seed"] = seed
     payload = json.dumps({"model": model, "prompt": prompt, "stream": False, "options": options}).encode()
     req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
