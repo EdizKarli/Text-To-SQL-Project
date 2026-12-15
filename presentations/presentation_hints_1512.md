@@ -78,7 +78,7 @@ The untrained 1.5B (Ollama, temperature 0) wrote SQL for all 192 normal test que
 * **Hard questions are hard on both sides.** Even with the gold hint only 15.6% are right. 46 of the 64 fail with SQL that does not run, almost all "no such column": in a query with 3 or more joined tables or a CTE, the model takes a column from the wrong table alias (for example `T1.sales_region` where `sales_region` is in `T3`). The hint names the right columns; the model loses track of which alias they belong to.
 * **Vague questions gain the most** (4% to 73%): the hint says what the question means.
 * The no-hint run gives 24.0%, the same as the earlier base run (23.4%), so the prompt and the setup match.
-* The differences are much larger than the noise at 192 questions (±6 points).
+* All gold-hint gains are real (paired bootstrap over base questions, `finetune/hint_research/bootstrap.py`): +44.3 points overall, 95% interval [+33.9, +54.7], and also on hard questions (+15.6, [+4.7, +29.7]).
 * Caveat: the gold hints were written from the Gold SQL, so they contain exact column names and values. Part of the gain is copying, not only planning.
 
 ## New: which part of the hint helps (ablation)
@@ -102,8 +102,9 @@ The same test, but the model gets only one part of the gold hint.
   * M41 (airline and its hub code): with the think part only, the model returns the airline's own code instead of the hub airport's code. The trace says the code is in `airports` and how to join.
   * So the **think part says what to return, the trace says how to get it**.
 * **Think + trace fixes the wrong answers, the schema line fixes the errors.** Without the schema line, think + trace has almost as few wrong results as the full hint (12 against 10), but 14 more queries fail to run (65 against 51), almost all "no such column". The full hint is 8 points higher, 11 on moderate and 14 on hard questions. Example: for H04 (completed flights per month and the change), without the schema line the model groups by `scheduled_departure` instead of `actual_departure`; the schema line names the exact column.
-* So **the schema line is short but not redundant**: it tells the model the exact column names and which table each one is in. The hard-question difference (10 against 1 right) comes from only a few base questions, so it needs a bootstrap before it is reported as certain.
-* Think only and trace only differ by 1.6 points, which is noise. Schema only is about 10 points below them; that is likely real but close to the noise level (no bootstrap yet).
+* So **the schema line is short but not redundant**: it tells the model the exact column names and which table each one is in. The bootstrap confirms it: the schema line adds +8.3 points ([+3.6, +14.1]), all of it on moderate (+10.9) and hard questions (+14.1, [+4.7, +26.6]).
+* **Hard questions need the whole hint.** No single part, and not even think + trace, gives a real gain on hard questions; only the full hint does (+15.6).
+* Think only and trace only are not different (+1.6, [-6.8, +9.9]). Both are really better than schema only (+8.9 and +10.4), mainly on moderate questions.
 * The three gains add up to more than +44, because the parts repeat each other (the trace names the same tables and columns as the schema line).
 * For the hint-format experiment this means **a shorter hint with only one part loses half or more of the gain**. Shortening should keep all three jobs, "where" (schema), "what" (think) and "how" (trace), but in fewer words. The schema line, which is the easiest part to write, is not enough on its own, but it should not be dropped either.
 
@@ -128,7 +129,8 @@ The same test, but the model gets only one part of the gold hint.
 * **The gold hint helps most where the schema is hardest to read.** Without a hint the cryptic schema is half as good as the others (12% against 24%); with the hint all three are close (+44, +42 and +52 points). The cryptic schema line translates the codes (for example `th77 (customers): c13 (sales_region)`), so the model no longer has to guess what the columns mean.
 * The no-hint runs match the earlier base runs (24.0 / 24.0 / 12.0 against 23.4 / 22.4 / 12.0).
 * **The same mistake shows up differently on the cryptic schema.** Cryptic tables reuse the same column codes (`c01`, `c03`, `c13` exist in many tables). When the model puts a column on the wrong table, the query still runs but returns a wrong result. On the normal schema the same mistake gives "no such column". This is why cryptic has fewer SQL errors (26) but more wrong results (43), and why moderate questions are lower (67%). Example, M18 (invoiced amount per sales region): all four phrasings write `SUM(T2.c13)` on shipments instead of `c13` on invoices, and group by the invoices' `c13` instead of the customers' `c13`.
-* The hard-question difference between cryptic (25%) and normal (15.6%) is 16 against 10 questions from a few base questions; this is not clearly different without a bootstrap.
+* **Bootstrap:** with the gold hint the three schemas are not different overall (mixed - normal -2.6, cryptic - normal -4.2, both intervals contain 0). Without a hint, cryptic is really worse (-12.0, [-18.8, -5.7]). The lower cryptic score on moderate questions is real (-21.9 against normal, [-40.6, -4.7]). The higher cryptic score on hard questions is not reliable: it is real against mixed (+10.9, [+3.1, +21.9]) but not against normal ([+0.0, +20.3]), with only 16 base questions.
+* We tested about 90 differences, so at the 95% level a few borderline "real" results are expected by chance. Only differences that are large or appear the same way in several comparisons are reported as findings.
 * **So the weakness of the 1.5B when it has a hint is keeping track of which table each column belongs to in a multi-table query.** A hint format for stage 2 should write every column with its table (`invoices.amount_usd`, not `amount_usd`).
 
 ## Plan
@@ -143,10 +145,9 @@ The same test, but the model gets only one part of the gold hint.
 | 4 | Check the final result once on the holdout set (960 questions per schema) | cluster |
 
 * Training needs a GPU, so all training and all 3B and 7B runs are on the cluster. The laptop can run the untrained 1.5B with Ollama, build the data and do all analysis.
-* Results are compared on the same test questions, with a bootstrap over base questions, because differences of 2 to 3 points are noise at 192 questions.
+* Results are compared on the same test questions, with a bootstrap over base questions, because at 192 questions a difference needs to be about 6 to 10 points before it is real (see `finetune/hint_research/results/bootstrap.md`).
 
 ## Next steps
 
-1. A bootstrap over base questions for the differences above (ablation, and the hard questions per schema).
-2. Agree with Ediz how to use the cluster (own folder, shared environment and model), then run the trained SQL writer with the gold hints.
-3. Choose the hint formats for stage 2: make the hint easier to write (the hard-question plan in step 1, and the filters), and for hard questions also easier to follow (for example, write each column with its table name instead of an alias).
+1. Agree with Ediz how to use the cluster (own folder, shared environment and model), then run the trained SQL writer with the gold hints.
+2. Choose the hint formats for stage 2: keep all three parts (where, what, how) but in fewer words; make the hint easier to write (the hard-question plan in step 1, and the filters), and for hard questions also easier to follow (for example, write each column with its table name instead of an alias).
