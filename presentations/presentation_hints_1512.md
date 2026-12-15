@@ -1,5 +1,13 @@
 # Are the Hints Too Large or Too Hard for a 1.5B Model? (15.12)
 
+## Key findings
+
+1. **The hints are not too large to use.** Given the gold hint, the untrained 1.5B goes from 20% to 66% EX over the three schemas (+46 points, 95% interval [+37, +55]), with every easy question right.
+2. **They are too hard to write.** The hints the model writes itself are rarely right: steps 1 to 5 are all right in 53% / 26% / 2% of hints (easy / moderate / hard). On hard questions two out of three already go wrong in step 1, the plan of the query.
+3. **All three parts of the hint are needed.** The schema line says where the data is, think says what to return, trace says how to build the query. Any one part alone gives half or less of the gain, and hard questions improve only with the full hint.
+4. **Even with a perfect hint, hard questions stay low (14 to 25%).** In queries with several tables the 1.5B loses track of which table a column belongs to: on the normal schema this gives "no such column", on the cryptic schema a silent wrong result.
+5. **Next:** test hint formats that are easier to write but keep all three parts, and write every column with its table name (`invoices.amount_usd`).
+
 ## The question
 
 In fine tuning, the hints did not help. B (hint, then SQL) scored about 10 points below A (SQL only), and plan 3 (hint writer + SQL writer) was the lowest of the two-pass plans. We want to know why:
