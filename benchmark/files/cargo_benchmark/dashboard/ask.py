@@ -67,9 +67,10 @@ def ollama_models():
             "pipelines": PIPELINES}
 
 
-def call(model, prompt, num_ctx, num_predict=None):
+def call(model, prompt, num_ctx, num_predict=None, temperature=0.0, seed=None):
     try:
-        return ro.ask(OLLAMA + "/api/generate", model, prompt, num_ctx, MODEL_TIMEOUT, num_predict), None
+        return ro.ask(OLLAMA + "/api/generate", model, prompt, num_ctx, MODEL_TIMEOUT, num_predict, temperature,
+                      seed), None
     except urllib.error.HTTPError as e:
         if ro.model_missing(e):
             return None, f"Ollama does not have {model}. Install it with:  ollama pull {model}"
@@ -154,9 +155,16 @@ def answer(body, run_sql):
             previous = None
             for attempt in range(2):                       # one retry with the error message, as in two_pass.py
                 s = time.time()
-                resp, err = call(model, tp.sql_prompt(text, link, q, previous, True), num_ctx, 450)
+                prompt = tp.sql_prompt(text, link, q, previous, True)
+                failed = [x["sql"] for x in rec["attempts"] if x.get("sql")]
+                resp, err = call(model, prompt, num_ctx, 450)
+                sql = tp.answer_sql((resp or {}).get("response", "")) if resp else ""
+                k = 0
+                while not err and tp.repeats(sql, failed) and k < tp.RESAMPLES:   # same failed query: sample again
+                    k += 1
+                    resp, err = call(model, prompt, num_ctx, 450, tp.RESAMPLE_TEMPERATURE, k)
+                    sql = tp.answer_sql((resp or {}).get("response", "")) if resp else ""
                 raw = (resp or {}).get("response", "")
-                sql = tp.answer_sql(raw) if resp else ""
                 ex = execute(variant, sql, run_sql) if not err else None
                 rec["attempts"].append({"raw": raw, "sql": sql, "model_error": err, "seconds": round(time.time() - s, 2),
                                         **counters(resp), "exec": ex and ex["status"], "exec_error": ex and ex.get("error")})

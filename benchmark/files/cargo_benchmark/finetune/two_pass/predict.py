@@ -8,7 +8,7 @@ dashboard read the results like any other run.
   plan 3:  pass 1 = hint writer (--link-adapter, or base)   pass 2 = SQL writer with the hint (--sql-adapter, or base)
            --gold-hints: pass 2 gets the hints from hints/ instead of a model's (upper bound for plan 3)
 Pass 2 answers with the SQL only. If the SQL does not run, the model gets one more try with the error message
-(--retries). The prompts come from finetune/two_pass/common.py, the same functions that built the training data.
+(--retries); a retry that repeats the failed query is sampled again (up to 3 times). The prompts come from finetune/two_pass/common.py, the same functions that built the training data.
 
     python finetune/two_pass/predict.py --plan plan1 --variant normal --tag base                  # untrained
     python finetune/two_pass/predict.py --plan plan1 --variant normal --tag trained \
@@ -30,9 +30,9 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from common import (DEFAULT_MODEL, ROOT, Generator, Variant, clean_hint, extract_sql, gold_recall,  # noqa: E402
-                    hint_body, hint_prompt, load_hints, parse_hint_schema, parse_pass1, pass1_prompt, pass2_prompt,
-                    questions, split_of, sql_hint_prompt)
+from common import (DEFAULT_MODEL, RESAMPLE_TEMPERATURE, RESAMPLES, ROOT, Generator, Variant,  # noqa: E402
+                    clean_hint, extract_sql, gold_recall, hint_body, hint_prompt, load_hints, parse_hint_schema,
+                    parse_pass1, pass1_prompt, pass2_prompt, questions, repeats, split_of, sql_hint_prompt)
 from two_pass import run_sql, summarize_pass1, summarize_pass2  # noqa: E402
 
 
@@ -81,7 +81,8 @@ def main():
     raw = {"_run": dict(variant=a.variant, model=a.model, pipeline="two_pass", linker=linker, plan=a.plan,
                         link_adapter=a.link_adapter, sql_adapter=a.sql_adapter, adapter=a.sql_adapter,
                         schema="compact-pruned", dictionary=True, evidence=False, with_spec=False, reasoning="none",
-                        split=a.split, retries=a.retries, backend="transformers", greedy=True)}
+                        split=a.split, retries=a.retries, backend="transformers", greedy=True,
+                        retry_resamples=RESAMPLES, retry_temperature=RESAMPLE_TEMPERATURE)}
 
     print(f"{a.plan} {a.variant} {a.split}: {len(qs)} questions; pass 1 = {linker}; pass 2 = "
           f"{'trained adapter' if a.sql_adapter else 'base model'}", flush=True)
@@ -114,14 +115,20 @@ def main():
         attempts, previous = [], None
         for _ in range(1 + a.retries):
             prompt = sql_hint_prompt(v, q, hint, previous) if a.plan == "plan3" else pass2_prompt(v, link, q, previous)
+            failed = [x["sql"] for x in attempts if x["sql"]]
             r = gen.generate(prompt, sql_name, 400)
-            sql = extract_sql(r["response"])
+            sql, resampled, seconds = extract_sql(r["response"]), 0, r["seconds"]
+            while repeats(sql, failed) and resampled < RESAMPLES:    # the retry repeated a failed query: sample
+                resampled += 1
+                r = gen.generate(prompt, sql_name, 400, RESAMPLE_TEMPERATURE, resampled)
+                sql, seconds = extract_sql(r["response"]), seconds + r["seconds"]
             if not sql.strip():
                 status, detail = "error", "no SQL query in the answer"
             else:
                 status, detail = run_sql(v.schema.db, sql, 10)[:2]
             attempts.append({"raw": r["response"], "sql": sql, "model_error": None, "exec": status,
-                             "exec_error": detail if status != "ok" else None, "latency_s": r["seconds"],
+                             "exec_error": detail if status != "ok" else None, "latency_s": round(seconds, 3),
+                             "resampled": resampled, "repeated": repeats(sql, failed),
                              "eval_count": r["eval_count"], "eval_duration_s": r["seconds"],
                              "prompt_eval_count": r["prompt_eval_count"]})
             if status == "ok":

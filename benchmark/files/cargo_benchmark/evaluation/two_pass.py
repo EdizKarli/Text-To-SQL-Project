@@ -14,7 +14,8 @@ PASS 2 (SQL writing): another model gets the question, the schema of the chosen 
   columns and the values found. It first writes two short lines (tables it will use, what the answer returns) and
   then the SQL (--no-reasoning: SQL only). The SQL is taken from after "SQL:"; an answer without SQL is retried. Each attempt has a timeout
   (--timeout, default 8 s). If the SQL does not run (error), or the attempt timed out, the model gets another
-  chance with the error message (--retries, default 1, same timeout).
+  chance with the error message (--retries, default 1, same timeout). If the retry writes the same query that
+  already failed, it is asked again with sampling (temperature 0.7, up to 3 times) until the query is different.
 
 Usage (from the cargo_benchmark folder; Ollama running; standard library only):
   ollama pull qwen2.5-coder:7b && ollama pull qwen2.5-coder:1.5b
@@ -296,6 +297,26 @@ REASON_FORMAT = ("Answer in exactly this format, three lines. The SQL line is re
                  "SQL: <one valid SQLite query on a single line>")
 
 
+RESAMPLES = 3            # a retry that repeats a failed query is asked again this many times, with sampling
+RESAMPLE_TEMPERATURE = 0.7
+
+
+def norm_sql(sql):
+    """A query in one form for comparing: no case, spacing or final ';' differences."""
+    return re.sub(r"\s+", " ", (sql or "").strip().rstrip(";")).strip().lower()
+
+
+def repeats(sql, failed):
+    """True when sql is one of the queries that already failed (so a retry gave nothing new)."""
+    return bool(sql.strip()) and norm_sql(sql) in {norm_sql(f) for f in failed}
+
+
+def retry_lines(previous):
+    """The lines a retry adds to the prompt: the failed query, its error and the ask for a different query."""
+    return [f"Your previous query was: {previous[0]}", f"It failed with this error: {previous[1]}",
+            "Do not write the same query again. Fix the error and write a different, corrected query."]
+
+
 def sql_prompt(schema_text, link, q, previous=None, reasoning=True):
     lines = ["You are an expert SQL assistant. Given the following SQLite database schema "
              "(tables that may be needed; you do not have to use all of them):", f"```sql\n{schema_text}\n```", ""]
@@ -317,7 +338,7 @@ def sql_prompt(schema_text, link, q, previous=None, reasoning=True):
               "Write one SQLite query that answers the question using only the tables and columns above. "
               "Return only the columns the question asks for."]
     if previous:
-        lines += [f"Your previous query was: {previous[0]}", f"It failed: {previous[1]}", "Write a corrected query."]
+        lines += retry_lines(previous)
     if reasoning:
         return "\n".join(lines + [REASON_FORMAT])
     return "\n".join(lines + ["Output ONLY the SQL statement on a single line, without markdown fences, "
@@ -465,16 +486,26 @@ def main():
         attempts, previous, sql = [], None, ""
         for n in range(1 + a.retries):
             prompt = sql_prompt(text, link, q, previous, not a.no_reasoning)
+            failed = [x["sql"] for x in attempts if x["sql"]]
             t1 = time.time()
-            try:
-                resp = ask(a.url, a.sql_model, prompt, a.num_ctx, a.timeout, 300 if a.no_reasoning else 450)
-                answer, err = resp.get("response", ""), None
-            except Exception as e:
-                resp, answer, err = {}, "", ("timeout" if "timed out" in str(e).lower() else str(e))
+            resampled = 0
+            while True:
+                # greedy first; if a retry repeats a query that already failed, ask again with sampling
+                temp, seed = (RESAMPLE_TEMPERATURE, resampled) if resampled else (0.0, None)
+                try:
+                    resp = ask(a.url, a.sql_model, prompt, a.num_ctx, a.timeout, 300 if a.no_reasoning else 450,
+                               temp, seed)
+                    answer, err = resp.get("response", ""), None
+                except Exception as e:
+                    resp, answer, err = {}, "", ("timeout" if "timed out" in str(e).lower() else str(e))
+                sql = (extract_sql(answer) if a.no_reasoning else answer_sql(answer)) if err is None else ""
+                if err or not repeats(sql, failed) or resampled >= RESAMPLES:
+                    break
+                resampled += 1
             wall = time.time() - t1
-            if err is None and wall > a.timeout:
+            if err is None and wall > a.timeout * (1 + resampled):
                 err = "timeout"
-            sql = (extract_sql(answer) if a.no_reasoning else answer_sql(answer)) if err is None else ""
+                sql = ""
             if err:
                 status, detail = "error", err
             elif not sql.strip():                      # empty SQL "runs" in SQLite, so check it first
@@ -483,6 +514,7 @@ def main():
                 status, detail = run_sql(schema.db, sql, 10)[:2]
             attempts.append({"raw": answer, "sql": sql, "model_error": err, "exec": status,
                              "exec_error": detail if status != "ok" else None, "latency_s": round(wall, 3),
+                             "resampled": resampled, "repeated": repeats(sql, failed),
                              "eval_count": resp.get("eval_count"),
                              "eval_duration_s": (resp.get("eval_duration") or 0) / 1e9 or None,
                              "prompt_eval_count": resp.get("prompt_eval_count")})
@@ -546,6 +578,11 @@ def summarize_pass2(raw, questions):
     print(f"\nPass 2: valid SQL on the first attempt {100 * first_ok / len(rows):.1f}%, after retries "
           f"{100 * final_ok / len(rows):.1f}%; retried {sum(r['retried'] for r in rows)} of {len(rows)} questions; "
           f"{timeouts} attempts timed out")
+    retries = [x for r in rows for x in r["attempts"][1:]]
+    if retries:
+        print(f"  retries: {sum(bool(x.get('resampled')) for x in retries)} of {len(retries)} first repeated a failed "
+              f"query and were asked again with sampling; {sum(bool(x.get('repeated')) for x in retries)} still "
+              f"repeated it after {RESAMPLES} tries")
     if att:
         print(f"  time per attempt: mean {sum(att) / len(att):.2f}s, median {att[len(att) // 2]:.2f}s, "
               f"max {att[-1]:.2f}s;  end-to-end per question: mean "

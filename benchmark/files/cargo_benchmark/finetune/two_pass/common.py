@@ -19,7 +19,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, "evaluation"))
 from run_ollama import compact_schema, extract_sql  # noqa: E402,F401
-from two_pass import BM25Linker, Schema, gold_recall, parse_columns, sql_prompt  # noqa: E402,F401
+from two_pass import (BM25Linker, Schema, gold_recall, parse_columns, repeats, retry_lines,  # noqa: E402,F401
+                      sql_prompt, RESAMPLES, RESAMPLE_TEMPERATURE)
 
 VARIANTS = ("normal", "mixed", "cryptic")
 PARTS = ("train", "dev", "test", "holdout")
@@ -202,7 +203,7 @@ def sql_hint_prompt(v, q, hint, previous=None):
              "Write one valid SQLite query that answers the question using only the tables and columns above. "
              "Return only the columns the question asks for."]
     if previous:
-        lines += [f"Your previous query was: {previous[0]}", f"It failed: {previous[1]}", "Write a corrected query."]
+        lines += retry_lines(previous)
     return "\n".join(lines + ["Output ONLY the SQL statement on a single line, without markdown fences, "
                                "comments or explanations."]) + "\nSQL:"
 
@@ -251,7 +252,8 @@ class Generator:
         self.stop = [i for i in {self.tok.eos_token_id, self.tok.convert_tokens_to_ids("<|im_end|>")}
                      if isinstance(i, int) and i >= 0]
 
-    def generate(self, prompt, adapter=None, max_new_tokens=400):
+    def generate(self, prompt, adapter=None, max_new_tokens=400, temperature=0.0, seed=None):
+        """Greedy decoding; with temperature > 0, sampling (used only when a retry repeats a failed query)."""
         import contextlib
         import time
         torch = self.torch
@@ -271,8 +273,13 @@ class Generator:
             torch.cuda.synchronize()
         t0 = time.time()
         with ctx, torch.no_grad():
-            gen = self.model.generate(**enc, max_new_tokens=max_new_tokens, do_sample=False, temperature=None,
-                                      top_p=None, top_k=None, eos_token_id=self.stop, pad_token_id=self.tok.pad_token_id)
+            if temperature > 0:
+                torch.manual_seed(seed or 0)
+                sampling = dict(do_sample=True, temperature=temperature, top_p=0.95, top_k=None)
+            else:
+                sampling = dict(do_sample=False, temperature=None, top_p=None, top_k=None)
+            gen = self.model.generate(**enc, max_new_tokens=max_new_tokens, **sampling, eos_token_id=self.stop,
+                                      pad_token_id=self.tok.pad_token_id)
         if torch.cuda.is_available():
             torch.cuda.synchronize()
         wall = time.time() - t0
