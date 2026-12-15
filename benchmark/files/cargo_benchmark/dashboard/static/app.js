@@ -12,7 +12,7 @@ const CHANGE_LABEL = { fixed: "fixed in B", broken: "broken in B", both_right: "
 
 const app = document.getElementById("app");
 const cache = {};
-const state = { runs: { sort: "EX", desc: true, sel: [] }, run: {}, questions: {}, compare: {}, sqlVariant: "normal" };
+const state = { runs: { sort: "EX", desc: true, sel: [] }, training: { sort: "date", desc: false }, run: {}, questions: {}, compare: {}, sqlVariant: "normal" };
 
 /* ------------------------------------------------------------ helpers */
 
@@ -227,6 +227,87 @@ async function pageRuns() {
   document.getElementById("cmp").onclick = () => { location.hash = `#/compare?${qs({ a: st.sel[0], b: st.sel[1] })}`; };
   document.getElementById("reload").onclick = () => { clearCache(); route(); };
   draw();
+}
+
+/* ------------------------------------------------------------ training runs */
+
+const COND_LABEL = { A: "one pass, SQL only", B: "one pass, hint + SQL", P1: "pass 1 model", P2: "pass 2 SQL writer" };
+
+function trainLabel(t) {
+  const m = /^(plan\d)-/.exec(t.name);
+  const what = m && t.condition === "P1" ? { plan2: "table finder", plan3: "hint writer" }[m[1]] || "pass 1 model"
+    : m ? "SQL writer" : COND_LABEL[t.condition] || t.condition;
+  return (m ? m[1].replace("plan", "plan ") + ", " : "") + what;
+}
+
+function lossChart(t) {
+  const pts = [...t.loss, ...t.eval];
+  if (!pts.length) return `<p class="muted">No loss values stored.</p>`;
+  const W = 640, H = 220, L = 46, R = 12, T = 12, Bm = 32;
+  const xmax = Math.max(...pts.map(p => p[0])) || 1, ymax = Math.max(...pts.map(p => p[1])) * 1.08 || 1;
+  const x = v => L + (v / xmax) * (W - L - R), y = v => T + (1 - v / ymax) * (H - T - Bm);
+  const ticks = [0, 0.25, 0.5, 0.75, 1].map(f => f * ymax);
+  const line = t.loss.map(p => `${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join(" ");
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;height:auto" role="img" aria-label="loss by training step">
+    ${ticks.map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/>
+      <text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${v.toFixed(2)}</text>`).join("")}
+    <text x="${L}" y="${H - 8}" font-size="11" fill="var(--muted)">step 0</text>
+    <text x="${W - R}" y="${H - 8}" text-anchor="end" font-size="11" fill="var(--muted)">step ${xmax}</text>
+    <polyline points="${line}" fill="none" stroke="var(--accent)" stroke-width="2"/>
+    ${t.eval.map(p => `<circle cx="${x(p[0])}" cy="${y(p[1])}" r="4.5" fill="var(--warn)"><title>dev loss ${p[1].toFixed(3)} at step ${p[0]}</title></circle>`).join("")}
+  </svg>
+  <div class="legend"><span><i style="background:var(--accent)"></i>training loss</span><span><i style="background:var(--warn)"></i>dev loss (end of each epoch)</span></div>`;
+}
+
+async function pageTraining() {
+  const runs = await cached("training", "/api/training");
+  const st = state.training;
+  app.innerHTML = `
+  <div class="row spread"><div><h1>Training</h1><p class="muted">Every fine-tuning run in <code>finetune/results</code> (and <code>finetune/runs</code>). Click a run for its loss curve, settings and test results.</p></div>
+    <button class="ghost" id="reload">Reload files</button></div>
+  <div class="panel"><div id="tbl"></div></div>`;
+  const best = t => t.tests.filter(x => !x.tags.includes("smoke test"));
+  sortable(document.getElementById("tbl"), [
+    { key: "name", label: "Trained model", html: t => `<a href="#/training/${enc(t.name)}">${esc(t.name)}</a><div class="small muted">${esc(trainLabel(t))}</div>` },
+    { key: "date", label: "Date" },
+    { key: "data", label: "Data", cls: "mono small" },
+    { key: "epochs", label: "epochs", num: true },
+    { key: "train_examples", label: "train rows", num: true },
+    { key: "minutes", label: "minutes", num: true, html: t => num(t.minutes, 1) },
+    { key: "train_loss", label: "train loss", num: true, html: t => num(t.train_loss, 3) },
+    { key: "dev_loss", label: "dev loss", num: true, html: t => num(t.dev_loss, 3) },
+    ...VARIANTS.map(v => ({ key: "ex_" + v, label: `EX ${v}`, num: true,
+      val: t => (best(t).find(x => x.variant === v && x.questions >= 100) || {}).EX,
+      html: t => { const r = best(t).find(x => x.variant === v && x.questions >= 100); return r ? `<a href="#/run/${enc(r.id)}">${pct(r.EX)}</a>` : "–"; } })),
+  ], runs, st, t => { location.hash = `#/training/${enc(t.name)}`; });
+  document.getElementById("reload").onclick = () => { clearCache(); route(); };
+}
+
+async function pageTrainingRun(name) {
+  const runs = await cached("training", "/api/training");
+  const t = runs.find(x => x.name === name);
+  if (!t) { app.innerHTML = `<div class="panel empty">No training run named ${esc(name)}.</div>`; return; }
+  app.innerHTML = `
+  <p><a href="#/training">← Training</a></p>
+  <h1>${esc(t.name)}</h1><p class="muted">${esc(trainLabel(t))} · ${esc(t.model || "")} · <code>${esc(t.folder)}</code></p>
+  <div class="tiles">
+    <div class="tile"><div class="v">${num(t.minutes, 1)}</div><div class="l">minutes of training</div></div>
+    <div class="tile"><div class="v">${esc(t.epochs ?? "–")}</div><div class="l">epochs (${esc(t.steps ?? "–")} steps)</div></div>
+    <div class="tile"><div class="v">${esc(t.train_examples ?? "–")}</div><div class="l">training rows (+${esc(t.dev_examples ?? "–")} dev)</div></div>
+    <div class="tile"><div class="v">${num(t.train_loss, 3)}</div><div class="l">training loss (mean)</div></div>
+    <div class="tile"><div class="v">${num(t.dev_loss, 3)}</div><div class="l">best dev loss</div></div>
+    <div class="tile"><div class="v">${num(t.tokens_mean, 0)}</div><div class="l">tokens per row (max ${num(t.tokens_max, 0)})</div></div>
+  </div>
+  <div class="grid g2">
+    <div class="panel"><h2>Loss</h2>${lossChart(t)}</div>
+    <div class="panel"><h2>Test runs with this model</h2>${t.tests.length ? `<table><thead><tr><th>Run</th><th>Schema</th><th>Used as</th><th class="num">n</th><th class="num">EX</th><th class="num">VER</th></tr></thead><tbody>
+      ${t.tests.map(r => `<tr><td><a href="#/run/${enc(r.id)}">${esc(short(r.id))}</a><div>${r.tags.map(x => `<span class="chip">${esc(x)}</span>`).join("")}</div></td><td>${esc(r.variant)}</td><td>${esc(r.role)}</td>
+      <td class="num">${esc(r.questions)}</td><td class="num"><b>${pct(r.EX)}</b></td><td class="num">${pct(r.VER)}</td></tr>`).join("")}</tbody></table>` : `<p class="muted">No test runs found for this model.</p>`}</div>
+  </div>
+  <div class="grid g2">
+    <div class="panel"><h2>Settings</h2>${configKV(t.config)}</div>
+    <div class="panel"><h2>Cluster logs</h2>${t.logs.length ? t.logs.map(l => `<div class="mono small">${esc(l)}</div>`).join("") : `<p class="muted">No logs stored.</p>`}</div>
+  </div>`;
 }
 
 /* ------------------------------------------------------------ one run */
@@ -902,6 +983,8 @@ async function route() {
     else if (page === "feedback") await pageFeedback();
     else if (page === "runs") await pageRuns();
     else if (page === "run") await pageRun(parts[1]);
+    else if (page === "training" && parts[1]) await pageTrainingRun(parts[1]);
+    else if (page === "training") await pageTraining();
     else if (page === "flow") await pageFlow(parts[1], parts[2]);
     else if (page === "compare") await pageCompare(params);
     else if (page === "questions") await pageQuestions(params);

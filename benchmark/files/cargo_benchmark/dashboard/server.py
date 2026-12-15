@@ -9,6 +9,8 @@ It reads the files that our scripts already write in evaluation/predictions/:
   pred_<tag>.json           the SQL per question
   pred_<tag>_raw.json       raw model output, timing, retries (optional)
   pred_<tag>_pass1.json     two-pass Pass 1 tables and columns (optional)
+and the fine-tuning runs in finetune/results/*/ (run_config.json + trainer_state.json, also finetune/runs/*/)
+for the Training page.
 Scoring uses the same functions as evaluation/evaluate.py, so the numbers are the same as on the command line.
 The Ask page sends free questions to Ollama (same prompts as our experiments) and keeps the answers and their
 👍 / 👎 ratings in dashboard/feedback/feedback.jsonl.
@@ -26,6 +28,9 @@ sys.path.insert(0, HERE)
 import ask  # noqa: E402
 
 PRED_DIR = os.path.join(ROOT, "evaluation", "predictions")
+FT_DIR = os.path.join(ROOT, "finetune")
+PLAN_LABEL = {"plan1": "plan 1 (BM25 + SQL writer)", "plan2": "plan 2 (table finder + SQL writer)",
+              "plan3": "plan 3 (hint writer + SQL writer)"}
 STATIC = os.path.join(HERE, "static")
 VARIANTS = ("normal", "mixed", "cryptic")
 DIFFS, STYLES = ev.DIFFS, ev.STYLES
@@ -136,7 +141,9 @@ def describe(res, rid):
     r = res.get("run") or {}
     pipe = r.get("pipeline") or ("one_pass" if r else "unknown")
     linker = r.get("linker")
-    if pipe == "two_pass":
+    if pipe == "two_pass" and r.get("plan"):
+        kind = "two-pass " + PLAN_LABEL.get(r["plan"], r["plan"])
+    elif pipe == "two_pass":
         kind = "two-pass " + ("BM25" if (linker or "").startswith("bm25") else "LLM")
     elif r.get("backend") == "transformers" or "hf" in rid.split("_"):
         m = re.search(r"runs/([^/]+)/", r.get("adapter") or "")
@@ -144,6 +151,12 @@ def describe(res, rid):
     else:
         kind = "one-pass"
     tags = []
+    if r.get("plan"):
+        tags.append("trained" if (r.get("sql_adapter") or r.get("link_adapter")) else "untrained")
+        if linker == "hint-gold":
+            tags.append("correct hints")
+    if "smoke" in rid:
+        tags.append("smoke test")
     if r.get("dictionary"):
         tags.append("dictionary")
     if r.get("reasoning") and r.get("reasoning") != "none":
@@ -431,6 +444,66 @@ def upload(body):
     return {"id": rid, "unknown_ids": unknown[:20], "unknown_count": len(unknown), "summary": summary["overall"]}
 
 
+# ---------------------------------------------------------------- training runs
+
+def adapter_name(path):
+    m = re.search(r"runs/([^/]+)", path or "")
+    return m.group(1) if m else None
+
+
+def training_runs():
+    """The fine-tuning runs: settings, loss curves and the test runs that used each trained model."""
+    found = {}
+    files = sorted(glob.glob(os.path.join(FT_DIR, "results", "**", "run_config.json"), recursive=True))
+    files += sorted(glob.glob(os.path.join(FT_DIR, "runs", "*", "run_config.json")))
+    for f in files:
+        cfg = load_json(f)
+        if not cfg:
+            continue
+        name = adapter_name(cfg.get("out")) or os.path.basename(os.path.dirname(f))
+        if name in found:                                   # finetune/results first, finetune/runs only if missing
+            continue
+        d = os.path.dirname(f)
+        rel = os.path.relpath(d, FT_DIR).replace(os.sep, "/")
+        folder = rel.split("/")[1] if rel.startswith("results/") else None
+        state = load_json(os.path.join(d, "trainer_state.json"), {}) or {}
+        hist = state.get("log_history") or []
+        end = next((h for h in reversed(hist) if "train_runtime" in h), {})
+        logs = []
+        if folder:
+            for lf in sorted(glob.glob(os.path.join(FT_DIR, "results", folder, "**", "*.out"), recursive=True)):
+                logs.append(os.path.relpath(lf, ROOT).replace(os.sep, "/"))
+        m = re.match(r"(\d{4}-\d{2}-\d{2})", folder or "")
+        found[name] = {
+            "name": name, "folder": rel, "date": m.group(1) if m else None,
+            "condition": cfg.get("condition"), "model": cfg.get("model"),
+            "data": os.path.relpath(cfg["data"], ROOT) if os.path.isabs(cfg.get("data") or "") and
+            cfg["data"].startswith(ROOT) else (cfg.get("data") or "").split("cargo_benchmark/")[-1],
+            "epochs": cfg.get("epochs"), "lr": cfg.get("lr"), "lora_r": cfg.get("lora_r"),
+            "lora_alpha": cfg.get("lora_alpha"), "batch": (cfg.get("batch_size") or 1) * (cfg.get("grad_accum") or 1),
+            "train_examples": cfg.get("train_examples"), "dev_examples": cfg.get("dev_examples"),
+            "tokens_mean": cfg.get("tokens_mean"), "tokens_max": cfg.get("tokens_max"),
+            "dev_loss": cfg.get("best_dev_loss"), "train_loss": end.get("train_loss"),
+            "minutes": round(end["train_runtime"] / 60, 1) if end.get("train_runtime") else None,
+            "steps": state.get("global_step"),
+            "loss": [[h["step"], h["loss"]] for h in hist if "loss" in h],
+            "eval": [[h["step"], h["eval_loss"]] for h in hist if "eval_loss" in h],
+            "config": cfg, "logs": logs, "tests": [],
+        }
+    for r in list_runs():
+        run = r["run"]
+        roles = {"sql_adapter": "SQL writer", "link_adapter": "pass 1", "adapter": "model"}
+        used = {}
+        for k, role in roles.items():
+            n = adapter_name(run.get(k))
+            if n in found and n not in used:
+                used[n] = role
+        for n, role in used.items():
+            found[n]["tests"].append({"id": r["id"], "variant": r["variant"], "EX": r["EX"], "VER": r["VER"],
+                                      "questions": r["questions"], "role": role, "tags": r["tags"]})
+    return sorted(found.values(), key=lambda x: (x["date"] or "", x["name"]))
+
+
 # ---------------------------------------------------------------- overview and schema
 
 def overview():
@@ -517,6 +590,7 @@ class Handler(BaseHTTPRequestHandler):
             routes = {
                 "/api/overview": lambda: overview(),
                 "/api/runs": lambda: list_runs(),
+                "/api/training": lambda: training_runs(),
                 "/api/run": lambda: run_detail(q["id"]),
                 "/api/flow": lambda: flow(q["run"], q["qid"]),
                 "/api/question": lambda: question_info(q["id"]),
