@@ -107,12 +107,36 @@ The same test, but the model gets only one part of the gold hint.
 * The three gains add up to more than +44, because the parts repeat each other (the trace names the same tables and columns as the schema line).
 * For the hint-format experiment this means **a shorter hint with only one part loses half or more of the gain**. Shortening should keep all three jobs, "where" (schema), "what" (think) and "how" (trace), but in fewer words. The schema line, which is the easiest part to write, is not enough on its own, but it should not be dropped either.
 
+## New: the gold-hint test on all three schemas
+
+| EX % (untrained 1.5B) | All | Easy | Moderate | Hard | Wrong result | SQL error |
+|---|---:|---:|---:|---:|---:|---:|
+| Normal, no hint | 24.0 | 53.1 | 18.8 | 0.0 | 69 | 77 |
+| Normal, gold hint | **68.2** | 100.0 | 89.1 | 15.6 | 10 | 51 |
+| Mixed, no hint | 24.0 | 51.6 | 20.3 | 0.0 | 72 | 74 |
+| Mixed, gold hint | **65.6** | 100.0 | 82.8 | 14.1 | 11 | 55 |
+| Cryptic, no hint | 12.0 | 31.2 | 4.7 | 0.0 | 107 | 62 |
+| Cryptic, gold hint | **64.1** | 100.0 | 67.2 | 25.0 | 43 | 26 |
+
+| EX % | Normal | Mixed | Cryptic |
+|---|---:|---:|---:|
+| Trained A | 39.6 | 34.9 | 34.9 |
+| Trained plan 3 (written hints) | 37.5 | 32.8 | 30.7 |
+| Untrained, gold hint (upper bound) | 68.2 | 65.6 | 64.1 |
+
+* **The result holds on all three schemas.** With the gold hint the untrained 1.5B reaches 64 to 68%, gets every easy question right, and stays low on hard questions (14 to 25%).
+* **The gold hint helps most where the schema is hardest to read.** Without a hint the cryptic schema is half as good as the others (12% against 24%); with the hint all three are close (+44, +42 and +52 points). The cryptic schema line translates the codes (for example `th77 (customers): c13 (sales_region)`), so the model no longer has to guess what the columns mean.
+* The no-hint runs match the earlier base runs (24.0 / 24.0 / 12.0 against 23.4 / 22.4 / 12.0).
+* **The same mistake shows up differently on the cryptic schema.** Cryptic tables reuse the same column codes (`c01`, `c03`, `c13` exist in many tables). When the model puts a column on the wrong table, the query still runs but returns a wrong result. On the normal schema the same mistake gives "no such column". This is why cryptic has fewer SQL errors (26) but more wrong results (43), and why moderate questions are lower (67%). Example, M18 (invoiced amount per sales region): all four phrasings write `SUM(T2.c13)` on shipments instead of `c13` on invoices, and group by the invoices' `c13` instead of the customers' `c13`.
+* The hard-question difference between cryptic (25%) and normal (15.6%) is 16 against 10 questions from a few base questions; this is not clearly different without a bootstrap.
+* **So the weakness of the 1.5B when it has a hint is keeping track of which table each column belongs to in a multi-table query.** A hint format for stage 2 should write every column with its table (`invoices.amount_usd`, not `amount_usd`).
+
 ## Plan
 
 | Stage | What | Where |
 |---|---|---|
 | 1 | Error localization (done, above) | laptop |
-| 1 | The untrained 1.5B with the gold hints (done for normal, above) | laptop (Ollama, no training) |
+| 1 | The untrained 1.5B with the gold hints (done for all three schemas, above) | laptop (Ollama, no training) |
 | 1 | The trained plan 3 SQL writer with the gold hints | cluster |
 | 2 | Shorter hint formats with the same content, and formats with less content; train the hint writer and the SQL writer for each | cluster (training), laptop (data) |
 | 3 | The same hint writer at 3B and 7B; 1.5B trained on 25%, 50% and 100% of the data | cluster |
@@ -123,6 +147,6 @@ The same test, but the model gets only one part of the gold hint.
 
 ## Next steps
 
-1. Run the gold-hint test (full hint and no hint) on the mixed and cryptic schemas, and a bootstrap over base questions for the ablation differences.
+1. A bootstrap over base questions for the differences above (ablation, and the hard questions per schema).
 2. Agree with Ediz how to use the cluster (own folder, shared environment and model), then run the trained SQL writer with the gold hints.
 3. Choose the hint formats for stage 2: make the hint easier to write (the hard-question plan in step 1, and the filters), and for hard questions also easier to follow (for example, write each column with its table name instead of an alias).
