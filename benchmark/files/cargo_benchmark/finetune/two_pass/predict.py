@@ -6,6 +6,8 @@ dashboard read the results like any other run.
   plan 1:  pass 1 = BM25 (no model)                         pass 2 = SQL writer (--sql-adapter, or the base model)
   plan 2:  pass 1 = table finder (--link-adapter, or base)  pass 2 = SQL writer (--sql-adapter, or the base model)
   plan 3:  pass 1 = hint writer (--link-adapter, or base)   pass 2 = SQL writer with the hint (--sql-adapter, or base)
+  plan 4:  pass 1 = BM25 + table finder of plan 2 together  pass 2 = SQL writer (--sql-adapter, or the base model)
+           (--link-adapter finetune/runs/plan2-P1-1.5b/adapter, or the base model)
            --gold-hints: pass 2 gets the hints from hints/ instead of a model's (upper bound for plan 3)
 Pass 2 answers with the SQL only. If the SQL does not run, the model gets one more try with the error message
 (--retries); a retry that repeats the failed query is sampled again (up to 3 times). The prompts come from finetune/two_pass/common.py, the same functions that built the training data.
@@ -17,6 +19,8 @@ Pass 2 answers with the SQL only. If the SQL does not run, the model gets one mo
         --link-adapter finetune/runs/plan2-P1-1.5b/adapter --sql-adapter finetune/runs/plan2-P2-1.5b/adapter
     python finetune/two_pass/predict.py --plan plan3 --variant normal --tag trained \
         --link-adapter finetune/runs/plan3-P1-1.5b/adapter --sql-adapter finetune/runs/plan3-P2-1.5b/adapter
+    python finetune/two_pass/predict.py --plan plan4 --variant normal --tag trained \
+        --link-adapter finetune/runs/plan2-P1-1.5b/adapter --sql-adapter finetune/runs/plan4-P2-1.5b/adapter
 
 Writes evaluation/predictions/pred_<variant>_2pass-<plan>-<tag>_hf_<split>.json, with _raw.json (every attempt),
 _pass1.json (chosen tables, recall against the Gold query) and, with --evaluate, _results.json.
@@ -32,18 +36,19 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from common import (DEFAULT_MODEL, RESAMPLE_TEMPERATURE, RESAMPLES, ROOT, Generator, Variant,  # noqa: E402
                     clean_hint, extract_sql, gold_recall, hint_body, hint_prompt, load_hints, parse_hint_schema,
-                    parse_pass1, pass1_prompt, pass2_prompt, questions, repeats, split_of, sql_hint_prompt)
+                    parse_pass1, pass1_prompt, pass2_prompt, questions, repeats, split_of, sql_hint_prompt,
+                    plan4_prompt, union_link)
 from two_pass import run_sql, summarize_pass1, summarize_pass2  # noqa: E402
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--plan", choices=["plan1", "plan2", "plan3"], required=True)
+    ap.add_argument("--plan", choices=["plan1", "plan2", "plan3", "plan4"], required=True)
     ap.add_argument("--variant", choices=["normal", "mixed", "cryptic"], required=True)
     ap.add_argument("--split", choices=["train", "dev", "test", "holdout"], default="test",
                     help="test = 192 questions per schema; holdout = the separate 960-question test set")
     ap.add_argument("--model", default=DEFAULT_MODEL)
-    ap.add_argument("--link-adapter", help="trained pass-1 adapter: plan 2 table finder, plan 3 hint writer "
+    ap.add_argument("--link-adapter", help="trained pass-1 adapter: plan 2 table finder (also for plan 4), plan 3 hint writer "
                                            "(omit = untrained base model)")
     ap.add_argument("--gold-hints", action="store_true",
                     help="plan 3: pass 2 gets the hints from hints/ (no hint writer); an upper bound, not a result")
@@ -74,6 +79,8 @@ def main():
         linker = "bm25"
     elif a.plan == "plan2":
         linker = "model-trained" if a.link_adapter else "model-base"
+    elif a.plan == "plan4":
+        linker = "bm25+model-trained" if a.link_adapter else "bm25+model-base"
     else:
         linker = "hint-gold" if a.gold_hints else ("hint-trained" if a.link_adapter else "hint-base")
     gold_hints = load_hints(a.variant) if a.plan == "plan3" else {}
@@ -92,9 +99,11 @@ def main():
         hint = None
         if a.plan == "plan1":
             link, p1 = v.bm25.link(q["question"]), None
-        elif a.plan == "plan2":
+        elif a.plan in ("plan2", "plan4"):
             p1 = gen.generate(pass1_prompt(v, q), link_name, 300)
             link = parse_pass1(v, p1["response"])
+            if a.plan == "plan4":                          # BM25 and the table finder together
+                link = union_link(v, v.bm25.link(q["question"]), link)
             link.update(raw=p1["response"], eval_count=p1["eval_count"])
         else:
             if a.gold_hints:
@@ -114,7 +123,12 @@ def main():
         # ---------------- pass 2, with a retry on SQL that does not run
         attempts, previous = [], None
         for _ in range(1 + a.retries):
-            prompt = sql_hint_prompt(v, q, hint, previous) if a.plan == "plan3" else pass2_prompt(v, link, q, previous)
+            if a.plan == "plan3":
+                prompt = sql_hint_prompt(v, q, hint, previous)
+            elif a.plan == "plan4":
+                prompt = plan4_prompt(v, link, q, previous)
+            else:
+                prompt = pass2_prompt(v, link, q, previous)
             failed = [x["sql"] for x in attempts if x["sql"]]
             r = gen.generate(prompt, sql_name, 400)
             sql, resampled, seconds = extract_sql(r["response"]), 0, r["seconds"]

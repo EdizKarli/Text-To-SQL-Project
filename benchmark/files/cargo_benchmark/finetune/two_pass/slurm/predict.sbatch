@@ -17,7 +17,7 @@
 #SBATCH --time=04:00:00
 #SBATCH --output=finetune/logs/%x-%j.out
 set -euo pipefail
-PLAN=${PLAN:?set PLAN=plan1 or plan2}
+PLAN=${PLAN:?set PLAN=plan1, plan2, plan3 or plan4}
 TAG=${TAG:?set TAG, e.g. base or trained}
 SPLIT=${SPLIT:-test}
 VARIANTS=${VARIANTS:-normal mixed cryptic}

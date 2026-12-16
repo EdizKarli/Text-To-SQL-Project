@@ -113,6 +113,16 @@ class Variant:
         return self.finish_link(link)
 
 
+def union_link(v, bm25_link, finder_link):
+    """Plan 4: the tables and columns of BM25 and of the plan 2 table finder together (BM25's first), and the
+    values BM25 found in the database. Join tables and keys are added by finish_link."""
+    tables = list(dict.fromkeys(bm25_link["tables"] + finder_link["tables"]))
+    cols = list(dict.fromkeys(bm25_link["columns"] + finder_link["columns"]))
+    return {"tables": tables, "columns": cols, "matches": bm25_link.get("matches", []), "hint": None,
+            "bm25_tables": list(bm25_link["tables"]), "finder_tables": list(finder_link["tables"]),
+            "bm25_columns": list(bm25_link["columns"]), "finder_columns": list(finder_link["columns"])}
+
+
 # ---------------------------------------------------------------- prompts and answers
 
 def pass1_prompt(v, q):
@@ -142,6 +152,16 @@ def parse_pass1(v, raw):
 def pass2_prompt(v, link, q, previous=None):
     """The pass-2 prompt of evaluation/two_pass.py with SQL only (--no-reasoning), on the chosen tables."""
     return sql_prompt(v.pruned_text(link["tables"]), link, q, previous, reasoning=False)
+
+
+def plan4_prompt(v, link, q, previous=None):
+    """The pass-2 prompt of plan 4: the schema of all tables BM25 and the table finder chose, the table finder's
+    columns on their own line, then BM25's other columns and the values BM25 found."""
+    finder = link["finder_columns"]
+    rest = [c for c in dict.fromkeys(link["bm25_columns"]) if c not in set(finder)]
+    prompt = sql_prompt(v.pruned_text(link["tables"]), dict(link, columns=rest), q, previous, reasoning=False)
+    line = "Columns chosen by the table finder: " + (", ".join(finder) or "(none)")
+    return prompt.replace("\nQuestion: ", f"\n{line}\nQuestion: ", 1)
 
 
 def chat_row(q, variant, part, condition, prompt, answer=None, **extra):

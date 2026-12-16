@@ -13,7 +13,7 @@
 #SBATCH --time=03:00:00
 #SBATCH --output=finetune/logs/%x-%j.out
 set -euo pipefail
-PLAN=${PLAN:?set PLAN=plan1 or plan2}
+PLAN=${PLAN:?set PLAN=plan1, plan2, plan3 or plan4}
 COND=${COND:?set COND=P1 or P2}
 EPOCHS=${EPOCHS:-1}
 OUT=${OUT:-finetune/runs/${PLAN}-${COND}-1.5b}
