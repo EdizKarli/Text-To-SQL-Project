@@ -1,0 +1,71 @@
+{% extends "feedback/base.html" %}
+{% block title %}Ask{% endblock %}
+{% block content %}
+<h1>Ask a question</h1>
+<p class="lead">Pick a model, ask a question about the air cargo database in plain English, then tell us if the answer is right.</p>
+
+{% if ollama_error %}<p class="alert">{{ ollama_error }}</p>{% endif %}
+
+<form method="post" class="card" id="ask-form">
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+
+  <label for="id_model_key">Model</label>
+  <select name="model_key" id="id_model_key">
+    {% for m in models %}
+    <option value="{{ m.key }}"{% if not m.installed %} disabled{% endif %}{% if m.key == selected_model %} selected{% endif %}>
+      {{ m.label }}{% if not m.installed %} (not installed yet){% endif %}
+    </option>
+    {% endfor %}
+  </select>
+  {% if form.model_key.errors %}<div class="field-error">{{ form.model_key.errors|join:" " }}</div>{% endif %}
+
+  <fieldset>
+    <legend>Schema</legend>
+    {% for s in schemas %}
+    <label class="choice">
+      <input type="radio" name="variant" value="{{ s.name }}"{% if s.name == selected_variant %} checked{% endif %}>
+      <strong>{{ s.name }}</strong> <span class="muted">{{ s.note }}</span>
+    </label>
+    {% endfor %}
+  </fieldset>
+  {% if form.variant.errors %}<div class="field-error">{{ form.variant.errors|join:" " }}</div>{% endif %}
+
+  <label for="id_question">Question</label>
+  {{ form.question }}
+  {% if form.question.errors %}<div class="field-error">{{ form.question.errors|join:" " }}</div>{% endif %}
+
+  <div class="actions">
+    <button type="submit" class="primary">Ask</button>
+    <span id="ask-wait" class="muted" hidden>The model is thinking… <span>0</span> s (usually 10–30 s on a laptop)</span>
+  </div>
+
+  {% for s in schemas %}
+  <details class="schema" data-schema="{{ s.name }}">
+    <summary>Tables in the {{ s.name }} schema ({{ s.tables|length }})</summary>
+    <ul>
+      {% for table, columns in s.tables %}
+      <li><code class="table">{{ table }}</code> {{ columns|join:", " }}</li>
+      {% endfor %}
+    </ul>
+  </details>
+  {% endfor %}
+</form>
+
+{% if recent %}
+<h2>Your recent questions</h2>
+<table class="list">
+  <tr><th>When</th><th>Question</th><th>Model</th><th>Schema</th><th>Feedback</th></tr>
+  {% for it in recent %}
+  <tr>
+    <td class="nowrap">{{ it.created_at|date:"M j, H:i" }}</td>
+    <td><a href="{% url 'answer' it.pk %}">{{ it.question|truncatechars:90 }}</a></td>
+    <td>{{ it.model_label|truncatechars:40 }}</td>
+    <td>{{ it.variant }}</td>
+    <td>{% include "feedback/_status.html" with status=it.status %}</td>
+  </tr>
+  {% endfor %}
+</table>
+<p><a href="{% url 'history' %}">All your questions</a></p>
+{% endif %}
+{% endblock %}

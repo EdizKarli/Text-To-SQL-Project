@@ -1,0 +1,6 @@
+<div class="scroll">
+<table class="result">
+  <tr>{% for c in columns %}<th>{{ c }}</th>{% endfor %}</tr>
+  {% for row in rows %}<tr>{% for v in row %}<td>{% if v is None %}<span class="muted">NULL</span>{% else %}{{ v }}{% endif %}</td>{% endfor %}</tr>{% empty %}<tr><td colspan="{{ columns|length|default:1 }}" class="muted">no rows</td></tr>{% endfor %}
+</table>
+</div>

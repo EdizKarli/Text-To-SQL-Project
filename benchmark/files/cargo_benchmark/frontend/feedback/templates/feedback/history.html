@@ -1,0 +1,28 @@
+{% extends "feedback/base.html" %}
+{% block title %}My questions{% endblock %}
+{% block content %}
+<h1>My questions</h1>
+{% if page.object_list %}
+<table class="list">
+  <tr><th>When</th><th>Question</th><th>Model</th><th>Schema</th><th>Ran</th><th>Rating</th><th>Feedback</th></tr>
+  {% for it in page.object_list %}
+  <tr>
+    <td class="nowrap">{{ it.created_at|date:"M j, H:i" }}</td>
+    <td><a href="{% url 'answer' it.pk %}">{{ it.question|truncatechars:90 }}</a></td>
+    <td>{{ it.model_label|truncatechars:40 }}</td>
+    <td>{{ it.variant }}</td>
+    <td>{% if it.exec_status == "ok" %}yes{% else %}no{% endif %}</td>
+    <td>{% if it.rating == "up" %}👍{% elif it.rating == "down" %}👎{% endif %}</td>
+    <td>{% include "feedback/_status.html" with status=it.status %}</td>
+  </tr>
+  {% endfor %}
+</table>
+<p class="pager">
+  {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">← newer</a>{% endif %}
+  page {{ page.number }} of {{ page.paginator.num_pages }}
+  {% if page.has_next %}<a href="?page={{ page.next_page_number }}">older →</a>{% endif %}
+</p>
+{% else %}
+<p>You have not asked anything yet. <a href="{% url 'ask' %}">Ask a question</a>.</p>
+{% endif %}
+{% endblock %}
