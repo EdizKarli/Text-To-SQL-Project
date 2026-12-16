@@ -11,3 +11,6 @@ benchmark/files/cargo_benchmark/finetune/.venv/
 benchmark/files/cargo_benchmark/finetune/*.tar.gz
 benchmark/files/cargo_benchmark/finetune/two_pass/data/
 benchmark/files/cargo_benchmark/finetune/two_pass/*.tar.gz
+
+# Feedback app: the local database, the vector store and the secret key (share feedback with export_feedback)
+benchmark/files/cargo_benchmark/frontend/data/
