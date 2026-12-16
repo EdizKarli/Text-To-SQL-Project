@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the two-pass training data (plans 1 to 3) and pack what the cluster needs into one small archive:
+"""Build the two-pass training data (plans 1 to 4) and pack what the cluster needs into one small archive:
 finetune/two_pass/two_pass_bundle.tar.gz
 
     python finetune/two_pass/pack.py               # from the cargo_benchmark folder: all plans
@@ -34,7 +34,7 @@ def add(tar, path):
     tar.addfile(info, io.BytesIO(data))
 
 
-PLANS = ("plan1", "plan2", "plan3")
+PLANS = ("plan1", "plan2", "plan3", "plan4")
 
 
 def main():

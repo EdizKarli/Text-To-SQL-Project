@@ -7,6 +7,7 @@ Pass 1 finds the tables and columns a question needs. Pass 2 writes the SQL from
 | **Plan 1** | BM25 (no model, no training) | trained model `P2` | 1 |
 | **Plan 2** | trained model `P1` | trained model `P2` | 2 |
 | **Plan 3** | trained hint writer `P1` (writes `<schema>`, `<think>`, `<trace>`) | trained model `P2` (question + hint → SQL) | 2 |
+| **Plan 4** | BM25 + the plan 2 table finder together | trained model `P2` | 1 (the table finder is reused) |
 
 Both use Qwen2.5-Coder-1.5B-Instruct with LoRA, 1 epoch (the first fine-tuning run showed that epoch 1 was best),
 the data dictionary in every prompt, and SQL-only answers in pass 2 (SQL only beat reasoning by about 10 points).
@@ -25,6 +26,10 @@ the data dictionary in every prompt, and SQL-only answers in pass 2 (SQL only be
   `<sql>` lines, so the hint writer never writes the SQL itself.
 * **Plan 3, P2:** full schema + question + that same correct hint. Answer: the correct SQL. At test time P2 gets
   the hint P1 wrote. `predict.py --plan plan3 --gold-hints` gives P2 the correct hints instead: an upper bound.
+* **Plan 4, P2:** the schema of every table BM25 or the plan 2 table finder chose, the table finder's columns on
+  their own line, BM25's other columns and values, and the question. Answer: the correct SQL. For training the
+  table finder's output is copied as plan 2 does (correct tables and columns + 0-2 extra tables), because it was
+  trained on these questions; at test time the real `plan2-P1-1.5b` runs.
 
 Every set has 2,052 training rows (684 questions × 3 schemas) and 252 dev rows. Test questions are never used.
 
@@ -33,12 +38,12 @@ Every set has 2,052 training rows (684 questions × 3 schemas) and 252 dev rows.
 | File | What it does |
 |---|---|
 | `common.py` | prompts, gold tables, BM25, model loading (shared by everything below) |
-| `plan1/build_data.py`, `plan2/build_data.py`, `plan3/build_data.py` | build the training data into `data/<plan>/` |
+| `plan1/build_data.py` to `plan4/build_data.py` | build the training data into `data/<plan>/` |
 | `predict.py` | runs both passes on the test questions and scores them (`--plan plan1` or `plan2`) |
 | `slurm/train.sbatch`, `slurm/predict.sbatch` | cluster jobs (account, partition and qos `cuda`, one RTX PRO 6000) |
 | `slurm/smoke.sbatch` | a 15 to 20 minute test of plans 1 and 2 before the real jobs |
-| `slurm/smoke_plan3.sbatch` | the same for plan 3 |
-| `plan1/submit.sh`, `plan2/submit.sh`, `plan3/submit.sh` | send all jobs of one plan |
+| `slurm/smoke_plan3.sbatch`, `slurm/smoke_plan4.sbatch` | the same for plans 3 and 4 |
+| `plan1/submit.sh` to `plan4/submit.sh` | send all jobs of one plan |
 | `pack.py` | builds the data and packs `two_pass_bundle.tar.gz` for the cluster |
 
 `finetune/train_lora.py` is used for training; it now also accepts `--condition P1` / `P2` with `--data`.
