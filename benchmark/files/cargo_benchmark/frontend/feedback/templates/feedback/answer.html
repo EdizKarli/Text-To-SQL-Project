@@ -1,0 +1,91 @@
+{% extends "feedback/base.html" %}
+{% block title %}Answer{% endblock %}
+{% block content %}
+<p><a href="{% url 'ask' %}?model={{ it.model_key|urlencode }}&amp;variant={{ it.variant|urlencode }}">← Ask another question</a></p>
+
+<section class="card">
+  <p class="question">“{{ it.question }}”</p>
+  <p class="muted">{{ it.model_label }} · {{ it.variant }} schema · {% if it.seconds %}{{ it.seconds|floatformat:1 }} s · {% endif %}{{ it.created_at|date:"M j, Y H:i" }}{% if not own %} · asked by {{ it.username }}{% endif %}</p>
+
+  {% if it.model_error %}<p class="alert">{{ it.model_error }}</p>{% endif %}
+
+  {% if it.pass1 %}
+  <details>
+    <summary>Pass 1: BM25 chose {{ it.pass1.tables|length }} table{{ it.pass1.tables|length|pluralize }}</summary>
+    <p><code class="table">{{ it.pass1.tables|join:", " }}</code>{% if it.pass1.fallback_all_tables %} (nothing matched, so every table was given){% endif %}</p>
+  </details>
+  {% endif %}
+
+  <h2>SQL</h2>
+  {% if it.sql %}<pre class="sql">{{ it.sql }}</pre>{% else %}<p class="alert">The model wrote no SQL.</p>{% endif %}
+
+  {% if it.attempts|length > 1 %}
+  <details>
+    <summary>{{ it.attempts|length }} attempts (the first SQL failed, so the model tried again)</summary>
+    {% for a in it.attempts %}
+    <p class="muted">Attempt {{ forloop.counter }}: {{ a.exec }}{% if a.exec_error %}: {{ a.exec_error }}{% endif %}</p>
+    <pre class="sql small">{{ a.sql|default:"(no SQL)" }}</pre>
+    {% endfor %}
+  </details>
+  {% endif %}
+
+  <h2>Result</h2>
+  {% if it.exec_status == "ok" %}
+    <p class="muted">{{ it.row_count }} row{{ it.row_count|pluralize }}{% if it.row_count > it.result_rows|length %}, the first {{ it.result_rows|length }} shown{% endif %}</p>
+    {% include "feedback/_table.html" with columns=it.result_columns rows=it.result_rows %}
+  {% elif it.sql %}
+    <p class="alert">The SQL did not run: {{ it.exec_error }}</p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>Is this answer right?</h2>
+  {% if it.rating %}
+  <div class="verdict">
+    {% include "feedback/_status.html" with status=it.status %}
+    {% if it.status == "accepted" and it.exportable %}<span>Thank you: this feedback can be used for training.</span>
+    {% elif it.status == "accepted" %}<span>Thank you: kept, but not used for training (see below).</span>
+    {% elif it.status == "needs_review" %}<span>A teammate will look at this feedback before it is used.</span>
+    {% elif it.status == "rejected" %}<span>This feedback will not be used. The reason is below; you can change your feedback.</span>{% endif %}
+    {% if it.review_decision %}<span class="muted">(decided by a reviewer{% if it.review_note %}: {{ it.review_note }}{% endif %})</span>{% endif %}
+  </div>
+  <table class="checks">
+    {% for c in it.checks %}
+    <tr class="{{ c.outcome }}">
+      <td class="icon">{% if c.outcome == "pass" %}✓{% elif c.outcome == "flag" %}⚑{% elif c.outcome == "reject" %}✗{% elif c.outcome == "info" %}ℹ{% else %}–{% endif %}</td>
+      <td><strong>{{ c.title }}</strong><br><span class="muted">{{ c.message }}</span></td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% if it.fixed_result and it.fixed_result.status == "ok" %}
+  <details>
+    <summary>Result of your fixed SQL ({{ it.fixed_result.row_count }} row{{ it.fixed_result.row_count|pluralize }})</summary>
+    {% include "feedback/_table.html" with columns=it.fixed_result.columns rows=it.fixed_result.rows %}
+  </details>
+  {% endif %}
+  {% endif %}
+
+  {% if own %}
+  <form method="post" id="feedback-form">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="alert">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+    <div class="rating">
+      {% for radio in form.rating %}<label class="choice big">{{ radio.tag }} {{ radio.choice_label }}</label>{% endfor %}
+    </div>
+    {% if form.rating.errors %}<div class="field-error">Choose 👍 or 👎.</div>{% endif %}
+    <div data-down-only>
+      <label for="{{ form.reason.id_for_label }}">{{ form.reason.label }}</label>
+      {{ form.reason }}
+      <label for="{{ form.fixed_sql.id_for_label }}">{{ form.fixed_sql.label }}</label>
+      {{ form.fixed_sql }}
+      {% if form.fixed_sql.errors %}<div class="field-error">{{ form.fixed_sql.errors|join:" " }}</div>{% endif %}
+    </div>
+    <label for="{{ form.comment.id_for_label }}">{{ form.comment.label }} <span class="muted">(optional)</span></label>
+    {{ form.comment }}
+    <div class="actions"><button type="submit" class="primary">{% if it.rating %}Update feedback{% else %}Save feedback{% endif %}</button></div>
+  </form>
+  {% elif not it.rating %}
+  <p class="muted">Not rated yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

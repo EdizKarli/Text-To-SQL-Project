@@ -1,0 +1,18 @@
+{% extends "feedback/base.html" %}
+{% block title %}Sign up{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Sign up</h1>
+  <form method="post">
+    {% csrf_token %}
+    {% for field in form %}
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      {% if field.errors %}<div class="field-error">{{ field.errors|join:" " }}</div>{% endif %}
+      {% if field.help_text %}<div class="help muted">{{ field.help_text|safe }}</div>{% endif %}
+    {% endfor %}
+    <div class="actions"><button type="submit" class="primary">Create account</button></div>
+  </form>
+  <p>Already have an account? <a href="{% url 'login' %}">Log in</a>.</p>
+</section>
+{% endblock %}
