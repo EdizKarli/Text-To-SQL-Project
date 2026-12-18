@@ -21,7 +21,8 @@ PLAN=${PLAN:?set PLAN=plan1, plan2, plan3 or plan4}
 TAG=${TAG:?set TAG, e.g. base or trained}
 SPLIT=${SPLIT:-test}
 VARIANTS=${VARIANTS:-normal mixed cryptic}
-ARGS=()
+MODEL=${MODEL:-Qwen/Qwen2.5-Coder-1.5B-Instruct}     # e.g. Qwen/Qwen2.5-Coder-7B-Instruct (put the size in TAG)
+ARGS=(--model "$MODEL")
 [ -n "${SQL_ADAPTER:-}" ] && ARGS+=(--sql-adapter "$SQL_ADAPTER")
 [ -n "${LINK_ADAPTER:-}" ] && ARGS+=(--link-adapter "$LINK_ADAPTER")
 [ -n "${LIMIT:-}" ] && ARGS+=(--limit "$LIMIT")

@@ -86,3 +86,17 @@ scp "text2sql_ENS_G3@tosun.sabanciuniv.edu:~/text2sql/cargo_benchmark/evaluation
 
 and compare them with one-pass A (39.6 / 34.9 / 34.9) in `compare_runs.py` or the dashboard. The `_pass1.json`
 files show how often pass 1 found all needed tables.
+
+## Qwen2.5-Coder-7B
+
+The same training (same data, prompts and settings) with the 7B model, for plan 1, plan 2, plan 3 and plan 4
+part 2. It fits on one RTX PRO 6000 without 4-bit loading; each training takes about 5 times as long as with 1.5B.
+
+| File | What it does |
+|---|---|
+| `slurm/smoke_7b.sbatch` | downloads the 7B model once (about 15 GB), trains each of the 7 adapters for 5 steps and answers 2 questions per plan (about 1 hour) |
+| `submit_7b.sh` | 7 training jobs, then one test job per plan (plan 3: one per schema), and one test of the untrained 7B (one pass) |
+
+Adapters are `finetune/runs/<plan>-<P1|P2>-7b`; results are tagged `trained-7b` (two-pass) and `base-7b` (one pass).
+`train.sbatch` and `predict.sbatch` take `MODEL=...` for any base model.
+
