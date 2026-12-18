@@ -6,8 +6,8 @@ finetune/two_pass/two_pass_bundle.tar.gz
     python finetune/two_pass/pack.py plan3         # only plan 3's data (plans 1 and 2 are already on the cluster)
 
 It holds only what is new for two-pass training: finetune/two_pass/ (code, job files, built data),
-finetune/train_lora.py (which now also accepts P1/P2 data) and evaluation/two_pass.py (pass-2 prompts in a fixed
-column order, so test prompts match the training data). Everything else (databases, questions, evaluation
+finetune/train_lora.py (which now also accepts P1/P2 data), evaluation/two_pass.py and run_ollama.py (prompts and
+retries), and finetune/predict_hf.py with its job file (the one-pass base test of the 7B model). Everything else (databases, questions, evaluation
 scripts, the Python environment and the model) is already on the cluster from the first fine-tuning run.
 On the cluster:  tar xzf ~/two_pass_bundle.tar.gz -C ~/text2sql      (adds and updates files in cargo_benchmark/)
 """
@@ -41,7 +41,9 @@ def main():
     plans = [p for p in sys.argv[1:] if p in PLANS] or list(PLANS)
     for plan in plans:
         subprocess.run([sys.executable, os.path.join(HERE, plan, "build_data.py")], check=True)
-    files = [os.path.join(ROOT, "finetune", "train_lora.py"), os.path.join(ROOT, "evaluation", "two_pass.py")]
+    files = [os.path.join(ROOT, "finetune", "train_lora.py"), os.path.join(ROOT, "evaluation", "two_pass.py"),
+             os.path.join(ROOT, "evaluation", "run_ollama.py"), os.path.join(ROOT, "finetune", "predict_hf.py"),
+             os.path.join(ROOT, "finetune", "slurm", "predict.sbatch")]                # one-pass base test (7B)
     for d, dirs, names in os.walk(HERE):
         dirs[:] = sorted(x for x in dirs if x != "__pycache__")
         if os.path.basename(d) == "data":

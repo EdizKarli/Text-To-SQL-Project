@@ -24,7 +24,7 @@ if [ -n "$COND" ]; then
   ADAPTER=(--adapter "finetune/runs/${COND}-1.5b/adapter"); TAG="${COND}-1.5b"
   REASONING=${REASONING:-$([ "$COND" = B ] && echo hint || echo none)}
 else
-  ADAPTER=(); TAG="base-1.5b"; REASONING=${REASONING:-none}
+  ADAPTER=(); TAG=${TAG:-base-1.5b}; REASONING=${REASONING:-none}     # e.g. MODEL=Qwen/Qwen2.5-Coder-7B-Instruct TAG=base-7b
 fi
 
 cd "${SLURM_SUBMIT_DIR:-.}"
