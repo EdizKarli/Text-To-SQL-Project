@@ -50,6 +50,8 @@ def main():
     ap.add_argument("--model", default=DEFAULT_MODEL)
     ap.add_argument("--link-adapter", help="trained pass-1 adapter: plan 2 table finder (also for plan 4), plan 3 hint writer "
                                            "(omit = untrained base model)")
+    ap.add_argument("--plan4-part", type=int, choices=(1, 2), default=2,
+                    help="plan 4: the prompt wording of part 1 (2026-12-18) or part 2 (default)")
     ap.add_argument("--gold-hints", action="store_true",
                     help="plan 3: pass 2 gets the hints from hints/ (no hint writer); an upper bound, not a result")
     ap.add_argument("--sql-adapter", help="trained pass-2 adapter (omit = untrained base model)")
@@ -89,7 +91,8 @@ def main():
                         link_adapter=a.link_adapter, sql_adapter=a.sql_adapter, adapter=a.sql_adapter,
                         schema="compact-pruned", dictionary=True, evidence=False, with_spec=False, reasoning="none",
                         split=a.split, retries=a.retries, backend="transformers", greedy=True,
-                        retry_resamples=RESAMPLES, retry_temperature=RESAMPLE_TEMPERATURE)}
+                        retry_resamples=RESAMPLES, retry_temperature=RESAMPLE_TEMPERATURE,
+                        plan4_part=a.plan4_part if a.plan == "plan4" else None)}
 
     print(f"{a.plan} {a.variant} {a.split}: {len(qs)} questions; pass 1 = {linker}; pass 2 = "
           f"{'trained adapter' if a.sql_adapter else 'base model'}", flush=True)
@@ -126,7 +129,7 @@ def main():
             if a.plan == "plan3":
                 prompt = sql_hint_prompt(v, q, hint, previous)
             elif a.plan == "plan4":
-                prompt = plan4_prompt(v, link, q, previous)
+                prompt = plan4_prompt(v, link, q, previous, a.plan4_part)
             else:
                 prompt = pass2_prompt(v, link, q, previous)
             failed = [x["sql"] for x in attempts if x["sql"]]

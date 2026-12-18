@@ -135,6 +135,36 @@ def pass1_target(v, q):
     return f"#tables {', '.join(tables)}\n#columns {', '.join(cols)}"
 
 
+def wide_link(v, q):
+    """Plan 4 part 2: what the wider table finder should answer. The Gold tables and columns, plus the tables a
+    reader would also consider (BM25's best other tables for this question, then foreign-key neighbours) until
+    there are 3 to 5 tables (on average about 4), each extra table with up to 2 of its most relevant columns.
+    Always the same for the same question."""
+    rng = random.Random(f"wide-{v.name}-{q['id']}")
+    tables, cols = v.gold(q["base_id"])
+    want = max(3, len(tables) + 1) + (rng.random() < 0.5)
+    bm = v.bm25.link(q["question"])
+    near = sorted({n for t in tables for n in v.schema.graph[t]})
+    extra = []
+    for t in list(dict.fromkeys(bm["tables"] + near)):
+        if len(tables) + len(extra) >= want:
+            break
+        if t not in tables:
+            extra.append(t)
+    for t in extra:
+        best = [c.split(".", 1)[1] for c in bm["columns"] if c.split(".", 1)[0] == t][:2]
+        best = best or [c for c in v.schema.cols[t] if not c.endswith("_id")][:2] or v.schema.cols[t][:1]
+        cols = cols + [f"{t}.{c}" for c in best]
+    order = {t: i for i, t in enumerate(v.schema.tables)}
+    all_tables = sorted(tables + extra, key=order.get)
+    all_cols = sorted(dict.fromkeys(cols), key=lambda c: (order[c.split(".")[0]], c))
+    return {"tables": all_tables, "columns": all_cols, "extra_tables": extra}
+
+
+def wide_target(link):
+    return f"#tables {', '.join(link['tables'])}\n#columns {', '.join(link['columns'])}"
+
+
 def parse_pass1(v, raw):
     """Tables and columns in a pass-1 answer; unknown names are dropped, column tables are added to the tables."""
     tables = []
@@ -154,13 +184,21 @@ def pass2_prompt(v, link, q, previous=None):
     return sql_prompt(v.pruned_text(link["tables"]), link, q, previous, reasoning=False)
 
 
-def plan4_prompt(v, link, q, previous=None):
-    """The pass-2 prompt of plan 4: the schema of all tables BM25 and the table finder chose, the table finder's
-    columns on their own line, then BM25's other columns and the values BM25 found."""
+PLAN4_FINDER_LINE = {
+    1: "Columns chosen by the table finder: ",
+    2: ("Columns suggested by the table finder (they can be incomplete or wrong: check each one against the "
+        "schema and its comments, and use other columns when the question needs them): "),
+}
+
+
+def plan4_prompt(v, link, q, previous=None, part=2):
+    """The pass-2 prompt of plan 4: the schema (with the data dictionary comments) of all tables BM25 and the
+    table finder chose, the table finder's columns on their own line, then BM25's other columns and the values
+    BM25 found. Part 2 says that the suggested columns can be wrong; part 1 (2026-12-18) did not."""
     finder = link["finder_columns"]
     rest = [c for c in dict.fromkeys(link["bm25_columns"]) if c not in set(finder)]
     prompt = sql_prompt(v.pruned_text(link["tables"]), dict(link, columns=rest), q, previous, reasoning=False)
-    line = "Columns chosen by the table finder: " + (", ".join(finder) or "(none)")
+    line = PLAN4_FINDER_LINE[part] + (", ".join(finder) or "(none)")
     return prompt.replace("\nQuestion: ", f"\n{line}\nQuestion: ", 1)
 
 
