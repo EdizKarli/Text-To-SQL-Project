@@ -1,0 +1,1742 @@
+{
+  "_run": {
+    "variant": "normal",
+    "model": "gemini-4-neon",
+    "schema": "compact",
+    "evidence": false,
+    "dictionary": true,
+    "with_spec": false,
+    "reasoning": "none",
+    "split": "test",
+    "backend": "web_chat_batched",
+    "batch_size": 24
+  },
+  "E11-VAG": {
+    "raw": "SELECT COUNT(*) AS captain_count FROM crew_members WHERE crew_rank = 'captain' AND is_active = 1",
+    "batch": "01_vague_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M01-VAG": {
+    "raw": "SELECT a.name AS airline_name, COUNT(ac.aircraft_id) AS aircraft_count FROM airlines a LEFT JOIN aircraft ac ON a.airline_id = ac.airline_id GROUP BY a.airline_id, a.name ORDER BY aircraft_count DESC, a.name",
+    "batch": "01_vague_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H01-VAG": {
+    "raw": "WITH plane_flights AS (SELECT al.airline_id, al.name AS airline_name, ac.tail_number, COUNT(f.flight_id) AS flight_count, RANK() OVER (PARTITION BY al.airline_id ORDER BY COUNT(f.flight_id) DESC) AS rnk FROM airlines al JOIN aircraft ac ON al.airline_id = ac.airline_id JOIN flights f ON ac.aircraft_id = f.aircraft_id WHERE f.status = 'completed' GROUP BY al.airline_id, al.name, ac.aircraft_id, ac.tail_number) SELECT airline_name, tail_number, flight_count FROM plane_flights WHERE rnk = 1 ORDER BY airline_name",
+    "batch": "01_vague_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E22-VAG": {
+    "raw": "SELECT SUM(quantity_litres) AS total_litres, SUM(quantity_kg) AS total_kg, ROUND(SUM(total_cost_usd), 2) AS total_cost_usd FROM fuel_uplifts WHERE fuel_type = 'Jet A'",
+    "batch": "01_vague_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M14-VAG": {
+    "raw": "SELECT check_type, ROUND(SUM(parts_cost_usd + labor_cost_usd), 2) AS total_cost_usd FROM maintenance_records WHERE status = 'completed' GROUP BY check_type ORDER BY total_cost_usd DESC",
+    "batch": "01_vague_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H04-VAG": {
+    "raw": "WITH monthly_flights AS (SELECT strftime('%Y-%m', scheduled_departure) AS month, COUNT(*) AS flight_count FROM flights WHERE status = 'completed' GROUP BY strftime('%Y-%m', scheduled_departure)) SELECT month, flight_count, flight_count - LAG(flight_count) OVER (ORDER BY month) AS mom_change, ROUND(100.0 * (flight_count - LAG(flight_count) OVER (ORDER BY month)) / NULLIF(LAG(flight_count) OVER (ORDER BY month), 0), 2) AS mom_pct_change FROM monthly_flights ORDER BY month",
+    "batch": "01_vague_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E26-VAG": {
+    "raw": "SELECT ROUND(SUM(declared_value_usd), 2) AS total_declared_value_usd, ROUND(AVG(declared_value_usd), 2) AS avg_declared_value_usd FROM shipments WHERE commodity_category = 'electronics' AND status != 'cancelled'",
+    "batch": "01_vague_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M17-VAG": {
+    "raw": "SELECT commodity_category, ROUND(AVG(total_weight_kg), 2) AS avg_weight_kg FROM shipments WHERE status != 'cancelled' GROUP BY commodity_category ORDER BY avg_weight_kg DESC",
+    "batch": "01_vague_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H07-VAG": {
+    "raw": "SELECT a.iata_code, a.name AS airport_name, COUNT(cd.declaration_id) AS export_count, ROUND(SUM(cd.customs_value_usd), 2) AS total_export_value_usd FROM customs_declarations cd JOIN warehouses w ON cd.warehouse_id = w.warehouse_id JOIN airports a ON w.airport_id = a.airport_id WHERE cd.declaration_type = 'export' GROUP BY a.airport_id, a.iata_code, a.name ORDER BY total_export_value_usd DESC",
+    "batch": "01_vague_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E28-VAG": {
+    "raw": "SELECT COUNT(*) AS bulk_leg_count, COUNT(DISTINCT shipment_id) AS bulk_shipment_count FROM flight_cargo WHERE uld_type = 'BULK'",
+    "batch": "01_vague_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M18-VAG": {
+    "raw": "SELECT c.sales_region, ROUND(SUM(i.amount_usd), 2) AS total_revenue_usd FROM invoices i JOIN shipments s ON i.shipment_id = s.shipment_id JOIN customers c ON s.customer_id = c.customer_id GROUP BY c.sales_region ORDER BY total_revenue_usd DESC",
+    "batch": "01_vague_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H09-VAG": {
+    "raw": "WITH aircraft_regions AS (SELECT f.aircraft_id, a.region FROM flights f JOIN airports a ON f.origin_airport_id = a.airport_id WHERE f.status = 'completed' UNION SELECT f.aircraft_id, a.region FROM flights f JOIN airports a ON f.destination_airport_id = a.airport_id WHERE f.status = 'completed') SELECT ac.aircraft_id, ac.tail_number FROM aircraft ac JOIN aircraft_regions ar ON ac.aircraft_id = ar.aircraft_id GROUP BY ac.aircraft_id, ac.tail_number HAVING COUNT(DISTINCT ar.region) = (SELECT COUNT(DISTINCT region) FROM airports) ORDER BY ac.tail_number",
+    "batch": "01_vague_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E31-VAG": {
+    "raw": "SELECT COUNT(*) AS payment_count, ROUND(SUM(amount_usd), 2) AS total_amount_usd FROM payments WHERE method = 'credit_card'",
+    "batch": "01_vague_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M33-VAG": {
+    "raw": "SELECT ac.tail_number, COUNT(f.flight_id) AS flight_count FROM aircraft ac JOIN flights f ON ac.aircraft_id = f.aircraft_id WHERE strftime('%Y-%m', f.scheduled_departure) = '2025-12' AND f.status != 'cancelled' GROUP BY ac.aircraft_id, ac.tail_number ORDER BY flight_count DESC, ac.tail_number",
+    "batch": "01_vague_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H15-VAG": {
+    "raw": "SELECT c.loyalty_tier, COUNT(i.invoice_id) AS invoice_count, ROUND(SUM(i.discount_usd), 2) AS total_discount_usd, ROUND(AVG(i.discount_usd), 2) AS avg_discount_usd, ROUND(100.0 * SUM(i.discount_usd) / NULLIF(SUM(i.amount_usd + i.discount_usd), 0), 2) AS discount_rate_pct FROM customers c JOIN shipments s ON c.customer_id = s.customer_id JOIN invoices i ON s.shipment_id = i.shipment_id GROUP BY c.loyalty_tier ORDER BY total_discount_usd DESC",
+    "batch": "01_vague_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E32-VAG": {
+    "raw": "SELECT COUNT(*) AS payment_count, ROUND(SUM(original_amount), 2) AS total_eur, ROUND(SUM(amount_usd), 2) AS total_usd FROM payments WHERE original_currency = 'EUR'",
+    "batch": "01_vague_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M38-VAG": {
+    "raw": "SELECT cm.crew_member_id, cm.first_name, cm.last_name, cm.crew_rank, at.model FROM crew_members cm JOIN aircraft_types at ON cm.type_rating_id = at.type_id WHERE at.model LIKE '%747%' AND cm.is_active = 1 ORDER BY cm.last_name, cm.first_name",
+    "batch": "01_vague_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H21-VAG": {
+    "raw": "WITH ref AS (SELECT meta_value AS as_of FROM benchmark_meta WHERE meta_key = 'as_of_timestamp'), movements AS (SELECT origin_airport_id AS airport_id, actual_departure AS event_time FROM flights WHERE status = 'completed' UNION ALL SELECT destination_airport_id AS airport_id, actual_arrival AS event_time FROM flights WHERE status = 'completed'), airport_periods AS (SELECT a.iata_code, a.name AS airport_name, SUM(CASE WHEN m.event_time >= datetime(ref.as_of, '-30 days') AND m.event_time < ref.as_of THEN 1 ELSE 0 END) AS recent_flights, SUM(CASE WHEN m.event_time >= datetime(ref.as_of, '-60 days') AND m.event_time < datetime(ref.as_of, '-30 days') THEN 1 ELSE 0 END) AS prior_flights FROM airports a JOIN movements m ON a.airport_id = m.airport_id CROSS JOIN ref GROUP BY a.airport_id, a.iata_code, a.name) SELECT iata_code, airport_name, prior_flights, recent_flights, (recent_flights - prior_flights) AS flight_growth, ROUND(100.0 * (recent_flights - prior_flights) / NULLIF(prior_flights, 0), 2) AS growth_pct FROM airport_periods WHERE recent_flights > prior_flights ORDER BY growth_pct DESC, flight_growth DESC",
+    "batch": "01_vague_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E35-VAG": {
+    "raw": "SELECT COUNT(*) AS rejected_claim_count, ROUND(SUM(claimed_amount_usd), 2) AS total_claimed_usd FROM insurance_claims WHERE status = 'rejected'",
+    "batch": "01_vague_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M39-VAG": {
+    "raw": "SELECT a.iata_code, a.name AS airport_name, a.city, a.country FROM airports a WHERE NOT EXISTS (SELECT 1 FROM warehouses w WHERE w.airport_id = a.airport_id AND (w.cold_room_count > 0 OR w.warehouse_type = 'cold_chain')) ORDER BY a.iata_code",
+    "batch": "01_vague_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H26-VAG": {
+    "raw": "WITH nov_crew AS (SELECT cm.crew_member_id, cm.first_name, cm.last_name, cm.crew_rank, COUNT(ca.assignment_id) AS flight_count, ROUND(SUM(ca.block_minutes_credited) / 60.0, 2) AS total_block_hours FROM crew_members cm JOIN crew_assignments ca ON cm.crew_member_id = ca.crew_member_id JOIN flights f ON ca.flight_id = f.flight_id WHERE strftime('%Y-%m', f.scheduled_departure) = '2025-11' AND ca.assignment_status = 'completed' AND f.status = 'completed' GROUP BY cm.crew_member_id, cm.first_name, cm.last_name, cm.crew_rank) SELECT first_name, last_name, crew_rank, flight_count, total_block_hours FROM nov_crew WHERE total_block_hours > (SELECT AVG(total_block_hours) FROM nov_crew) ORDER BY total_block_hours DESC, flight_count DESC",
+    "batch": "01_vague_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E37-VAG": {
+    "raw": "SELECT COUNT(*) AS held_count, ROUND(SUM(customs_value_usd), 2) AS total_held_value_usd FROM customs_declarations WHERE status = 'held'",
+    "batch": "01_vague_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M40-VAG": {
+    "raw": "SELECT supplier_name, COUNT(*) AS uplift_count, SUM(quantity_litres) AS total_litres, ROUND(SUM(total_cost_usd), 2) AS total_cost_usd, ROUND(AVG(price_usd_per_litre), 4) AS avg_price_per_litre FROM fuel_uplifts GROUP BY supplier_name ORDER BY total_cost_usd DESC",
+    "batch": "01_vague_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H38-VAG": {
+    "raw": "WITH commodity_values AS (SELECT commodity_category, COUNT(*) AS shipment_count, SUM(declared_value_usd) AS total_value_usd FROM shipments WHERE status != 'cancelled' GROUP BY commodity_category) SELECT commodity_category, shipment_count, ROUND(total_value_usd, 2) AS total_value_usd, ROUND(100.0 * total_value_usd / NULLIF(SUM(total_value_usd) OVER (), 0), 2) AS value_share_pct, ROUND(100.0 * SUM(total_value_usd) OVER (ORDER BY total_value_usd DESC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) / NULLIF(SUM(total_value_usd) OVER (), 0), 2) AS cumulative_share_pct FROM commodity_values ORDER BY total_value_usd DESC",
+    "batch": "01_vague_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E45-VAG": {
+    "raw": "SELECT airline_id, iata_code, name FROM airlines WHERE is_cargo_only = 0 ORDER BY airline_id",
+    "batch": "02_vague_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M41-VAG": {
+    "raw": "SELECT al.name AS airline_name, al.iata_code AS airline_iata, ap.iata_code AS hub_iata, ap.name AS hub_name, ap.city, ap.country FROM airlines al JOIN airports ap ON al.home_hub_airport_id = ap.airport_id ORDER BY al.name",
+    "batch": "02_vague_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H44-VAG": {
+    "raw": "WITH ranked_captains AS (SELECT a.name AS airline_name, cm.crew_member_id, cm.first_name, cm.last_name, cm.total_flight_hours, RANK() OVER (PARTITION BY a.airline_id ORDER BY cm.total_flight_hours DESC) AS rnk FROM crew_members cm JOIN airlines a ON cm.airline_id = a.airline_id WHERE cm.crew_rank = 'captain' AND cm.is_active = 1) SELECT airline_name, crew_member_id, first_name, last_name, total_flight_hours FROM ranked_captains WHERE rnk = 1 ORDER BY airline_name",
+    "batch": "02_vague_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E55-VAG": {
+    "raw": "SELECT w.warehouse_code, ap.iata_code AS airport_iata, w.operator_name, w.warehouse_type FROM warehouses w JOIN airports ap ON w.airport_id = ap.airport_id WHERE w.operates_24h = 0 ORDER BY w.warehouse_code",
+    "batch": "02_vague_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M54-VAG": {
+    "raw": "SELECT ap.iata_code, ap.name AS airport_name, ap.city, ap.country, COUNT(*) AS flight_count FROM flights f JOIN airports ap ON f.destination_airport_id = ap.airport_id WHERE f.status = 'completed' GROUP BY ap.airport_id, ap.iata_code, ap.name, ap.city, ap.country ORDER BY flight_count DESC LIMIT 10",
+    "batch": "02_vague_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H56-VAG": {
+    "raw": "WITH route_counts AS (SELECT al.airline_id, al.name AS airline_name, orig.iata_code AS origin_iata, dest.iata_code AS destination_iata, COUNT(*) AS flight_count FROM flights f JOIN aircraft ac ON f.aircraft_id = ac.aircraft_id JOIN airlines al ON ac.airline_id = al.airline_id JOIN airports orig ON f.origin_airport_id = orig.airport_id JOIN airports dest ON f.destination_airport_id = dest.airport_id WHERE f.status = 'completed' GROUP BY al.airline_id, al.name, orig.iata_code, dest.iata_code), ranked_routes AS (SELECT airline_name, origin_iata, destination_iata, flight_count, ROW_NUMBER() OVER (PARTITION BY airline_id ORDER BY flight_count DESC, origin_iata, destination_iata) AS route_rank FROM route_counts) SELECT airline_name, route_rank, origin_iata, destination_iata, flight_count FROM ranked_routes WHERE route_rank BETWEEN 1 AND 3 ORDER BY airline_name, route_rank",
+    "batch": "02_vague_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E56-VAG": {
+    "raw": "SELECT w.warehouse_code, ap.iata_code AS airport_iata, w.operator_name, w.warehouse_type, w.monthly_rent_usd FROM warehouses w JOIN airports ap ON w.airport_id = ap.airport_id ORDER BY w.monthly_rent_usd DESC LIMIT 10",
+    "batch": "02_vague_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M56-VAG": {
+    "raw": "SELECT strftime('%Y-%m', booking_date) AS month, COUNT(*) AS cold_shipment_count FROM shipments WHERE is_temperature_controlled = 1 GROUP BY month ORDER BY month",
+    "batch": "02_vague_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H63-VAG": {
+    "raw": "SELECT cm.crew_member_id, cm.first_name, cm.last_name, COUNT(DISTINCT ca2.crew_member_id) AS distinct_partners FROM crew_assignments ca1 JOIN crew_assignments ca2 ON ca1.flight_id = ca2.flight_id AND ca2.crew_member_id != ca1.crew_member_id JOIN crew_members cm ON ca1.crew_member_id = cm.crew_member_id WHERE ca1.duty_role = 'captain' AND ca2.duty_role = 'first_officer' AND ca1.assignment_status = 'completed' AND ca2.assignment_status = 'completed' GROUP BY cm.crew_member_id, cm.first_name, cm.last_name ORDER BY distinct_partners DESC LIMIT 10",
+    "batch": "02_vague_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E63-VAG": {
+    "raw": "SELECT ROUND(AVG(distance_km), 2) AS avg_distance_km FROM flights WHERE status = 'completed'",
+    "batch": "02_vague_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M59-VAG": {
+    "raw": "SELECT s.service_level, COUNT(i.invoice_id) AS invoice_count, ROUND(AVG(i.amount_usd), 2) AS avg_invoice_usd, ROUND(SUM(i.amount_usd), 2) AS total_invoice_usd FROM invoices i JOIN shipments s ON i.shipment_id = s.shipment_id GROUP BY s.service_level ORDER BY avg_invoice_usd DESC",
+    "batch": "02_vague_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H65-VAG": {
+    "raw": "SELECT ac.aircraft_id, ac.tail_number, at.model, al.name AS airline_name, COUNT(f.flight_id) AS completed_flights, ROUND(SUM((julianday(f.actual_arrival) - julianday(f.actual_departure)) * 24.0), 2) AS flight_hours_flown, SUM(f.distance_km) AS total_distance_km FROM aircraft ac JOIN aircraft_types at ON ac.type_id = at.type_id JOIN airlines al ON ac.airline_id = al.airline_id JOIN flights f ON ac.aircraft_id = f.aircraft_id WHERE f.status = 'completed' GROUP BY ac.aircraft_id, ac.tail_number, at.model, al.name ORDER BY flight_hours_flown DESC LIMIT 10",
+    "batch": "02_vague_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E64-VAG": {
+    "raw": "SELECT flight_id, flight_number, scheduled_departure, actual_departure, ROUND((julianday(actual_departure) - julianday(scheduled_departure)) * 1440.0, 1) AS delay_minutes FROM flights WHERE delay_code = '93' ORDER BY scheduled_departure",
+    "batch": "02_vague_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M62-VAG": {
+    "raw": "SELECT root_cause, COUNT(*) AS incident_count, ROUND(SUM(claim_amount_usd), 2) AS total_claim_usd FROM incidents GROUP BY root_cause ORDER BY incident_count DESC",
+    "batch": "02_vague_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H66-VAG": {
+    "raw": "SELECT customs_country, ROUND(AVG((julianday(cleared_at) - julianday(submitted_at)) * 24.0), 2) AS avg_clearance_hours, ROUND(AVG(CASE WHEN inspection_required = 1 THEN (julianday(cleared_at) - julianday(submitted_at)) * 24.0 END), 2) AS avg_inspected_hours, ROUND(AVG(CASE WHEN inspection_required = 0 THEN (julianday(cleared_at) - julianday(submitted_at)) * 24.0 END), 2) AS avg_uninspected_hours, ROUND(AVG(CASE WHEN inspection_required = 1 THEN (julianday(cleared_at) - julianday(submitted_at)) * 24.0 END) - AVG(CASE WHEN inspection_required = 0 THEN (julianday(cleared_at) - julianday(submitted_at)) * 24.0 END), 2) AS inspection_gap_hours FROM customs_declarations WHERE status = 'cleared' AND cleared_at IS NOT NULL GROUP BY customs_country ORDER BY inspection_gap_hours DESC",
+    "batch": "02_vague_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E66-VAG": {
+    "raw": "SELECT COUNT(*) AS duty_count, ROUND(SUM(per_diem_usd), 2) AS total_per_diem_usd, ROUND(AVG(per_diem_usd), 2) AS avg_per_diem_usd FROM crew_assignments WHERE duty_role = 'loadmaster'",
+    "batch": "02_vague_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M72-VAG": {
+    "raw": "SELECT al.name AS airline_name, COUNT(ca.assignment_id) AS duty_count, ROUND(SUM(ca.per_diem_usd), 2) AS total_per_diem_usd, ROUND(AVG(ca.per_diem_usd), 2) AS avg_per_diem_usd FROM crew_assignments ca JOIN crew_members cm ON ca.crew_member_id = cm.crew_member_id JOIN airlines al ON cm.airline_id = al.airline_id GROUP BY al.airline_id, al.name ORDER BY total_per_diem_usd DESC",
+    "batch": "02_vague_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H68-VAG": {
+    "raw": "SELECT insurer_name, COUNT(*) AS total_claims, ROUND(100.0 * SUM(CASE WHEN status IN ('approved', 'paid') THEN 1 ELSE 0 END) / NULLIF(SUM(CASE WHEN status IN ('approved', 'paid', 'rejected') THEN 1 ELSE 0 END), 0), 2) AS approval_rate_pct, ROUND(SUM(claimed_amount_usd), 2) AS total_claimed_usd, ROUND(SUM(COALESCE(approved_amount_usd, 0)), 2) AS total_approved_usd, ROUND(100.0 * SUM(COALESCE(approved_amount_usd, 0)) / NULLIF(SUM(claimed_amount_usd), 0), 2) AS payout_ratio_pct, ROUND(AVG(CASE WHEN decision_date IS NOT NULL THEN julianday(decision_date) - julianday(filed_date) END), 2) AS avg_decision_days, ROUND(AVG(CASE WHEN settlement_date IS NOT NULL THEN julianday(settlement_date) - julianday(filed_date) END), 2) AS avg_settlement_days FROM insurance_claims GROUP BY insurer_name ORDER BY approval_rate_pct DESC, avg_decision_days ASC",
+    "batch": "02_vague_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E69-VAG": {
+    "raw": "SELECT DISTINCT mro_provider FROM maintenance_records WHERE mro_provider IS NOT NULL ORDER BY mro_provider",
+    "batch": "02_vague_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M74-VAG": {
+    "raw": "SELECT strftime('%Y-%m', scheduled_departure) AS month, COUNT(*) AS cancelled_flights FROM flights WHERE status = 'cancelled' GROUP BY month ORDER BY month",
+    "batch": "02_vague_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H69-VAG": {
+    "raw": "WITH customer_revenue AS (SELECT c.sales_region, c.customer_id, c.name AS customer_name, COUNT(i.invoice_id) AS invoice_count, ROUND(SUM(i.amount_usd), 2) AS total_revenue_usd FROM customers c JOIN shipments s ON c.customer_id = s.customer_id JOIN invoices i ON s.shipment_id = i.shipment_id GROUP BY c.sales_region, c.customer_id, c.name), ranked_customers AS (SELECT sales_region, customer_id, customer_name, invoice_count, total_revenue_usd, ROW_NUMBER() OVER (PARTITION BY sales_region ORDER BY total_revenue_usd DESC, customer_id) AS region_rank FROM customer_revenue) SELECT sales_region, region_rank, customer_id, customer_name, invoice_count, total_revenue_usd FROM ranked_customers WHERE region_rank BETWEEN 1 AND 3 ORDER BY sales_region, region_rank",
+    "batch": "02_vague_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E71-VAG": {
+    "raw": "SELECT work_order_number, aircraft_id, check_type, mro_provider, start_time, status FROM maintenance_records WHERE status != 'completed' ORDER BY start_time",
+    "batch": "02_vague_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M77-VAG": {
+    "raw": "WITH express_times AS (SELECT s.shipment_id, (julianday(MAX(CASE WHEN te.event_code = 'DLV' THEN te.event_time END)) - julianday(MIN(CASE WHEN te.event_code = 'RCS' THEN te.event_time END))) * 24.0 AS lead_time_hours FROM shipments s JOIN tracking_events te ON s.shipment_id = te.shipment_id WHERE s.service_level = 'express' AND s.status = 'delivered' AND te.event_code IN ('RCS', 'DLV') GROUP BY s.shipment_id HAVING MIN(CASE WHEN te.event_code = 'RCS' THEN te.event_time END) IS NOT NULL AND MAX(CASE WHEN te.event_code = 'DLV' THEN te.event_time END) IS NOT NULL) SELECT COUNT(*) AS express_shipment_count, ROUND(AVG(lead_time_hours), 2) AS avg_lead_time_hours, ROUND(MIN(lead_time_hours), 2) AS min_lead_time_hours, ROUND(MAX(lead_time_hours), 2) AS max_lead_time_hours FROM express_times",
+    "batch": "02_vague_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H75-VAG": {
+    "raw": "WITH flight_days AS (SELECT DISTINCT aircraft_id, DATE(actual_departure) AS flight_date FROM flights WHERE status = 'completed' AND actual_departure IS NOT NULL), numbered AS (SELECT aircraft_id, flight_date, CAST(julianday(flight_date) AS INTEGER) - ROW_NUMBER() OVER (PARTITION BY aircraft_id ORDER BY flight_date) AS grp FROM flight_days), streaks AS (SELECT aircraft_id, MIN(flight_date) AS streak_start, MAX(flight_date) AS streak_end, COUNT(*) AS streak_days FROM numbered GROUP BY aircraft_id, grp) SELECT ac.aircraft_id, ac.tail_number, s.streak_start, s.streak_end, s.streak_days FROM streaks s JOIN aircraft ac ON s.aircraft_id = ac.aircraft_id ORDER BY s.streak_days DESC, s.streak_start ASC LIMIT 10",
+    "batch": "02_vague_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E11-BIZ": {
+    "raw": "SELECT COUNT(*) AS active_captain_headcount FROM crew_members WHERE crew_rank = 'captain' AND is_active = 1",
+    "batch": "03_business_executive_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M01-BIZ": {
+    "raw": "SELECT al.name AS carrier_name, COUNT(ac.aircraft_id) AS fleet_size FROM airlines al LEFT JOIN aircraft ac ON ac.airline_id = al.airline_id GROUP BY al.airline_id, al.name ORDER BY fleet_size DESC, al.name ASC",
+    "batch": "03_business_executive_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H01-BIZ": {
+    "raw": "WITH flight_counts AS (SELECT al.airline_id, al.name AS carrier_name, ac.aircraft_id, ac.tail_number, COUNT(f.flight_id) AS completed_flights FROM airlines al JOIN aircraft ac ON ac.airline_id = al.airline_id JOIN flights f ON f.aircraft_id = ac.aircraft_id WHERE f.status = 'completed' GROUP BY al.airline_id, al.name, ac.aircraft_id, ac.tail_number), ranked AS (SELECT carrier_name, tail_number, completed_flights, RANK() OVER (PARTITION BY airline_id ORDER BY completed_flights DESC) AS rnk FROM flight_counts) SELECT carrier_name, tail_number, completed_flights FROM ranked WHERE rnk = 1 ORDER BY carrier_name, tail_number",
+    "batch": "03_business_executive_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E22-BIZ": {
+    "raw": "SELECT SUM(quantity_litres) AS total_jet_a_litres FROM fuel_uplifts WHERE fuel_type = 'Jet A'",
+    "batch": "03_business_executive_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M14-BIZ": {
+    "raw": "SELECT check_type, COUNT(*) AS maintenance_volume, SUM(COALESCE(parts_cost_usd, 0) + COALESCE(labor_cost_usd, 0)) AS total_spend_usd FROM maintenance_records WHERE status = 'completed' GROUP BY check_type ORDER BY total_spend_usd DESC",
+    "batch": "03_business_executive_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H04-BIZ": {
+    "raw": "WITH monthly AS (SELECT strftime('%Y-%m', actual_departure) AS month, COUNT(*) AS completed_flights FROM flights WHERE status = 'completed' GROUP BY strftime('%Y-%m', actual_departure)) SELECT month, completed_flights, completed_flights - LAG(completed_flights) OVER (ORDER BY month) AS mom_change FROM monthly ORDER BY month",
+    "batch": "03_business_executive_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E26-BIZ": {
+    "raw": "SELECT AVG(declared_value_usd) AS avg_declared_value_usd FROM shipments WHERE commodity_category = 'electronics'",
+    "batch": "03_business_executive_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M17-BIZ": {
+    "raw": "SELECT commodity_category, AVG(chargeable_weight_kg) AS avg_billable_weight_kg FROM shipments WHERE status = 'delivered' GROUP BY commodity_category ORDER BY avg_billable_weight_kg DESC",
+    "batch": "03_business_executive_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H07-BIZ": {
+    "raw": "SELECT RANK() OVER (ORDER BY SUM(s.total_weight_kg) DESC) AS rank, a.iata_code, a.name AS station_name, SUM(s.total_weight_kg) / 1000.0 AS outbound_tonnes FROM shipments s JOIN airports a ON a.airport_id = s.origin_airport_id WHERE s.status != 'cancelled' GROUP BY a.airport_id, a.iata_code, a.name ORDER BY outbound_tonnes DESC LIMIT 5",
+    "batch": "03_business_executive_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E28-BIZ": {
+    "raw": "SELECT COUNT(*) AS bulk_legs FROM flight_cargo WHERE uld_type = 'BULK'",
+    "batch": "03_business_executive_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M18-BIZ": {
+    "raw": "SELECT c.sales_region, SUM(i.amount_usd) AS invoiced_revenue_usd FROM invoices i JOIN shipments s ON s.shipment_id = i.shipment_id JOIN customers c ON c.customer_id = s.customer_id GROUP BY c.sales_region ORDER BY invoiced_revenue_usd DESC",
+    "batch": "03_business_executive_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H09-BIZ": {
+    "raw": "WITH hub_visits AS (SELECT aircraft_id, origin_airport_id AS airport_id FROM flights WHERE status = 'completed' UNION SELECT aircraft_id, destination_airport_id AS airport_id FROM flights WHERE status = 'completed') SELECT ac.tail_number FROM hub_visits hv JOIN airports ap ON ap.airport_id = hv.airport_id AND ap.is_cargo_hub = 1 JOIN aircraft ac ON ac.aircraft_id = hv.aircraft_id GROUP BY ac.aircraft_id, ac.tail_number HAVING COUNT(DISTINCT hv.airport_id) = (SELECT COUNT(*) FROM airports WHERE is_cargo_hub = 1) ORDER BY ac.tail_number",
+    "batch": "03_business_executive_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E31-BIZ": {
+    "raw": "SELECT COUNT(*) AS credit_card_payments FROM payments WHERE method = 'credit_card'",
+    "batch": "03_business_executive_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M33-BIZ": {
+    "raw": "SELECT ac.tail_number, COUNT(f.flight_id) AS flight_count FROM aircraft ac JOIN flights f ON f.aircraft_id = ac.aircraft_id WHERE strftime('%Y-%m', f.scheduled_departure) = '2025-12' AND f.status != 'cancelled' GROUP BY ac.aircraft_id, ac.tail_number ORDER BY flight_count DESC, ac.tail_number",
+    "batch": "03_business_executive_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H15-BIZ": {
+    "raw": "SELECT c.loyalty_tier, AVG(100.0 * i.discount_usd / NULLIF(i.amount_usd + i.discount_usd, 0)) AS avg_discount_rate_pct FROM invoices i JOIN shipments s ON s.shipment_id = i.shipment_id JOIN customers c ON c.customer_id = s.customer_id GROUP BY c.loyalty_tier ORDER BY avg_discount_rate_pct DESC",
+    "batch": "03_business_executive_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E32-BIZ": {
+    "raw": "SELECT COUNT(*) AS payment_count, SUM(original_amount) AS total_eur_received FROM payments WHERE original_currency = 'EUR'",
+    "batch": "03_business_executive_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M38-BIZ": {
+    "raw": "SELECT cm.crew_rank, COUNT(*) AS pilot_count FROM crew_members cm JOIN aircraft_types at ON at.type_id = cm.type_rating_id WHERE at.model = '747-8F' AND cm.is_active = 1 GROUP BY cm.crew_rank ORDER BY cm.crew_rank",
+    "batch": "03_business_executive_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H21-BIZ": {
+    "raw": "WITH quarterly AS (SELECT a.iata_code, a.name AS station_name, SUM(CASE WHEN strftime('%m', f.actual_departure) IN ('07', '08', '09') THEN 1 ELSE 0 END) AS q3_flights, SUM(CASE WHEN strftime('%m', f.actual_departure) IN ('10', '11', '12') THEN 1 ELSE 0 END) AS q4_flights FROM flights f JOIN airports a ON a.airport_id = f.origin_airport_id WHERE f.status = 'completed' AND strftime('%Y', f.actual_departure) = (SELECT strftime('%Y', meta_value) FROM benchmark_meta WHERE meta_key = 'as_of_timestamp') GROUP BY a.airport_id, a.iata_code, a.name) SELECT iata_code, station_name, q3_flights, q4_flights, q4_flights - q3_flights AS qoq_change FROM quarterly WHERE q4_flights > q3_flights ORDER BY qoq_change DESC, iata_code",
+    "batch": "03_business_executive_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E35-BIZ": {
+    "raw": "SELECT claim_number FROM insurance_claims WHERE status = 'rejected' ORDER BY claim_number",
+    "batch": "03_business_executive_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M39-BIZ": {
+    "raw": "SELECT a.iata_code, a.name AS station_name, a.city, a.country FROM airports a WHERE NOT EXISTS (SELECT 1 FROM warehouses w WHERE w.airport_id = a.airport_id AND w.warehouse_type = 'cold_chain') ORDER BY a.iata_code",
+    "batch": "03_business_executive_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H26-BIZ": {
+    "raw": "SELECT cm.employee_number, cm.first_name, cm.last_name, SUM(ca.block_minutes_credited) / 60.0 AS credited_block_hours FROM crew_members cm JOIN crew_assignments ca ON ca.crew_member_id = cm.crew_member_id WHERE ca.assignment_status = 'completed' AND strftime('%Y-%m', ca.report_time) = '2025-11' GROUP BY cm.crew_member_id, cm.employee_number, cm.first_name, cm.last_name HAVING SUM(ca.block_minutes_credited) > 2400 ORDER BY credited_block_hours DESC",
+    "batch": "03_business_executive_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E37-BIZ": {
+    "raw": "SELECT COUNT(*) AS held_inbound_entries FROM customs_declarations WHERE declaration_type = 'import' AND status = 'held'",
+    "batch": "03_business_executive_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M40-BIZ": {
+    "raw": "SELECT supplier_name, SUM(quantity_litres) AS total_volume_litres FROM fuel_uplifts GROUP BY supplier_name ORDER BY total_volume_litres DESC",
+    "batch": "03_business_executive_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H38-BIZ": {
+    "raw": "WITH by_commodity AS (SELECT commodity_category, SUM(declared_value_usd) AS total_declared_value_usd FROM shipments GROUP BY commodity_category) SELECT commodity_category, total_declared_value_usd, 100.0 * total_declared_value_usd / SUM(total_declared_value_usd) OVER () AS share_pct, 100.0 * SUM(total_declared_value_usd) OVER (ORDER BY total_declared_value_usd DESC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) / SUM(total_declared_value_usd) OVER () AS cumulative_share_pct FROM by_commodity ORDER BY total_declared_value_usd DESC",
+    "batch": "03_business_executive_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E45-BIZ": {
+    "raw": "SELECT name FROM airlines WHERE is_cargo_only = 0 ORDER BY name",
+    "batch": "04_business_executive_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M41-BIZ": {
+    "raw": "SELECT a.name, ap.iata_code FROM airlines a JOIN airports ap ON a.home_hub_airport_id = ap.airport_id ORDER BY a.name",
+    "batch": "04_business_executive_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H44-BIZ": {
+    "raw": "WITH captain_hours AS (SELECT al.airline_id, al.name AS airline, cm.crew_member_id, cm.first_name || ' ' || cm.last_name AS captain_name, ROUND(SUM(ca.block_minutes_credited) / 60.0, 2) AS credited_block_hours FROM crew_members cm JOIN airlines al ON cm.airline_id = al.airline_id JOIN crew_assignments ca ON cm.crew_member_id = ca.crew_member_id WHERE cm.crew_rank = 'captain' AND ca.assignment_status = 'completed' GROUP BY al.airline_id, al.name, cm.crew_member_id, cm.first_name, cm.last_name), ranked AS (SELECT airline, captain_name, credited_block_hours, RANK() OVER (PARTITION BY airline_id ORDER BY credited_block_hours DESC) AS rnk FROM captain_hours) SELECT airline, captain_name, credited_block_hours FROM ranked WHERE rnk = 1 ORDER BY airline",
+    "batch": "04_business_executive_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E55-BIZ": {
+    "raw": "SELECT warehouse_code FROM warehouses WHERE operates_24h = 0 ORDER BY warehouse_code",
+    "batch": "04_business_executive_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M54-BIZ": {
+    "raw": "SELECT a.iata_code, a.name, COUNT(*) AS delivered_shipments FROM shipments s JOIN airports a ON s.destination_airport_id = a.airport_id WHERE s.status = 'delivered' GROUP BY a.airport_id, a.iata_code, a.name ORDER BY delivered_shipments DESC LIMIT 5",
+    "batch": "04_business_executive_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H56-BIZ": {
+    "raw": "WITH route_counts AS (SELECT al.airline_id, al.name AS airline, orig.city AS origin_city, dest.city AS destination_city, COUNT(*) AS completed_flights FROM flights f JOIN aircraft ac ON f.aircraft_id = ac.aircraft_id JOIN airlines al ON ac.airline_id = al.airline_id JOIN airports orig ON f.origin_airport_id = orig.airport_id JOIN airports dest ON f.destination_airport_id = dest.airport_id WHERE f.status = 'completed' GROUP BY al.airline_id, al.name, orig.city, dest.city), ranked AS (SELECT airline, origin_city, destination_city, completed_flights, ROW_NUMBER() OVER (PARTITION BY airline_id ORDER BY completed_flights DESC, origin_city, destination_city) AS rn FROM route_counts) SELECT airline, origin_city, destination_city, completed_flights FROM ranked WHERE rn <= 3 ORDER BY airline, completed_flights DESC",
+    "batch": "04_business_executive_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E56-BIZ": {
+    "raw": "SELECT warehouse_code, monthly_rent_usd FROM warehouses ORDER BY monthly_rent_usd DESC LIMIT 3",
+    "batch": "04_business_executive_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M56-BIZ": {
+    "raw": "SELECT strftime('%Y-%m', booking_date) AS booking_month, COUNT(*) AS shipment_count FROM shipments WHERE is_temperature_controlled = 1 GROUP BY booking_month ORDER BY booking_month",
+    "batch": "04_business_executive_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H63-BIZ": {
+    "raw": "SELECT cm.first_name || ' ' || cm.last_name AS captain_name, COUNT(DISTINCT ca2.crew_member_id) AS distinct_first_officers FROM crew_assignments ca1 JOIN crew_assignments ca2 ON ca1.flight_id = ca2.flight_id JOIN crew_members cm ON ca1.crew_member_id = cm.crew_member_id WHERE ca1.duty_role = 'captain' AND ca2.duty_role = 'first_officer' AND ca1.assignment_status = 'completed' AND ca2.assignment_status = 'completed' GROUP BY cm.crew_member_id, cm.first_name, cm.last_name HAVING COUNT(DISTINCT ca2.crew_member_id) >= 11 ORDER BY distinct_first_officers DESC, captain_name",
+    "batch": "04_business_executive_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E63-BIZ": {
+    "raw": "SELECT ROUND(AVG(distance_km), 2) AS avg_stage_length_km FROM flights WHERE status = 'completed'",
+    "batch": "04_business_executive_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M59-BIZ": {
+    "raw": "SELECT s.service_level, ROUND(AVG(i.amount_usd), 2) AS avg_billed_value_usd FROM invoices i JOIN shipments s ON i.shipment_id = s.shipment_id GROUP BY s.service_level ORDER BY avg_billed_value_usd DESC",
+    "batch": "04_business_executive_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H65-BIZ": {
+    "raw": "SELECT ac.tail_number, ROUND(SUM((julianday(f.actual_arrival) - julianday(f.actual_departure)) * 24.0) / COUNT(DISTINCT date(f.actual_departure)), 2) AS avg_daily_utilisation_hours FROM flights f JOIN aircraft ac ON f.aircraft_id = ac.aircraft_id WHERE f.status = 'completed' GROUP BY ac.aircraft_id, ac.tail_number ORDER BY avg_daily_utilisation_hours DESC LIMIT 5",
+    "batch": "04_business_executive_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E64-BIZ": {
+    "raw": "SELECT COUNT(*) AS delayed_sectors FROM flights WHERE delay_code = '93'",
+    "batch": "04_business_executive_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M62-BIZ": {
+    "raw": "SELECT root_cause, COUNT(*) AS incident_count, SUM(CASE WHEN resolved = 1 THEN 1 ELSE 0 END) AS resolved_count FROM incidents GROUP BY root_cause ORDER BY incident_count DESC",
+    "batch": "04_business_executive_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H66-BIZ": {
+    "raw": "SELECT imp.customs_country AS destination_country, ROUND(AVG((julianday(imp.cleared_at) - julianday(exp.cleared_at)) * 24.0), 2) AS avg_cycle_time_hours FROM customs_declarations exp JOIN customs_declarations imp ON exp.shipment_id = imp.shipment_id WHERE exp.declaration_type = 'export' AND imp.declaration_type = 'import' AND exp.cleared_at IS NOT NULL AND imp.cleared_at IS NOT NULL GROUP BY imp.customs_country ORDER BY avg_cycle_time_hours DESC",
+    "batch": "04_business_executive_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E66-BIZ": {
+    "raw": "SELECT ROUND(SUM(per_diem_usd), 2) AS total_loadmaster_per_diem_usd FROM crew_assignments WHERE duty_role = 'loadmaster'",
+    "batch": "04_business_executive_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M72-BIZ": {
+    "raw": "SELECT al.name, ROUND(SUM(ca.per_diem_usd), 2) AS total_per_diem_usd FROM crew_assignments ca JOIN crew_members cm ON ca.crew_member_id = cm.crew_member_id JOIN airlines al ON cm.airline_id = al.airline_id WHERE ca.assignment_status = 'completed' GROUP BY al.airline_id, al.name ORDER BY total_per_diem_usd DESC",
+    "batch": "04_business_executive_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H68-BIZ": {
+    "raw": "SELECT ic.insurer_name, ROUND(AVG(julianday(ic.filed_date) - julianday(date(inc.reported_at))), 2) AS avg_days_to_file, ROUND(100.0 * SUM(CASE WHEN ic.status = 'paid' THEN 1 ELSE 0 END) / COUNT(*), 2) AS payout_rate_pct FROM insurance_claims ic JOIN incidents inc ON ic.incident_id = inc.incident_id GROUP BY ic.insurer_name ORDER BY payout_rate_pct DESC",
+    "batch": "04_business_executive_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E69-BIZ": {
+    "raw": "SELECT DISTINCT mro_provider FROM maintenance_records WHERE mro_provider IS NOT NULL ORDER BY mro_provider",
+    "batch": "04_business_executive_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M74-BIZ": {
+    "raw": "SELECT strftime('%Y-%m', scheduled_departure) AS flight_month, COUNT(*) AS cancelled_flights FROM flights WHERE status = 'cancelled' GROUP BY flight_month ORDER BY flight_month",
+    "batch": "04_business_executive_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H69-BIZ": {
+    "raw": "WITH customer_shipments AS (SELECT c.sales_region, c.customer_id, c.name AS customer_name, COUNT(s.shipment_id) AS shipment_count FROM customers c JOIN shipments s ON c.customer_id = s.customer_id GROUP BY c.sales_region, c.customer_id, c.name), ranked AS (SELECT sales_region, customer_name, shipment_count, ROW_NUMBER() OVER (PARTITION BY sales_region ORDER BY shipment_count DESC, customer_name) AS rn FROM customer_shipments) SELECT sales_region, customer_name, shipment_count FROM ranked WHERE rn <= 2 ORDER BY sales_region, shipment_count DESC",
+    "batch": "04_business_executive_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E71-BIZ": {
+    "raw": "SELECT work_order_number, status FROM maintenance_records WHERE status IN ('planned', 'in_progress') ORDER BY work_order_number",
+    "batch": "04_business_executive_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M77-BIZ": {
+    "raw": "SELECT a.iata_code, a.name, ROUND(AVG(julianday(s.requested_delivery_date) - julianday(s.booking_date)), 2) AS avg_requested_lead_time_days FROM shipments s JOIN airports a ON s.origin_airport_id = a.airport_id WHERE s.service_level = 'express' GROUP BY a.airport_id, a.iata_code, a.name ORDER BY avg_requested_lead_time_days DESC",
+    "batch": "04_business_executive_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H75-BIZ": {
+    "raw": "WITH op_days AS (SELECT DISTINCT aircraft_id, date(actual_departure) AS op_date FROM flights WHERE status = 'completed'), numbered AS (SELECT aircraft_id, op_date, date(op_date, '-' || ROW_NUMBER() OVER (PARTITION BY aircraft_id ORDER BY op_date) || ' days') AS grp FROM op_days), streaks AS (SELECT aircraft_id, COUNT(*) AS streak_days FROM numbered GROUP BY aircraft_id, grp) SELECT ac.tail_number, MAX(s.streak_days) AS longest_streak_days FROM streaks s JOIN aircraft ac ON s.aircraft_id = ac.aircraft_id GROUP BY ac.aircraft_id, ac.tail_number ORDER BY longest_streak_days DESC, ac.tail_number",
+    "batch": "04_business_executive_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E11-CAS": {
+    "raw": "SELECT COUNT(*) AS active_captains FROM crew_members WHERE crew_rank = 'captain' AND is_active = 1",
+    "batch": "05_casual_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M01-CAS": {
+    "raw": "SELECT al.name, COUNT(ac.aircraft_id) AS plane_count FROM airlines al LEFT JOIN aircraft ac ON al.airline_id = ac.airline_id GROUP BY al.airline_id, al.name ORDER BY plane_count DESC, al.name ASC",
+    "batch": "05_casual_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H01-CAS": {
+    "raw": "WITH plane_counts AS (SELECT al.name AS airline_name, ac.tail_number, COUNT(f.flight_id) AS completed_flights, RANK() OVER (PARTITION BY al.airline_id ORDER BY COUNT(f.flight_id) DESC) AS rnk FROM airlines al JOIN aircraft ac ON ac.airline_id = al.airline_id JOIN flights f ON f.aircraft_id = ac.aircraft_id WHERE f.status = 'completed' GROUP BY al.airline_id, al.name, ac.aircraft_id, ac.tail_number) SELECT airline_name, tail_number, completed_flights FROM plane_counts WHERE rnk = 1 ORDER BY airline_name, tail_number",
+    "batch": "05_casual_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E22-CAS": {
+    "raw": "SELECT SUM(quantity_litres) AS total_litres FROM fuel_uplifts WHERE fuel_type = 'Jet A'",
+    "batch": "05_casual_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M14-CAS": {
+    "raw": "SELECT check_type, COUNT(*) AS job_count, SUM(COALESCE(parts_cost_usd, 0) + COALESCE(labor_cost_usd, 0)) AS total_cost_usd FROM maintenance_records WHERE status = 'completed' GROUP BY check_type ORDER BY check_type",
+    "batch": "05_casual_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H04-CAS": {
+    "raw": "WITH monthly AS (SELECT strftime('%Y-%m', actual_departure) AS month, COUNT(*) AS completed_flights FROM flights WHERE status = 'completed' GROUP BY strftime('%Y-%m', actual_departure)) SELECT month, completed_flights, completed_flights - LAG(completed_flights) OVER (ORDER BY month) AS mom_change FROM monthly ORDER BY month",
+    "batch": "05_casual_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E26-CAS": {
+    "raw": "SELECT AVG(declared_value_usd) AS avg_declared_value_usd FROM shipments WHERE commodity_category = 'electronics'",
+    "batch": "05_casual_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M17-CAS": {
+    "raw": "SELECT commodity_category, AVG(chargeable_weight_kg) AS avg_chargeable_weight_kg FROM shipments WHERE status = 'delivered' GROUP BY commodity_category ORDER BY commodity_category",
+    "batch": "05_casual_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H07-CAS": {
+    "raw": "WITH airport_cargo AS (SELECT a.iata_code, a.name, SUM(s.total_weight_kg) / 1000.0 AS cargo_tonnes, RANK() OVER (ORDER BY SUM(s.total_weight_kg) DESC) AS cargo_rank FROM flight_cargo fc JOIN flights f ON fc.flight_id = f.flight_id JOIN shipments s ON fc.shipment_id = s.shipment_id JOIN airports a ON f.origin_airport_id = a.airport_id WHERE fc.leg_status = 'flown' AND f.status = 'completed' GROUP BY a.airport_id, a.iata_code, a.name) SELECT cargo_rank, iata_code, name, cargo_tonnes FROM airport_cargo WHERE cargo_rank BETWEEN 1 AND 5 ORDER BY cargo_rank, iata_code",
+    "batch": "05_casual_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E28-CAS": {
+    "raw": "SELECT COUNT(*) AS bulk_legs FROM flight_cargo WHERE uld_type = 'BULK'",
+    "batch": "05_casual_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M18-CAS": {
+    "raw": "SELECT c.sales_region, COALESCE(SUM(i.amount_usd), 0) AS total_invoiced_usd FROM customers c LEFT JOIN shipments s ON c.customer_id = s.customer_id LEFT JOIN invoices i ON s.shipment_id = i.shipment_id GROUP BY c.sales_region ORDER BY total_invoiced_usd DESC",
+    "batch": "05_casual_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H09-CAS": {
+    "raw": "SELECT ac.tail_number FROM aircraft ac JOIN flights f ON f.aircraft_id = ac.aircraft_id JOIN airports ap ON f.destination_airport_id = ap.airport_id WHERE f.status = 'completed' AND ap.is_cargo_hub = 1 GROUP BY ac.aircraft_id, ac.tail_number HAVING COUNT(DISTINCT ap.airport_id) = (SELECT COUNT(*) FROM airports WHERE is_cargo_hub = 1) ORDER BY ac.tail_number",
+    "batch": "05_casual_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E31-CAS": {
+    "raw": "SELECT COUNT(*) AS credit_card_payments FROM payments WHERE method = 'credit_card'",
+    "batch": "05_casual_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M33-CAS": {
+    "raw": "SELECT ac.tail_number, COUNT(f.flight_id) AS scheduled_flights FROM flights f JOIN aircraft ac ON f.aircraft_id = ac.aircraft_id WHERE f.status = 'scheduled' AND strftime('%Y-%m', f.scheduled_departure) = '2025-12' GROUP BY ac.aircraft_id, ac.tail_number ORDER BY scheduled_flights DESC, ac.tail_number",
+    "batch": "05_casual_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H15-CAS": {
+    "raw": "SELECT c.loyalty_tier, AVG(100.0 * i.discount_usd / NULLIF(i.amount_usd + i.discount_usd, 0)) AS avg_discount_pct FROM invoices i JOIN shipments s ON i.shipment_id = s.shipment_id JOIN customers c ON s.customer_id = c.customer_id GROUP BY c.loyalty_tier ORDER BY c.loyalty_tier",
+    "batch": "05_casual_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E32-CAS": {
+    "raw": "SELECT COUNT(*) AS eur_payment_count, SUM(original_amount) AS total_eur_amount FROM payments WHERE original_currency = 'EUR'",
+    "batch": "05_casual_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M38-CAS": {
+    "raw": "SELECT COUNT(*) AS qualified_pilots FROM crew_members cm JOIN aircraft_types at ON cm.type_rating_id = at.type_id WHERE cm.is_active = 1 AND cm.crew_rank IN ('captain', 'first_officer') AND at.model = '747-8F'",
+    "batch": "05_casual_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H21-CAS": {
+    "raw": "WITH q_counts AS (SELECT a.iata_code, a.name, SUM(CASE WHEN strftime('%Y-%m', f.actual_departure) BETWEEN '2025-07' AND '2025-09' THEN 1 ELSE 0 END) AS q3_departures, SUM(CASE WHEN strftime('%Y-%m', f.actual_departure) BETWEEN '2025-10' AND '2025-12' THEN 1 ELSE 0 END) AS q4_departures FROM airports a JOIN flights f ON f.origin_airport_id = a.airport_id WHERE f.status = 'completed' AND strftime('%Y-%m', f.actual_departure) BETWEEN '2025-07' AND '2025-12' GROUP BY a.airport_id, a.iata_code, a.name) SELECT iata_code, name, q3_departures, q4_departures FROM q_counts WHERE q4_departures > q3_departures ORDER BY iata_code",
+    "batch": "05_casual_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E35-CAS": {
+    "raw": "SELECT claim_number FROM insurance_claims WHERE status = 'rejected' ORDER BY claim_number",
+    "batch": "05_casual_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M39-CAS": {
+    "raw": "SELECT a.iata_code, a.name FROM airports a WHERE NOT EXISTS (SELECT 1 FROM warehouses w WHERE w.airport_id = a.airport_id AND w.warehouse_type = 'cold_chain') ORDER BY a.iata_code",
+    "batch": "05_casual_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H26-CAS": {
+    "raw": "SELECT cm.employee_number, cm.first_name, cm.last_name FROM crew_members cm JOIN crew_assignments ca ON ca.crew_member_id = cm.crew_member_id WHERE ca.assignment_status = 'completed' AND strftime('%Y-%m', ca.report_time) = '2025-11' GROUP BY cm.crew_member_id, cm.employee_number, cm.first_name, cm.last_name HAVING SUM(ca.block_minutes_credited) > 2400 ORDER BY SUM(ca.block_minutes_credited) DESC, cm.employee_number",
+    "batch": "05_casual_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E37-CAS": {
+    "raw": "SELECT COUNT(*) AS held_import_declarations FROM customs_declarations WHERE declaration_type = 'import' AND status = 'held'",
+    "batch": "05_casual_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M40-CAS": {
+    "raw": "SELECT supplier_name, SUM(quantity_litres) AS total_litres FROM fuel_uplifts GROUP BY supplier_name ORDER BY total_litres DESC",
+    "batch": "05_casual_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H38-CAS": {
+    "raw": "WITH category_totals AS (SELECT commodity_category, SUM(declared_value_usd) AS total_declared_value_usd FROM shipments GROUP BY commodity_category) SELECT RANK() OVER (ORDER BY total_declared_value_usd DESC) AS value_rank, commodity_category, total_declared_value_usd, 100.0 * SUM(total_declared_value_usd) OVER (ORDER BY total_declared_value_usd DESC, commodity_category ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) / SUM(total_declared_value_usd) OVER () AS cumulative_share_pct FROM category_totals ORDER BY value_rank, commodity_category",
+    "batch": "05_casual_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E45-CAS": {
+    "raw": "SELECT name FROM airlines WHERE is_cargo_only = 0 ORDER BY name",
+    "batch": "06_casual_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M41-CAS": {
+    "raw": "SELECT al.name AS airline_name, ap.iata_code, ap.name AS airport_name FROM airlines al JOIN airports ap ON al.home_hub_airport_id = ap.airport_id ORDER BY al.name",
+    "batch": "06_casual_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H44-CAS": {
+    "raw": "WITH captain_hours AS (SELECT al.airline_id, al.name AS airline_name, cm.crew_member_id, cm.first_name, cm.last_name, SUM(ca.block_minutes_credited) / 60.0 AS block_hours, RANK() OVER (PARTITION BY al.airline_id ORDER BY SUM(ca.block_minutes_credited) DESC) AS rnk FROM crew_assignments ca JOIN crew_members cm ON ca.crew_member_id = cm.crew_member_id JOIN airlines al ON cm.airline_id = al.airline_id WHERE ca.duty_role = 'captain' AND ca.assignment_status = 'completed' AND ca.block_minutes_credited IS NOT NULL GROUP BY al.airline_id, al.name, cm.crew_member_id, cm.first_name, cm.last_name) SELECT airline_name, first_name, last_name, block_hours FROM captain_hours WHERE rnk = 1 ORDER BY airline_name, last_name, first_name",
+    "batch": "06_casual_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E55-CAS": {
+    "raw": "SELECT warehouse_code FROM warehouses WHERE operates_24h = 0 ORDER BY warehouse_code",
+    "batch": "06_casual_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M54-CAS": {
+    "raw": "SELECT a.iata_code, a.name, COUNT(*) AS delivered_shipments FROM shipments s JOIN airports a ON s.destination_airport_id = a.airport_id WHERE s.status = 'delivered' GROUP BY a.airport_id, a.iata_code, a.name ORDER BY delivered_shipments DESC LIMIT 5",
+    "batch": "06_casual_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H56-CAS": {
+    "raw": "WITH route_counts AS (SELECT al.airline_id, al.name AS airline_name, orig.iata_code AS origin_iata, dest.iata_code AS destination_iata, COUNT(*) AS flight_count, ROW_NUMBER() OVER (PARTITION BY al.airline_id ORDER BY COUNT(*) DESC, orig.iata_code, dest.iata_code) AS rn FROM flights f JOIN aircraft ac ON f.aircraft_id = ac.aircraft_id JOIN airlines al ON ac.airline_id = al.airline_id JOIN airports orig ON f.origin_airport_id = orig.airport_id JOIN airports dest ON f.destination_airport_id = dest.airport_id WHERE f.status = 'completed' GROUP BY al.airline_id, al.name, orig.airport_id, orig.iata_code, dest.airport_id, dest.iata_code) SELECT airline_name, origin_iata, destination_iata, flight_count FROM route_counts WHERE rn <= 3 ORDER BY airline_name, flight_count DESC, origin_iata, destination_iata",
+    "batch": "06_casual_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E56-CAS": {
+    "raw": "SELECT warehouse_code, monthly_rent_usd FROM warehouses ORDER BY monthly_rent_usd DESC LIMIT 3",
+    "batch": "06_casual_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M56-CAS": {
+    "raw": "SELECT strftime('%Y-%m', booking_date) AS booking_month, COUNT(*) AS shipment_count FROM shipments WHERE is_temperature_controlled = 1 GROUP BY booking_month ORDER BY booking_month",
+    "batch": "06_casual_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H63-CAS": {
+    "raw": "SELECT cm.first_name, cm.last_name, COUNT(DISTINCT fo.crew_member_id) AS distinct_first_officers FROM crew_assignments cap JOIN crew_assignments fo ON cap.flight_id = fo.flight_id JOIN crew_members cm ON cap.crew_member_id = cm.crew_member_id WHERE cap.duty_role = 'captain' AND fo.duty_role = 'first_officer' AND cap.assignment_status = 'completed' AND fo.assignment_status = 'completed' GROUP BY cm.crew_member_id, cm.first_name, cm.last_name HAVING COUNT(DISTINCT fo.crew_member_id) >= 11 ORDER BY distinct_first_officers DESC, cm.last_name, cm.first_name",
+    "batch": "06_casual_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E63-CAS": {
+    "raw": "SELECT AVG(distance_km) AS avg_distance_km FROM flights WHERE status = 'completed'",
+    "batch": "06_casual_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M59-CAS": {
+    "raw": "SELECT s.service_level, AVG(i.amount_usd) AS avg_invoice_usd FROM invoices i JOIN shipments s ON i.shipment_id = s.shipment_id GROUP BY s.service_level ORDER BY s.service_level",
+    "batch": "06_casual_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H65-CAS": {
+    "raw": "SELECT a.tail_number, SUM((julianday(f.actual_arrival) - julianday(f.actual_departure)) * 24.0) / COUNT(DISTINCT date(f.actual_departure)) AS hours_per_active_day FROM flights f JOIN aircraft a ON f.aircraft_id = a.aircraft_id WHERE f.status = 'completed' AND f.actual_departure IS NOT NULL AND f.actual_arrival IS NOT NULL GROUP BY a.aircraft_id, a.tail_number ORDER BY hours_per_active_day DESC LIMIT 5",
+    "batch": "06_casual_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E64-CAS": {
+    "raw": "SELECT COUNT(*) AS delayed_flights FROM flights WHERE delay_code = '93'",
+    "batch": "06_casual_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M62-CAS": {
+    "raw": "SELECT root_cause, COUNT(*) AS total_incidents, SUM(CASE WHEN resolved = 1 THEN 1 ELSE 0 END) AS resolved_incidents FROM incidents GROUP BY root_cause ORDER BY root_cause",
+    "batch": "06_casual_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H66-CAS": {
+    "raw": "SELECT imp.customs_country AS import_country, AVG((julianday(imp.cleared_at) - julianday(exp.cleared_at)) * 24.0) AS avg_hours_between_clearances FROM customs_declarations exp JOIN customs_declarations imp ON exp.shipment_id = imp.shipment_id WHERE exp.declaration_type = 'export' AND imp.declaration_type = 'import' AND exp.status = 'cleared' AND imp.status = 'cleared' AND exp.cleared_at IS NOT NULL AND imp.cleared_at IS NOT NULL GROUP BY imp.customs_country ORDER BY imp.customs_country",
+    "batch": "06_casual_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E66-CAS": {
+    "raw": "SELECT SUM(per_diem_usd) AS total_per_diem_usd FROM crew_assignments WHERE duty_role = 'loadmaster'",
+    "batch": "06_casual_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M72-CAS": {
+    "raw": "SELECT al.name AS airline_name, COALESCE(SUM(ca.per_diem_usd), 0) AS total_per_diem_usd FROM airlines al LEFT JOIN crew_members cm ON al.airline_id = cm.airline_id LEFT JOIN crew_assignments ca ON cm.crew_member_id = ca.crew_member_id AND ca.assignment_status = 'completed' GROUP BY al.airline_id, al.name ORDER BY al.name",
+    "batch": "06_casual_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H68-CAS": {
+    "raw": "SELECT ic.insurer_name, AVG(julianday(ic.filed_date) - julianday(date(i.reported_at))) AS avg_days_to_file, AVG(CASE WHEN ic.status = 'paid' THEN 1.0 ELSE 0.0 END) AS paid_share FROM insurance_claims ic JOIN incidents i ON ic.incident_id = i.incident_id GROUP BY ic.insurer_name ORDER BY ic.insurer_name",
+    "batch": "06_casual_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E69-CAS": {
+    "raw": "SELECT DISTINCT mro_provider FROM maintenance_records ORDER BY mro_provider",
+    "batch": "06_casual_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M74-CAS": {
+    "raw": "SELECT strftime('%Y-%m', scheduled_departure) AS flight_month, COUNT(*) AS cancelled_flights FROM flights WHERE status = 'cancelled' GROUP BY flight_month ORDER BY flight_month",
+    "batch": "06_casual_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H69-CAS": {
+    "raw": "WITH customer_counts AS (SELECT c.sales_region, c.customer_id, c.name AS customer_name, COUNT(s.shipment_id) AS shipment_count, RANK() OVER (PARTITION BY c.sales_region ORDER BY COUNT(s.shipment_id) DESC) AS rnk FROM customers c JOIN shipments s ON c.customer_id = s.customer_id GROUP BY c.sales_region, c.customer_id, c.name) SELECT sales_region, customer_name, shipment_count FROM customer_counts WHERE rnk <= 2 ORDER BY sales_region, shipment_count DESC, customer_name",
+    "batch": "06_casual_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E71-CAS": {
+    "raw": "SELECT work_order_number, status FROM maintenance_records WHERE status != 'completed' ORDER BY work_order_number",
+    "batch": "06_casual_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M77-CAS": {
+    "raw": "SELECT a.iata_code, a.name, AVG(julianday(s.requested_delivery_date) - julianday(s.booking_date)) AS avg_days_lead_time FROM shipments s JOIN airports a ON s.origin_airport_id = a.airport_id WHERE s.service_level = 'express' GROUP BY a.airport_id, a.iata_code, a.name ORDER BY a.iata_code",
+    "batch": "06_casual_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H75-CAS": {
+    "raw": "WITH flight_days AS (SELECT DISTINCT f.aircraft_id, date(f.actual_departure) AS flight_date FROM flights f WHERE f.status = 'completed' AND f.actual_departure IS NOT NULL), grouped_days AS (SELECT aircraft_id, flight_date, CAST(julianday(flight_date) AS INTEGER) - ROW_NUMBER() OVER (PARTITION BY aircraft_id ORDER BY flight_date) AS grp FROM flight_days), streaks AS (SELECT aircraft_id, COUNT(*) AS streak_days FROM grouped_days GROUP BY aircraft_id, grp) SELECT a.tail_number, MAX(s.streak_days) AS longest_streak_days FROM streaks s JOIN aircraft a ON s.aircraft_id = a.aircraft_id GROUP BY a.aircraft_id, a.tail_number HAVING MAX(s.streak_days) >= 3 ORDER BY longest_streak_days DESC, a.tail_number",
+    "batch": "06_casual_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E11-SCH": {
+    "raw": "SELECT COUNT(*) AS captain_count FROM crew_members WHERE crew_rank = 'captain' AND is_active = 1",
+    "batch": "07_schema_aware_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M01-SCH": {
+    "raw": "SELECT al.name, COUNT(ac.aircraft_id) AS aircraft_count FROM airlines al LEFT JOIN aircraft ac ON al.airline_id = ac.airline_id GROUP BY al.airline_id, al.name ORDER BY aircraft_count DESC, al.name ASC",
+    "batch": "07_schema_aware_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H01-SCH": {
+    "raw": "WITH counts AS (SELECT al.name, ac.tail_number, COUNT(f.flight_id) AS completed_flights FROM airlines al JOIN aircraft ac ON al.airline_id = ac.airline_id JOIN flights f ON ac.aircraft_id = f.aircraft_id WHERE f.status = 'completed' GROUP BY al.airline_id, al.name, ac.aircraft_id, ac.tail_number), ranked AS (SELECT name, tail_number, completed_flights, ROW_NUMBER() OVER (PARTITION BY name ORDER BY completed_flights DESC, tail_number ASC) AS rn FROM counts) SELECT name, tail_number, completed_flights FROM ranked WHERE rn = 1 ORDER BY name",
+    "batch": "07_schema_aware_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E22-SCH": {
+    "raw": "SELECT SUM(quantity_litres) AS total_litres FROM fuel_uplifts WHERE fuel_type = 'Jet A'",
+    "batch": "07_schema_aware_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M14-SCH": {
+    "raw": "SELECT check_type, COUNT(*) AS record_count, SUM(COALESCE(parts_cost_usd, 0) + COALESCE(labor_cost_usd, 0)) AS total_cost_usd FROM maintenance_records WHERE status = 'completed' GROUP BY check_type",
+    "batch": "07_schema_aware_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H04-SCH": {
+    "raw": "WITH monthly AS (SELECT strftime('%Y-%m', actual_departure) AS month, COUNT(*) AS flight_count FROM flights WHERE status = 'completed' AND actual_departure IS NOT NULL GROUP BY strftime('%Y-%m', actual_departure)) SELECT month, flight_count, flight_count - LAG(flight_count) OVER (ORDER BY month) AS diff_from_prev_month FROM monthly ORDER BY month",
+    "batch": "07_schema_aware_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E26-SCH": {
+    "raw": "SELECT ROUND(AVG(declared_value_usd), 2) AS avg_declared_value_usd FROM shipments WHERE commodity_category = 'electronics'",
+    "batch": "07_schema_aware_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M17-SCH": {
+    "raw": "SELECT commodity_category, ROUND(AVG(chargeable_weight_kg), 1) AS avg_chargeable_weight_kg FROM shipments WHERE status = 'delivered' GROUP BY commodity_category",
+    "batch": "07_schema_aware_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H07-SCH": {
+    "raw": "WITH origin_tonnes AS (SELECT a.iata_code, SUM(s.total_weight_kg) / 1000.0 AS tonnes FROM flight_cargo fc JOIN flights f ON fc.flight_id = f.flight_id JOIN shipments s ON fc.shipment_id = s.shipment_id JOIN airports a ON f.origin_airport_id = a.airport_id WHERE fc.leg_status = 'flown' GROUP BY a.airport_id, a.iata_code), ranked AS (SELECT iata_code, tonnes, DENSE_RANK() OVER (ORDER BY tonnes DESC) AS rnk FROM origin_tonnes) SELECT iata_code, tonnes, rnk FROM ranked WHERE rnk <= 5 ORDER BY rnk, iata_code",
+    "batch": "07_schema_aware_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E28-SCH": {
+    "raw": "SELECT COUNT(*) AS bulk_count FROM flight_cargo WHERE uld_type = 'BULK'",
+    "batch": "07_schema_aware_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M18-SCH": {
+    "raw": "SELECT c.sales_region, ROUND(SUM(i.amount_usd), 2) AS total_amount_usd FROM invoices i JOIN shipments s ON i.shipment_id = s.shipment_id JOIN customers c ON s.customer_id = c.customer_id GROUP BY c.sales_region",
+    "batch": "07_schema_aware_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H09-SCH": {
+    "raw": "SELECT ac.tail_number FROM aircraft ac JOIN flights f ON ac.aircraft_id = f.aircraft_id JOIN airports a ON f.destination_airport_id = a.airport_id WHERE f.status = 'completed' AND a.is_cargo_hub = 1 GROUP BY ac.aircraft_id, ac.tail_number HAVING COUNT(DISTINCT a.airport_id) = (SELECT COUNT(*) FROM airports WHERE is_cargo_hub = 1) ORDER BY ac.tail_number",
+    "batch": "07_schema_aware_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E31-SCH": {
+    "raw": "SELECT COUNT(*) AS credit_card_payments FROM payments WHERE method = 'credit_card'",
+    "batch": "07_schema_aware_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M33-SCH": {
+    "raw": "SELECT ac.tail_number, COUNT(f.flight_id) AS flight_count FROM flights f JOIN aircraft ac ON f.aircraft_id = ac.aircraft_id WHERE f.scheduled_departure >= '2025-12-01' AND f.scheduled_departure < '2026-01-01' GROUP BY ac.aircraft_id, ac.tail_number",
+    "batch": "07_schema_aware_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H15-SCH": {
+    "raw": "SELECT c.loyalty_tier, ROUND(AVG(100.0 * i.discount_usd / NULLIF(i.amount_usd + i.discount_usd, 0)), 2) AS avg_discount_pct FROM invoices i JOIN shipments s ON i.shipment_id = s.shipment_id JOIN customers c ON s.customer_id = c.customer_id GROUP BY c.loyalty_tier",
+    "batch": "07_schema_aware_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E32-SCH": {
+    "raw": "SELECT COUNT(*) AS eur_payment_count, ROUND(SUM(original_amount), 2) AS total_original_amount FROM payments WHERE original_currency = 'EUR'",
+    "batch": "07_schema_aware_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M38-SCH": {
+    "raw": "SELECT cm.crew_rank, COUNT(*) AS active_crew_count FROM crew_members cm JOIN aircraft_types at ON cm.type_rating_id = at.type_id WHERE cm.is_active = 1 AND at.model = '747-8F' GROUP BY cm.crew_rank",
+    "batch": "07_schema_aware_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H21-SCH": {
+    "raw": "WITH quarterly AS (SELECT a.iata_code, SUM(CASE WHEN f.actual_departure >= '2025-07-01' AND f.actual_departure < '2025-10-01' THEN 1 ELSE 0 END) AS q3_flights, SUM(CASE WHEN f.actual_departure >= '2025-10-01' AND f.actual_departure < '2026-01-01' THEN 1 ELSE 0 END) AS q4_flights FROM flights f JOIN airports a ON f.origin_airport_id = a.airport_id WHERE f.status = 'completed' AND f.actual_departure >= '2025-07-01' AND f.actual_departure < '2026-01-01' GROUP BY a.airport_id, a.iata_code) SELECT iata_code, q3_flights, q4_flights FROM quarterly WHERE q4_flights > q3_flights ORDER BY iata_code",
+    "batch": "07_schema_aware_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E35-SCH": {
+    "raw": "SELECT claim_number FROM insurance_claims WHERE status = 'rejected'",
+    "batch": "07_schema_aware_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M39-SCH": {
+    "raw": "SELECT a.iata_code FROM airports a WHERE NOT EXISTS (SELECT 1 FROM warehouses w WHERE w.airport_id = a.airport_id AND w.warehouse_type = 'cold_chain')",
+    "batch": "07_schema_aware_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H26-SCH": {
+    "raw": "SELECT cm.employee_number, SUM(ca.block_minutes_credited) / 60.0 AS block_hours FROM crew_assignments ca JOIN crew_members cm ON ca.crew_member_id = cm.crew_member_id WHERE ca.assignment_status = 'completed' AND ca.report_time >= '2025-11-01' AND ca.report_time < '2025-12-01' GROUP BY cm.crew_member_id, cm.employee_number HAVING SUM(ca.block_minutes_credited) / 60.0 > 40 ORDER BY block_hours DESC",
+    "batch": "07_schema_aware_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E37-SCH": {
+    "raw": "SELECT COUNT(*) AS held_import_count FROM customs_declarations WHERE declaration_type = 'import' AND status = 'held'",
+    "batch": "07_schema_aware_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M40-SCH": {
+    "raw": "SELECT supplier_name, SUM(quantity_litres) AS total_litres FROM fuel_uplifts GROUP BY supplier_name ORDER BY total_litres DESC",
+    "batch": "07_schema_aware_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H38-SCH": {
+    "raw": "WITH cat_vals AS (SELECT commodity_category, SUM(declared_value_usd) AS total_declared_value_usd FROM shipments WHERE status != 'cancelled' GROUP BY commodity_category) SELECT commodity_category, total_declared_value_usd, 100.0 * SUM(total_declared_value_usd) OVER (ORDER BY total_declared_value_usd DESC, commodity_category ASC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) / SUM(total_declared_value_usd) OVER () AS cumulative_pct FROM cat_vals ORDER BY total_declared_value_usd DESC, commodity_category ASC",
+    "batch": "07_schema_aware_part1.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E45-SCH": {
+    "raw": "SELECT name FROM airlines WHERE is_cargo_only = 0 ORDER BY name;",
+    "batch": "08_schema_aware_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M41-SCH": {
+    "raw": "SELECT al.name, ap.iata_code FROM airlines AS al JOIN airports AS ap ON al.home_hub_airport_id = ap.airport_id ORDER BY al.name;",
+    "batch": "08_schema_aware_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H44-SCH": {
+    "raw": "WITH captain_hours AS (SELECT a.airline_id, a.name, cm.employee_number, SUM(ca.block_minutes_credited) / 60.0 AS hours FROM crew_assignments AS ca JOIN crew_members AS cm ON ca.crew_member_id = cm.crew_member_id JOIN airlines AS a ON cm.airline_id = a.airline_id WHERE ca.assignment_status = 'completed' AND ca.duty_role = 'captain' GROUP BY a.airline_id, a.name, cm.crew_member_id, cm.employee_number), ranked AS (SELECT name, employee_number, hours, ROW_NUMBER() OVER (PARTITION BY airline_id ORDER BY hours DESC, employee_number ASC) AS rn FROM captain_hours) SELECT name, employee_number, ROUND(hours, 1) AS hours FROM ranked WHERE rn = 1 ORDER BY name;",
+    "batch": "08_schema_aware_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E55-SCH": {
+    "raw": "SELECT warehouse_code FROM warehouses WHERE operates_24h = 0 ORDER BY warehouse_code;",
+    "batch": "08_schema_aware_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M54-SCH": {
+    "raw": "SELECT a.iata_code, COUNT(*) AS delivered_count FROM shipments AS s JOIN airports AS a ON s.destination_airport_id = a.airport_id WHERE s.status = 'delivered' GROUP BY a.iata_code ORDER BY delivered_count DESC, a.iata_code ASC LIMIT 5;",
+    "batch": "08_schema_aware_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H56-SCH": {
+    "raw": "WITH route_counts AS (SELECT al.name, orig.iata_code AS origin_iata, dest.iata_code AS destination_iata, COUNT(*) AS flight_count FROM flights AS f JOIN aircraft AS ac ON f.aircraft_id = ac.aircraft_id JOIN airlines AS al ON ac.airline_id = al.airline_id JOIN airports AS orig ON f.origin_airport_id = orig.airport_id JOIN airports AS dest ON f.destination_airport_id = dest.airport_id WHERE f.status = 'completed' GROUP BY al.name, orig.iata_code, dest.iata_code), ranked AS (SELECT name, origin_iata, destination_iata, flight_count, ROW_NUMBER() OVER (PARTITION BY name ORDER BY flight_count DESC, origin_iata ASC, destination_iata ASC) AS rn FROM route_counts) SELECT name, origin_iata, destination_iata, flight_count FROM ranked WHERE rn IN (1, 2, 3) ORDER BY name, rn;",
+    "batch": "08_schema_aware_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E56-SCH": {
+    "raw": "SELECT warehouse_code, monthly_rent_usd FROM warehouses ORDER BY monthly_rent_usd DESC, warehouse_code ASC LIMIT 3;",
+    "batch": "08_schema_aware_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M56-SCH": {
+    "raw": "SELECT substr(booking_date, 1, 7) AS month, COUNT(*) AS shipment_count FROM shipments WHERE is_temperature_controlled = 1 GROUP BY month ORDER BY month;",
+    "batch": "08_schema_aware_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H63-SCH": {
+    "raw": "SELECT cm.employee_number, COUNT(DISTINCT c2.crew_member_id) AS first_officer_count FROM crew_assignments AS c1 JOIN crew_assignments AS c2 ON c1.flight_id = c2.flight_id JOIN crew_members AS cm ON c1.crew_member_id = cm.crew_member_id WHERE c1.duty_role = 'captain' AND c1.assignment_status = 'completed' AND c2.duty_role = 'first_officer' AND c2.assignment_status = 'completed' GROUP BY cm.employee_number HAVING COUNT(DISTINCT c2.crew_member_id) >= 11 ORDER BY first_officer_count DESC, cm.employee_number ASC;",
+    "batch": "08_schema_aware_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E63-SCH": {
+    "raw": "SELECT ROUND(AVG(distance_km), 1) AS avg_distance_km FROM flights WHERE status = 'completed';",
+    "batch": "08_schema_aware_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M59-SCH": {
+    "raw": "SELECT s.service_level, ROUND(AVG(i.amount_usd), 2) AS avg_amount_usd FROM invoices AS i JOIN shipments AS s ON i.shipment_id = s.shipment_id GROUP BY s.service_level ORDER BY s.service_level;",
+    "batch": "08_schema_aware_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H65-SCH": {
+    "raw": "SELECT a.tail_number, ROUND(SUM((julianday(f.actual_arrival) - julianday(f.actual_departure)) * 24.0) / COUNT(DISTINCT date(f.actual_departure)), 2) AS block_hours_per_day FROM flights AS f JOIN aircraft AS a ON f.aircraft_id = a.aircraft_id WHERE f.status = 'completed' GROUP BY a.tail_number ORDER BY SUM((julianday(f.actual_arrival) - julianday(f.actual_departure)) * 24.0) / COUNT(DISTINCT date(f.actual_departure)) DESC, a.tail_number ASC LIMIT 5;",
+    "batch": "08_schema_aware_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E64-SCH": {
+    "raw": "SELECT COUNT(*) AS flight_count FROM flights WHERE delay_code = '93';",
+    "batch": "08_schema_aware_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M62-SCH": {
+    "raw": "SELECT root_cause, COUNT(*) AS total_count, SUM(CASE WHEN resolved = 1 THEN 1 ELSE 0 END) AS resolved_count FROM incidents GROUP BY root_cause ORDER BY root_cause;",
+    "batch": "08_schema_aware_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H66-SCH": {
+    "raw": "SELECT imp.customs_country, COUNT(*) AS shipment_count, ROUND(AVG((julianday(imp.cleared_at) - julianday(exp.cleared_at)) * 24.0), 1) AS avg_hours FROM customs_declarations AS exp JOIN customs_declarations AS imp ON exp.shipment_id = imp.shipment_id WHERE exp.declaration_type = 'export' AND exp.status = 'cleared' AND imp.declaration_type = 'import' AND imp.status = 'cleared' GROUP BY imp.customs_country HAVING COUNT(*) >= 100 ORDER BY AVG((julianday(imp.cleared_at) - julianday(exp.cleared_at)) * 24.0) DESC, imp.customs_country ASC;",
+    "batch": "08_schema_aware_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E66-SCH": {
+    "raw": "SELECT ROUND(SUM(per_diem_usd), 2) AS total_per_diem_usd FROM crew_assignments WHERE duty_role = 'loadmaster';",
+    "batch": "08_schema_aware_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M72-SCH": {
+    "raw": "SELECT a.name, ROUND(SUM(ca.per_diem_usd), 2) AS total_per_diem_usd FROM crew_assignments AS ca JOIN crew_members AS cm ON ca.crew_member_id = cm.crew_member_id JOIN airlines AS a ON cm.airline_id = a.airline_id WHERE ca.assignment_status = 'completed' GROUP BY a.name ORDER BY SUM(ca.per_diem_usd) DESC, a.name ASC;",
+    "batch": "08_schema_aware_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H68-SCH": {
+    "raw": "SELECT ic.insurer_name, COUNT(*) AS claim_count, ROUND(AVG(julianday(ic.filed_date) - julianday(inc.reported_at)), 1) AS avg_days_to_file, ROUND(100.0 * SUM(CASE WHEN ic.status = 'paid' THEN 1 ELSE 0 END) / COUNT(*), 1) AS paid_pct FROM insurance_claims AS ic JOIN incidents AS inc ON ic.incident_id = inc.incident_id GROUP BY ic.insurer_name ORDER BY ic.insurer_name;",
+    "batch": "08_schema_aware_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E69-SCH": {
+    "raw": "SELECT DISTINCT mro_provider FROM maintenance_records ORDER BY mro_provider;",
+    "batch": "08_schema_aware_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M74-SCH": {
+    "raw": "SELECT substr(scheduled_departure, 1, 7) AS month, COUNT(*) AS cancelled_count FROM flights WHERE status = 'cancelled' GROUP BY month ORDER BY month;",
+    "batch": "08_schema_aware_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H69-SCH": {
+    "raw": "WITH cust_counts AS (SELECT c.sales_region, c.customer_id, c.name, COUNT(*) AS shipment_count FROM customers AS c JOIN shipments AS s ON c.customer_id = s.customer_id WHERE s.status != 'cancelled' GROUP BY c.sales_region, c.customer_id, c.name), ranked AS (SELECT sales_region, name, shipment_count, DENSE_RANK() OVER (PARTITION BY sales_region ORDER BY shipment_count DESC) AS rnk FROM cust_counts) SELECT sales_region, name, shipment_count, rnk FROM ranked WHERE rnk IN (1, 2) ORDER BY sales_region, rnk, name;",
+    "batch": "08_schema_aware_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "E71-SCH": {
+    "raw": "SELECT work_order_number, status FROM maintenance_records WHERE status != 'completed' ORDER BY work_order_number;",
+    "batch": "08_schema_aware_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "M77-SCH": {
+    "raw": "SELECT a.iata_code, ROUND(AVG(julianday(s.requested_delivery_date) - julianday(s.booking_date)), 2) AS avg_lead_days FROM shipments AS s JOIN airports AS a ON s.origin_airport_id = a.airport_id WHERE s.service_level = 'express' GROUP BY a.iata_code ORDER BY a.iata_code;",
+    "batch": "08_schema_aware_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  },
+  "H75-SCH": {
+    "raw": "WITH flight_dates AS (SELECT DISTINCT a.tail_number, date(f.actual_departure) AS dep_date FROM flights AS f JOIN aircraft AS a ON f.aircraft_id = a.aircraft_id WHERE f.status = 'completed'), islands AS (SELECT tail_number, dep_date, CAST(julianday(dep_date) AS INTEGER) - ROW_NUMBER() OVER (PARTITION BY tail_number ORDER BY dep_date) AS grp FROM flight_dates), runs AS (SELECT tail_number, COUNT(*) AS run_length FROM islands GROUP BY tail_number, grp) SELECT tail_number, MAX(run_length) AS longest_run FROM runs GROUP BY tail_number HAVING MAX(run_length) >= 3 ORDER BY longest_run DESC, tail_number ASC;",
+    "batch": "08_schema_aware_part2.txt",
+    "error": null,
+    "latency_s": null,
+    "eval_count": null,
+    "eval_duration_s": null,
+    "prompt_eval_count": null
+  }
+}
