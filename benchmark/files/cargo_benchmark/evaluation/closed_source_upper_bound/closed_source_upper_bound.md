@@ -4,7 +4,7 @@
 To find the accuracy ceiling on our Air Cargo benchmark, we tested a strong closed-source frontier model (**Gemini 4 Neon, High thinking**) on the exact same **192 unseen test questions per schema** (**576 total**: `normal`, `mixed`, `cryptic`) used for our `Qwen2.5-Coder-1.5B` fine-tuning runs.
 
 * **Prompt context:** Full 20-table compact schema + plain-English data dictionary (`descriptions.json`) — the exact same schema info our fine-tuned 1.5B models receive. No `answer_spec`, no BM25 pruning, no hints, and no retries.
-* **No leakage between styles:** Using `evaluation/chat_batches.py`, each schema was split into **8 fresh, isolated chats** (24 questions of one style per chat, run from `vague` first to `schema_aware` last) with no shared chat memory.
+* **No leakage between styles:** Using `evaluation/closed_source_upper_bound/chat_batches.py`, each schema was split into **8 fresh, isolated chats** (24 questions of one style per chat, run from `vague` first to `schema_aware` last) with no shared chat memory.
 
 ---
 

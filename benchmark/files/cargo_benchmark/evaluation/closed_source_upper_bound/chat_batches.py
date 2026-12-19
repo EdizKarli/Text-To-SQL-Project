@@ -6,10 +6,10 @@ question on the same base_id), export groups questions strictly by phrasing styl
 each prompt file contains ONE schema + dictionary and at most --batch-size questions of ONE style only.
 
 Usage (from benchmark/files/cargo_benchmark):
-  python evaluation/chat_batches.py export --variant normal --model gemini-4-neon
-  python evaluation/chat_batches.py export --variant all    --model gemini-4-neon
+  python evaluation/closed_source_upper_bound/chat_batches.py export --variant normal --model gemini-4-neon
+  python evaluation/closed_source_upper_bound/chat_batches.py export --variant all    --model gemini-4-neon
   # Paste each prompts/*.txt into a FRESH chat, save each reply into the matching responses/*.txt, then:
-  python evaluation/chat_batches.py import --dir evaluation/chat_batches/normal_gemini-4-neon_dict_test --evaluate
+  python evaluation/closed_source_upper_bound/chat_batches.py import --dir evaluation/closed_source_upper_bound/chat_batches/normal_gemini-4-neon_dict_test --evaluate
 """
 import argparse
 import collections
@@ -20,8 +20,9 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
-sys.path.insert(0, HERE)
+EVAL_DIR = os.path.dirname(HERE)
+ROOT = os.path.dirname(EVAL_DIR)
+sys.path.insert(0, EVAL_DIR)
 from run_ollama import compact_schema, dictionary_for, load_split, sanitize_sql  # noqa: E402
 
 VARIANTS = ("normal", "mixed", "cryptic")
@@ -133,7 +134,7 @@ def export_one(variant, model, split, batch_size, dictionary, with_spec, out_dir
     print(f"  Folder: {out_dir}")
     print(f"  1. Open a FRESH chat per file in {os.path.join(out_dir, 'prompts')}")
     print(f"  2. Save each reply into the matching file in {os.path.join(out_dir, 'responses')}")
-    print(f"  3. Run: python evaluation/chat_batches.py import --dir \"{out_dir}\" --evaluate")
+    print(f"  3. Run: python evaluation/closed_source_upper_bound/chat_batches.py import --dir \"{out_dir}\" --evaluate")
 
 
 def parse_batch_response(text):
@@ -279,7 +280,7 @@ def cmd_import(a):
 
     if a.evaluate:
         res_out = out[:-5] + "_results.json" if out.endswith(".json") else out + "_results.json"
-        cmd = [sys.executable, os.path.join(HERE, "evaluate.py"), out,
+        cmd = [sys.executable, os.path.join(EVAL_DIR, "evaluate.py"), out,
                "--variant", variant, "--split", split, "--out", res_out]
         subprocess.run(cmd, check=False)
 
