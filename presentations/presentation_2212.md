@@ -80,6 +80,26 @@
 * **Plan 1 is still the best on average,** but the differences between plan 1, plan 4 and A are only 1 to 2 points and are not statistically sure.
 * With the 1.5B model the two-pass plans seem to have reached their limit. The bigger gain will likely come from a bigger model (7B runs are on the way).
 
+## All 1.5B results and the closed-source upper bound
+
+The same 192 test questions per schema. **Gemini 4 Neon High** (a closed-source model, no training) got the full schema with the data dictionary, like our models. Difficulty and style columns are the average of the three schemas (EX %).
+
+| Model | Normal | Mixed | Cryptic | **Average** | Easy | Moderate | Hard | Casual | Schema aware | Business | Vague |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Base (untrained, one pass) | 23.4 | 22.4 | 12.0 | **19.3** | 46.4 | 11.5 | 0.0 | 24.3 | 37.5 | 13.2 | 2.1 |
+| A (one pass) | 39.6 | 34.9 | 34.9 | **36.5** | 66.1 | 39.6 | 3.6 | 43.1 | 54.9 | 30.6 | 17.4 |
+| B (hint + SQL) | 28.6 | 25.5 | 24.5 | **26.2** | 52.6 | 25.5 | 0.5 | 28.5 | 43.1 | 24.3 | 9.0 |
+| Plan 1 (BM25 + SQL writer) | 41.1 | 35.9 | 38.0 | **38.3** | 68.2 | 46.4 | 0.5 | 46.5 | 56.2 | 36.1 | 14.6 |
+| Plan 2 (table finder + SQL writer) | 39.6 | 32.8 | 35.4 | **35.9** | 59.9 | 46.4 | 1.6 | 42.4 | 54.9 | 36.8 | 9.7 |
+| Plan 3 (hint writer + SQL writer) | 37.5 | 32.8 | 30.7 | **33.7** | 64.1 | 37.0 | 0.0 | 41.0 | 52.1 | 27.1 | 14.6 |
+| Plan 4 part 1 | 39.6 | 36.5 | 35.4 | **37.2** | 60.9 | 49.0 | 1.6 | 44.4 | 55.6 | 36.8 | 11.8 |
+| Plan 4 part 2 | 39.1 | 38.0 | 34.4 | **37.2** | 64.1 | 45.3 | 2.1 | 45.1 | 54.9 | 36.8 | 11.8 |
+| **Gemini 4 Neon High (upper bound)** | 63.5 | 64.6 | 62.0 | **63.4** | 80.2 | 65.6 | 44.3 | 68.1 | 97.2 | 70.8 | 17.4 |
+
+* **Our best 1.5B model (plan 1) reaches about 60% of the upper bound** (38.3 against 63.4).
+* **The biggest gap is on hard questions** (0 to 4% against 44%) and on schema aware questions (about 55% against 97%).
+* **Vague questions are hard for every model:** Gemini gets only 17.4%, the same as our model A.
+
 ## Next steps
 
 1. Compare the 7B results with these 1.5B results.
