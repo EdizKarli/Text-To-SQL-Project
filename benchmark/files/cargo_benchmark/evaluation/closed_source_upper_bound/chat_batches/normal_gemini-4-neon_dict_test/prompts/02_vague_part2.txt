@@ -1,0 +1,396 @@
+You are an expert SQLite database assistant. Given the following SQLite database schema:
+```sql
+-- benchmark_meta: constants of the dataset (key/value pairs)
+CREATE TABLE benchmark_meta (
+  meta_key TEXT PRIMARY KEY, -- name of the constant, e.g. 'as_of_timestamp' (the dataset's 'today', 2025-12-20 00:00:00), 'seed', 'engine'
+  meta_value TEXT -- value of the constant
+);
+-- airports: airports in the network, one row per airport
+CREATE TABLE airports (
+  airport_id INTEGER PRIMARY KEY, -- airport id
+  iata_code TEXT, -- 3-letter IATA airport code, e.g. 'FRA'
+  icao_code TEXT, -- 4-letter ICAO airport code, e.g. 'EDDF'
+  name TEXT, -- airport name
+  city TEXT, -- city the airport serves
+  country TEXT, -- country of the airport
+  region TEXT, -- world region of the airport; values: 'north_america', 'europe', 'middle_east', 'asia_pacific'
+  timezone TEXT, -- IANA time zone, e.g. 'Europe/Berlin'
+  latitude REAL, -- latitude in degrees
+  longitude REAL, -- longitude in degrees
+  elevation_m INTEGER, -- elevation in metres
+  runway_count INTEGER, -- number of runways
+  longest_runway_m INTEGER, -- length of the longest runway in metres
+  is_cargo_hub INTEGER, -- 1 if the airport is a cargo hub, else 0
+  annual_cargo_capacity_t INTEGER, -- yearly cargo handling capacity in tonnes
+  has_24h_customs INTEGER, -- 1 if customs is open 24 hours, else 0
+  night_curfew INTEGER -- 1 if the airport has a night curfew, else 0
+);
+-- airlines: cargo airlines (carriers), one row per airline
+CREATE TABLE airlines (
+  airline_id INTEGER PRIMARY KEY, -- airline id
+  iata_code TEXT, -- 2-letter IATA airline code; flight numbers start with it
+  icao_code TEXT, -- 3-letter ICAO airline code
+  name TEXT, -- airline name
+  callsign TEXT, -- radio callsign
+  country TEXT, -- country of the airline
+  headquarters_city TEXT, -- city of the head office
+  founded_year INTEGER, -- year the airline was founded
+  home_hub_airport_id INTEGER REFERENCES airports(airport_id), -- the airline's home hub airport
+  alliance TEXT, -- airline alliance, NULL if none; values: 'CargoLink', 'SkyFreight Alliance'
+  is_cargo_only INTEGER, -- 1 if the airline flies only cargo (freighter-only), 0 if it also carries passengers
+  aoc_number TEXT, -- air operator certificate number
+  website TEXT, -- website address
+  contact_email TEXT -- contact e-mail address
+);
+-- aircraft_types: freighter aircraft models, one row per model
+CREATE TABLE aircraft_types (
+  type_id INTEGER PRIMARY KEY, -- aircraft type (model) id
+  model TEXT, -- model name, e.g. '747-8F'
+  icao_type_designator TEXT, -- ICAO type code, e.g. 'B748'
+  manufacturer TEXT, -- manufacturer, e.g. 'Boeing', 'Airbus'
+  engine_count INTEGER, -- number of engines; values: 2, 4
+  engine_model TEXT, -- engine model name
+  max_payload_kg INTEGER, -- maximum payload (cargo weight) in kg
+  max_volume_m3 REAL, -- maximum cargo volume in cubic metres
+  max_range_km INTEGER, -- maximum range in km
+  cruise_speed_kmh INTEGER, -- cruise speed in km/h
+  max_takeoff_weight_kg INTEGER, -- maximum take-off weight (MTOW) in kg
+  operating_empty_weight_kg INTEGER, -- operating empty weight in kg
+  fuel_capacity_kg INTEGER, -- fuel tank capacity in kg
+  fuel_burn_kg_per_hour INTEGER, -- typical fuel burn in kg per hour
+  main_deck_positions INTEGER, -- number of pallet positions on the main deck
+  wingspan_m REAL -- wingspan in metres
+);
+-- aircraft: individual aircraft (airframes) of the fleet, one row per aircraft
+CREATE TABLE aircraft (
+  aircraft_id INTEGER PRIMARY KEY, -- aircraft id
+  tail_number TEXT, -- registration / tail number, e.g. 'A6-266M'
+  serial_number TEXT, -- manufacturer serial number (MSN)
+  type_id INTEGER REFERENCES aircraft_types(type_id), -- aircraft model of this aircraft
+  airline_id INTEGER REFERENCES airlines(airline_id), -- airline that operates the aircraft
+  home_airport_id INTEGER REFERENCES airports(airport_id), -- home base airport of the aircraft
+  registration_country TEXT, -- country of registration
+  year_manufactured INTEGER, -- year the aircraft was built
+  delivery_date TEXT, -- date the aircraft was delivered to the airline
+  ownership TEXT, -- 'owned' or 'leased'
+  lessor_name TEXT, -- leasing company; only for leased aircraft
+  lease_end_date TEXT, -- date the lease ends; only for leased aircraft
+  total_flight_hours INTEGER, -- lifetime flight hours of the aircraft
+  total_cycles INTEGER, -- lifetime flight cycles (take-off and landing)
+  last_heavy_check_date TEXT, -- date of the last heavy maintenance check
+  status TEXT -- aircraft status: 'active', 'maintenance' or 'retired'; only active aircraft fly
+);
+-- customers: customers (shippers and freight forwarders) who book shipments
+CREATE TABLE customers (
+  customer_id INTEGER PRIMARY KEY, -- customer id
+  account_code TEXT, -- customer account code
+  name TEXT, -- customer (company) name
+  customer_type TEXT, -- kind of customer: 'freight_forwarder', 'shipper', 'manufacturer' or 'retailer'
+  country TEXT, -- customer's country
+  city TEXT, -- customer's city
+  address_line TEXT, -- street address
+  postal_code TEXT, -- postal code
+  contact_name TEXT, -- name of the contact person
+  contact_email TEXT, -- contact e-mail address
+  contact_phone TEXT, -- contact phone number
+  website TEXT, -- website address
+  sales_region TEXT, -- sales region the customer belongs to; values: 'north_america', 'south_america', 'europe', 'middle_east', 'asia_pacific'
+  credit_limit_usd REAL, -- credit limit in USD
+  payment_terms_days INTEGER, -- payment terms in days (invoice due this many days after issue); values: 15, 30, 45, 60
+  is_known_shipper INTEGER, -- 1 if the customer is a security-screened known shipper, else 0
+  loyalty_tier TEXT, -- loyalty tier: 'bronze', 'silver', 'gold' or 'platinum'
+  created_date TEXT -- date the customer account was created
+);
+-- warehouses: cargo warehouses (terminals) at airports
+CREATE TABLE warehouses (
+  warehouse_id INTEGER PRIMARY KEY, -- warehouse id
+  warehouse_code TEXT, -- warehouse code
+  airport_id INTEGER REFERENCES airports(airport_id), -- airport where the warehouse is
+  operator_name TEXT, -- ground-handling company that runs the warehouse
+  warehouse_type TEXT, -- kind of warehouse, e.g. 'general', 'cold_chain', 'dangerous_goods', 'express'
+  floor_area_m2 INTEGER, -- floor area in square metres
+  capacity_tonnes INTEGER, -- storage capacity in tonnes
+  cold_room_count INTEGER, -- number of cold rooms
+  min_temperature_c REAL, -- coldest room temperature in degrees C; NULL when there are no cold rooms
+  dock_door_count INTEGER, -- number of truck dock doors
+  has_dg_area INTEGER, -- 1 if it has a dangerous-goods area, else 0
+  is_bonded INTEGER, -- 1 if it is a customs-bonded warehouse, else 0
+  security_level TEXT, -- security level: 'high' or 'standard'
+  operates_24h INTEGER, -- 1 if open 24 hours a day, else 0
+  opened_year INTEGER, -- year the warehouse opened
+  monthly_rent_usd REAL -- monthly rent in USD
+);
+-- crew_members: crew members (pilots and loadmasters) employed by the airlines
+CREATE TABLE crew_members (
+  crew_member_id INTEGER PRIMARY KEY, -- crew member id
+  employee_number TEXT, -- employee number
+  first_name TEXT, -- first name
+  last_name TEXT, -- last name
+  email TEXT, -- e-mail address
+  airline_id INTEGER REFERENCES airlines(airline_id), -- airline that employs the crew member
+  base_airport_id INTEGER REFERENCES airports(airport_id), -- home base airport of the crew member
+  crew_rank TEXT, -- rank: 'captain', 'first_officer' or 'loadmaster'
+  type_rating_id INTEGER REFERENCES aircraft_types(type_id), -- aircraft model the pilot is qualified (type-rated) to fly; pilots only
+  license_number TEXT, -- pilot licence number; pilots only
+  license_expiry_date TEXT, -- date the pilot licence expires; pilots only
+  medical_expiry_date TEXT, -- date the medical certificate expires; pilots only
+  hire_date TEXT, -- date the crew member was hired
+  seniority_number INTEGER, -- seniority rank inside the airline (1 = most senior)
+  total_flight_hours INTEGER, -- lifetime flight hours of the crew member
+  is_active INTEGER -- 1 if currently active (employed and flying), else 0
+);
+-- flights: individual flights, one row per flight
+CREATE TABLE flights (
+  flight_id INTEGER PRIMARY KEY, -- flight id
+  flight_number TEXT, -- flight number = airline IATA code + 3 digits
+  flight_type TEXT, -- 'scheduled' or 'charter' operation
+  aircraft_id INTEGER REFERENCES aircraft(aircraft_id), -- aircraft that flies the flight
+  origin_airport_id INTEGER REFERENCES airports(airport_id), -- departure airport
+  destination_airport_id INTEGER REFERENCES airports(airport_id), -- arrival airport
+  scheduled_departure TEXT, -- planned departure time
+  scheduled_arrival TEXT, -- planned arrival time
+  actual_departure TEXT, -- actual departure time; completed flights only
+  actual_arrival TEXT, -- actual arrival time; completed flights only
+  departure_stand TEXT, -- parking stand at departure
+  arrival_stand TEXT, -- parking stand at arrival
+  distance_km INTEGER, -- flight distance in km
+  planned_cruise_altitude_ft INTEGER, -- planned cruise altitude in feet
+  takeoff_weight_kg INTEGER, -- actual take-off weight in kg; completed flights only
+  weather_at_departure TEXT, -- weather at departure, e.g. 'clear', 'rain', 'fog'; NULL for future flights; values: 'clear', 'cloudy', 'rain', 'snow', 'fog', 'thunderstorm'
+  delay_code TEXT, -- IATA delay code (text), only for completed flights that left more than 15 minutes late
+  cancellation_reason TEXT, -- reason for cancellation, e.g. 'weather'; cancelled flights only; values: 'weather', 'technical', 'crew', 'commercial', 'atc'
+  status TEXT -- flight status: 'scheduled' (not flown yet), 'completed' or 'cancelled'
+);
+-- crew_assignments: crew duties: which crew member works on which flight, one row per crew member per flight
+CREATE TABLE crew_assignments (
+  assignment_id INTEGER PRIMARY KEY, -- assignment id
+  flight_id INTEGER REFERENCES flights(flight_id), -- flight of this duty
+  crew_member_id INTEGER REFERENCES crew_members(crew_member_id), -- crew member of this duty
+  duty_role TEXT, -- role on this flight: 'captain', 'first_officer', 'relief_pilot' or 'loadmaster'
+  is_pilot_flying INTEGER, -- 1 if this pilot flies the aircraft on this flight (exactly one per flight), else 0
+  report_time TEXT, -- time the crew member reports for duty
+  release_time TEXT, -- time the crew member is released from duty
+  block_minutes_credited INTEGER, -- block minutes credited for the duty; completed duties only
+  rest_minutes_before INTEGER, -- rest minutes since the crew member's previous duty; NULL for the first duty
+  per_diem_usd REAL, -- daily allowance paid for the duty in USD
+  hotel_required INTEGER, -- 1 if a hotel night is needed, else 0
+  assignment_status TEXT -- 'rostered' (planned) or 'completed'
+);
+-- maintenance_records: maintenance work orders (checks and repairs) on aircraft
+CREATE TABLE maintenance_records (
+  maintenance_id INTEGER PRIMARY KEY, -- maintenance record id
+  work_order_number TEXT, -- work order number
+  aircraft_id INTEGER REFERENCES aircraft(aircraft_id), -- aircraft that was maintained
+  airport_id INTEGER REFERENCES airports(airport_id), -- airport where the work was done
+  check_type TEXT, -- kind of check: 'line', 'A_check', 'B_check', 'C_check' or 'unscheduled'
+  ata_chapter INTEGER, -- ATA chapter (aircraft system) worked on; unscheduled work only
+  mro_provider TEXT, -- maintenance company (MRO provider) that did the work
+  start_time TEXT, -- start time of the work
+  end_time TEXT, -- end time of the work; NULL while in progress
+  labor_hours REAL, -- labour hours; completed work only
+  parts_cost_usd REAL, -- cost of parts in USD; completed work only
+  labor_cost_usd REAL, -- cost of labour in USD; completed work only
+  deferred_items_count INTEGER, -- number of defects deferred to later
+  is_aog INTEGER, -- 1 if the aircraft was grounded unexpectedly (AOG, aircraft on ground), else 0
+  next_due_date TEXT, -- date the next check of this kind is due
+  status TEXT -- 'planned', 'in_progress' or 'completed'
+);
+-- fuel_uplifts: fuel loaded into an aircraft before a completed flight, one row per flight
+CREATE TABLE fuel_uplifts (
+  fuel_uplift_id INTEGER PRIMARY KEY, -- fuel uplift id
+  fuel_ticket_number TEXT, -- fuel ticket number
+  flight_id INTEGER REFERENCES flights(flight_id), -- flight the fuel was loaded for
+  airport_id INTEGER REFERENCES airports(airport_id), -- airport where the fuel was loaded (the flight's origin)
+  supplier_name TEXT, -- fuel supplier
+  fuel_type TEXT, -- fuel type, 'Jet A' or 'Jet A-1'
+  delivery_method TEXT, -- how the fuel was delivered: 'hydrant' or 'truck'
+  uplift_time TEXT, -- time of fuelling
+  quantity_kg INTEGER, -- fuel loaded in kg
+  quantity_litres INTEGER, -- fuel loaded in litres
+  density_kg_per_l REAL, -- fuel density in kg per litre
+  price_usd_per_litre REAL, -- fuel price in USD per litre
+  total_cost_usd REAL, -- total fuel bill in USD
+  saf_blend_pct REAL, -- share of sustainable aviation fuel (SAF) in percent, 0 if none
+  fuel_burned_kg INTEGER, -- fuel burned on the flight in kg
+  co2_emissions_kg INTEGER -- CO2 emitted on the flight in kg
+);
+-- shipments: shipments (consignments) booked by customers, one row per shipment
+CREATE TABLE shipments (
+  shipment_id INTEGER PRIMARY KEY, -- shipment id
+  awb_number TEXT, -- air waybill number, e.g. '901-10053470'
+  customer_id INTEGER REFERENCES customers(customer_id), -- customer who booked the shipment
+  customer_reference TEXT, -- customer's own reference
+  consignee_name TEXT, -- receiver of the goods
+  origin_airport_id INTEGER REFERENCES airports(airport_id), -- airport where the shipment starts
+  destination_airport_id INTEGER REFERENCES airports(airport_id), -- final destination airport
+  booking_date TEXT, -- date the shipment was booked
+  requested_delivery_date TEXT, -- delivery date the customer asked for
+  service_level TEXT, -- 'express', 'standard' or 'economy'
+  commodity_category TEXT, -- kind of goods, e.g. 'pharmaceuticals', 'perishables', 'electronics'; values: 'electronics', 'pharmaceuticals', 'perishables', 'automotive_parts', 'apparel', 'machinery', 'documents'
+  pieces INTEGER, -- number of pieces
+  total_weight_kg REAL, -- actual weight in kg
+  total_volume_m3 REAL, -- volume in cubic metres
+  chargeable_weight_kg REAL, -- weight that is charged, in kg = max(actual weight, volume x 167)
+  declared_value_usd REAL, -- declared value of the goods in USD
+  is_dangerous_goods INTEGER, -- 1 if dangerous goods, else 0
+  dg_class TEXT, -- dangerous goods class; NULL if not dangerous goods; values: '2.2', '3', '8', '9'
+  is_temperature_controlled INTEGER, -- 1 if the shipment needs temperature control, else 0
+  min_temperature_c REAL, -- lowest allowed temperature in degrees C; temperature-controlled only
+  max_temperature_c REAL, -- highest allowed temperature in degrees C; temperature-controlled only
+  status TEXT -- 'booked', 'in_transit', 'delivered' (last leg landed) or 'cancelled'
+);
+-- flight_cargo: shipment legs: which shipment is carried on which flight (a shipment has 1 or 2 legs)
+CREATE TABLE flight_cargo (
+  flight_cargo_id INTEGER PRIMARY KEY, -- shipment leg id
+  shipment_id INTEGER REFERENCES shipments(shipment_id), -- shipment carried
+  flight_id INTEGER REFERENCES flights(flight_id), -- flight that carries it
+  leg_number INTEGER, -- leg number: 1 = first flight, 2 = connecting flight
+  uld_type TEXT, -- unit load device type: 'PMC', 'PAG' (pallets), 'AKE', 'RKN' (containers) or 'BULK'
+  uld_number TEXT, -- ULD number; NULL for bulk cargo
+  deck TEXT, -- deck where it is loaded: 'main' or 'lower'
+  position_code TEXT, -- loading position on the aircraft
+  load_sequence INTEGER, -- loading order on the flight
+  seal_number TEXT, -- security seal number on high-value ULDs
+  loaded_at TEXT, -- time it was loaded; flown legs only
+  leg_status TEXT -- status of this leg: 'planned' or 'flown'
+);
+-- invoices: invoices for shipments, one per departed shipment
+CREATE TABLE invoices (
+  invoice_id INTEGER PRIMARY KEY, -- invoice id
+  invoice_number TEXT, -- invoice number
+  shipment_id INTEGER REFERENCES shipments(shipment_id), -- shipment that is invoiced (the customer is the shipment's customer)
+  issued_date TEXT, -- date the invoice was issued
+  due_date TEXT, -- date payment is due
+  payment_terms_days INTEGER, -- payment terms in days; values: 15, 30, 45, 60
+  freight_charge_usd REAL, -- freight charge in USD
+  fuel_surcharge_usd REAL, -- fuel surcharge in USD
+  security_fee_usd REAL, -- security fee in USD
+  handling_fee_usd REAL, -- handling fee in USD
+  dg_surcharge_usd REAL, -- dangerous goods surcharge in USD, 0 if none
+  discount_usd REAL, -- discount in USD
+  amount_usd REAL, -- total amount due in USD = charges + fees + surcharges - discount
+  sent_via TEXT, -- how the invoice was sent: 'email', 'portal' or 'edi'
+  status TEXT -- 'unpaid', 'partially_paid' or 'paid'
+);
+-- payments: payments received from customers against invoices
+CREATE TABLE payments (
+  payment_id INTEGER PRIMARY KEY, -- payment id
+  payment_reference TEXT, -- payment reference
+  invoice_id INTEGER REFERENCES invoices(invoice_id), -- invoice that is paid
+  customer_id INTEGER REFERENCES customers(customer_id), -- customer who paid
+  payment_date TEXT, -- date of payment
+  amount_usd REAL, -- amount paid in USD
+  original_currency TEXT, -- currency the customer paid in, e.g. 'EUR', 'USD'
+  original_amount REAL, -- amount in the original currency
+  exchange_rate_to_usd REAL, -- USD per 1 unit of the original currency
+  method TEXT, -- payment method: 'wire_transfer', 'ach' or 'credit_card'
+  bank_charges_usd REAL, -- bank fees in USD
+  is_reconciled INTEGER -- 1 if reconciled by finance, else 0
+);
+-- incidents: incidents (damage, delay, loss, temperature problems...) on a shipment leg
+CREATE TABLE incidents (
+  incident_id INTEGER PRIMARY KEY, -- incident id
+  flight_cargo_id INTEGER REFERENCES flight_cargo(flight_cargo_id), -- shipment leg where it happened
+  airport_id INTEGER REFERENCES airports(airport_id), -- airport where it was reported (destination of the leg)
+  warehouse_id INTEGER REFERENCES warehouses(warehouse_id), -- warehouse involved, if any
+  incident_type TEXT, -- kind of incident, e.g. 'damage', 'delay', 'loss'; values: 'damage', 'delay', 'missing_documents', 'temperature_excursion', 'loss'
+  severity TEXT, -- severity, e.g. 'low', 'medium', 'high'
+  root_cause TEXT, -- root cause, e.g. 'packaging', 'handling', 'weather'; values: 'handling', 'packaging', 'weather', 'documentation', 'equipment', 'unknown'
+  reported_by TEXT, -- who reported it; values: 'ground_handler', 'crew', 'customer', 'customs'
+  reported_at TEXT, -- time it was reported
+  pieces_affected INTEGER, -- number of pieces affected
+  delay_minutes INTEGER, -- delay in minutes; delay incidents only
+  claim_amount_usd REAL, -- amount the customer may claim in USD
+  corrective_action TEXT, -- action taken; resolved incidents only; values: 'repacked', 'rerouted', 'compensated', 'documents_supplied', 'no_action'
+  resolved INTEGER, -- 1 if resolved, else 0
+  resolved_at TEXT -- time it was resolved
+);
+-- insurance_claims: insurance claims filed for incidents, one per incident
+CREATE TABLE insurance_claims (
+  claim_id INTEGER PRIMARY KEY, -- claim id
+  claim_number TEXT, -- claim number
+  incident_id INTEGER REFERENCES incidents(incident_id), -- incident the claim is for
+  customer_id INTEGER REFERENCES customers(customer_id), -- customer who claims (the shipment's owner)
+  policy_number TEXT, -- insurance policy number
+  insurer_name TEXT, -- insurance company
+  coverage_type TEXT, -- kind of insurance cover: 'all_risk' or 'named_perils'
+  filed_date TEXT, -- date the claim was filed
+  claimed_amount_usd REAL, -- amount claimed in USD
+  deductible_usd REAL, -- deductible in USD
+  approved_amount_usd REAL, -- amount approved in USD; NULL if not approved
+  status TEXT, -- 'filed', 'under_review', 'approved', 'rejected' or 'paid'
+  decision_date TEXT, -- date of the decision
+  rejection_reason TEXT, -- reason for rejection; rejected claims only; values: 'inadequate_packaging', 'late_notification', 'excluded_cause', 'insufficient_documentation'
+  settlement_date TEXT, -- date the claim was paid
+  adjuster_name TEXT -- claims adjuster
+);
+-- customs_declarations: customs declarations (export and import) for cross-border shipments
+CREATE TABLE customs_declarations (
+  declaration_id INTEGER PRIMARY KEY, -- declaration id
+  declaration_number TEXT, -- declaration number
+  shipment_id INTEGER REFERENCES shipments(shipment_id), -- shipment declared
+  warehouse_id INTEGER REFERENCES warehouses(warehouse_id), -- bonded warehouse where it is lodged
+  declaration_type TEXT, -- 'export' or 'import'
+  customs_country TEXT, -- country whose customs handles the declaration
+  hs_code TEXT, -- 6-digit harmonized system tariff code
+  goods_description TEXT, -- description of the goods
+  customs_value_usd REAL, -- customs value of the goods in USD
+  duty_rate_pct REAL, -- duty rate in percent
+  duty_amount_usd REAL, -- duty to pay in USD
+  vat_amount_usd REAL, -- import VAT in USD
+  broker_name TEXT, -- customs broker
+  inspection_required INTEGER, -- 1 if a physical inspection was required, else 0
+  inspection_result TEXT, -- result of the inspection: 'passed' or 'discrepancy'; NULL if no inspection
+  submitted_at TEXT, -- time the declaration was submitted
+  cleared_at TEXT, -- time customs cleared it
+  status TEXT -- 'pending', 'cleared' or 'held'
+);
+-- tracking_events: tracking scans of shipments (status events)
+CREATE TABLE tracking_events (
+  event_id INTEGER PRIMARY KEY, -- event id
+  shipment_id INTEGER REFERENCES shipments(shipment_id), -- shipment scanned
+  flight_id INTEGER REFERENCES flights(flight_id), -- flight; DEP and ARR events only
+  airport_id INTEGER REFERENCES airports(airport_id), -- airport of the event
+  warehouse_id INTEGER REFERENCES warehouses(warehouse_id), -- warehouse; RCS, RCF, NFD and DLV events only
+  event_code TEXT, -- event: BKD booked, RCS received from shipper, DEP departed, ARR arrived, RCF received from flight, NFD consignee notified, DLV delivered (handed over) to consignee, CAN cancelled; values: 'RCS', 'RCF', 'NFD', 'DLV'
+  event_time TEXT, -- time of the event
+  pieces INTEGER, -- pieces counted
+  weight_kg REAL, -- scale weight in kg; RCS events only
+  temperature_c REAL, -- temperature reading in degrees C; temperature-controlled shipments only
+  recorded_by TEXT, -- source of the scan: 'ground_handler', 'customer_portal' or 'system'
+  scanner_id TEXT -- handheld scanner id; ground-handler events only
+);
+```
+
+Answer ALL 24 questions independently using ONLY the tables and columns defined above.
+Rules:
+1. Write one valid read-only SQLite query per question (SELECT or WITH ... SELECT only).
+2. Return only the columns each question asks for.
+3. Output ONLY a single valid JSON object mapping every exact question ID to its single-line SQL query (no markdown comments or explanations outside the JSON object; escape any double quotes inside SQL).
+Example format: {"E45-VAG": "SELECT ...", "M41-VAG": "SELECT ..."}
+
+Questions:
+- E45-VAG: Not cargo-only airlines?
+- M41-VAG: Airline hubs?
+- H44-VAG: Top captain per airline?
+- E55-VAG: Warehouses that close?
+- M54-VAG: Top destinations?
+- H56-VAG: Top routes per airline?
+- E56-VAG: Priciest warehouses?
+- M56-VAG: Cold shipments per month?
+- H63-VAG: Captains with many partners?
+- E63-VAG: Average flight length?
+- M59-VAG: Invoice size by service?
+- H65-VAG: Most utilised planes?
+- E64-VAG: Code 93 delays?
+- M62-VAG: Incidents by cause?
+- H66-VAG: Customs gap by country?
+- E66-VAG: Loadmaster allowances?
+- M72-VAG: Per diem by airline?
+- H68-VAG: Insurer performance?
+- E69-VAG: Who does our maintenance?
+- M74-VAG: Cancellations per month?
+- H69-VAG: Top customers per region?
+- E71-VAG: Open work orders?
+- M77-VAG: Express lead times?
+- H75-VAG: Longest flying streaks?

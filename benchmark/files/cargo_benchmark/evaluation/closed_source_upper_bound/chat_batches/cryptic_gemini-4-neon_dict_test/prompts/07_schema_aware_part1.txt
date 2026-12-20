@@ -1,0 +1,396 @@
+You are an expert SQLite database assistant. Given the following SQLite database schema:
+```sql
+-- ts4p: constants of the dataset (key/value pairs)
+CREATE TABLE ts4p (
+  c01 TEXT PRIMARY KEY, -- name of the constant, e.g. 'as_of_timestamp' (the dataset's 'today', 2025-12-20 00:00:00), 'seed', 'engine'
+  c02 TEXT -- value of the constant
+);
+-- ts53: airports in the network, one row per airport
+CREATE TABLE ts53 (
+  c01 INTEGER PRIMARY KEY, -- airport id
+  c02 TEXT, -- 3-letter IATA airport code, e.g. 'FRA'
+  c03 TEXT, -- 4-letter ICAO airport code, e.g. 'EDDF'
+  c04 TEXT, -- airport name
+  c05 TEXT, -- city the airport serves
+  c06 TEXT, -- country of the airport
+  c07 TEXT, -- world region of the airport; values: 'north_america', 'europe', 'middle_east', 'asia_pacific'
+  c08 TEXT, -- IANA time zone, e.g. 'Europe/Berlin'
+  c09 REAL, -- latitude in degrees
+  c10 REAL, -- longitude in degrees
+  c11 INTEGER, -- elevation in metres
+  c12 INTEGER, -- number of runways
+  c13 INTEGER, -- length of the longest runway in metres
+  c14 INTEGER, -- 1 if the airport is a cargo hub, else 0
+  c15 INTEGER, -- yearly cargo handling capacity in tonnes
+  c16 INTEGER, -- 1 if customs is open 24 hours, else 0
+  c17 INTEGER -- 1 if the airport has a night curfew, else 0
+);
+-- twxv: cargo airlines (carriers), one row per airline
+CREATE TABLE twxv (
+  c01 INTEGER PRIMARY KEY, -- airline id
+  c02 TEXT, -- 2-letter IATA airline code; flight numbers start with it
+  c03 TEXT, -- 3-letter ICAO airline code
+  c04 TEXT, -- airline name
+  c05 TEXT, -- radio callsign
+  c06 TEXT, -- country of the airline
+  c07 TEXT, -- city of the head office
+  c08 INTEGER, -- year the airline was founded
+  c09 INTEGER REFERENCES ts53(c01), -- the airline's home hub airport
+  c10 TEXT, -- airline alliance, NULL if none; values: 'CargoLink', 'SkyFreight Alliance'
+  c11 INTEGER, -- 1 if the airline flies only cargo (freighter-only), 0 if it also carries passengers
+  c12 TEXT, -- air operator certificate number
+  c13 TEXT, -- website address
+  c14 TEXT -- contact e-mail address
+);
+-- tumf: freighter aircraft models, one row per model
+CREATE TABLE tumf (
+  c01 INTEGER PRIMARY KEY, -- aircraft type (model) id
+  c02 TEXT, -- model name, e.g. '747-8F'
+  c03 TEXT, -- ICAO type code, e.g. 'B748'
+  c04 TEXT, -- manufacturer, e.g. 'Boeing', 'Airbus'
+  c05 INTEGER, -- number of engines; values: 2, 4
+  c06 TEXT, -- engine model name
+  c07 INTEGER, -- maximum payload (cargo weight) in kg
+  c08 REAL, -- maximum cargo volume in cubic metres
+  c09 INTEGER, -- maximum range in km
+  c10 INTEGER, -- cruise speed in km/h
+  c11 INTEGER, -- maximum take-off weight (MTOW) in kg
+  c12 INTEGER, -- operating empty weight in kg
+  c13 INTEGER, -- fuel tank capacity in kg
+  c14 INTEGER, -- typical fuel burn in kg per hour
+  c15 INTEGER, -- number of pallet positions on the main deck
+  c16 REAL -- wingspan in metres
+);
+-- tu5q: individual aircraft (airframes) of the fleet, one row per aircraft
+CREATE TABLE tu5q (
+  c01 INTEGER PRIMARY KEY, -- aircraft id
+  c02 TEXT, -- registration / tail number, e.g. 'A6-266M'
+  c03 TEXT, -- manufacturer serial number (MSN)
+  c04 INTEGER REFERENCES tumf(c01), -- aircraft model of this aircraft
+  c05 INTEGER REFERENCES twxv(c01), -- airline that operates the aircraft
+  c06 INTEGER REFERENCES ts53(c01), -- home base airport of the aircraft
+  c07 TEXT, -- country of registration
+  c08 INTEGER, -- year the aircraft was built
+  c09 TEXT, -- date the aircraft was delivered to the airline
+  c10 TEXT, -- 'owned' or 'leased'
+  c11 TEXT, -- leasing company; only for leased aircraft
+  c12 TEXT, -- date the lease ends; only for leased aircraft
+  c13 INTEGER, -- lifetime flight hours of the aircraft
+  c14 INTEGER, -- lifetime flight cycles (take-off and landing)
+  c15 TEXT, -- date of the last heavy maintenance check
+  c16 TEXT -- aircraft status: 'active', 'maintenance' or 'retired'; only active aircraft fly
+);
+-- th77: customers (shippers and freight forwarders) who book shipments
+CREATE TABLE th77 (
+  c01 INTEGER PRIMARY KEY, -- customer id
+  c02 TEXT, -- customer account code
+  c03 TEXT, -- customer (company) name
+  c04 TEXT, -- kind of customer: 'freight_forwarder', 'shipper', 'manufacturer' or 'retailer'
+  c05 TEXT, -- customer's country
+  c06 TEXT, -- customer's city
+  c07 TEXT, -- street address
+  c08 TEXT, -- postal code
+  c09 TEXT, -- name of the contact person
+  c10 TEXT, -- contact e-mail address
+  c11 TEXT, -- contact phone number
+  c12 TEXT, -- website address
+  c13 TEXT, -- sales region the customer belongs to; values: 'north_america', 'south_america', 'europe', 'middle_east', 'asia_pacific'
+  c14 REAL, -- credit limit in USD
+  c15 INTEGER, -- payment terms in days (invoice due this many days after issue); values: 15, 30, 45, 60
+  c16 INTEGER, -- 1 if the customer is a security-screened known shipper, else 0
+  c17 TEXT, -- loyalty tier: 'bronze', 'silver', 'gold' or 'platinum'
+  c18 TEXT -- date the customer account was created
+);
+-- trhn: cargo warehouses (terminals) at airports
+CREATE TABLE trhn (
+  c01 INTEGER PRIMARY KEY, -- warehouse id
+  c02 TEXT, -- warehouse code
+  c03 INTEGER REFERENCES ts53(c01), -- airport where the warehouse is
+  c04 TEXT, -- ground-handling company that runs the warehouse
+  c05 TEXT, -- kind of warehouse, e.g. 'general', 'cold_chain', 'dangerous_goods', 'express'
+  c06 INTEGER, -- floor area in square metres
+  c07 INTEGER, -- storage capacity in tonnes
+  c08 INTEGER, -- number of cold rooms
+  c09 REAL, -- coldest room temperature in degrees C; NULL when there are no cold rooms
+  c10 INTEGER, -- number of truck dock doors
+  c11 INTEGER, -- 1 if it has a dangerous-goods area, else 0
+  c12 INTEGER, -- 1 if it is a customs-bonded warehouse, else 0
+  c13 TEXT, -- security level: 'high' or 'standard'
+  c14 INTEGER, -- 1 if open 24 hours a day, else 0
+  c15 INTEGER, -- year the warehouse opened
+  c16 REAL -- monthly rent in USD
+);
+-- t6sc: crew members (pilots and loadmasters) employed by the airlines
+CREATE TABLE t6sc (
+  c01 INTEGER PRIMARY KEY, -- crew member id
+  c02 TEXT, -- employee number
+  c03 TEXT, -- first name
+  c04 TEXT, -- last name
+  c05 TEXT, -- e-mail address
+  c06 INTEGER REFERENCES twxv(c01), -- airline that employs the crew member
+  c07 INTEGER REFERENCES ts53(c01), -- home base airport of the crew member
+  c08 TEXT, -- rank: 'captain', 'first_officer' or 'loadmaster'
+  c09 INTEGER REFERENCES tumf(c01), -- aircraft model the pilot is qualified (type-rated) to fly; pilots only
+  c10 TEXT, -- pilot licence number; pilots only
+  c11 TEXT, -- date the pilot licence expires; pilots only
+  c12 TEXT, -- date the medical certificate expires; pilots only
+  c13 TEXT, -- date the crew member was hired
+  c14 INTEGER, -- seniority rank inside the airline (1 = most senior)
+  c15 INTEGER, -- lifetime flight hours of the crew member
+  c16 INTEGER -- 1 if currently active (employed and flying), else 0
+);
+-- tx7n: individual flights, one row per flight
+CREATE TABLE tx7n (
+  c01 INTEGER PRIMARY KEY, -- flight id
+  c02 TEXT, -- flight number = airline IATA code + 3 digits
+  c03 TEXT, -- 'scheduled' or 'charter' operation
+  c04 INTEGER REFERENCES tu5q(c01), -- aircraft that flies the flight
+  c05 INTEGER REFERENCES ts53(c01), -- departure airport
+  c06 INTEGER REFERENCES ts53(c01), -- arrival airport
+  c07 TEXT, -- planned departure time
+  c08 TEXT, -- planned arrival time
+  c09 TEXT, -- actual departure time; completed flights only
+  c10 TEXT, -- actual arrival time; completed flights only
+  c11 TEXT, -- parking stand at departure
+  c12 TEXT, -- parking stand at arrival
+  c13 INTEGER, -- flight distance in km
+  c14 INTEGER, -- planned cruise altitude in feet
+  c15 INTEGER, -- actual take-off weight in kg; completed flights only
+  c16 TEXT, -- weather at departure, e.g. 'clear', 'rain', 'fog'; NULL for future flights; values: 'clear', 'cloudy', 'rain', 'snow', 'fog', 'thunderstorm'
+  c17 TEXT, -- IATA delay code (text), only for completed flights that left more than 15 minutes late
+  c18 TEXT, -- reason for cancellation, e.g. 'weather'; cancelled flights only; values: 'weather', 'technical', 'crew', 'commercial', 'atc'
+  c19 TEXT -- flight status: 'scheduled' (not flown yet), 'completed' or 'cancelled'
+);
+-- tpsn: crew duties: which crew member works on which flight, one row per crew member per flight
+CREATE TABLE tpsn (
+  c01 INTEGER PRIMARY KEY, -- assignment id
+  c02 INTEGER REFERENCES tx7n(c01), -- flight of this duty
+  c03 INTEGER REFERENCES t6sc(c01), -- crew member of this duty
+  c04 TEXT, -- role on this flight: 'captain', 'first_officer', 'relief_pilot' or 'loadmaster'
+  c05 INTEGER, -- 1 if this pilot flies the aircraft on this flight (exactly one per flight), else 0
+  c06 TEXT, -- time the crew member reports for duty
+  c07 TEXT, -- time the crew member is released from duty
+  c08 INTEGER, -- block minutes credited for the duty; completed duties only
+  c09 INTEGER, -- rest minutes since the crew member's previous duty; NULL for the first duty
+  c10 REAL, -- daily allowance paid for the duty in USD
+  c11 INTEGER, -- 1 if a hotel night is needed, else 0
+  c12 TEXT -- 'rostered' (planned) or 'completed'
+);
+-- tcse: maintenance work orders (checks and repairs) on aircraft
+CREATE TABLE tcse (
+  c01 INTEGER PRIMARY KEY, -- maintenance record id
+  c02 TEXT, -- work order number
+  c03 INTEGER REFERENCES tu5q(c01), -- aircraft that was maintained
+  c04 INTEGER REFERENCES ts53(c01), -- airport where the work was done
+  c05 TEXT, -- kind of check: 'line', 'A_check', 'B_check', 'C_check' or 'unscheduled'
+  c06 INTEGER, -- ATA chapter (aircraft system) worked on; unscheduled work only
+  c07 TEXT, -- maintenance company (MRO provider) that did the work
+  c08 TEXT, -- start time of the work
+  c09 TEXT, -- end time of the work; NULL while in progress
+  c10 REAL, -- labour hours; completed work only
+  c11 REAL, -- cost of parts in USD; completed work only
+  c12 REAL, -- cost of labour in USD; completed work only
+  c13 INTEGER, -- number of defects deferred to later
+  c14 INTEGER, -- 1 if the aircraft was grounded unexpectedly (AOG, aircraft on ground), else 0
+  c15 TEXT, -- date the next check of this kind is due
+  c16 TEXT -- 'planned', 'in_progress' or 'completed'
+);
+-- t875: fuel loaded into an aircraft before a completed flight, one row per flight
+CREATE TABLE t875 (
+  c01 INTEGER PRIMARY KEY, -- fuel uplift id
+  c02 TEXT, -- fuel ticket number
+  c03 INTEGER REFERENCES tx7n(c01), -- flight the fuel was loaded for
+  c04 INTEGER REFERENCES ts53(c01), -- airport where the fuel was loaded (the flight's origin)
+  c05 TEXT, -- fuel supplier
+  c06 TEXT, -- fuel type, 'Jet A' or 'Jet A-1'
+  c07 TEXT, -- how the fuel was delivered: 'hydrant' or 'truck'
+  c08 TEXT, -- time of fuelling
+  c09 INTEGER, -- fuel loaded in kg
+  c10 INTEGER, -- fuel loaded in litres
+  c11 REAL, -- fuel density in kg per litre
+  c12 REAL, -- fuel price in USD per litre
+  c13 REAL, -- total fuel bill in USD
+  c14 REAL, -- share of sustainable aviation fuel (SAF) in percent, 0 if none
+  c15 INTEGER, -- fuel burned on the flight in kg
+  c16 INTEGER -- CO2 emitted on the flight in kg
+);
+-- t89v: shipments (consignments) booked by customers, one row per shipment
+CREATE TABLE t89v (
+  c01 INTEGER PRIMARY KEY, -- shipment id
+  c02 TEXT, -- air waybill number, e.g. '901-10053470'
+  c03 INTEGER REFERENCES th77(c01), -- customer who booked the shipment
+  c04 TEXT, -- customer's own reference
+  c05 TEXT, -- receiver of the goods
+  c06 INTEGER REFERENCES ts53(c01), -- airport where the shipment starts
+  c07 INTEGER REFERENCES ts53(c01), -- final destination airport
+  c08 TEXT, -- date the shipment was booked
+  c09 TEXT, -- delivery date the customer asked for
+  c10 TEXT, -- 'express', 'standard' or 'economy'
+  c11 TEXT, -- kind of goods, e.g. 'pharmaceuticals', 'perishables', 'electronics'; values: 'electronics', 'pharmaceuticals', 'perishables', 'automotive_parts', 'apparel', 'machinery', 'documents'
+  c12 INTEGER, -- number of pieces
+  c13 REAL, -- actual weight in kg
+  c14 REAL, -- volume in cubic metres
+  c15 REAL, -- weight that is charged, in kg = max(actual weight, volume x 167)
+  c16 REAL, -- declared value of the goods in USD
+  c17 INTEGER, -- 1 if dangerous goods, else 0
+  c18 TEXT, -- dangerous goods class; NULL if not dangerous goods; values: '2.2', '3', '8', '9'
+  c19 INTEGER, -- 1 if the shipment needs temperature control, else 0
+  c20 REAL, -- lowest allowed temperature in degrees C; temperature-controlled only
+  c21 REAL, -- highest allowed temperature in degrees C; temperature-controlled only
+  c22 TEXT -- 'booked', 'in_transit', 'delivered' (last leg landed) or 'cancelled'
+);
+-- tg6t: shipment legs: which shipment is carried on which flight (a shipment has 1 or 2 legs)
+CREATE TABLE tg6t (
+  c01 INTEGER PRIMARY KEY, -- shipment leg id
+  c02 INTEGER REFERENCES t89v(c01), -- shipment carried
+  c03 INTEGER REFERENCES tx7n(c01), -- flight that carries it
+  c04 INTEGER, -- leg number: 1 = first flight, 2 = connecting flight
+  c05 TEXT, -- unit load device type: 'PMC', 'PAG' (pallets), 'AKE', 'RKN' (containers) or 'BULK'
+  c06 TEXT, -- ULD number; NULL for bulk cargo
+  c07 TEXT, -- deck where it is loaded: 'main' or 'lower'
+  c08 TEXT, -- loading position on the aircraft
+  c09 INTEGER, -- loading order on the flight
+  c10 TEXT, -- security seal number on high-value ULDs
+  c11 TEXT, -- time it was loaded; flown legs only
+  c12 TEXT -- status of this leg: 'planned' or 'flown'
+);
+-- tajj: invoices for shipments, one per departed shipment
+CREATE TABLE tajj (
+  c01 INTEGER PRIMARY KEY, -- invoice id
+  c02 TEXT, -- invoice number
+  c03 INTEGER REFERENCES t89v(c01), -- shipment that is invoiced (the customer is the shipment's customer)
+  c04 TEXT, -- date the invoice was issued
+  c05 TEXT, -- date payment is due
+  c06 INTEGER, -- payment terms in days; values: 15, 30, 45, 60
+  c07 REAL, -- freight charge in USD
+  c08 REAL, -- fuel surcharge in USD
+  c09 REAL, -- security fee in USD
+  c10 REAL, -- handling fee in USD
+  c11 REAL, -- dangerous goods surcharge in USD, 0 if none
+  c12 REAL, -- discount in USD
+  c13 REAL, -- total amount due in USD = charges + fees + surcharges - discount
+  c14 TEXT, -- how the invoice was sent: 'email', 'portal' or 'edi'
+  c15 TEXT -- 'unpaid', 'partially_paid' or 'paid'
+);
+-- t8tg: payments received from customers against invoices
+CREATE TABLE t8tg (
+  c01 INTEGER PRIMARY KEY, -- payment id
+  c02 TEXT, -- payment reference
+  c03 INTEGER REFERENCES tajj(c01), -- invoice that is paid
+  c04 INTEGER REFERENCES th77(c01), -- customer who paid
+  c05 TEXT, -- date of payment
+  c06 REAL, -- amount paid in USD
+  c07 TEXT, -- currency the customer paid in, e.g. 'EUR', 'USD'
+  c08 REAL, -- amount in the original currency
+  c09 REAL, -- USD per 1 unit of the original currency
+  c10 TEXT, -- payment method: 'wire_transfer', 'ach' or 'credit_card'
+  c11 REAL, -- bank fees in USD
+  c12 INTEGER -- 1 if reconciled by finance, else 0
+);
+-- t95g: incidents (damage, delay, loss, temperature problems...) on a shipment leg
+CREATE TABLE t95g (
+  c01 INTEGER PRIMARY KEY, -- incident id
+  c02 INTEGER REFERENCES tg6t(c01), -- shipment leg where it happened
+  c03 INTEGER REFERENCES ts53(c01), -- airport where it was reported (destination of the leg)
+  c04 INTEGER REFERENCES trhn(c01), -- warehouse involved, if any
+  c05 TEXT, -- kind of incident, e.g. 'damage', 'delay', 'loss'; values: 'damage', 'delay', 'missing_documents', 'temperature_excursion', 'loss'
+  c06 TEXT, -- severity, e.g. 'low', 'medium', 'high'
+  c07 TEXT, -- root cause, e.g. 'packaging', 'handling', 'weather'; values: 'handling', 'packaging', 'weather', 'documentation', 'equipment', 'unknown'
+  c08 TEXT, -- who reported it; values: 'ground_handler', 'crew', 'customer', 'customs'
+  c09 TEXT, -- time it was reported
+  c10 INTEGER, -- number of pieces affected
+  c11 INTEGER, -- delay in minutes; delay incidents only
+  c12 REAL, -- amount the customer may claim in USD
+  c13 TEXT, -- action taken; resolved incidents only; values: 'repacked', 'rerouted', 'compensated', 'documents_supplied', 'no_action'
+  c14 INTEGER, -- 1 if resolved, else 0
+  c15 TEXT -- time it was resolved
+);
+-- tm8a: insurance claims filed for incidents, one per incident
+CREATE TABLE tm8a (
+  c01 INTEGER PRIMARY KEY, -- claim id
+  c02 TEXT, -- claim number
+  c03 INTEGER REFERENCES t95g(c01), -- incident the claim is for
+  c04 INTEGER REFERENCES th77(c01), -- customer who claims (the shipment's owner)
+  c05 TEXT, -- insurance policy number
+  c06 TEXT, -- insurance company
+  c07 TEXT, -- kind of insurance cover: 'all_risk' or 'named_perils'
+  c08 TEXT, -- date the claim was filed
+  c09 REAL, -- amount claimed in USD
+  c10 REAL, -- deductible in USD
+  c11 REAL, -- amount approved in USD; NULL if not approved
+  c12 TEXT, -- 'filed', 'under_review', 'approved', 'rejected' or 'paid'
+  c13 TEXT, -- date of the decision
+  c14 TEXT, -- reason for rejection; rejected claims only; values: 'inadequate_packaging', 'late_notification', 'excluded_cause', 'insufficient_documentation'
+  c15 TEXT, -- date the claim was paid
+  c16 TEXT -- claims adjuster
+);
+-- t3v5: customs declarations (export and import) for cross-border shipments
+CREATE TABLE t3v5 (
+  c01 INTEGER PRIMARY KEY, -- declaration id
+  c02 TEXT, -- declaration number
+  c03 INTEGER REFERENCES t89v(c01), -- shipment declared
+  c04 INTEGER REFERENCES trhn(c01), -- bonded warehouse where it is lodged
+  c05 TEXT, -- 'export' or 'import'
+  c06 TEXT, -- country whose customs handles the declaration
+  c07 TEXT, -- 6-digit harmonized system tariff code
+  c08 TEXT, -- description of the goods
+  c09 REAL, -- customs value of the goods in USD
+  c10 REAL, -- duty rate in percent
+  c11 REAL, -- duty to pay in USD
+  c12 REAL, -- import VAT in USD
+  c13 TEXT, -- customs broker
+  c14 INTEGER, -- 1 if a physical inspection was required, else 0
+  c15 TEXT, -- result of the inspection: 'passed' or 'discrepancy'; NULL if no inspection
+  c16 TEXT, -- time the declaration was submitted
+  c17 TEXT, -- time customs cleared it
+  c18 TEXT -- 'pending', 'cleared' or 'held'
+);
+-- t3z7: tracking scans of shipments (status events)
+CREATE TABLE t3z7 (
+  c01 INTEGER PRIMARY KEY, -- event id
+  c02 INTEGER REFERENCES t89v(c01), -- shipment scanned
+  c03 INTEGER REFERENCES tx7n(c01), -- flight; DEP and ARR events only
+  c04 INTEGER REFERENCES ts53(c01), -- airport of the event
+  c05 INTEGER REFERENCES trhn(c01), -- warehouse; RCS, RCF, NFD and DLV events only
+  c06 TEXT, -- event: BKD booked, RCS received from shipper, DEP departed, ARR arrived, RCF received from flight, NFD consignee notified, DLV delivered (handed over) to consignee, CAN cancelled; values: 'RCS', 'RCF', 'NFD', 'DLV'
+  c07 TEXT, -- time of the event
+  c08 INTEGER, -- pieces counted
+  c09 REAL, -- scale weight in kg; RCS events only
+  c10 REAL, -- temperature reading in degrees C; temperature-controlled shipments only
+  c11 TEXT, -- source of the scan: 'ground_handler', 'customer_portal' or 'system'
+  c12 TEXT -- handheld scanner id; ground-handler events only
+);
+```
+
+Answer ALL 24 questions independently using ONLY the tables and columns defined above.
+Rules:
+1. Write one valid read-only SQLite query per question (SELECT or WITH ... SELECT only).
+2. Return only the columns each question asks for.
+3. Output ONLY a single valid JSON object mapping every exact question ID to its single-line SQL query (no markdown comments or explanations outside the JSON object; escape any double quotes inside SQL).
+Example format: {"E11-SCH": "SELECT ...", "M01-SCH": "SELECT ..."}
+
+Questions:
+- E11-SCH: Count rows in t6sc with c08 = 'captain' and c16 = 1.
+- M01-SCH: Join twxv to tu5q on c05 and count aircraft per c04, keeping airlines without aircraft; order by count descending, then name.
+- H01-SCH: Per c04, find the c02 with the most tx7n where c19 = 'completed' (ties: smaller tail number), with the count.
+- E22-SCH: Sum c10 in t875 where c06 = 'Jet A'.
+- M14-SCH: For tcse with c16 = 'completed', count rows and sum c11 + c12 per c05.
+- H04-SCH: Count completed tx7n per month of c09 and compute the difference to the previous month with LAG.
+- E26-SCH: Average c16 for t89v with c11 = 'electronics', rounded to 2 decimals.
+- M17-SCH: Average c15 per c11 where c22 = 'delivered', rounded to 1 decimal.
+- H07-SCH: Sum c13 / 1000 for flown tg6t legs per origin airport of the tx7n, DENSE_RANK them by tonnes, and keep ranks 1 to 5.
+- E28-SCH: Count rows in tg6t where c05 = 'BULK'.
+- M18-SCH: Sum c13 per c13, joining tajj -> t89v -> th77, rounded to 2 decimals.
+- H09-SCH: Return c02 whose completed tx7n reached, as destination, every ts53 row with c14 = 1.
+- E31-SCH: Count rows in t8tg where c10 = 'credit_card'.
+- M33-SCH: Count tx7n with c07 in December 2025 per c02.
+- H15-SCH: Per c17, average 100 x c12 / (c13 + c12) over tajj, rounded to 2 decimals.
+- E32-SCH: Count rows in t8tg with c07 = 'EUR' and sum their c08, rounded to 2 decimals.
+- M38-SCH: Count active t6sc per c08 whose c09 points to the tumf row with c02 = '747-8F'.
+- H21-SCH: Per origin c02, count completed tx7n with c09 in July-September and in October-December 2025; keep airports where Q4 > Q3.
+- E35-SCH: List c02 from tm8a where c12 = 'rejected'.
+- M39-SCH: Return c02 for ts53 with no trhn row of c05 = 'cold_chain'.
+- H26-SCH: Sum c08 / 60 for completed tpsn with c06 in November 2025, per c02; keep sums above 40.
+- E37-SCH: Count rows in t3v5 with c05 = 'import' and c18 = 'held'.
+- M40-SCH: Sum c10 grouped by c05, largest first.
+- H38-SCH: Sum c16 of non-cancelled t89v per c11, order by value descending and add a cumulative percentage with window SUM.
