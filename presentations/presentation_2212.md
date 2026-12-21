@@ -1,10 +1,9 @@
 # Fine Tuning Results (22.12)
 
-## Two pass, plan 4 (part 1): BM25 + table finder + trained SQL writer
+## Two pass, plan 4 (part 1): BM25 + table finder model + trained SQL writer
 
 * **Pass 1** uses BM25 and the trained table finder of plan 2 together: every table and column either one finds is kept. The table finder is reused, it is not trained again.
 * **Pass 2** is a new 1.5B model trained to write the SQL from these tables, the table finder's columns and the values BM25 found.
-* **Training:** 1 epoch, about 11 minutes. Same 192 test questions per schema.
 
 **Baseline vs plan 4 (EX %).** Baseline is the untrained model, one pass, SQL only.
 
@@ -24,7 +23,7 @@
 | | **total** | 12.0 | **35.4** | **+23.4** |
 
 * **Plan 4 finds the tables best so far:** all needed tables in 92% to 94% of the test questions (BM25 alone: 85% to 88%).
-* **Fewest SQL errors so far:** 85% to 98% of the queries run.
+* **Fewest SQL errors so far:** 85% (normal), 91% (mixed) and 98% (cryptic) of the queries run.
 * **Best on moderate questions:** 54.7 on normal and 46.9 on mixed.
 * **Hard questions are still unsolved** (0 to 3%).
 
@@ -36,15 +35,14 @@
 | **Plan 1** (BM25 + trained SQL writer) | **41.1** | 35.9 | **38.0** |
 | Plan 4 part 1 | 39.6 | **36.5** | 35.4 |
 
-* **Plan 4 is close to plan 1** but not better overall. It wins on moderate questions and loses on easy ones (60.9 instead of 65.6 to 70.3).
-* **Reason:** the SQL writer trusts the table finder's columns too much. In training this column list was always correct, but on new questions the table finder misses about a quarter of the needed columns and about a quarter of what it lists is wrong. Example: for "Which warehouses aren't open 24 hours?" it suggested `is_bonded`, and the model used it instead of `operates_24h`.
-* **The differences are small** (1 to 3 points). They are not statistically sure on 192 questions.
+* **Plan 4 is close to plan 1** but not better overall. It wins on moderate questions and loses on easy ones
+* **Reason:** the SQL writer trusts the table finder's columns too much. In training this column list was always correct (we give the correct ones, for part1 we tried this), but on new questions the table finder misses about a quarter of the needed columns and about a quarter of what it lists is wrong. Example: for "Which warehouses aren't open 24 hours?" it suggested `is_bonded`, and the model used it instead of `operates_24h`. So it trusted blindly without further reasoning. 
+
 
 ## Two pass, plan 4 part 2: wider table finder + careful SQL writer
 
-* **Table finder trained again** to find more: the needed tables plus the tables a reader would also consider. It now keeps 3.7 tables on average instead of 1.7.
+* **Table finder trained again** to find more: now we prompt the table-column finder to find more tables. It now keeps 3.7 tables on average instead of 1.7.
 * **SQL writer trained not to trust the suggestions blindly:** in training a quarter of the needed columns are left out of the suggested list, and the prompt says the suggestions can be wrong and must be checked against the schema and the data dictionary.
-* **Training:** both models trained again, 1 epoch each. Same 192 test questions per schema.
 
 **Part 1 vs part 2 (EX %)**
 
@@ -66,7 +64,7 @@
 * **Both changes worked:** all needed tables are found in 92% to 97% of the test questions (the best so far), and easy questions are back up by 2 to 5 points.
 * **Moderate questions went down a little,** most on cryptic.
 * **Mixed has its best result so far (38.0)**, but overall part 2 is the same as part 1 (average 37.2 for both).
-* **Finding the tables is no longer the limit.** Even when all needed tables are found, only about 37% to 40% of the SQL is right. The prompt now has about 6 tables, and the model sometimes takes a column from the wrong table ("no such column").
+* **Finding the tables is no longer the limit.** Even when all needed tables are found, only about 37% to 40% of the SQL is right. The prompt now has about 6 tables, and the model sometimes takes a column from the wrong table ("no such column"). This requires further research and more training. 
 
 ## Plan 4 (both parts) compared with plan 1 and A
 
@@ -77,8 +75,7 @@
 | Plan 4 part 1 | 39.6 | 36.5 | 35.4 | 37.2 |
 | Plan 4 part 2 | 39.1 | **38.0** | 34.4 | 37.2 |
 
-* **Plan 1 is still the best on average,** but the differences between plan 1, plan 4 and A are only 1 to 2 points and are not statistically sure.
-* With the 1.5B model the two-pass plans seem to have reached their limit. The bigger gain will likely come from a bigger model (7B runs are on the way).
+* **Plan 1 is still the best on average,** but the differences between plan 1, plan 4 and A are only 1 to 2 points and are not statistically sure. We have 192 test questions and they consist of 48 base questions (4 different types for each).
 
 ## All 1.5B results and the closed-source upper bound
 
@@ -98,9 +95,12 @@ The same 192 test questions per schema. **Gemini 4 Neon High** (a closed-source 
 
 * **Our best 1.5B model (plan 1) reaches about 60% of the upper bound** (38.3 against 63.4).
 * **The biggest gap is on hard questions** (0 to 4% against 44%) and on schema aware questions (about 55% against 97%).
+
+
 * **Vague questions are hard for every model:** Gemini gets only 17.4%, the same as our model A.
 
 ## Next steps
 
 1. Compare the 7B results with these 1.5B results.
-2. Test the best models on the holdout set.
+2. Test the best models on the holdout set that we created. It has 960 new questions that was not used during training and testing.
+3. Understand the reasons of failure for 1.5B parameter model.
