@@ -2,10 +2,10 @@
 
 ## Two pass, plan 4 (part 1): BM25 + table finder model + trained SQL writer
 
-* **Pass 1** uses BM25 and the trained table finder of plan 2 together: every table and column either one finds is kept. The table finder is reused, it is not trained again.
-* **Pass 2** is a new 1.5B model trained to write the SQL from these tables, the table finder's columns and the values BM25 found.
+* Pass 1 uses BM25 and the trained table finder of plan 2 together: every table and column either one finds is kept. The table finder is reused, it is not trained again.
+* Pass 2 is a new 1.5B model trained to write the SQL from these tables, the table finder's columns and the values BM25 found.
 
-**Baseline vs plan 4 (EX %).** Baseline is the untrained model, one pass, SQL only.
+**Baseline vs Plan 4.** Baseline is the untrained model
 
 | Schema | Difficulty | Baseline | Plan 4 | Difference |
 |---|---|---:|---:|---:|
@@ -22,7 +22,7 @@
 | | hard | 0.0 | 0.0 | 0.0 |
 | | **total** | 12.0 | **35.4** | **+23.4** |
 
-* **Plan 4 finds the tables best so far:** all needed tables in 92% to 94% of the test questions (BM25 alone: 85% to 88%).
+* **Plan 4 finds the tables best so far:** All needed tables in 92% to 94% of the test questions (BM25 alone: 85% to 88%).
 * **Fewest SQL errors so far:** 85% (normal), 91% (mixed) and 98% (cryptic) of the queries run.
 * **Best on moderate questions:** 54.7 on normal and 46.9 on mixed.
 * **Hard questions are still unsolved** (0 to 3%).
@@ -35,13 +35,13 @@
 | **Plan 1** (BM25 + trained SQL writer) | **41.1** | 35.9 | **38.0** |
 | Plan 4 part 1 | 39.6 | **36.5** | 35.4 |
 
-* **Plan 4 is close to plan 1** but not better overall. It wins on moderate questions and loses on easy ones
-* **Reason:** the SQL writer trusts the table finder's columns too much. In training this column list was always correct (we give the correct ones, for part1 we tried this), but on new questions the table finder misses about a quarter of the needed columns and about a quarter of what it lists is wrong. Example: for "Which warehouses aren't open 24 hours?" it suggested `is_bonded`, and the model used it instead of `operates_24h`. So it trusted blindly without further reasoning. 
+* **Plan 4 is close to plan 1** But not better overall. It wins on moderate questions and loses on easy ones
+* **Reason:** The SQL writer trusts the table finder's columns too much. In training this column list was always correct (we give the correct ones, for part1 we tried this), but on new questions the table finder misses about a quarter of the needed columns and about a quarter of what it lists is wrong. Example: for "Which warehouses aren't open 24 hours?" it suggested `is_bonded`, and the model used it instead of `operates_24h`. So it trusted blindly without further reasoning. 
 
 
 ## Two pass, plan 4 part 2: wider table finder + careful SQL writer
 
-* **Table finder trained again** to find more: now we prompt the table-column finder to find more tables. It now keeps 3.7 tables on average instead of 1.7.
+* **Table finder trained again** to find more: now we prompt the table-column finder model to find more tables. It now keeps 3.7 tables on average instead of 1.7.
 * **SQL writer trained not to trust the suggestions blindly:** in training a quarter of the needed columns are left out of the suggested list, and the prompt says the suggestions can be wrong and must be checked against the schema and the data dictionary.
 
 **Part 1 vs part 2 (EX %)**
