@@ -1,0 +1,4971 @@
+{
+ "E11-CAS": {
+  "tables": [
+   "bes_mitgl"
+  ],
+  "columns": [
+   "bes_mitgl.aktiv_kz",
+   "bes_mitgl.dienstgrad",
+   "bes_mitgl.pers_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables bes_mitgl\n#columns bes_mitgl.aktiv_kz, bes_mitgl.dienstgrad",
+  "eval_count": 26,
+  "seconds": 17.831,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E11-SCH": {
+  "tables": [
+   "bes_mitgl"
+  ],
+  "columns": [
+   "bes_mitgl.dienstgrad",
+   "bes_mitgl.aktiv_kz",
+   "bes_mitgl.pers_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables bes_mitgl\n#columns bes_mitgl.dienstgrad, bes_mitgl.aktiv_kz",
+  "eval_count": 26,
+  "seconds": 2.08,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E11-BIZ": {
+  "tables": [
+   "bes_mitgl"
+  ],
+  "columns": [
+   "bes_mitgl.dienstgrad",
+   "bes_mitgl.aktiv_kz",
+   "bes_mitgl.pers_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables bes_mitgl\n#columns bes_mitgl.dienstgrad, bes_mitgl.aktiv_kz",
+  "eval_count": 26,
+  "seconds": 2.078,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E11-VAG": {
+  "tables": [
+   "bes_mitgl"
+  ],
+  "columns": [
+   "bes_mitgl.dienstgrad",
+   "bes_mitgl.pers_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables bes_mitgl\n#columns bes_mitgl.dienstgrad",
+  "eval_count": 17,
+  "seconds": 1.544,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E22-CAS": {
+  "tables": [
+   "betankg"
+  ],
+  "columns": [
+   "betankg.krst_art",
+   "betankg.menge_l",
+   "betankg.betank_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables betankg\n#columns betankg.krst_art, betankg.menge_l",
+  "eval_count": 21,
+  "seconds": 1.773,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E22-SCH": {
+  "tables": [
+   "betankg"
+  ],
+  "columns": [
+   "betankg.krst_art",
+   "betankg.menge_l",
+   "betankg.betank_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables betankg\n#columns betankg.krst_art, betankg.menge_l",
+  "eval_count": 21,
+  "seconds": 1.785,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E22-BIZ": {
+  "tables": [
+   "betankg"
+  ],
+  "columns": [
+   "betankg.krst_art",
+   "betankg.menge_l",
+   "betankg.betank_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables betankg\n#columns betankg.krst_art, betankg.menge_l",
+  "eval_count": 21,
+  "seconds": 1.774,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E22-VAG": {
+  "tables": [
+   "betankg"
+  ],
+  "columns": [
+   "betankg.krst_art",
+   "betankg.betank_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables betankg\n#columns betankg.krst_art",
+  "eval_count": 14,
+  "seconds": 1.356,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E26-CAS": {
+  "tables": [
+   "sndg"
+  ],
+  "columns": [
+   "sndg.dekl_wert_usd",
+   "sndg.waren_kat",
+   "sndg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables sndg\n#columns sndg.dekl_wert_usd, sndg.waren_kat",
+  "eval_count": 22,
+  "seconds": 1.838,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E26-SCH": {
+  "tables": [
+   "sndg"
+  ],
+  "columns": [
+   "sndg.dekl_wert_usd",
+   "sndg.waren_kat",
+   "sndg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables sndg\n#columns sndg.dekl_wert_usd, sndg.waren_kat",
+  "eval_count": 22,
+  "seconds": 1.833,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E26-BIZ": {
+  "tables": [
+   "sndg"
+  ],
+  "columns": [
+   "sndg.dekl_wert_usd",
+   "sndg.waren_kat",
+   "sndg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables sndg\n#columns sndg.dekl_wert_usd, sndg.waren_kat",
+  "eval_count": 22,
+  "seconds": 1.832,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E26-VAG": {
+  "tables": [
+   "sndg"
+  ],
+  "columns": [
+   "sndg.dekl_wert_usd",
+   "sndg.sndg_nr",
+   "sndg.waren_kat"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables sndg\n#columns sndg.dekl_wert_usd, sndg.sndg_nr, sndg.waren_kat",
+  "eval_count": 29,
+  "seconds": 2.25,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E28-CAS": {
+  "tables": [
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug_ladg.uld_typ",
+   "flug_ladg.ladg_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug_ladg\n#columns flug_ladg.uld_typ",
+  "eval_count": 18,
+  "seconds": 1.596,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E28-SCH": {
+  "tables": [
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug_ladg.uld_typ",
+   "flug_ladg.ladg_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug_ladg\n#columns flug_ladg.uld_typ",
+  "eval_count": 18,
+  "seconds": 1.597,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E28-BIZ": {
+  "tables": [
+   "flug_ladg"
+  ],
+  "columns": [
+   "flug_ladg.uld_typ",
+   "flug_ladg.ladg_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug_ladg\n#columns flug_ladg.uld_typ",
+  "eval_count": 18,
+  "seconds": 1.602,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E28-VAG": {
+  "tables": [
+   "sndg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "sndg.sndg_nr",
+   "sndg.waren_kat",
+   "flug_ladg.sndg_nr",
+   "flug_ladg.uld_typ",
+   "flug_ladg.ladg_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables sndg, flug_ladg\n#columns sndg.sndg_nr, sndg.waren_kat, flug_ladg.sndg_nr, flug_ladg.uld_typ",
+  "eval_count": 45,
+  "seconds": 3.207,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E31-CAS": {
+  "tables": [
+   "zahlg"
+  ],
+  "columns": [
+   "zahlg.zahl_art",
+   "zahlg.zahlg_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables zahlg\n#columns zahlg.zahl_art",
+  "eval_count": 14,
+  "seconds": 1.364,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E31-SCH": {
+  "tables": [
+   "zahlg"
+  ],
+  "columns": [
+   "zahlg.zahl_art",
+   "zahlg.zahlg_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables zahlg\n#columns zahlg.zahl_art",
+  "eval_count": 14,
+  "seconds": 1.356,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E31-BIZ": {
+  "tables": [
+   "zahlg"
+  ],
+  "columns": [
+   "zahlg.zahl_art",
+   "zahlg.zahlg_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables zahlg\n#columns zahlg.zahl_art",
+  "eval_count": 14,
+  "seconds": 1.359,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E31-VAG": {
+  "tables": [
+   "zahlg"
+  ],
+  "columns": [
+   "zahlg.zahl_art",
+   "zahlg.zahlg_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables zahlg\n#columns zahlg.zahl_art",
+  "eval_count": 14,
+  "seconds": 1.357,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E32-CAS": {
+  "tables": [
+   "zahlg"
+  ],
+  "columns": [
+   "zahlg.betr_usd",
+   "zahlg.orig_waehr",
+   "zahlg.zahlg_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables zahlg\n#columns zahlg.betr_usd, zahlg.orig_waehr",
+  "eval_count": 23,
+  "seconds": 1.896,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E32-SCH": {
+  "tables": [
+   "zahlg"
+  ],
+  "columns": [
+   "zahlg.orig_betr",
+   "zahlg.orig_waehr",
+   "zahlg.zahlg_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables zahlg\n#columns zahlg.orig_betr, zahlg.orig_waehr",
+  "eval_count": 22,
+  "seconds": 1.842,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E32-BIZ": {
+  "tables": [
+   "zahlg"
+  ],
+  "columns": [
+   "zahlg.betr_usd",
+   "zahlg.orig_waehr",
+   "zahlg.zahlg_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables zahlg\n#columns zahlg.betr_usd, zahlg.orig_waehr",
+  "eval_count": 23,
+  "seconds": 1.893,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E32-VAG": {
+  "tables": [
+   "zahlg"
+  ],
+  "columns": [
+   "zahlg.betr_usd",
+   "zahlg.orig_waehr",
+   "zahlg.zahlg_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables zahlg\n#columns zahlg.betr_usd, zahlg.orig_waehr",
+  "eval_count": 23,
+  "seconds": 1.902,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E35-CAS": {
+  "tables": [
+   "vers_schad"
+  ],
+  "columns": [
+   "vers_schad.schad_nr",
+   "vers_schad.stat",
+   "vers_schad.schad_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables vers_schad\n#columns vers_schad.schad_nr, vers_schad.stat",
+  "eval_count": 23,
+  "seconds": 1.893,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E35-SCH": {
+  "tables": [
+   "vers_schad"
+  ],
+  "columns": [
+   "vers_schad.schad_nr",
+   "vers_schad.stat",
+   "vers_schad.schad_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables vers_schad\n#columns vers_schad.schad_nr, vers_schad.stat",
+  "eval_count": 23,
+  "seconds": 1.897,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E35-BIZ": {
+  "tables": [
+   "vers_schad"
+  ],
+  "columns": [
+   "vers_schad.stat",
+   "vers_schad.schad_nr",
+   "vers_schad.schad_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables vers_schad\n#columns vers_schad.stat, vers_schad.schad_nr",
+  "eval_count": 23,
+  "seconds": 1.893,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E35-VAG": {
+  "tables": [
+   "vers_schad"
+  ],
+  "columns": [
+   "vers_schad.stat",
+   "vers_schad.schad_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables vers_schad\n#columns vers_schad.stat",
+  "eval_count": 14,
+  "seconds": 1.358,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E37-CAS": {
+  "tables": [
+   "zoll_anm"
+  ],
+  "columns": [
+   "zoll_anm.anm_art",
+   "zoll_anm.stat",
+   "zoll_anm.anm_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables zoll_anm\n#columns zoll_anm.anm_art, zoll_anm.stat",
+  "eval_count": 22,
+  "seconds": 1.835,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E37-SCH": {
+  "tables": [
+   "zoll_anm"
+  ],
+  "columns": [
+   "zoll_anm.anm_art",
+   "zoll_anm.stat",
+   "zoll_anm.anm_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables zoll_anm\n#columns zoll_anm.anm_art, zoll_anm.stat",
+  "eval_count": 22,
+  "seconds": 1.835,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E37-BIZ": {
+  "tables": [
+   "zoll_anm"
+  ],
+  "columns": [
+   "zoll_anm.stat",
+   "zoll_anm.anm_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables zoll_anm\n#columns zoll_anm.stat",
+  "eval_count": 14,
+  "seconds": 1.359,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E37-VAG": {
+  "tables": [
+   "zoll_anm"
+  ],
+  "columns": [
+   "zoll_anm.stat",
+   "zoll_anm.anm_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables zoll_anm\n#columns zoll_anm.stat",
+  "eval_count": 14,
+  "seconds": 1.358,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E45-CAS": {
+  "tables": [
+   "flges",
+   "lfz"
+  ],
+  "columns": [
+   "flges.bez",
+   "flges.flges_nr",
+   "lfz.eigt_art",
+   "lfz.flges_nr",
+   "lfz.lfz_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flges, lfz\n#columns flges.bez, flges.flges_nr, lfz.eigt_art, lfz.flges_nr",
+  "eval_count": 32,
+  "seconds": 2.44,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E45-SCH": {
+  "tables": [
+   "flges"
+  ],
+  "columns": [
+   "flges.bez",
+   "flges.nur_fracht_kz",
+   "flges.flges_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flges\n#columns flges.bez, flges.nur_fracht_kz",
+  "eval_count": 20,
+  "seconds": 1.714,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E45-BIZ": {
+  "tables": [
+   "flges",
+   "lfz"
+  ],
+  "columns": [
+   "flges.bez",
+   "flges.flges_nr",
+   "flges.nur_fracht_kz",
+   "lfz.flges_nr",
+   "lfz.lfz_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flges, lfz\n#columns flges.bez, flges.flges_nr, flges.nur_fracht_kz, lfz.flges_nr",
+  "eval_count": 35,
+  "seconds": 2.615,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E45-VAG": {
+  "tables": [
+   "flges",
+   "lfz"
+  ],
+  "columns": [
+   "flges.bez",
+   "flges.flges_nr",
+   "lfz.eigt_art",
+   "lfz.flges_nr",
+   "lfz.lfz_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flges, lfz\n#columns flges.bez, flges.flges_nr, lfz.eigt_art, lfz.flges_nr",
+  "eval_count": 32,
+  "seconds": 2.446,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "E55-CAS": {
+  "tables": [
+   "lgr"
+  ],
+  "columns": [
+   "lgr.betreiber",
+   "lgr.lgr_cd",
+   "lgr.sich_stufe",
+   "lgr.lgr_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables lgr\n#columns lgr.betreiber, lgr.lgr_cd, lgr.sich_stufe",
+  "eval_count": 25,
+  "seconds": 2.016,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E55-SCH": {
+  "tables": [
+   "lgr"
+  ],
+  "columns": [
+   "lgr.betr_24h_kz",
+   "lgr.lgr_cd",
+   "lgr.lgr_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables lgr\n#columns lgr.betr_24h_kz, lgr.lgr_cd",
+  "eval_count": 23,
+  "seconds": 1.895,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E55-BIZ": {
+  "tables": [
+   "lgr"
+  ],
+  "columns": [
+   "lgr.betr_24h_kz",
+   "lgr.lgr_cd",
+   "lgr.lgr_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables lgr\n#columns lgr.betr_24h_kz, lgr.lgr_cd",
+  "eval_count": 23,
+  "seconds": 1.898,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E55-VAG": {
+  "tables": [
+   "lgr"
+  ],
+  "columns": [
+   "lgr.betreiber",
+   "lgr.lgr_cd",
+   "lgr.sich_stufe",
+   "lgr.lgr_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables lgr\n#columns lgr.betreiber, lgr.lgr_cd, lgr.sich_stufe",
+  "eval_count": 25,
+  "seconds": 2.029,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E56-CAS": {
+  "tables": [
+   "lgr"
+  ],
+  "columns": [
+   "lgr.lgr_cd",
+   "lgr.miete_mon_usd",
+   "lgr.lgr_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables lgr\n#columns lgr.lgr_cd, lgr.miete_mon_usd",
+  "eval_count": 20,
+  "seconds": 1.717,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E56-SCH": {
+  "tables": [
+   "lgr"
+  ],
+  "columns": [
+   "lgr.lgr_cd",
+   "lgr.miete_mon_usd",
+   "lgr.lgr_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables lgr\n#columns lgr.lgr_cd, lgr.miete_mon_usd",
+  "eval_count": 20,
+  "seconds": 1.719,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E56-BIZ": {
+  "tables": [
+   "lgr"
+  ],
+  "columns": [
+   "lgr.lgr_cd",
+   "lgr.miete_mon_usd",
+   "lgr.lgr_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables lgr\n#columns lgr.lgr_cd, lgr.miete_mon_usd",
+  "eval_count": 20,
+  "seconds": 1.715,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E56-VAG": {
+  "tables": [
+   "lgr"
+  ],
+  "columns": [
+   "lgr.lgr_cd",
+   "lgr.miete_mon_usd",
+   "lgr.lgr_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables lgr\n#columns lgr.lgr_cd, lgr.miete_mon_usd",
+  "eval_count": 20,
+  "seconds": 1.728,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E63-CAS": {
+  "tables": [
+   "flug"
+  ],
+  "columns": [
+   "flug.entf_km",
+   "flug.stat",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug\n#columns flug.entf_km, flug.stat",
+  "eval_count": 16,
+  "seconds": 1.479,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E63-SCH": {
+  "tables": [
+   "flug"
+  ],
+  "columns": [
+   "flug.entf_km",
+   "flug.stat",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug\n#columns flug.entf_km, flug.stat",
+  "eval_count": 16,
+  "seconds": 1.478,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E63-BIZ": {
+  "tables": [
+   "flug"
+  ],
+  "columns": [
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "flug.entf_km",
+   "flug.stat",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug\n#columns flug.abfl_ist, flug.ank_ist, flug.entf_km, flug.stat",
+  "eval_count": 30,
+  "seconds": 2.314,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E63-VAG": {
+  "tables": [
+   "flug"
+  ],
+  "columns": [
+   "flug.entf_km",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug\n#columns flug.entf_km",
+  "eval_count": 12,
+  "seconds": 1.244,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E64-CAS": {
+  "tables": [
+   "flug"
+  ],
+  "columns": [
+   "flug.versp_cd",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug\n#columns flug.versp_cd",
+  "eval_count": 13,
+  "seconds": 1.299,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E64-SCH": {
+  "tables": [
+   "flug"
+  ],
+  "columns": [
+   "flug.versp_cd",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug\n#columns flug.versp_cd",
+  "eval_count": 13,
+  "seconds": 1.299,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E64-BIZ": {
+  "tables": [
+   "flug"
+  ],
+  "columns": [
+   "flug.stat",
+   "flug.versp_cd",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug\n#columns flug.stat, flug.versp_cd",
+  "eval_count": 17,
+  "seconds": 1.536,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E64-VAG": {
+  "tables": [
+   "flges",
+   "lfz",
+   "flug"
+  ],
+  "columns": [
+   "flges.bez",
+   "flges.flges_nr",
+   "lfz.flges_nr",
+   "lfz.lfz_nr",
+   "flug.abfl_ist",
+   "flug.abfl_plan",
+   "flug.ank_ist",
+   "flug.ank_plan",
+   "flug.lfz_nr",
+   "flug.stat",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flges, lfz, flug\n#columns flges.bez, flges.flges_nr, lfz.flges_nr, lfz.lfz_nr, flug.abfl_ist, flug.abfl_plan, flug.ank_ist, flug.ank_plan, flug.lfz_nr, flug.stat",
+  "eval_count": 73,
+  "seconds": 4.886,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "E66-CAS": {
+  "tables": [
+   "bes_eins"
+  ],
+  "columns": [
+   "bes_eins.funktion",
+   "bes_eins.spesen_usd",
+   "bes_eins.eins_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables bes_eins\n#columns bes_eins.funktion, bes_eins.spesen_usd",
+  "eval_count": 22,
+  "seconds": 1.836,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E66-SCH": {
+  "tables": [
+   "bes_eins"
+  ],
+  "columns": [
+   "bes_eins.funktion",
+   "bes_eins.spesen_usd",
+   "bes_eins.eins_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables bes_eins\n#columns bes_eins.funktion, bes_eins.spesen_usd",
+  "eval_count": 22,
+  "seconds": 1.834,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E66-BIZ": {
+  "tables": [
+   "bes_eins"
+  ],
+  "columns": [
+   "bes_eins.funktion",
+   "bes_eins.spesen_usd",
+   "bes_eins.eins_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables bes_eins\n#columns bes_eins.funktion, bes_eins.spesen_usd",
+  "eval_count": 22,
+  "seconds": 1.836,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E66-VAG": {
+  "tables": [
+   "bes_eins"
+  ],
+  "columns": [
+   "bes_eins.funktion",
+   "bes_eins.spesen_usd",
+   "bes_eins.eins_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables bes_eins\n#columns bes_eins.funktion, bes_eins.spesen_usd",
+  "eval_count": 22,
+  "seconds": 1.846,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E69-CAS": {
+  "tables": [
+   "wartg"
+  ],
+  "columns": [
+   "wartg.mro_dienstl",
+   "wartg.wartg_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables wartg\n#columns wartg.mro_dienstl",
+  "eval_count": 15,
+  "seconds": 1.419,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E69-SCH": {
+  "tables": [
+   "wartg"
+  ],
+  "columns": [
+   "wartg.mro_dienstl",
+   "wartg.wartg_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables wartg\n#columns wartg.mro_dienstl",
+  "eval_count": 15,
+  "seconds": 1.419,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E69-BIZ": {
+  "tables": [
+   "wartg"
+  ],
+  "columns": [
+   "wartg.mro_dienstl",
+   "wartg.wartg_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables wartg\n#columns wartg.mro_dienstl",
+  "eval_count": 15,
+  "seconds": 1.418,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E69-VAG": {
+  "tables": [
+   "bm_param",
+   "flghf",
+   "flges",
+   "lfz_typ",
+   "lfz",
+   "knd_stamm",
+   "lgr",
+   "bes_mitgl",
+   "flug",
+   "bes_eins",
+   "wartg",
+   "betankg",
+   "sndg",
+   "flug_ladg",
+   "rech_kopf",
+   "zahlg",
+   "vorf",
+   "vers_schad",
+   "zoll_anm",
+   "sdg_verfolg"
+  ],
+  "columns": [],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables mro\n#columns mro.mro_dienstl",
+  "eval_count": 15,
+  "fallback_all_tables": true,
+  "seconds": 1.431,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 20
+  }
+ },
+ "E71-CAS": {
+  "tables": [
+   "wartg"
+  ],
+  "columns": [
+   "wartg.auftr_nr",
+   "wartg.stat",
+   "wartg.wartg_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables wartg\n#columns wartg.auftr_nr, wartg.stat",
+  "eval_count": 17,
+  "seconds": 1.537,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E71-SCH": {
+  "tables": [
+   "wartg"
+  ],
+  "columns": [
+   "wartg.auftr_nr",
+   "wartg.stat",
+   "wartg.wartg_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables wartg\n#columns wartg.auftr_nr, wartg.stat",
+  "eval_count": 17,
+  "seconds": 1.537,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E71-BIZ": {
+  "tables": [
+   "wartg"
+  ],
+  "columns": [
+   "wartg.auftr_nr",
+   "wartg.stat",
+   "wartg.wartg_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables wartg\n#columns wartg.auftr_nr, wartg.stat",
+  "eval_count": 17,
+  "seconds": 1.539,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "E71-VAG": {
+  "tables": [
+   "wartg"
+  ],
+  "columns": [
+   "wartg.stat",
+   "wartg.wartg_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables wartg\n#columns wartg.stat",
+  "eval_count": 10,
+  "seconds": 1.121,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M01-CAS": {
+  "tables": [
+   "flges",
+   "lfz"
+  ],
+  "columns": [
+   "flges.bez",
+   "flges.flges_nr",
+   "lfz.flges_nr",
+   "lfz.lfz_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flges, lfz\n#columns flges.bez, flges.flges_nr, lfz.flges_nr",
+  "eval_count": 26,
+  "seconds": 2.077,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M01-SCH": {
+  "tables": [
+   "flges",
+   "lfz"
+  ],
+  "columns": [
+   "flges.bez",
+   "flges.flges_nr",
+   "lfz.flges_nr",
+   "lfz.lfz_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flges, lfz\n#columns flges.bez, flges.flges_nr, lfz.flges_nr",
+  "eval_count": 26,
+  "seconds": 2.082,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M01-BIZ": {
+  "tables": [
+   "flges",
+   "lfz"
+  ],
+  "columns": [
+   "flges.bez",
+   "flges.flges_nr",
+   "lfz.flges_nr",
+   "lfz.lfz_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flges, lfz\n#columns flges.bez, flges.flges_nr, lfz.flges_nr",
+  "eval_count": 26,
+  "seconds": 2.082,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M01-VAG": {
+  "tables": [
+   "flges",
+   "lfz"
+  ],
+  "columns": [
+   "flges.bez",
+   "flges.flges_nr",
+   "lfz.flges_nr",
+   "lfz.kennz",
+   "lfz.lfz_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flges, lfz\n#columns flges.bez, flges.flges_nr, lfz.flges_nr, lfz.kennz",
+  "eval_count": 32,
+  "seconds": 2.433,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M14-CAS": {
+  "tables": [
+   "wartg"
+  ],
+  "columns": [
+   "wartg.arb_std",
+   "wartg.chk_art",
+   "wartg.lohn_kost_usd",
+   "wartg.stat",
+   "wartg.teile_kost_usd",
+   "wartg.wartg_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables wartg\n#columns wartg.arb_std, wartg.chk_art, wartg.lohn_kost_usd, wartg.stat, wartg.teile_kost_usd",
+  "eval_count": 39,
+  "seconds": 2.852,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M14-SCH": {
+  "tables": [
+   "wartg"
+  ],
+  "columns": [
+   "wartg.chk_art",
+   "wartg.lohn_kost_usd",
+   "wartg.stat",
+   "wartg.teile_kost_usd",
+   "wartg.wartg_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables wartg\n#columns wartg.chk_art, wartg.lohn_kost_usd, wartg.stat, wartg.teile_kost_usd",
+  "eval_count": 33,
+  "seconds": 2.502,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M14-BIZ": {
+  "tables": [
+   "wartg"
+  ],
+  "columns": [
+   "wartg.arb_std",
+   "wartg.chk_art",
+   "wartg.lohn_kost_usd",
+   "wartg.stat",
+   "wartg.teile_kost_usd",
+   "wartg.wartg_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables wartg\n#columns wartg.arb_std, wartg.chk_art, wartg.lohn_kost_usd, wartg.stat, wartg.teile_kost_usd",
+  "eval_count": 39,
+  "seconds": 2.858,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M14-VAG": {
+  "tables": [
+   "wartg"
+  ],
+  "columns": [
+   "wartg.chk_art",
+   "wartg.lohn_kost_usd",
+   "wartg.stat",
+   "wartg.teile_kost_usd",
+   "wartg.wartg_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables wartg\n#columns wartg.chk_art, wartg.lohn_kost_usd, wartg.stat, wartg.teile_kost_usd",
+  "eval_count": 33,
+  "seconds": 2.495,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M17-CAS": {
+  "tables": [
+   "sndg"
+  ],
+  "columns": [
+   "sndg.fracht_gew_kg",
+   "sndg.serv_lvl",
+   "sndg.stat",
+   "sndg.waren_kat",
+   "sndg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables sndg\n#columns sndg.fracht_gew_kg, sndg.serv_lvl, sndg.stat, sndg.waren_kat",
+  "eval_count": 31,
+  "seconds": 2.375,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M17-SCH": {
+  "tables": [
+   "sndg"
+  ],
+  "columns": [
+   "sndg.fracht_gew_kg",
+   "sndg.stat",
+   "sndg.waren_kat",
+   "sndg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables sndg\n#columns sndg.fracht_gew_kg, sndg.stat, sndg.waren_kat",
+  "eval_count": 26,
+  "seconds": 2.076,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M17-BIZ": {
+  "tables": [
+   "sndg"
+  ],
+  "columns": [
+   "sndg.fracht_gew_kg",
+   "sndg.serv_lvl",
+   "sndg.stat",
+   "sndg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables sndg\n#columns sndg.fracht_gew_kg, sndg.serv_lvl, sndg.stat",
+  "eval_count": 24,
+  "seconds": 1.963,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6666666666666666,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M17-VAG": {
+  "tables": [
+   "sndg"
+  ],
+  "columns": [
+   "sndg.fracht_gew_kg",
+   "sndg.waren_kat",
+   "sndg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables sndg\n#columns sndg.fracht_gew_kg, sndg.waren_kat",
+  "eval_count": 22,
+  "seconds": 1.836,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6666666666666666,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M18-CAS": {
+  "tables": [
+   "sndg",
+   "rech_kopf"
+  ],
+  "columns": [
+   "sndg.kunnr",
+   "rech_kopf.brutto_usd",
+   "rech_kopf.sndg_nr",
+   "sndg.sndg_nr",
+   "rech_kopf.rech_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables sndg, rech_kopf\n#columns sndg.kunnr, sndg.vertr_reg, rech_kopf.brutto_usd, rech_kopf.sndg_nr",
+  "eval_count": 44,
+  "seconds": 3.147,
+  "error": null,
+  "recall": {
+   "tables_found": 0.6666666666666666,
+   "all_tables_found": false,
+   "columns_listed": 0.6666666666666666,
+   "columns_in_schema": 0.6666666666666666,
+   "tables_kept": 2
+  }
+ },
+ "M18-SCH": {
+  "tables": [
+   "knd_stamm",
+   "sndg",
+   "rech_kopf"
+  ],
+  "columns": [
+   "knd_stamm.knd_typ",
+   "knd_stamm.vertr_reg",
+   "sndg.kunnr",
+   "sndg.sndg_nr",
+   "rech_kopf.brutto_usd",
+   "rech_kopf.sndg_nr",
+   "knd_stamm.kunnr",
+   "rech_kopf.rech_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables knd_stamm, sndg, rech_kopf\n#columns knd_stamm.knd_typ, knd_stamm.vertr_reg, sndg.kunnr, sndg.sndg_nr, rech_kopf.brutto_usd, rech_kopf.sndg_nr",
+  "eval_count": 66,
+  "seconds": 4.485,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M18-BIZ": {
+  "tables": [
+   "sndg",
+   "rech_kopf"
+  ],
+  "columns": [
+   "sndg.kunnr",
+   "rech_kopf.brutto_usd",
+   "rech_kopf.sndg_nr",
+   "sndg.sndg_nr",
+   "rech_kopf.rech_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables sndg, rech_kopf\n#columns sndg.kunnr, sndg.vertr_reg, rech_kopf.brutto_usd, rech_kopf.sndg_nr",
+  "eval_count": 44,
+  "seconds": 3.151,
+  "error": null,
+  "recall": {
+   "tables_found": 0.6666666666666666,
+   "all_tables_found": false,
+   "columns_listed": 0.6666666666666666,
+   "columns_in_schema": 0.6666666666666666,
+   "tables_kept": 2
+  }
+ },
+ "M18-VAG": {
+  "tables": [
+   "sndg",
+   "rech_kopf"
+  ],
+  "columns": [
+   "sndg.kunnr",
+   "sndg.sndg_nr",
+   "rech_kopf.brutto_usd",
+   "rech_kopf.sndg_nr",
+   "rech_kopf.rech_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables sndg, rech_kopf\n#columns sndg.kunnr, sndg.sndg_nr, sndg.vertr_reg, rech_kopf.brutto_usd, rech_kopf.sndg_nr",
+  "eval_count": 51,
+  "seconds": 3.566,
+  "error": null,
+  "recall": {
+   "tables_found": 0.6666666666666666,
+   "all_tables_found": false,
+   "columns_listed": 0.6666666666666666,
+   "columns_in_schema": 0.6666666666666666,
+   "tables_kept": 2
+  }
+ },
+ "M33-CAS": {
+  "tables": [
+   "lfz",
+   "flug"
+  ],
+  "columns": [
+   "lfz.kennz",
+   "lfz.lfz_nr",
+   "flug.abfl_ist",
+   "flug.lfz_nr",
+   "flug.stat",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables lfz, flug\n#columns lfz.kennz, lfz.lfz_nr, flug.abfl_ist, flug.lfz_nr, flug.stat",
+  "eval_count": 40,
+  "seconds": 2.912,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M33-SCH": {
+  "tables": [
+   "lfz",
+   "flug"
+  ],
+  "columns": [
+   "lfz.kennz",
+   "lfz.lfz_nr",
+   "flug.abfl_plan",
+   "flug.lfz_nr",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables lfz, flug\n#columns lfz.kennz, lfz.lfz_nr, flug.abfl_plan, flug.lfz_nr",
+  "eval_count": 35,
+  "seconds": 2.609,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M33-BIZ": {
+  "tables": [
+   "lfz",
+   "flug"
+  ],
+  "columns": [
+   "lfz.kennz",
+   "lfz.lfz_nr",
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "flug.lfz_nr",
+   "flug.stat",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables lfz, flug\n#columns lfz.kennz, lfz.lfz_nr, flug.abfl_ist, flug.ank_ist, flug.lfz_nr, flug.stat",
+  "eval_count": 47,
+  "seconds": 3.329,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M33-VAG": {
+  "tables": [
+   "lfz",
+   "flug"
+  ],
+  "columns": [
+   "lfz.kennz",
+   "lfz.lfz_nr",
+   "flug.abfl_ist",
+   "flug.lfz_nr",
+   "flug.stat",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables lfz, flug\n#columns lfz.kennz, lfz.lfz_nr, flug.abfl_ist, flug.lfz_nr, flug.stat",
+  "eval_count": 40,
+  "seconds": 2.909,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M38-CAS": {
+  "tables": [
+   "lfz_typ",
+   "bes_mitgl"
+  ],
+  "columns": [
+   "lfz_typ.mdl",
+   "lfz_typ.typ_nr",
+   "bes_mitgl.dienstgrad",
+   "bes_mitgl.musterber_typ",
+   "bes_mitgl.pers_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables lfz_typ, bes_mitgl\n#columns lfz_typ.mdl, lfz_typ.typ_nr, bes_mitgl.dienstgrad, bes_mitgl.musterber_typ",
+  "eval_count": 41,
+  "seconds": 2.98,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M38-SCH": {
+  "tables": [
+   "lfz_typ",
+   "lfz",
+   "bes_mitgl"
+  ],
+  "columns": [
+   "lfz_typ.mdl",
+   "lfz_typ.typ_nr",
+   "lfz.lfz_nr",
+   "lfz.typ_nr",
+   "bes_mitgl.dienstgrad",
+   "bes_mitgl.musterber_typ",
+   "bes_mitgl.pers_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables lfz_typ, lfz, bes_mitgl\n#columns lfz_typ.mdl, lfz_typ.typ_nr, lfz.lfz_nr, lfz.typ_nr, bes_mitgl.dienstgrad, bes_mitgl.musterber_typ",
+  "eval_count": 56,
+  "seconds": 3.875,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M38-BIZ": {
+  "tables": [
+   "lfz_typ",
+   "bes_mitgl"
+  ],
+  "columns": [
+   "bes_mitgl.dienstgrad",
+   "bes_mitgl.musterber_typ",
+   "lfz_typ.mdl",
+   "lfz_typ.typ_nr",
+   "bes_mitgl.pers_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables bes_mitgl\n#columns bes_mitgl.dienstgrad, bes_mitgl.musterber_typ, lfz_typ.mdl, lfz_typ.typ_nr",
+  "eval_count": 37,
+  "seconds": 2.744,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M38-VAG": {
+  "tables": [
+   "lfz_typ",
+   "bes_mitgl"
+  ],
+  "columns": [
+   "lfz_typ.mdl",
+   "lfz_typ.typ_nr",
+   "bes_mitgl.dienstgrad",
+   "bes_mitgl.musterber_typ",
+   "bes_mitgl.pers_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables lfz_typ, bes_mitgl\n#columns lfz_typ.mdl, lfz_typ.typ_nr, bes_mitgl.dienstgrad, bes_mitgl.musterber_typ, bes_mitgl.pers_nr",
+  "eval_count": 49,
+  "seconds": 3.447,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M39-CAS": {
+  "tables": [
+   "flghf",
+   "lgr"
+  ],
+  "columns": [
+   "flghf.fh_nr",
+   "flghf.iata_cd",
+   "lgr.fh_nr",
+   "lgr.lgr_typ",
+   "lgr.lgr_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, lgr\n#columns flghf.fh_nr, flghf.iata_cd, lgr.fh_nr, lgr.lgr_typ",
+  "eval_count": 36,
+  "seconds": 2.677,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M39-SCH": {
+  "tables": [
+   "flghf",
+   "lgr"
+  ],
+  "columns": [
+   "flghf.fh_nr",
+   "flghf.iata_cd",
+   "lgr.fh_nr",
+   "lgr.lgr_typ",
+   "lgr.lgr_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, lgr\n#columns flghf.fh_nr, flghf.iata_cd, lgr.fh_nr, lgr.lgr_typ",
+  "eval_count": 36,
+  "seconds": 2.672,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M39-BIZ": {
+  "tables": [
+   "flghf",
+   "lgr"
+  ],
+  "columns": [
+   "flghf.fh_nr",
+   "flghf.iata_cd",
+   "lgr.fh_nr",
+   "lgr.lgr_typ",
+   "lgr.lgr_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, lgr\n#columns flghf.fh_nr, flghf.iata_cd, lgr.fh_nr, lgr.lgr_typ",
+  "eval_count": 36,
+  "seconds": 2.681,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M39-VAG": {
+  "tables": [
+   "flghf",
+   "lgr"
+  ],
+  "columns": [
+   "flghf.fh_nr",
+   "flghf.iata_cd",
+   "lgr.fh_nr",
+   "lgr.lgr_typ",
+   "lgr.lgr_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, lgr\n#columns flghf.fh_nr, flghf.iata_cd, lgr.fh_nr, lgr.lgr_typ",
+  "eval_count": 36,
+  "seconds": 2.673,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M40-CAS": {
+  "tables": [
+   "betankg"
+  ],
+  "columns": [
+   "betankg.lieferant",
+   "betankg.menge_l",
+   "betankg.betank_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables betankg\n#columns betankg.lieferant, betankg.menge_l",
+  "eval_count": 22,
+  "seconds": 1.841,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M40-SCH": {
+  "tables": [
+   "betankg"
+  ],
+  "columns": [
+   "betankg.lieferant",
+   "betankg.menge_l",
+   "betankg.betank_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables betankg\n#columns betankg.lieferant, betankg.menge_l",
+  "eval_count": 22,
+  "seconds": 1.837,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M40-BIZ": {
+  "tables": [
+   "betankg"
+  ],
+  "columns": [
+   "betankg.lieferant",
+   "betankg.menge_l",
+   "betankg.betank_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables betankg\n#columns betankg.lieferant, betankg.menge_l",
+  "eval_count": 22,
+  "seconds": 1.844,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M40-VAG": {
+  "tables": [
+   "betankg"
+  ],
+  "columns": [
+   "betankg.lieferant",
+   "betankg.betank_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables betankg\n#columns betankg.lieferant",
+  "eval_count": 15,
+  "seconds": 1.421,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M41-CAS": {
+  "tables": [
+   "flghf",
+   "flges"
+  ],
+  "columns": [
+   "flges.bez",
+   "flges.flges_nr",
+   "flghf.fh_nr",
+   "flghf.iata_cd",
+   "flges.hub_fh_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flges, flghf\n#columns flges.bez, flges.flges_nr, flghf.fh_nr, flghf.iata_cd, flges.hub_fh_nr",
+  "eval_count": 42,
+  "seconds": 3.034,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M41-SCH": {
+  "tables": [
+   "flghf",
+   "flges"
+  ],
+  "columns": [
+   "flges.bez",
+   "flges.flges_nr",
+   "flges.iata_cd",
+   "flghf.fh_nr",
+   "flges.hub_fh_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flges, flghf\n#columns flges.bez, flges.flges_nr, flges.iata_cd, flghf.fh_nr, flghf.hub_fh_nr",
+  "eval_count": 42,
+  "seconds": 3.028,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.75,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M41-BIZ": {
+  "tables": [
+   "flghf",
+   "flges"
+  ],
+  "columns": [
+   "flges.bez",
+   "flges.hub_fh_nr",
+   "flghf.fh_nr",
+   "flghf.iata_cd",
+   "flges.flges_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flges, flghf\n#columns flges.bez, flges.hub_fh_nr, flghf.fh_nr, flghf.iata_cd",
+  "eval_count": 36,
+  "seconds": 2.685,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M41-VAG": {
+  "tables": [
+   "flghf",
+   "flges"
+  ],
+  "columns": [
+   "flghf.fh_nr",
+   "flghf.iata_cd",
+   "flges.hub_fh_nr",
+   "flges.bez",
+   "flges.flges_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, flges\n#columns flghf.fh_nr, flghf.iata_cd, flges.hub_fh_nr, flges.bez",
+  "eval_count": 36,
+  "seconds": 2.672,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M54-CAS": {
+  "tables": [
+   "flghf",
+   "sndg"
+  ],
+  "columns": [
+   "flghf.fh_nr",
+   "flghf.iata_cd",
+   "sndg.stat",
+   "sndg.ziel_fh",
+   "sndg.sndg_nr",
+   "sndg.urspr_fh"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, sndg\n#columns flghf.fh_nr, flghf.iata_cd, sndg.stat, sndg.ziel_fh",
+  "eval_count": 34,
+  "seconds": 2.554,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M54-SCH": {
+  "tables": [
+   "flghf",
+   "sndg"
+  ],
+  "columns": [
+   "flghf.fh_nr",
+   "flghf.iata_cd",
+   "sndg.stat",
+   "sndg.ziel_fh",
+   "sndg.sndg_nr",
+   "sndg.urspr_fh"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, sndg\n#columns flghf.fh_nr, flghf.iata_cd, sndg.stat, sndg.ziel_fh",
+  "eval_count": 34,
+  "seconds": 2.559,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M54-BIZ": {
+  "tables": [
+   "flghf",
+   "sndg"
+  ],
+  "columns": [
+   "flghf.fh_nr",
+   "flghf.iata_cd",
+   "sndg.stat",
+   "sndg.ziel_fh",
+   "sndg.sndg_nr",
+   "sndg.urspr_fh"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, sndg\n#columns flghf.fh_nr, flghf.iata_cd, sndg.stat, sndg.ziel_fh",
+  "eval_count": 34,
+  "seconds": 2.56,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M54-VAG": {
+  "tables": [
+   "flghf",
+   "sndg"
+  ],
+  "columns": [
+   "flghf.fh_nr",
+   "flghf.iata_cd",
+   "sndg.stat",
+   "sndg.ziel_fh",
+   "sndg.sndg_nr",
+   "sndg.urspr_fh"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, sndg\n#columns flghf.fh_nr, flghf.iata_cd, sndg.stat, sndg.ziel_fh",
+  "eval_count": 34,
+  "seconds": 2.558,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M56-CAS": {
+  "tables": [
+   "sndg"
+  ],
+  "columns": [
+   "sndg.buch_dat",
+   "sndg.temp_kz",
+   "sndg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables sndg\n#columns sndg.buch_dat, sndg.temp_kz",
+  "eval_count": 18,
+  "seconds": 1.602,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M56-SCH": {
+  "tables": [
+   "sndg"
+  ],
+  "columns": [
+   "sndg.buch_dat",
+   "sndg.temp_kz",
+   "sndg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables sndg\n#columns sndg.buch_dat, sndg.temp_kz",
+  "eval_count": 18,
+  "seconds": 1.597,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M56-BIZ": {
+  "tables": [
+   "sndg"
+  ],
+  "columns": [
+   "sndg.buch_dat",
+   "sndg.temp_kz",
+   "sndg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables sndg\n#columns sndg.buch_dat, sndg.temp_kz",
+  "eval_count": 18,
+  "seconds": 1.604,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M56-VAG": {
+  "tables": [
+   "sndg"
+  ],
+  "columns": [
+   "sndg.temp_kz",
+   "sndg.wunsch_lief_dat",
+   "sndg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables sndg\n#columns sndg.temp_kz, sndg.wunsch_lief_dat",
+  "eval_count": 20,
+  "seconds": 1.719,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M59-CAS": {
+  "tables": [
+   "sndg",
+   "rech_kopf"
+  ],
+  "columns": [
+   "sndg.lbf_nr",
+   "sndg.serv_lvl",
+   "rech_kopf.brutto_usd",
+   "rech_kopf.sndg_nr",
+   "sndg.sndg_nr",
+   "rech_kopf.rech_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables sndg, rech_kopf\n#columns sndg.lbf_nr, sndg.serv_lvl, rech_kopf.brutto_usd, rech_kopf.sndg_nr",
+  "eval_count": 43,
+  "seconds": 3.098,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M59-SCH": {
+  "tables": [
+   "sndg",
+   "rech_kopf"
+  ],
+  "columns": [
+   "sndg.lbf_nr",
+   "sndg.serv_lvl",
+   "rech_kopf.brutto_usd",
+   "rech_kopf.sndg_nr",
+   "sndg.sndg_nr",
+   "rech_kopf.rech_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables sndg, rech_kopf\n#columns sndg.lbf_nr, sndg.serv_lvl, rech_kopf.brutto_usd, rech_kopf.sndg_nr",
+  "eval_count": 43,
+  "seconds": 3.098,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M59-BIZ": {
+  "tables": [
+   "sndg",
+   "rech_kopf"
+  ],
+  "columns": [
+   "sndg.lbf_nr",
+   "sndg.serv_lvl",
+   "rech_kopf.brutto_usd",
+   "rech_kopf.sndg_nr",
+   "sndg.sndg_nr",
+   "rech_kopf.rech_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables sndg, rech_kopf\n#columns sndg.lbf_nr, sndg.serv_lvl, rech_kopf.brutto_usd, rech_kopf.sndg_nr",
+  "eval_count": 43,
+  "seconds": 3.095,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M59-VAG": {
+  "tables": [
+   "sndg",
+   "rech_kopf"
+  ],
+  "columns": [
+   "sndg.lbf_nr",
+   "sndg.serv_lvl",
+   "rech_kopf.brutto_usd",
+   "rech_kopf.sndg_nr",
+   "sndg.sndg_nr",
+   "rech_kopf.rech_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables sndg, rech_kopf\n#columns sndg.lbf_nr, sndg.serv_lvl, rech_kopf.brutto_usd, rech_kopf.sndg_nr",
+  "eval_count": 43,
+  "seconds": 3.089,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M62-CAS": {
+  "tables": [
+   "vorf"
+  ],
+  "columns": [
+   "vorf.erledigt_am",
+   "vorf.erledigt_kz",
+   "vorf.ursache",
+   "vorf.vorf_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables vorf\n#columns vorf.erledigt_am, vorf.erledigt_kz, vorf.ursache",
+  "eval_count": 27,
+  "seconds": 2.139,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M62-SCH": {
+  "tables": [
+   "vorf"
+  ],
+  "columns": [
+   "vorf.erledigt_kz",
+   "vorf.ursache",
+   "vorf.vorf_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables vorf\n#columns vorf.erledigt_kz, vorf.ursache",
+  "eval_count": 20,
+  "seconds": 1.72,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M62-BIZ": {
+  "tables": [
+   "vorf"
+  ],
+  "columns": [
+   "vorf.erledigt_kz",
+   "vorf.ursache",
+   "vorf.vorf_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables vorf\n#columns vorf.erledigt_kz, vorf.ursache",
+  "eval_count": 20,
+  "seconds": 1.724,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M62-VAG": {
+  "tables": [
+   "vorf"
+  ],
+  "columns": [
+   "vorf.ursache",
+   "vorf.vorf_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables vorf\n#columns vorf.ursache",
+  "eval_count": 12,
+  "seconds": 1.239,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M72-CAS": {
+  "tables": [
+   "flges",
+   "lfz",
+   "flug",
+   "bes_eins"
+  ],
+  "columns": [
+   "flges.bez",
+   "flges.flges_nr",
+   "lfz.flges_nr",
+   "lfz.lfz_nr",
+   "flug.flug_id",
+   "flug.lfz_nr",
+   "flug.stat",
+   "bes_eins.eins_stat",
+   "bes_eins.flug_id",
+   "bes_eins.spesen_usd",
+   "bes_eins.eins_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flges, lfz, flug, bes_eins\n#columns flges.bez, flges.flges_nr, lfz.flges_nr, lfz.lfz_nr, flug.flug_id, flug.lfz_nr, flug.stat, bes_eins.eins_stat, bes_eins.flug_id, bes_eins.spesen_usd",
+  "eval_count": 79,
+  "seconds": 5.235,
+  "error": null,
+  "recall": {
+   "tables_found": 0.6666666666666666,
+   "all_tables_found": false,
+   "columns_listed": 0.5714285714285714,
+   "columns_in_schema": 0.7142857142857143,
+   "tables_kept": 4
+  }
+ },
+ "M72-SCH": {
+  "tables": [
+   "flges",
+   "bes_mitgl",
+   "bes_eins"
+  ],
+  "columns": [
+   "flges.bez",
+   "flges.flges_nr",
+   "bes_mitgl.flges_nr",
+   "bes_mitgl.pers_nr",
+   "bes_eins.eins_stat",
+   "bes_eins.pers_nr",
+   "bes_eins.spesen_usd",
+   "bes_eins.eins_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flges, bes_mitgl, bes_eins\n#columns flges.bez, flges.flges_nr, bes_mitgl.flges_nr, bes_mitgl.pers_nr, bes_eins.eins_stat, bes_eins.pers_nr, bes_eins.spesen_usd",
+  "eval_count": 64,
+  "seconds": 4.351,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M72-BIZ": {
+  "tables": [
+   "flges",
+   "lfz",
+   "flug",
+   "bes_eins"
+  ],
+  "columns": [
+   "flges.bez",
+   "flges.flges_nr",
+   "lfz.flges_nr",
+   "lfz.lfz_nr",
+   "flug.flug_id",
+   "flug.lfz_nr",
+   "flug.stat",
+   "bes_eins.eins_stat",
+   "bes_eins.flug_id",
+   "bes_eins.spesen_usd",
+   "bes_eins.eins_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flges, lfz, flug, bes_eins\n#columns flges.bez, flges.flges_nr, lfz.flges_nr, lfz.lfz_nr, flug.flug_id, flug.lfz_nr, flug.stat, bes_eins.eins_stat, bes_eins.flug_id, bes_eins.spesen_usd",
+  "eval_count": 79,
+  "seconds": 5.252,
+  "error": null,
+  "recall": {
+   "tables_found": 0.6666666666666666,
+   "all_tables_found": false,
+   "columns_listed": 0.5714285714285714,
+   "columns_in_schema": 0.7142857142857143,
+   "tables_kept": 4
+  }
+ },
+ "M72-VAG": {
+  "tables": [
+   "flges",
+   "lfz",
+   "flug",
+   "bes_eins"
+  ],
+  "columns": [
+   "flges.bez",
+   "flges.flges_nr",
+   "lfz.flges_nr",
+   "lfz.lfz_nr",
+   "flug.flug_id",
+   "flug.lfz_nr",
+   "flug.stat",
+   "bes_eins.eins_stat",
+   "bes_eins.flug_id",
+   "bes_eins.spesen_usd",
+   "bes_eins.eins_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flges, lfz, flug, bes_eins\n#columns flges.bez, flges.flges_nr, lfz.flges_nr, lfz.lfz_nr, flug.flug_id, flug.lfz_nr, flug.stat, bes_eins.eins_stat, bes_eins.flug_id, bes_eins.spesen_usd",
+  "eval_count": 79,
+  "seconds": 5.234,
+  "error": null,
+  "recall": {
+   "tables_found": 0.6666666666666666,
+   "all_tables_found": false,
+   "columns_listed": 0.5714285714285714,
+   "columns_in_schema": 0.7142857142857143,
+   "tables_kept": 4
+  }
+ },
+ "M74-CAS": {
+  "tables": [
+   "flug"
+  ],
+  "columns": [
+   "flug.abfl_ist",
+   "flug.stat",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug\n#columns flug.abfl_ist, flug.stat",
+  "eval_count": 17,
+  "seconds": 1.537,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M74-SCH": {
+  "tables": [
+   "flug"
+  ],
+  "columns": [
+   "flug.abfl_plan",
+   "flug.stat",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug\n#columns flug.abfl_plan, flug.stat",
+  "eval_count": 16,
+  "seconds": 1.476,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M74-BIZ": {
+  "tables": [
+   "flug"
+  ],
+  "columns": [
+   "flug.abfl_ist",
+   "flug.stat",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug\n#columns flug.abfl_ist, flug.stat",
+  "eval_count": 17,
+  "seconds": 1.547,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.5,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "M74-VAG": {
+  "tables": [
+   "sndg"
+  ],
+  "columns": [
+   "sndg.buch_dat",
+   "sndg.stat",
+   "sndg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables sndg\n#columns sndg.buch_dat, sndg.stat",
+  "eval_count": 16,
+  "seconds": 1.477,
+  "error": null,
+  "recall": {
+   "tables_found": 0.0,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.0,
+   "tables_kept": 1
+  }
+ },
+ "M77-CAS": {
+  "tables": [
+   "flghf",
+   "sndg"
+  ],
+  "columns": [
+   "flghf.fh_nr",
+   "flghf.iata_cd",
+   "sndg.buch_dat",
+   "sndg.serv_lvl",
+   "sndg.sndg_nr",
+   "sndg.wunsch_lief_dat",
+   "sndg.urspr_fh",
+   "sndg.ziel_fh"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, sndg\n#columns flghf.fh_nr, flghf.iata_cd, sndg.buch_dat, sndg.serv_lvl, sndg.sndg_nr, sndg.wunsch_lief_dat, sndg.urspr_fh",
+  "eval_count": 57,
+  "seconds": 3.924,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M77-SCH": {
+  "tables": [
+   "flghf",
+   "sndg"
+  ],
+  "columns": [
+   "flghf.fh_nr",
+   "flghf.iata_cd",
+   "sndg.buch_dat",
+   "sndg.serv_lvl",
+   "sndg.wunsch_lief_dat",
+   "sndg.urspr_fh",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, sndg\n#columns flghf.fh_nr, flghf.iata_cd, sndg.buch_dat, sndg.serv_lvl, sndg.wunsch_lief_dat, sndg.urspr_fh",
+  "eval_count": 50,
+  "seconds": 3.51,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "M77-BIZ": {
+  "tables": [
+   "flghf",
+   "sndg",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "flghf.fh_nr",
+   "flghf.iata_cd",
+   "sndg.buch_dat",
+   "sndg.kunnr",
+   "sndg.serv_lvl",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sdg_verfolg.ereig_cd",
+   "sdg_verfolg.ereig_zeit",
+   "sdg_verfolg.sndg_nr",
+   "sndg.urspr_fh",
+   "sdg_verfolg.ereig_id",
+   "sdg_verfolg.fh_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, sndg, sdg_verfolg\n#columns flghf.fh_nr, flghf.iata_cd, sndg.buch_dat, sndg.kunnr, sndg.serv_lvl, sndg.sndg_nr, sndg.ziel_fh, sdg_verfolg.ereig_cd, sdg_verfolg.ereig_zeit, sdg_verfolg.sndg_nr",
+  "eval_count": 91,
+  "seconds": 5.961,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8333333333333334,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "M77-VAG": {
+  "tables": [
+   "sndg",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "sndg.buch_dat",
+   "sndg.lbf_nr",
+   "sndg.serv_lvl",
+   "sndg.sndg_nr",
+   "sdg_verfolg.ereig_cd",
+   "sdg_verfolg.ereig_zeit",
+   "sdg_verfolg.sndg_nr",
+   "sdg_verfolg.ereig_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables sndg, sdg_verfolg\n#columns sndg.buch_dat, sndg.lbf_nr, sndg.serv_lvl, sndg.sndg_nr, sdg_verfolg.ereig_cd, sdg_verfolg.ereig_zeit, sdg_verfolg.sndg_nr",
+  "eval_count": 67,
+  "seconds": 4.54,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 0.6666666666666666,
+   "tables_kept": 2
+  }
+ },
+ "H01-CAS": {
+  "tables": [
+   "flges",
+   "lfz",
+   "flug"
+  ],
+  "columns": [
+   "flges.bez",
+   "flges.flges_nr",
+   "lfz.flges_nr",
+   "lfz.lfz_nr",
+   "flug.lfz_nr",
+   "flug.stat",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flges, lfz, flug\n#columns flges.bez, flges.flges_nr, lfz.flges_nr, lfz.lfz_nr, flug.lfz_nr, flug.stat",
+  "eval_count": 47,
+  "seconds": 3.364,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8571428571428571,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H01-SCH": {
+  "tables": [
+   "flges",
+   "lfz",
+   "flug"
+  ],
+  "columns": [
+   "flges.bez",
+   "flges.flges_nr",
+   "lfz.flges_nr",
+   "lfz.kennz",
+   "lfz.lfz_nr",
+   "flug.lfz_nr",
+   "flug.stat",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flges, lfz, flug\n#columns flges.bez, flges.flges_nr, lfz.flges_nr, lfz.kennz, lfz.lfz_nr, flug.lfz_nr, flug.stat",
+  "eval_count": 53,
+  "seconds": 3.721,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H01-BIZ": {
+  "tables": [
+   "flges",
+   "lfz",
+   "flug"
+  ],
+  "columns": [
+   "flges.bez",
+   "flges.flges_nr",
+   "lfz.flges_nr",
+   "lfz.kennz",
+   "lfz.lfz_nr",
+   "flug.lfz_nr",
+   "flug.stat",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flges, lfz, flug\n#columns flges.bez, flges.flges_nr, lfz.flges_nr, lfz.kennz, lfz.lfz_nr, flug.lfz_nr, flug.stat",
+  "eval_count": 53,
+  "seconds": 3.706,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H01-VAG": {
+  "tables": [
+   "flges",
+   "lfz",
+   "flug"
+  ],
+  "columns": [
+   "flges.bez",
+   "flges.flges_nr",
+   "lfz.flges_nr",
+   "lfz.kennz",
+   "lfz.lfz_nr",
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "flug.lfz_nr",
+   "flug.stat",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flges, lfz, flug\n#columns flges.bez, flges.flges_nr, lfz.flges_nr, lfz.kennz, lfz.lfz_nr, flug.abfl_ist, flug.ank_ist, flug.lfz_nr, flug.stat",
+  "eval_count": 67,
+  "seconds": 4.545,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H04-CAS": {
+  "tables": [
+   "flug"
+  ],
+  "columns": [
+   "flug.abfl_ist",
+   "flug.stat",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug\n#columns flug.abfl_ist, flug.stat",
+  "eval_count": 17,
+  "seconds": 1.545,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "H04-SCH": {
+  "tables": [
+   "flug"
+  ],
+  "columns": [
+   "flug.abfl_ist",
+   "flug.stat",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug\n#columns flug.abfl_ist, flug.stat",
+  "eval_count": 17,
+  "seconds": 1.547,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "H04-BIZ": {
+  "tables": [
+   "flug"
+  ],
+  "columns": [
+   "flug.abfl_ist",
+   "flug.stat",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug\n#columns flug.abfl_ist, flug.stat",
+  "eval_count": 17,
+  "seconds": 1.544,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "H04-VAG": {
+  "tables": [
+   "flug"
+  ],
+  "columns": [
+   "flug.abfl_ist",
+   "flug.stat",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flug\n#columns flug.abfl_ist, flug.stat",
+  "eval_count": 17,
+  "seconds": 1.541,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "H07-CAS": {
+  "tables": [
+   "flghf",
+   "sndg"
+  ],
+  "columns": [
+   "flghf.fh_nr",
+   "flghf.iata_cd",
+   "sndg.ges_gew_kg",
+   "sndg.stat",
+   "sndg.urspr_fh",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, sndg\n#columns flghf.fh_nr, flghf.iata_cd, sndg.ges_gew_kg, sndg.stat, sndg.urspr_fh",
+  "eval_count": 44,
+  "seconds": 3.172,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.4444444444444444,
+   "columns_in_schema": 0.4444444444444444,
+   "tables_kept": 2
+  }
+ },
+ "H07-SCH": {
+  "tables": [
+   "flghf",
+   "flug",
+   "sndg",
+   "flug_ladg"
+  ],
+  "columns": [
+   "flghf.fh_nr",
+   "flghf.iata_cd",
+   "flug.abfl_fh",
+   "flug.flug_id",
+   "flug.stat",
+   "flug_ladg.abschn_nr",
+   "flug_ladg.flug_id",
+   "flug_ladg.sndg_nr",
+   "sndg.ges_gew_kg",
+   "flug.ziel_fh",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh",
+   "sndg.urspr_fh",
+   "flug_ladg.ladg_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, flug, flug_ladg\n#columns flghf.fh_nr, flghf.iata_cd, flug.abfl_fh, flug.flug_id, flug.stat, flug_ladg.abschn_nr, flug_ladg.flug_id, flug_ladg.sndg_nr, sndg.ges_gew_kg",
+  "eval_count": 83,
+  "seconds": 5.513,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8888888888888888,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "H07-BIZ": {
+  "tables": [
+   "flghf",
+   "sndg"
+  ],
+  "columns": [
+   "flghf.fh_nr",
+   "flghf.iata_cd",
+   "sndg.ges_gew_kg",
+   "sndg.stat",
+   "sndg.urspr_fh",
+   "sndg.sndg_nr",
+   "sndg.ziel_fh"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, sndg\n#columns flghf.fh_nr, flghf.iata_cd, sndg.ges_gew_kg, sndg.stat, sndg.urspr_fh",
+  "eval_count": 44,
+  "seconds": 3.173,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.4444444444444444,
+   "columns_in_schema": 0.4444444444444444,
+   "tables_kept": 2
+  }
+ },
+ "H07-VAG": {
+  "tables": [
+   "flghf",
+   "lgr",
+   "zoll_anm"
+  ],
+  "columns": [
+   "flghf.fh_nr",
+   "flghf.iata_cd",
+   "zoll_anm.anm_art",
+   "zoll_anm.stat",
+   "zoll_anm.zoll_land",
+   "lgr.lgr_nr",
+   "lgr.fh_nr",
+   "zoll_anm.anm_id",
+   "zoll_anm.lgr_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, zoll_anm\n#columns flghf.fh_nr, flghf.iata_cd, zoll_anm.anm_art, zoll_anm.stat, zoll_anm.zoll_land",
+  "eval_count": 48,
+  "seconds": 3.41,
+  "error": null,
+  "recall": {
+   "tables_found": 0.25,
+   "all_tables_found": false,
+   "columns_listed": 0.2222222222222222,
+   "columns_in_schema": 0.2222222222222222,
+   "tables_kept": 3
+  }
+ },
+ "H09-CAS": {
+  "tables": [
+   "flghf",
+   "lfz",
+   "flug"
+  ],
+  "columns": [
+   "flghf.fh_nr",
+   "flghf.hub_kz",
+   "lfz.kennz",
+   "lfz.lfz_nr",
+   "flug.abfl_fh",
+   "flug.lfz_nr",
+   "flug.stat",
+   "lfz.heimat_fh_nr",
+   "flug.flug_id",
+   "flug.ziel_fh"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, lfz, flug\n#columns flghf.fh_nr, flghf.hub_kz, lfz.kennz, lfz.lfz_nr, flug.abfl_fh, flug.lfz_nr, flug.stat",
+  "eval_count": 58,
+  "seconds": 4.022,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H09-SCH": {
+  "tables": [
+   "flghf",
+   "lfz",
+   "flug"
+  ],
+  "columns": [
+   "flghf.fh_nr",
+   "flghf.hub_kz",
+   "lfz.kennz",
+   "lfz.lfz_nr",
+   "flug.abfl_fh",
+   "flug.lfz_nr",
+   "flug.stat",
+   "flug.ziel_fh",
+   "lfz.heimat_fh_nr",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, lfz, flug\n#columns flghf.fh_nr, flghf.hub_kz, lfz.kennz, lfz.lfz_nr, flug.abfl_fh, flug.lfz_nr, flug.stat, flug.ziel_fh",
+  "eval_count": 64,
+  "seconds": 4.384,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H09-BIZ": {
+  "tables": [
+   "flghf",
+   "lfz",
+   "flug"
+  ],
+  "columns": [
+   "flghf.fh_nr",
+   "flghf.iata_cd",
+   "lfz.lfz_nr",
+   "lfz.kennz",
+   "flug.abfl_fh",
+   "flug.stat",
+   "flug.ziel_fh",
+   "lfz.heimat_fh_nr",
+   "flug.flug_id",
+   "flug.lfz_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, lfz, flug\n#columns flghf.fh_nr, flghf.iata_cd, lfz.lfz_nr, lfz.kennz, flug.abfl_fh, flug.stat, flug.ziel_fh",
+  "eval_count": 56,
+  "seconds": 3.896,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8571428571428571,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H09-VAG": {
+  "tables": [
+   "flghf",
+   "flug"
+  ],
+  "columns": [
+   "flghf.fh_nr",
+   "flghf.iata_cd",
+   "flug.abfl_fh",
+   "flug.stat",
+   "flug.ziel_fh",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, flug\n#columns flghf.fh_nr, flghf.iata_cd, flug.abfl_fh, flug.stat, flug.ziel_fh",
+  "eval_count": 40,
+  "seconds": 2.947,
+  "error": null,
+  "recall": {
+   "tables_found": 0.6666666666666666,
+   "all_tables_found": false,
+   "columns_listed": 0.42857142857142855,
+   "columns_in_schema": 0.7142857142857143,
+   "tables_kept": 2
+  }
+ },
+ "H15-CAS": {
+  "tables": [
+   "knd_stamm",
+   "sndg",
+   "rech_kopf"
+  ],
+  "columns": [
+   "knd_stamm.kunnr",
+   "knd_stamm.treue_stufe",
+   "sndg.dekl_wert_usd",
+   "sndg.sndg_nr",
+   "rech_kopf.brutto_usd",
+   "rech_kopf.rabatt_usd",
+   "rech_kopf.sndg_nr",
+   "sndg.kunnr",
+   "rech_kopf.rech_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables knd_stamm, sndg, rech_kopf\n#columns knd_stamm.kunnr, knd_stamm.treue_stufe, sndg.dekl_wert_usd, sndg.sndg_nr, rech_kopf.brutto_usd, rech_kopf.rabatt_usd, rech_kopf.sndg_nr",
+  "eval_count": 82,
+  "seconds": 5.471,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H15-SCH": {
+  "tables": [
+   "knd_stamm",
+   "sndg",
+   "rech_kopf"
+  ],
+  "columns": [
+   "knd_stamm.kunnr",
+   "knd_stamm.treue_stufe",
+   "sndg.kunnr",
+   "sndg.sndg_nr",
+   "rech_kopf.brutto_usd",
+   "rech_kopf.rabatt_usd",
+   "rech_kopf.sndg_nr",
+   "rech_kopf.rech_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables knd_stamm, sndg, rech_kopf\n#columns knd_stamm.kunnr, knd_stamm.treue_stufe, sndg.kunnr, sndg.sndg_nr, rech_kopf.brutto_usd, rech_kopf.rabatt_usd, rech_kopf.sndg_nr",
+  "eval_count": 79,
+  "seconds": 5.278,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H15-BIZ": {
+  "tables": [
+   "knd_stamm",
+   "sndg",
+   "rech_kopf"
+  ],
+  "columns": [
+   "knd_stamm.kunnr",
+   "knd_stamm.treue_stufe",
+   "sndg.kunnr",
+   "sndg.sndg_nr",
+   "rech_kopf.rabatt_usd",
+   "rech_kopf.sndg_nr",
+   "rech_kopf.rech_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables knd_stamm, sndg, rech_kopf\n#columns knd_stamm.kunnr, knd_stamm.treue_stufe, sndg.kunnr, sndg.sndg_nr, rech_kopf.rabatt_usd, rech_kopf.sndg_nr",
+  "eval_count": 69,
+  "seconds": 4.674,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8571428571428571,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H15-VAG": {
+  "tables": [
+   "knd_stamm",
+   "sndg",
+   "rech_kopf"
+  ],
+  "columns": [
+   "knd_stamm.kunnr",
+   "knd_stamm.treue_stufe",
+   "sndg.kunnr",
+   "sndg.sndg_nr",
+   "rech_kopf.brutto_usd",
+   "rech_kopf.rabatt_usd",
+   "rech_kopf.sndg_nr",
+   "rech_kopf.rech_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables knd_stamm, sndg, rech_kopf\n#columns knd_stamm.kunnr, knd_stamm.treue_stufe, sndg.kunnr, sndg.sndg_nr, rech_kopf.brutto_usd, rech_kopf.rabatt_usd, rech_kopf.sndg_nr",
+  "eval_count": 79,
+  "seconds": 5.277,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H21-CAS": {
+  "tables": [
+   "flghf",
+   "flug"
+  ],
+  "columns": [
+   "flghf.fh_nr",
+   "flghf.iata_cd",
+   "flug.abfl_ist",
+   "flug.abfl_fh",
+   "flug.stat",
+   "flug.flug_id",
+   "flug.ziel_fh"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, flug\n#columns flghf.fh_nr, flghf.iata_cd, flug.abfl_ist, flug.abfl_fh, flug.stat",
+  "eval_count": 41,
+  "seconds": 3.005,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H21-SCH": {
+  "tables": [
+   "flghf",
+   "flug"
+  ],
+  "columns": [
+   "flghf.fh_nr",
+   "flghf.iata_cd",
+   "flug.abfl_ist",
+   "flug.abfl_fh",
+   "flug.stat",
+   "flug.flug_id",
+   "flug.ziel_fh"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, flug\n#columns flghf.fh_nr, flghf.iata_cd, flug.abfl_ist, flug.abfl_fh, flug.stat",
+  "eval_count": 41,
+  "seconds": 2.998,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H21-BIZ": {
+  "tables": [
+   "flghf",
+   "flug"
+  ],
+  "columns": [
+   "flghf.fh_nr",
+   "flghf.iata_cd",
+   "flug.abfl_fh",
+   "flug.stat",
+   "flug.flug_id",
+   "flug.ziel_fh"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, flug\n#columns flghf.fh_nr, flghf.iata_cd, flug.abfl_fh, flug.stat",
+  "eval_count": 34,
+  "seconds": 2.569,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H21-VAG": {
+  "tables": [
+   "flghf",
+   "sdg_verfolg"
+  ],
+  "columns": [
+   "flghf.fh_nr",
+   "flghf.iata_cd",
+   "sdg_verfolg.ereig_cd",
+   "sdg_verfolg.ereig_zeit",
+   "sdg_verfolg.fh_nr",
+   "sdg_verfolg.ereig_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, sdg_verfolg\n#columns flghf.fh_nr, flghf.iata_cd, sdg_verfolg.ereig_cd, sdg_verfolg.ereig_zeit, sdg_verfolg.fh_nr",
+  "eval_count": 57,
+  "seconds": 3.96,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.4,
+   "columns_in_schema": 0.4,
+   "tables_kept": 2
+  }
+ },
+ "H26-CAS": {
+  "tables": [
+   "bes_mitgl",
+   "bes_eins"
+  ],
+  "columns": [
+   "bes_mitgl.ma_nr",
+   "bes_mitgl.pers_nr",
+   "bes_eins.block_min",
+   "bes_eins.eins_stat",
+   "bes_eins.pers_nr",
+   "bes_eins.eins_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables bes_mitgl, bes_eins\n#columns bes_mitgl.ma_nr, bes_mitgl.pers_nr, bes_eins.block_min, bes_eins.eins_stat, bes_eins.pers_nr",
+  "eval_count": 47,
+  "seconds": 3.373,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8333333333333334,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H26-SCH": {
+  "tables": [
+   "bes_mitgl",
+   "bes_eins"
+  ],
+  "columns": [
+   "bes_mitgl.ma_nr",
+   "bes_mitgl.pers_nr",
+   "bes_eins.block_min",
+   "bes_eins.eins_stat",
+   "bes_eins.meld_zeit",
+   "bes_eins.pers_nr",
+   "bes_eins.eins_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables bes_mitgl, bes_eins\n#columns bes_mitgl.ma_nr, bes_mitgl.pers_nr, bes_eins.block_min, bes_eins.eins_stat, bes_eins.meld_zeit, bes_eins.pers_nr",
+  "eval_count": 55,
+  "seconds": 3.843,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H26-BIZ": {
+  "tables": [
+   "bes_mitgl",
+   "bes_eins"
+  ],
+  "columns": [
+   "bes_mitgl.ma_nr",
+   "bes_mitgl.pers_nr",
+   "bes_eins.block_min",
+   "bes_eins.eins_stat",
+   "bes_eins.pers_nr",
+   "bes_eins.pf_kz",
+   "bes_eins.spesen_usd",
+   "bes_eins.eins_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables bes_mitgl, bes_eins\n#columns bes_mitgl.ma_nr, bes_mitgl.pers_nr, bes_eins.block_min, bes_eins.eins_stat, bes_eins.pers_nr, bes_eins.pf_kz, bes_eins.spesen_usd",
+  "eval_count": 63,
+  "seconds": 4.322,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8333333333333334,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H26-VAG": {
+  "tables": [
+   "lfz",
+   "flug"
+  ],
+  "columns": [
+   "lfz.kennz",
+   "lfz.lfz_nr",
+   "flug.abfl_ist",
+   "flug.lfz_nr",
+   "flug.stat",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables lfz, flug\n#columns lfz.kennz, lfz.lfz_nr, flug.abfl_ist, flug.lfz_nr, flug.stat",
+  "eval_count": 40,
+  "seconds": 2.936,
+  "error": null,
+  "recall": {
+   "tables_found": 0.0,
+   "all_tables_found": false,
+   "columns_listed": 0.0,
+   "columns_in_schema": 0.0,
+   "tables_kept": 2
+  }
+ },
+ "H38-CAS": {
+  "tables": [
+   "sndg"
+  ],
+  "columns": [
+   "sndg.dekl_wert_usd",
+   "sndg.waren_kat",
+   "sndg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables sndg\n#columns sndg.dekl_wert_usd, sndg.waren_kat",
+  "eval_count": 22,
+  "seconds": 1.853,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6666666666666666,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "H38-SCH": {
+  "tables": [
+   "sndg"
+  ],
+  "columns": [
+   "sndg.dekl_wert_usd",
+   "sndg.stat",
+   "sndg.waren_kat",
+   "sndg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables sndg\n#columns sndg.dekl_wert_usd, sndg.stat, sndg.waren_kat",
+  "eval_count": 26,
+  "seconds": 2.092,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "H38-BIZ": {
+  "tables": [
+   "sndg"
+  ],
+  "columns": [
+   "sndg.dekl_wert_usd",
+   "sndg.waren_kat",
+   "sndg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables sndg\n#columns sndg.dekl_wert_usd, sndg.waren_kat",
+  "eval_count": 22,
+  "seconds": 1.845,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6666666666666666,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "H38-VAG": {
+  "tables": [
+   "sndg"
+  ],
+  "columns": [
+   "sndg.dekl_wert_usd",
+   "sndg.lbf_nr",
+   "sndg.waren_kat",
+   "sndg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables sndg\n#columns sndg.dekl_wert_usd, sndg.lbf_nr, sndg.waren_kat",
+  "eval_count": 28,
+  "seconds": 2.206,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6666666666666666,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "H44-CAS": {
+  "tables": [
+   "flges",
+   "lfz",
+   "bes_mitgl",
+   "flug",
+   "bes_eins"
+  ],
+  "columns": [
+   "flges.bez",
+   "flges.flges_nr",
+   "lfz.flges_nr",
+   "lfz.lfz_nr",
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "flug.flug_id",
+   "flug.lfz_nr",
+   "flug.stat",
+   "bes_mitgl.dienstgrad",
+   "bes_mitgl.ma_nr",
+   "bes_mitgl.pers_nr",
+   "bes_eins.eins_stat",
+   "bes_eins.funktion",
+   "bes_eins.pers_nr",
+   "bes_eins.pf_kz",
+   "bes_mitgl.flges_nr",
+   "bes_eins.eins_id",
+   "bes_eins.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flges, lfz, flug, bes_mitgl, bes_eins\n#columns flges.bez, flges.flges_nr, lfz.flges_nr, lfz.lfz_nr, flug.abfl_ist, flug.ank_ist, flug.flug_id, flug.lfz_nr, flug.stat, bes_mitgl.dienstgrad, bes_mitgl.ma_nr, bes_mitgl.pers_nr, bes_eins.eins_stat, bes_eins.funktion, bes_eins.pers_nr, bes_eins.pf_kz",
+  "eval_count": 129,
+  "seconds": 8.285,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8888888888888888,
+   "columns_in_schema": 1.0,
+   "tables_kept": 5
+  }
+ },
+ "H44-SCH": {
+  "tables": [
+   "flges",
+   "bes_mitgl",
+   "bes_eins"
+  ],
+  "columns": [
+   "flges.bez",
+   "flges.flges_nr",
+   "bes_mitgl.ma_nr",
+   "bes_mitgl.pers_nr",
+   "bes_eins.block_min",
+   "bes_eins.eins_stat",
+   "bes_eins.funktion",
+   "bes_eins.pers_nr",
+   "bes_mitgl.flges_nr",
+   "bes_eins.eins_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flges, bes_mitgl, bes_eins\n#columns flges.bez, flges.flges_nr, bes_mitgl.ma_nr, bes_mitgl.pers_nr, bes_eins.block_min, bes_eins.eins_stat, bes_eins.funktion, bes_eins.pers_nr",
+  "eval_count": 68,
+  "seconds": 4.632,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 3
+  }
+ },
+ "H44-BIZ": {
+  "tables": [
+   "flges",
+   "lfz",
+   "bes_mitgl",
+   "bes_eins"
+  ],
+  "columns": [
+   "flges.bez",
+   "flges.flges_nr",
+   "lfz.flges_nr",
+   "lfz.lfz_nr",
+   "bes_mitgl.ma_nr",
+   "bes_mitgl.pers_nr",
+   "bes_eins.block_min",
+   "bes_eins.eins_stat",
+   "bes_eins.pers_nr",
+   "bes_mitgl.flges_nr",
+   "bes_eins.eins_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flges, lfz, bes_mitgl, bes_eins\n#columns flges.bez, flges.flges_nr, lfz.flges_nr, lfz.lfz_nr, bes_mitgl.lfz_nr, bes_mitgl.ma_nr, bes_mitgl.pers_nr, bes_eins.block_min, bes_eins.eins_stat, bes_eins.pers_nr",
+  "eval_count": 86,
+  "seconds": 5.753,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8888888888888888,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "H44-VAG": {
+  "tables": [
+   "flges",
+   "lfz",
+   "bes_mitgl",
+   "bes_eins"
+  ],
+  "columns": [
+   "flges.bez",
+   "flges.flges_nr",
+   "lfz.flges_nr",
+   "lfz.lfz_nr",
+   "bes_mitgl.dienstgrad",
+   "bes_mitgl.ma_nr",
+   "bes_mitgl.pers_nr",
+   "bes_eins.eins_stat",
+   "bes_eins.funktion",
+   "bes_eins.pers_nr",
+   "bes_eins.pf_kz",
+   "bes_mitgl.flges_nr",
+   "bes_eins.eins_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flges, lfz, bes_mitgl, bes_eins\n#columns flges.bez, flges.flges_nr, lfz.flges_nr, lfz.lfz_nr, bes_mitgl.dienstgrad, bes_mitgl.ma_nr, bes_mitgl.pers_nr, bes_eins.eins_stat, bes_eins.funktion, bes_eins.pers_nr, bes_eins.pf_kz",
+  "eval_count": 95,
+  "seconds": 6.165,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8888888888888888,
+   "columns_in_schema": 1.0,
+   "tables_kept": 4
+  }
+ },
+ "H56-CAS": {
+  "tables": [
+   "flges",
+   "lfz",
+   "flug"
+  ],
+  "columns": [
+   "flges.bez",
+   "flges.flges_nr",
+   "lfz.flges_nr",
+   "lfz.lfz_nr",
+   "flug.abfl_fh",
+   "flug.lfz_nr",
+   "flug.stat",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flges, lfz, flug\n#columns flges.bez, flges.flges_nr, lfz.flges_nr, lfz.lfz_nr, flug.abfl_fh, flug.ank_fh, flug.lfz_nr, flug.stat",
+  "eval_count": 59,
+  "seconds": 4.027,
+  "error": null,
+  "recall": {
+   "tables_found": 0.75,
+   "all_tables_found": false,
+   "columns_listed": 0.7,
+   "columns_in_schema": 0.8,
+   "tables_kept": 3
+  }
+ },
+ "H56-SCH": {
+  "tables": [
+   "flghf",
+   "flug"
+  ],
+  "columns": [
+   "flghf.fh_nr",
+   "flghf.iata_cd",
+   "flug.abfl_fh",
+   "flug.stat",
+   "flug.ziel_fh",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flghf, flug\n#columns flghf.fh_nr, flghf.iata_cd, flug.abfl_fh, flug.stat, flug.ziel_fh",
+  "eval_count": 40,
+  "seconds": 2.956,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.5,
+   "columns_in_schema": 0.6,
+   "tables_kept": 2
+  }
+ },
+ "H56-BIZ": {
+  "tables": [
+   "flges",
+   "lfz",
+   "flug"
+  ],
+  "columns": [
+   "flges.bez",
+   "flges.flges_nr",
+   "lfz.flges_nr",
+   "lfz.lfz_nr",
+   "flug.abfl_fh",
+   "flug.lfz_nr",
+   "flug.stat",
+   "flug.ziel_fh",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flges, lfz, flug\n#columns flges.bez, flges.flges_nr, lfz.flges_nr, lfz.lfz_nr, flug.abfl_fh, flug.lfz_nr, flug.stat, flug.ziel_fh",
+  "eval_count": 59,
+  "seconds": 4.062,
+  "error": null,
+  "recall": {
+   "tables_found": 0.75,
+   "all_tables_found": false,
+   "columns_listed": 0.8,
+   "columns_in_schema": 0.8,
+   "tables_kept": 3
+  }
+ },
+ "H56-VAG": {
+  "tables": [
+   "flges",
+   "lfz",
+   "flug"
+  ],
+  "columns": [
+   "flges.bez",
+   "flges.flges_nr",
+   "lfz.flges_nr",
+   "lfz.lfz_nr",
+   "flug.abfl_fh",
+   "flug.lfz_nr",
+   "flug.stat",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables flges, lfz, flug\n#columns flges.bez, flges.flges_nr, lfz.flges_nr, lfz.lfz_nr, flug.abfl_fh, flug.ank_fh, flug.lfz_nr, flug.stat",
+  "eval_count": 59,
+  "seconds": 4.066,
+  "error": null,
+  "recall": {
+   "tables_found": 0.75,
+   "all_tables_found": false,
+   "columns_listed": 0.7,
+   "columns_in_schema": 0.8,
+   "tables_kept": 3
+  }
+ },
+ "H63-CAS": {
+  "tables": [
+   "bes_mitgl",
+   "bes_eins"
+  ],
+  "columns": [
+   "bes_mitgl.dienstgrad",
+   "bes_mitgl.ma_nr",
+   "bes_mitgl.pers_nr",
+   "bes_eins.eins_stat",
+   "bes_eins.flug_id",
+   "bes_eins.funktion",
+   "bes_eins.pers_nr",
+   "bes_eins.eins_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables bes_mitgl, bes_eins\n#columns bes_mitgl.dienstgrad, bes_mitgl.ma_nr, bes_mitgl.pers_nr, bes_eins.eins_stat, bes_eins.flug_id, bes_eins.funktion, bes_eins.pers_nr",
+  "eval_count": 64,
+  "seconds": 4.372,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H63-SCH": {
+  "tables": [
+   "bes_mitgl",
+   "bes_eins"
+  ],
+  "columns": [
+   "bes_mitgl.dienstgrad",
+   "bes_mitgl.ma_nr",
+   "bes_mitgl.pers_nr",
+   "bes_eins.eins_stat",
+   "bes_eins.flug_id",
+   "bes_eins.funktion",
+   "bes_eins.pers_nr",
+   "bes_eins.eins_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables bes_mitgl, bes_eins\n#columns bes_mitgl.dienstgrad, bes_mitgl.ma_nr, bes_mitgl.pers_nr, bes_eins.eins_stat, bes_eins.flug_id, bes_eins.funktion, bes_eins.pers_nr",
+  "eval_count": 64,
+  "seconds": 4.339,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H63-BIZ": {
+  "tables": [
+   "bes_mitgl",
+   "bes_eins"
+  ],
+  "columns": [
+   "bes_mitgl.dienstgrad",
+   "bes_mitgl.ma_nr",
+   "bes_mitgl.pers_nr",
+   "bes_eins.eins_stat",
+   "bes_eins.flug_id",
+   "bes_eins.funktion",
+   "bes_eins.pers_nr",
+   "bes_eins.eins_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables bes_mitgl, bes_eins\n#columns bes_mitgl.dienstgrad, bes_mitgl.ma_nr, bes_mitgl.pers_nr, bes_eins.eins_stat, bes_eins.flug_id, bes_eins.funktion, bes_eins.pers_nr",
+  "eval_count": 64,
+  "seconds": 4.333,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H63-VAG": {
+  "tables": [
+   "bes_mitgl",
+   "bes_eins"
+  ],
+  "columns": [
+   "bes_mitgl.dienstgrad",
+   "bes_mitgl.ma_nr",
+   "bes_mitgl.pers_nr",
+   "bes_eins.eins_stat",
+   "bes_eins.funktion",
+   "bes_eins.pers_nr",
+   "bes_eins.eins_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables bes_mitgl, bes_eins\n#columns bes_mitgl.dienstgrad, bes_mitgl.ma_nr, bes_mitgl.pers_nr, bes_eins.eins_stat, bes_eins.funktion, bes_eins.pers_nr",
+  "eval_count": 57,
+  "seconds": 3.924,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8333333333333334,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H65-CAS": {
+  "tables": [
+   "lfz",
+   "flug"
+  ],
+  "columns": [
+   "lfz.ges_flugstd",
+   "lfz.kennz",
+   "lfz.lfz_nr",
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "flug.lfz_nr",
+   "flug.stat",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables lfz, flug\n#columns lfz.ges_flugstd, lfz.kennz, lfz.lfz_nr, flug.abfl_ist, flug.ank_ist, flug.lfz_nr, flug.stat",
+  "eval_count": 55,
+  "seconds": 3.827,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H65-SCH": {
+  "tables": [
+   "lfz",
+   "flug"
+  ],
+  "columns": [
+   "lfz.kennz",
+   "lfz.lfz_nr",
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "flug.lfz_nr",
+   "flug.stat",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables lfz, flug\n#columns lfz.kennz, lfz.lfz_nr, flug.abfl_ist, flug.ank_ist, flug.lfz_nr, flug.stat",
+  "eval_count": 47,
+  "seconds": 3.327,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H65-BIZ": {
+  "tables": [
+   "lfz",
+   "flug"
+  ],
+  "columns": [
+   "lfz.kennz",
+   "lfz.lfz_nr",
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "flug.lfz_nr",
+   "flug.stat",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables lfz, flug\n#columns lfz.kennz, lfz.lfz_nr, flug.abfl_ist, flug.ank_ist, flug.lfz_nr, flug.stat",
+  "eval_count": 47,
+  "seconds": 3.319,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H65-VAG": {
+  "tables": [
+   "lfz",
+   "flug"
+  ],
+  "columns": [
+   "lfz.kennz",
+   "lfz.lfz_nr",
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "flug.lfz_nr",
+   "flug.stat",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables lfz, flug\n#columns lfz.kennz, lfz.lfz_nr, flug.abfl_ist, flug.ank_ist, flug.lfz_nr, flug.stat",
+  "eval_count": 47,
+  "seconds": 3.328,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H66-CAS": {
+  "tables": [
+   "zoll_anm"
+  ],
+  "columns": [
+   "zoll_anm.anm_art",
+   "zoll_anm.eingereicht",
+   "zoll_anm.freigabe",
+   "zoll_anm.stat",
+   "zoll_anm.zoll_land",
+   "zoll_anm.anm_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables zoll_anm\n#columns zoll_anm.anm_art, zoll_anm.eingereicht, zoll_anm.freigabe, zoll_anm.stat, zoll_anm.zoll_land",
+  "eval_count": 47,
+  "seconds": 3.347,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "H66-SCH": {
+  "tables": [
+   "zoll_anm"
+  ],
+  "columns": [
+   "zoll_anm.anm_art",
+   "zoll_anm.freigabe",
+   "zoll_anm.sndg_nr",
+   "zoll_anm.stat",
+   "zoll_anm.zoll_land",
+   "zoll_anm.anm_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables zoll_anm\n#columns zoll_anm.anm_art, zoll_anm.freigabe, zoll_anm.sndg_nr, zoll_anm.stat, zoll_anm.zoll_land",
+  "eval_count": 47,
+  "seconds": 3.324,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "H66-BIZ": {
+  "tables": [
+   "zoll_anm"
+  ],
+  "columns": [
+   "zoll_anm.anm_art",
+   "zoll_anm.eingereicht",
+   "zoll_anm.freigabe",
+   "zoll_anm.stat",
+   "zoll_anm.zoll_land",
+   "zoll_anm.anm_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables zoll_anm\n#columns zoll_anm.anm_art, zoll_anm.eingereicht, zoll_anm.freigabe, zoll_anm.stat, zoll_anm.zoll_land",
+  "eval_count": 47,
+  "seconds": 3.319,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "H66-VAG": {
+  "tables": [
+   "zoll_anm"
+  ],
+  "columns": [
+   "zoll_anm.anm_art",
+   "zoll_anm.stat",
+   "zoll_anm.zoll_land",
+   "zoll_anm.anm_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables zoll_anm\n#columns zoll_anm.anm_art, zoll_anm.stat, zoll_anm.zoll_land",
+  "eval_count": 30,
+  "seconds": 2.317,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6,
+   "columns_in_schema": 1.0,
+   "tables_kept": 1
+  }
+ },
+ "H68-CAS": {
+  "tables": [
+   "vers_schad"
+  ],
+  "columns": [
+   "vers_schad.entsch_dat",
+   "vers_schad.meld_dat",
+   "vers_schad.stat",
+   "vers_schad.versicherer",
+   "vers_schad.schad_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables vers_schad\n#columns vers_schad.entsch_dat, vers_schad.meld_dat, vers_schad.stat, vers_schad.versicherer",
+  "eval_count": 40,
+  "seconds": 2.928,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.5,
+   "columns_in_schema": 0.6666666666666666,
+   "tables_kept": 1
+  }
+ },
+ "H68-SCH": {
+  "tables": [
+   "vorf",
+   "vers_schad"
+  ],
+  "columns": [
+   "vorf.meld_zeit",
+   "vorf.vorf_id",
+   "vers_schad.stat",
+   "vers_schad.vorf_id",
+   "vers_schad.schad_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables vorf, vers_schad\n#columns vorf.meld_dat, vorf.meld_zeit, vorf.vorf_id, vers_schad.stat, vers_schad.verischerer, vers_schad.vorf_id",
+  "eval_count": 52,
+  "seconds": 3.627,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.6666666666666666,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H68-BIZ": {
+  "tables": [
+   "vers_schad"
+  ],
+  "columns": [
+   "vers_schad.entsch_dat",
+   "vers_schad.meld_dat",
+   "vers_schad.stat",
+   "vers_schad.versicherer",
+   "vers_schad.schad_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables vers_schad\n#columns vers_schad.entsch_dat, vers_schad.meld_dat, vers_schad.stat, vers_schad.versicherer",
+  "eval_count": 40,
+  "seconds": 2.909,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.5,
+   "columns_in_schema": 0.6666666666666666,
+   "tables_kept": 1
+  }
+ },
+ "H68-VAG": {
+  "tables": [
+   "vers_schad"
+  ],
+  "columns": [
+   "vers_schad.genehm_usd",
+   "vers_schad.reg_dat",
+   "vers_schad.stat",
+   "vers_schad.versicherer",
+   "vers_schad.schad_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables vers_schad\n#columns vers_schad.genehm_usd, vers_schad.reg_dat, vers_schad.stat, vers_schad.versicherer",
+  "eval_count": 40,
+  "seconds": 2.907,
+  "error": null,
+  "recall": {
+   "tables_found": 0.5,
+   "all_tables_found": false,
+   "columns_listed": 0.3333333333333333,
+   "columns_in_schema": 0.6666666666666666,
+   "tables_kept": 1
+  }
+ },
+ "H69-CAS": {
+  "tables": [
+   "knd_stamm",
+   "sndg"
+  ],
+  "columns": [
+   "knd_stamm.knd_typ",
+   "knd_stamm.kunnr",
+   "knd_stamm.name1",
+   "sndg.kunnr",
+   "sndg.stat",
+   "sndg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables knd_stamm, sndg\n#columns knd_stamm.knd_typ, knd_stamm.kunnr, knd_stamm.name1, sndg.kunnr, sndg.stat",
+  "eval_count": 44,
+  "seconds": 3.174,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H69-SCH": {
+  "tables": [
+   "knd_stamm",
+   "sndg"
+  ],
+  "columns": [
+   "knd_stamm.kunnr",
+   "knd_stamm.name1",
+   "knd_stamm.vertr_reg",
+   "sndg.kunnr",
+   "sndg.stat",
+   "sndg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables knd_stamm, sndg\n#columns knd_stamm.kunnr, knd_stamm.name1, knd_stamm.vertr_reg, sndg.kunnr, sndg.stat",
+  "eval_count": 44,
+  "seconds": 3.149,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H69-BIZ": {
+  "tables": [
+   "knd_stamm",
+   "sndg"
+  ],
+  "columns": [
+   "knd_stamm.knd_typ",
+   "knd_stamm.kunnr",
+   "knd_stamm.vertr_reg",
+   "sndg.kunnr",
+   "sndg.stat",
+   "sndg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables knd_stamm, sndg\n#columns knd_stamm.knd_typ, knd_stamm.kunnr, knd_stamm.vertr_reg, sndg.kunnr, sndg.stat",
+  "eval_count": 45,
+  "seconds": 3.205,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H69-VAG": {
+  "tables": [
+   "knd_stamm",
+   "sndg"
+  ],
+  "columns": [
+   "knd_stamm.knd_typ",
+   "knd_stamm.kunnr",
+   "knd_stamm.vertr_reg",
+   "sndg.dekl_wert_usd",
+   "sndg.kunnr",
+   "sndg.stat",
+   "sndg.sndg_nr"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables knd_stamm, sndg\n#columns knd_stamm.knd_typ, knd_stamm.kunnr, knd_stamm.vertr_reg, sndg.dekl_wert_usd, sndg.kunnr, sndg.stat",
+  "eval_count": 54,
+  "seconds": 3.744,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 0.8,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H75-CAS": {
+  "tables": [
+   "lfz",
+   "flug"
+  ],
+  "columns": [
+   "lfz.kennz",
+   "lfz.lfz_nr",
+   "flug.abfl_ist",
+   "flug.lfz_nr",
+   "flug.stat",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables lfz, flug\n#columns lfz.kennz, lfz.lfz_nr, flug.abfl_ist, flug.lfz_nr, flug.stat",
+  "eval_count": 40,
+  "seconds": 2.906,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H75-SCH": {
+  "tables": [
+   "lfz",
+   "flug"
+  ],
+  "columns": [
+   "lfz.kennz",
+   "lfz.lfz_nr",
+   "flug.abfl_ist",
+   "flug.lfz_nr",
+   "flug.stat",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables lfz, flug\n#columns lfz.kennz, lfz.lfz_nr, flug.abfl_ist, flug.lfz_nr, flug.stat",
+  "eval_count": 40,
+  "seconds": 2.91,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H75-BIZ": {
+  "tables": [
+   "lfz",
+   "flug"
+  ],
+  "columns": [
+   "lfz.kennz",
+   "lfz.lfz_nr",
+   "flug.abfl_ist",
+   "flug.lfz_nr",
+   "flug.stat",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables lfz, flug\n#columns lfz.kennz, lfz.lfz_nr, flug.abfl_ist, flug.lfz_nr, flug.stat",
+  "eval_count": 40,
+  "seconds": 2.91,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ },
+ "H75-VAG": {
+  "tables": [
+   "lfz",
+   "flug"
+  ],
+  "columns": [
+   "lfz.kennz",
+   "lfz.lfz_nr",
+   "flug.abfl_ist",
+   "flug.ank_ist",
+   "flug.lfz_nr",
+   "flug.stat",
+   "flug.flug_id"
+  ],
+  "matches": [],
+  "hint": null,
+  "raw": "#tables lfz, flug\n#columns lfz.kennz, lfz.lfz_nr, flug.abfl_ist, flug.ank_ist, flug.lfz_nr, flug.stat",
+  "eval_count": 47,
+  "seconds": 3.322,
+  "error": null,
+  "recall": {
+   "tables_found": 1.0,
+   "all_tables_found": true,
+   "columns_listed": 1.0,
+   "columns_in_schema": 1.0,
+   "tables_kept": 2
+  }
+ }
+}
