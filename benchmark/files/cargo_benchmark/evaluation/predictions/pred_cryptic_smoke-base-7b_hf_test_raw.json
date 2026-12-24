@@ -1,0 +1,39 @@
+{
+  "_run": {
+    "variant": "cryptic",
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "adapter": null,
+    "schema": "compact",
+    "evidence": false,
+    "with_spec": false,
+    "dictionary": true,
+    "reasoning": "none",
+    "split": "test",
+    "backend": "transformers",
+    "max_new_tokens": 512,
+    "batch_size": 1,
+    "greedy": true
+  },
+  "E11-CAS": {
+    "raw": "SELECT COUNT(*) FROM t6sc WHERE c08 = 'captain' AND c16 = 1",
+    "error": null,
+    "latency_s": 5.326,
+    "eval_count": 23,
+    "eval_duration_s": 5.326,
+    "prompt_eval_count": 5886,
+    "prompt_eval_duration_s": null,
+    "load_duration_s": null,
+    "total_duration_s": 5.326
+  },
+  "E11-SCH": {
+    "raw": "SELECT COUNT(*) FROM t6sc WHERE c08 = 'captain' AND c16 = 1",
+    "error": null,
+    "latency_s": 0.753,
+    "eval_count": 23,
+    "eval_duration_s": 0.753,
+    "prompt_eval_count": 5902,
+    "prompt_eval_duration_s": null,
+    "load_duration_s": null,
+    "total_duration_s": 0.753
+  }
+}
