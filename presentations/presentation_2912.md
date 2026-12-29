@@ -2,7 +2,7 @@
 
 ## What we ran
 
-We trained **Qwen2.5 Coder 7B Instruct** in exactly the same way as the 1.5B model: same training data, same prompts and same settings (LoRA, 1 epoch). We trained plan 1, plan 2, plan 3 and plan 4 part 2, and we also tested the untrained 7B model once (one pass, SQL only). All results are on the same **192 test questions per schema**.
+We trained **Qwen2.5 Coder 7B Instruct** in exactly the same way as the 1.5B model: same training data, same prompts and same settings (LoRA, 1 epoch). We trained plan 1 (bm25), plan 2 (model), plan 3 (hints) and plan 4 part 2 (the union), and we also tested the untrained 7B model once (one pass, SQL only). All results are on the same **192 test questions per schema**.
 
 ## Results (EX %)
 
@@ -17,7 +17,6 @@ We trained **Qwen2.5 Coder 7B Instruct** in exactly the same way as the 1.5B mod
 
 * **Plan 4 part 2 is the best 7B run** (50.9 on average), then plan 2 and plan 1 (about 48).
 * **The untrained 7B (37.3) is as good as our best trained 1.5B models** (A: 36.5, plan 1: 38.3).
-* **Training still helps a lot:** 7B plan 1 is 10 points above the untrained 7B.
 * **The gap to Gemini went from 25 points (1.5B) to 12.5 points (7B).**
 
 ## 1.5B vs 7B (average EX %)
@@ -69,12 +68,7 @@ We trained **Qwen2.5 Coder 7B Instruct** in exactly the same way as the 1.5B mod
 
 ## What we learned
 
-1. **The bigger model is the biggest gain so far:** +9 to +14 points for the same plan and data.
-2. **With 7B, plan 4 part 2 is the best setup** (50.9), about 80% of the Gemini upper bound.
-3. **Hard questions start to work with 7B,** but they are still far below Gemini (16% against 44%).
-4. **Hints are still not the way:** plan 3 is the lowest trained 7B run.
-
-## Next steps
-
-1. Test 7B plan 4 and plan 1 on the holdout set (960 questions per schema) to be sure which is best.
-2. Add more hard questions to training.
+1. The bigger model is the biggest gain so far: +9 to +14 points for the same plan and data.
+2. With 7B, plan 4 part 2 is the best setup (50.9), about 80% of the Gemini upper bound.
+3. Hard questions start to work with 7B, but they are still far below Gemini (16% against 44%).
+4. Hints are still not the way: plan 3 is the lowest trained 7B run.
